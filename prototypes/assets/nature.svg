@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1F3A2E"/><stop offset="100%" stop-color="#486B53"/></linearGradient></defs>
+  <rect width="800" height="500" fill="url(#g)"/>
+  <polygon points="0,500 220,250 440,500" fill="#172B22" opacity="0.5"/>
+  <polygon points="280,500 560,210 800,500" fill="#14241C" opacity="0.6"/>
+  <text x="400" y="195" text-anchor="middle" fill="#F2F7F3" font-family="Georgia,serif" font-size="28" opacity="0.95">Davao Highlands &amp; Nature</text>
+  <text x="400" y="230" text-anchor="middle" fill="#D2E3D6" font-family="sans-serif" font-size="15" opacity="0.8">SAMPLE PROTOTYPE PHOTO PLACEHOLDER</text>
+</svg>

@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@import "@phosphor-icons/web/regular";
+@import "@phosphor-icons/web/fill";
+
+@theme {
+  --color-canvas: #F8F7F4;
+  --color-surface: #FFFFFF;
+  --color-surface-warm: #EFECE6;
+  --color-ink: #1C2420;
+  --color-ink-muted: #525C56;
+  --color-border-subtle: #E2DFD7;
+  --color-border-strong: #C9C4B8;
+  --color-forest: #245340;
+  --color-forest-hover: #1A3E30;
+  --color-forest-soft: #E6EFEA;
+  --color-forest-soft-ink: #1B4232;
+
+  --font-serif: "Newsreader", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", "Instrument Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-forest);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+[x-cloak] {
+  display: none !important;
+}
+
+.lakbay-container {
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: clamp(0.75rem, 3vw, 2rem);
+}
+
+.composer-shadow {
+  box-shadow: 0 16px 36px rgba(28, 36, 32, 0.11), 0 2px 6px rgba(28, 36, 32, 0.05);
+}

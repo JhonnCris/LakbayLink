@@ -1,0 +1,74 @@
+[
+  {
+    "route": "/trips",
+    "width": 320,
+    "scrollWidth": 320,
+    "overflow": false
+  },
+  {
+    "route": "/trips",
+    "width": 360,
+    "scrollWidth": 360,
+    "overflow": false
+  },
+  {
+    "route": "/trips",
+    "width": 390,
+    "scrollWidth": 390,
+    "overflow": false
+  },
+  {
+    "route": "/admin",
+    "width": 320,
+    "scrollWidth": 320,
+    "overflow": false
+  },
+  {
+    "route": "/admin",
+    "width": 360,
+    "scrollWidth": 360,
+    "overflow": false
+  },
+  {
+    "route": "/admin",
+    "width": 390,
+    "scrollWidth": 390,
+    "overflow": false
+  },
+  {
+    "route": "/admin",
+    "width": 430,
+    "scrollWidth": 430,
+    "overflow": false
+  },
+  {
+    "route": "/admin",
+    "width": 768,
+    "scrollWidth": 768,
+    "overflow": false
+  },
+  {
+    "route": "/admin",
+    "width": 1024,
+    "scrollWidth": 1024,
+    "overflow": false
+  },
+  {
+    "route": "/admin",
+    "width": 1280,
+    "scrollWidth": 1280,
+    "overflow": false
+  },
+  {
+    "route": "/admin",
+    "width": 1440,
+    "scrollWidth": 1440,
+    "overflow": false
+  },
+  {
+    "route": "/admin",
+    "width": 1920,
+    "scrollWidth": 1920,
+    "overflow": false
+  }
+]

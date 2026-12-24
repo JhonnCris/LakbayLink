@@ -1,0 +1,16 @@
+# LakbayLink — Implementation Roadmap
+
+> **Status:** Batch 0 Active
+
+---
+
+| Batch | Phase | Key Deliverables | Exit / Approval Gate |
+|---|---|---|---|
+| **Batch 0** | Discovery & Design Exploration | Environment/skill audit, Land-book/Awwwards/Refero research, IA, System Architecture, Initial ERD, 3 high-fidelity desktop+mobile visual concepts with Discovery Composer demo | **Owner Approval of Visual Direction** |
+| **Batch 1** | Foundation | Laravel 13 init, PostgreSQL 18 + PHP extension setup, core migrations, auth + RBAC + admin MFA, approved Design System tokens, i18n setup, PHPUnit/Pest + Playwright CI | All foundation tests pass; migrations reversible |
+| **Batch 2** | Tourism Discovery | Destination models, categories, public browse, search, category-adaptive filter popovers, destination detail + provenance view, responsive layouts (360px–1920px) | Guests browse/filter published items; unpublished hidden |
+| **Batch 3** | Recommendation Engine | Deterministic EN/FIL/BIS NL interpreter, Discovery Composer, 3-step optional guided discovery, weighted scorer (25/25/20/15/10/5), mandatory constraint filtering, match explanations, no-result recovery | Deterministic unit/integration tests pass; explanations verified |
+| **Batch 4** | Trip Organization | Saved destinations, collections, contextual Comparison Dock, Itinerary Timeline with accessible reordering, expense/budget summaries, private-by-default sharing | Persistence, calculations, and privacy controls verified |
+| **Batch 5** | Administration & Verification | Separate data-centric Admin portal, source management, research & verification queues, duplicate detection, publication workflow, stale-data alerts, correction requests, immutable audit logs | Admin MFA & RBAC enforced; unapproved data stays hidden |
+| **Batch 6** | QA & Refinement | Full functional, integration, Playwright visual/responsive, recommendation accuracy, DB integrity, security/SSRF, and WCAG 2.2 AA accessibility audits | Zero critical/high defects; visual inspection signed off |
+| **Batch 7** | Deployment Readiness | Production config, zero-cost hosting evaluation, DB backup/recovery, HTTPS, transactional email, monitoring, privacy documentation, owner walkthrough | **Owner Authorization for Deployment** |

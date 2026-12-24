@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LakbayLink — Concept B: Contemporary Coastal Discovery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F4F7F8;
+      --surface: #FFFFFF;
+      --sand: #EAE4DA;
+      --ink: #13293D;
+      --ink-muted: #4A6073;
+      --lagoon: #15616D;
+      --lagoon-soft: #E3F0F2;
+      --coral: #C25E3E;
+      --border: #D9E2E6;
+    }
+    * { box-sizing: border-box; }
+    html, body { overflow-x: hidden; max-width: 100%; }
+    .coastal-strip > *, .results-grid > *, .composer-header > * { min-width: 0; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1400px; margin: 0 auto; padding: 0 28px; }
+    a { color: inherit; text-decoration: none; }
+    button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--lagoon);
+      outline-offset: 2px;
+    }
+
+    /* Utility + Nav */
+    .top-utility {
+      background: var(--ink);
+      color: #DCE6EC;
+      font-size: 0.78rem;
+      padding: 6px 0;
+    }
+    .top-utility .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .logo {
+      font-size: 1.28rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--lagoon);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+    .nav-links a[aria-current="page"], .nav-links a:hover { color: var(--lagoon); font-weight: 600; }
+    .btn-ghost {
+      background: var(--lagoon-soft);
+      color: var(--lagoon);
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    /* Horizontal-Forward Coastal Discovery Composer */
+    .composer-section {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 0 24px;
+    }
+    .composer-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+    .composer-header h1 {
+      font-size: clamp(1.65rem, 2.4vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0;
+      line-height: 1.18;
+    }
+    .segmented-tabs {
+      display: inline-flex;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      gap: 4px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: 0 1px 2px rgba(19,41,61,0.08);
+    }
+
+    .omnibar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg);
+      border: 1.5px solid var(--lagoon);
+      border-radius: 10px;
+      padding: 10px 12px 10px 16px;
+    }
+    .omnibar input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 0.98rem;
+      font-family: inherit;
+      color: var(--ink);
+      min-width: 0;
+    }
+    .omnibar input:focus { outline: none; }
+    .btn-lagoon {
+      background: var(--lagoon);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-lagoon:hover { background: #104E58; }
+
+    .intent-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .chips-wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--lagoon-soft);
+      color: var(--lagoon);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .chip button {
+      border: none;
+      background: none;
+      color: var(--lagoon);
+      cursor: pointer;
+      font-size: 0.95rem;
+      padding: 0;
+    }
+    .quick-tries { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .try-btn {
+      background: var(--sand);
+      border: none;
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      color: var(--ink);
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Guided 3-step bar */
+    .guided-drawer {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      background: var(--sand);
+      border-radius: 10px;
+    }
+    .guided-drawer.open { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .guided-drawer label { display: block; font-size: 0.75rem; font-weight: 700; margin-bottom: 5px; color: var(--ink); }
+    .guided-drawer select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: inherit;
+    }
+
+    /* Coastal Horizontal Showcase */
+    .section { padding: 32px 0; }
+    .section-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      gap: 12px;
+    }
+    .section-top h2 { font-size: 1.35rem; font-weight: 700; margin: 0; letter-spacing: -0.015em; }
+    .map-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .coastal-strip {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+    .coastal-tile {
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+    }
+    .coastal-tile img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+    .coastal-tile-body { padding: 14px 16px; }
+    .distance-pill {
+      font-size: 0.75rem;
+      color: var(--lagoon);
+      font-weight: 600;
+    }
+    .coastal-tile h3 { font-size: 1.08rem; margin: 4px 0 6px; }
+
+    /* Decision-support results grid */
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card img { width: 100%; height: 185px; object-fit: cover; display: block; }
+    .card-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .card h3 { font-size: 1.12rem; margin: 6px 0; }
+    .match-box {
+      font-size: 0.82rem;
+      color: var(--ink);
+      background: var(--sand);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-variant-numeric: tabular-nums;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    @media (max-width: 1024px) {
+      .composer-header { flex-direction: column; align-items: flex-start; }
+      .coastal-strip, .results-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .nav-links { display: none; }
+      .omnibar { flex-direction: column; align-items: stretch; padding: 12px; }
+      .guided-drawer.open { grid-template-columns: 1fr; }
+      .coastal-strip, .results-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-utility">
+    <div class="container">
+      <span>Davao City &amp; Samal Island · Sample Prototype Data</span>
+      <span>PHP (₱) · Kilometers · EN</span>
+    </div>
+  </div>
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="logo"><span class="logo-mark"></span>LakbayLink</a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#" aria-current="page">Discover</a>
+        <a href="#">Explore Map</a>
+        <a href="#">Saved</a>
+        <a href="#">Itinerary</a>
+      </nav>
+      <button class="btn-ghost" type="button">Sign in</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="composer-section" aria-label="Coastal Discovery Composer">
+      <div class="container">
+        <div class="composer-header">
+          <h1>Where in Davao or Samal are you headed?</h1>
+          <div class="segmented-tabs" role="tablist" aria-label="Experience Categories">
+            <button class="seg-btn active" data-cat="">All</button>
+            <button class="seg-btn" data-cat="beaches">Beaches</button>
+            <button class="seg-btn" data-cat="cafes">Cafés</button>
+            <button class="seg-btn" data-cat="dining">Dining</button>
+            <button class="seg-btn" data-cat="stays">Stays</button>
+            <button class="seg-btn" data-cat="nature">Nature</button>
+          </div>
+        </div>
+
+        <div class="omnibar">
+          <svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" aria-hidden="true"><circle cx="112" cy="112" r="80"/><line x1="168.57" y1="168.57" x2="224" y2="224"/></svg>
+          <input id="composerInput" type="text" aria-label="Natural language search" value="Kanang barato lang sa Samal" placeholder="Search naturally (English, Filipino, or Bisaya)..." />
+          <button id="searchBtn" class="btn-lagoon" type="button">Search</button>
+        </div>
+
+        <div class="intent-strip">
+          <div id="chipsContainer" class="chips-wrap" aria-live="polite"></div>
+          <div class="quick-tries">
+            <button class="try-btn" type="button" data-query="Quiet café in Davao with Wi-Fi under ₱500">Quiet café ≤ ₱500</button>
+            <button class="try-btn" type="button" data-query="Family-friendly beaches in Samal">Family Samal beach</button>
+            <button class="try-btn" type="button" id="guidedToggle">3-step guide</button>
+          </div>
+        </div>
+
+        <div id="guidedDrawer" class="guided-drawer">
+          <div>
+            <label for="gCategory">1. Category</label>
+            <select id="gCategory">
+              <option value="">Any</option>
+              <option value="beaches">Beaches &amp; Resorts</option>
+              <option value="cafes">Cafés</option>
+              <option value="dining">Dining</option>
+              <option value="stays">Staycations</option>
+              <option value="nature">Nature</option>
+            </select>
+          </div>
+          <div>
+            <label for="gBudget">2. Max Budget</label>
+            <select id="gBudget">
+              <option value="">Any budget</option>
+              <option value="500">≤ ₱500</option>
+              <option value="1000">≤ ₱1,000</option>
+              <option value="3000">≤ ₱3,000</option>
+            </select>
+          </div>
+          <div>
+            <label for="gArea">3. Island / City</label>
+            <select id="gArea">
+              <option value="">Davao &amp; Samal</option>
+              <option value="samal">Samal Island</option>
+              <option value="davao">Davao City</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container">
+      <div class="section-top">
+        <h2>Coastal &amp; City Collections</h2>
+        <button class="map-toggle" type="button">
+          <svg width="16" height="16" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" aria-hidden="true"><polygon points="96 184 32 200 32 56 96 40 160 72 224 56 224 200 160 216 96 184"/></svg>
+          Optional Map View
+        </button>
+      </div>
+
+      <div class="coastal-strip">
+        <article class="coastal-tile">
+          <img src="./assets/beach.svg" alt="Samal Island coastline" />
+          <div class="coastal-tile-body">
+            <span class="distance-pill">45 min boat from Davao</span>
+            <h3>Samal Island Day Trips &amp; Coves</h3>
+            <div style="font-size:0.85rem;color:var(--ink-muted)">Clear ferry times, entrance fees, and cottage policies.</div>
+          </div>
+        </article>
+        <article class="coastal-tile">
+          <img src="./assets/cafe.svg" alt="Davao specialty coffee" />
+          <div class="coastal-tile-body">
+            <span class="distance-pill">Obrero &amp; Matina</span>
+            <h3>Quiet Work &amp; Study Cafés</h3>
+            <div style="font-size:0.85rem;color:var(--ink-muted)">Confirmed Wi-Fi, outlets, and noise levels.</div>
+          </div>
+        </article>
+        <article class="coastal-tile">
+          <img src="./assets/stay.svg" alt="Villa Amparo Garden Beach" />
+          <div class="coastal-tile-body">
+            <span class="distance-pill">Peñaplata, Samal</span>
+            <h3>Peaceful Coastal Stays</h3>
+            <div style="font-size:0.85rem;color:var(--ink-muted)">Private garden cottages and verified nightly rates.</div>
+          </div>
+        </article>
+      </div>
+
+      <div class="section-top">
+        <h2>Matched Recommendations</h2>
+        <span id="resultsCount" style="font-size:0.88rem;color:var(--ink-muted)"></span>
+      </div>
+      <div id="resultsGrid" class="results-grid"></div>
+    </section>
+  </main>
+
+  <script src="./shared-composer.js"></script>
+  <script>
+    const input = document.getElementById("composerInput");
+    const chipsEl = document.getElementById("chipsContainer");
+    const gridEl = document.getElementById("resultsGrid");
+    const countEl = document.getElementById("resultsCount");
+    const guidedDrawer = document.getElementById("guidedDrawer");
+    let activeChips = window.interpretLakbayQuery(input.value);
+
+    function render() {
+      chipsEl.innerHTML = activeChips.length === 0
+        ? '<span style="font-size:0.82rem;color:var(--ink-muted)">Showing all verified destinations</span>'
+        : activeChips.map((c, i) => `<span class="chip">${c.label}<button type="button" aria-label="Remove ${c.label}" data-idx="${i}">&times;</button></span>`).join("");
+
+      const results = window.rankLakbayDestinations(activeChips);
+      countEl.textContent = `${results.length} place${results.length === 1 ? "" : "s"}`;
+
+      if (results.length === 0) {
+        gridEl.innerHTML = `<div style="grid-column:1/-1;background:var(--surface);padding:32px;border-radius:12px;text-align:center;border:1px solid var(--border)"><strong>No exact matches.</strong> <button class="btn-ghost" onclick="activeChips=[];input.value='';render()">Reset filters</button></div>`;
+        return;
+      }
+
+      gridEl.innerHTML = results.map(item => `
+        <article class="card">
+          <img src="${item.image}" alt="${item.name}" />
+          <div class="card-body">
+            <div>
+              <div class="card-meta">
+                <span>${item.categoryLabel} · ${item.distance}</span>
+                <span>${item.verification === "verified" ? "Verified" : "Estimated"}</span>
+              </div>
+              <h3>${item.name}</h3>
+              <p style="font-size:0.85rem;color:var(--ink-muted);margin:0">${item.summary}</p>
+            </div>
+            <div>
+              <div class="match-box">${item.explanation}</div>
+              <div class="price-row" style="margin-top:10px">
+                <strong>₱${item.priceMin.toLocaleString()} – ₱${item.priceMax.toLocaleString()}</strong>
+                <span style="font-size:0.8rem;color:var(--ink-muted)">${item.priceUnit}</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("searchBtn").addEventListener("click", () => {
+      activeChips = window.interpretLakbayQuery(input.value);
+      render();
+    });
+    input.addEventListener("keydown", (e) => { if (e.key === "Enter") { activeChips = window.interpretLakbayQuery(input.value); render(); } });
+    chipsEl.addEventListener("click", (e) => { if (e.target.dataset.idx !== undefined) { activeChips.splice(+e.target.dataset.idx, 1); render(); } });
+    document.querySelectorAll(".try-btn[data-query]").forEach(b => b.addEventListener("click", () => { input.value = b.dataset.query; activeChips = window.interpretLakbayQuery(input.value); render(); }));
+    document.getElementById("guidedToggle").addEventListener("click", () => guidedDrawer.classList.toggle("open"));
+    ["gCategory", "gBudget", "gArea"].forEach(id => document.getElementById(id).addEventListener("change", () => {
+      const next = [];
+      const cat = document.getElementById("gCategory").value;
+      const bud = document.getElementById("gBudget").value;
+      const area = document.getElementById("gArea").value;
+      if (cat) next.push({ key: "category", value: cat, label: `Category: ${cat}` });
+      if (bud) next.push({ key: "budget", value: +bud, label: `Budget: ≤ ₱${(+bud).toLocaleString()}` });
+      if (area) next.push({ key: "area", value: area, label: `Location: ${area === "samal" ? "Samal Island" : "Davao City"}` });
+      activeChips = next;
+      render();
+    }));
+    document.querySelectorAll(".seg-btn").forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll(".seg-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const cat = btn.dataset.cat;
+      activeChips = cat ? [{ key: "category", value: cat, label: `Category: ${btn.textContent}` }] : [];
+      render();
+    }));
+
+    render();
+  </script>
+</body>
+</html>

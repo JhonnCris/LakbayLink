@@ -1,0 +1,192 @@
+@extends('layouts.app')
+
+@section('title', $destination->official_name . ' — LakbayLink')
+
+@section('content')
+<div class="lakbay-container py-6 sm:py-8">
+    <nav aria-label="Breadcrumb" class="mb-4 flex flex-wrap items-center gap-1.5 text-xs text-ink-muted">
+        <a href="{{ route('home') }}" class="hover:text-ink">Discover</a>
+        <i class="ph ph-caret-right text-[10px]" aria-hidden="true"></i>
+        <a href="{{ route('explore', ['area' => $destination->city?->slug]) }}" class="hover:text-ink">{{ $destination->city?->name }}</a>
+        <i class="ph ph-caret-right text-[10px]" aria-hidden="true"></i>
+        <span aria-current="page" class="text-ink">{{ $destination->official_name }}</span>
+    </nav>
+
+    <div class="mb-5">
+        <div class="flex flex-wrap items-center gap-2 text-xs font-semibold text-forest">
+            <span>{{ $destination->primaryCategory?->name }}</span>
+            @foreach ($destination->categories->where('id', '!=', $destination->primary_category_id) as $extraCat)
+                <span class="text-ink-muted">· {{ $extraCat->name }}</span>
+            @endforeach
+        </div>
+        <h1 class="mt-1 font-serif text-[clamp(1.85rem,3vw,2.55rem)] font-medium leading-tight text-ink">
+            {{ $destination->official_name }}
+        </h1>
+        <p class="mt-1 flex items-center gap-1.5 text-sm text-ink-muted">
+            <i class="ph ph-map-pin text-base text-forest" aria-hidden="true"></i>
+            <span>{{ $destination->address_line ?? $destination->city?->name }}</span>
+        </p>
+    </div>
+
+    <!-- Responsive Photo Gallery -->
+    <div
+        x-data="{ activeSrc: @js($destination->primary_image), activeAlt: @js($destination->media->first()?->alt_text ?? $destination->official_name) }"
+        class="mb-8 grid gap-3 lg:grid-cols-[1.65fr_1fr]"
+    >
+        <div class="h-64 overflow-hidden rounded-lg bg-surface-warm sm:h-80 lg:h-[390px]">
+            <img :src="activeSrc" :alt="activeAlt" class="h-full w-full object-cover">
+        </div>
+
+        @if ($destination->media->count() > 1)
+            <div class="grid grid-cols-2 gap-3 lg:grid-cols-1">
+                @foreach ($destination->media->take(3) as $media)
+                    <button
+                        type="button"
+                        @click="activeSrc = @js(asset($media->file_path)); activeAlt = @js($media->alt_text)"
+                        class="h-28 overflow-hidden rounded-lg border border-border-subtle bg-surface-warm focus:border-forest lg:h-[122px] cursor-pointer"
+                        aria-label="View photo {{ $loop->iteration }}"
+                    >
+                        <img src="{{ asset($media->file_path) }}" alt="{{ $media->alt_text }}" loading="lazy" class="h-full w-full object-cover">
+                    </button>
+                @endforeach
+            </div>
+        @endif
+    </div>
+
+    <div class="grid gap-8 lg:grid-cols-[1.55fr_1fr] lg:items-start">
+        <div class="space-y-8 min-w-0">
+            <section class="border-b border-border-subtle pb-6">
+                <h2 class="font-serif text-xl font-medium text-ink">Overview</h2>
+                <p class="mt-2 text-[0.95rem] leading-relaxed text-ink">{{ $destination->description ?? $destination->summary }}</p>
+            </section>
+
+            @if (!empty($destination->category_attributes))
+                <section class="border-b border-border-subtle pb-6">
+                    <h2 class="font-serif text-xl font-medium text-ink">Good to know</h2>
+                    <dl class="mt-3 grid gap-3 sm:grid-cols-2">
+                        @foreach ($destination->category_attributes as $label => $value)
+                            <div class="rounded-md border border-border-subtle bg-surface px-3.5 py-2.5">
+                                <dt class="text-xs font-medium text-ink-muted capitalize">{{ str_replace('_', ' ', $label) }}</dt>
+                                <dd class="mt-0.5 text-sm font-semibold text-ink">{{ $value }}</dd>
+                            </div>
+                        @endforeach
+                    </dl>
+                </section>
+            @endif
+
+            @if ($destination->amenities->isNotEmpty())
+                <section class="border-b border-border-subtle pb-6">
+                    <h2 class="font-serif text-xl font-medium text-ink">Facilities &amp; amenities</h2>
+                    <ul class="mt-3 grid gap-2.5 sm:grid-cols-2 text-sm">
+                        @foreach ($destination->amenities as $amenity)
+                            @php($status = $amenity->pivot->confirmation_status)
+                            <li class="flex items-center gap-2 rounded-md border border-border-subtle bg-surface px-3 py-2">
+                                @if ($status === 'confirmed_yes')
+                                    <i class="ph-fill ph-check-circle text-forest shrink-0" aria-hidden="true"></i>
+                                    <span class="font-medium text-ink">{{ $amenity->name }}</span>
+                                    <span class="ml-auto text-xs text-forest">Available</span>
+                                @elseif ($status === 'confirmed_no')
+                                    <i class="ph ph-x-circle text-ink-muted shrink-0" aria-hidden="true"></i>
+                                    <span class="text-ink-muted">{{ $amenity->name }}</span>
+                                    <span class="ml-auto text-xs text-ink-muted">Unavailable</span>
+                                @else
+                                    <i class="ph ph-question text-ink-muted shrink-0" aria-hidden="true"></i>
+                                    <span class="text-ink-muted">{{ $amenity->name }}</span>
+                                    <span class="ml-auto text-xs text-ink-muted">Unconfirmed</span>
+                                @endif
+                            </li>
+                        @endforeach
+                    </ul>
+                </section>
+            @endif
+
+            @if ($destination->policies)
+                <section class="border-b border-border-subtle pb-6">
+                    <h2 class="font-serif text-xl font-medium text-ink">Policies</h2>
+                    <p class="mt-2 text-sm text-ink-muted">{{ $destination->policies }}</p>
+                </section>
+            @endif
+
+            @if ($destination->transportation_guidance)
+                <section class="border-b border-border-subtle pb-6">
+                    <h2 class="font-serif text-xl font-medium text-ink">Getting there</h2>
+                    <p class="mt-2 text-sm text-ink-muted">{{ $destination->transportation_guidance }}</p>
+                </section>
+            @endif
+
+            <section>
+                <h2 class="font-serif text-xl font-medium text-ink">Source &amp; record status</h2>
+                <p class="mt-2 text-sm text-ink-muted">
+                    @if ($destination->is_sample_data)
+                        Demonstration sample record created for development and layout review. Illustrative travel photography does not depict this specific establishment.
+                    @else
+                        Verification status: {{ ucfirst($destination->verification_status) }}.
+                    @endif
+                </p>
+            </section>
+        </div>
+
+        <aside class="min-w-0 rounded-lg border border-border-subtle bg-surface p-5 space-y-4 lg:sticky lg:top-6" aria-label="Essential details">
+            <h2 class="font-serif text-lg font-medium text-ink">Key details</h2>
+            <dl class="divide-y divide-border-subtle text-sm">
+                <div class="flex flex-wrap justify-between gap-2 py-2.5">
+                    <dt class="text-ink-muted">Estimated price</dt>
+                    <dd class="font-semibold text-ink text-right">{{ $destination->formatted_price }}</dd>
+                </div>
+                <div class="flex flex-wrap justify-between gap-2 py-2.5">
+                    <dt class="text-ink-muted">Status</dt>
+                    <dd class="font-medium text-ink capitalize">{{ str_replace('_', ' ', $destination->operating_status) }}</dd>
+                </div>
+                <div class="flex flex-wrap justify-between gap-2 py-2.5">
+                    <dt class="text-ink-muted">Area</dt>
+                    <dd class="text-ink text-right">{{ $destination->city?->name }}</dd>
+                </div>
+                @if ($destination->safe_website_url)
+                    <div class="flex justify-between gap-4 py-2.5">
+                        <dt class="text-ink-muted">Website</dt>
+                        <dd>
+                            <a href="{{ $destination->safe_website_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-medium text-forest hover:underline">
+                                Official site <i class="ph ph-arrow-square-out text-xs" aria-hidden="true"></i>
+                            </a>
+                        </dd>
+                    </div>
+                @endif
+            </dl>
+
+            <div class="space-y-2.5">
+                <button
+                    type="button"
+                    x-data="savePlace(@js($destination->slug), {{ auth()->check() ? 'true' : 'false' }}, false)"
+                    @click="toggle()"
+                    :aria-pressed="saved.toString()"
+                    class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-forest px-4 text-sm font-semibold text-white hover:bg-forest-hover cursor-pointer"
+                >
+                    <i class="text-base" :class="saved ? 'ph-fill ph-bookmark-simple' : 'ph ph-bookmark-simple'" aria-hidden="true"></i>
+                    <span x-text="saved ? 'Saved to shortlist' : 'Save place'">Save place</span>
+                </button>
+                <a href="{{ route('compare', ['items' => $destination->slug]) }}" class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md border border-border-strong bg-canvas px-4 text-sm font-semibold text-ink hover:border-forest">
+                    <i class="ph ph-scales text-base" aria-hidden="true"></i>
+                    Compare with others
+                </a>
+            </div>
+        </aside>
+    </div>
+
+    @if ($related->isNotEmpty())
+        <section class="mt-12 border-t border-border-subtle pt-8" aria-label="Related destinations">
+            <h2 class="mb-4 font-serif text-2xl font-medium text-ink">Nearby &amp; related</h2>
+            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach ($related as $item)
+                    <a href="{{ route('destinations.show', $item->slug) }}" class="flex min-w-0 items-center gap-3 rounded-lg border border-border-subtle bg-surface p-2.5 hover:border-border-strong">
+                        <img src="{{ $item->primary_image }}" alt="{{ $item->official_name }}" loading="lazy" class="h-16 w-20 shrink-0 rounded-md object-cover">
+                        <div class="min-w-0 flex-1">
+                            <p class="truncate text-sm font-semibold text-ink">{{ $item->official_name }}</p>
+                            <p class="truncate text-xs text-ink-muted">{{ $item->city?->name }} · {{ $item->formatted_price }}</p>
+                        </div>
+                    </a>
+                @endforeach
+            </div>
+        </section>
+    @endif
+</div>
+@endsection

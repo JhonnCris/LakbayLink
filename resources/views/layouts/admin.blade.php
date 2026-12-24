@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="robots" content="noindex, nofollow">
+    <title>@yield('title', 'Admin') — LakbayLink Operations</title>
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+</head>
+<body class="min-h-screen bg-[#F3F4F2] text-ink antialiased">
+    <div class="min-h-screen md:grid md:grid-cols-[230px_1fr]">
+        <aside class="border-b border-border-subtle bg-surface p-4 md:border-b-0 md:border-r">
+            <a href="{{ route('admin.overview') }}" class="block font-serif text-xl font-semibold text-ink">
+                LakbayLink<span class="text-forest">.</span>
+                <span class="mt-0.5 block font-sans text-[11px] font-medium uppercase tracking-wider text-ink-muted">Admin &amp; Verification</span>
+            </a>
+
+            <nav aria-label="Admin Navigation" class="mt-6 flex flex-wrap gap-1 md:flex-col text-sm">
+                @foreach ([
+                    ['route' => 'admin.overview', 'label' => 'Overview', 'icon' => 'ph-squares-four'],
+                    ['route' => 'admin.queue', 'label' => 'Verification queue', 'icon' => 'ph-check-square-offset'],
+                    ['route' => 'admin.catalog', 'label' => 'Catalog', 'icon' => 'ph-database'],
+                    ['route' => 'admin.sources', 'label' => 'Sources', 'icon' => 'ph-globe'],
+                    ['route' => 'admin.updates', 'label' => 'Proposed updates', 'icon' => 'ph-git-diff'],
+                    ['route' => 'admin.duplicates', 'label' => 'Duplicates', 'icon' => 'ph-copy'],
+                    ['route' => 'admin.audit', 'label' => 'Audit log', 'icon' => 'ph-clock-counter-clockwise'],
+                    ['route' => 'admin.security', 'label' => 'Security & MFA', 'icon' => 'ph-shield-check'],
+                ] as $item)
+                    <a
+                        href="{{ route($item['route']) }}"
+                        class="inline-flex min-h-10 items-center gap-2 rounded-md px-3 font-medium {{ request()->routeIs($item['route']) ? 'bg-forest-soft text-forest-soft-ink' : 'text-ink-muted hover:bg-canvas hover:text-ink' }}"
+                    >
+                        <i class="ph {{ $item['icon'] }} text-base shrink-0" aria-hidden="true"></i>
+                        <span>{{ $item['label'] }}</span>
+                    </a>
+                @endforeach
+            </nav>
+
+            <div class="mt-6 border-t border-border-subtle pt-4 text-xs">
+                <a href="{{ route('home') }}" class="inline-flex items-center gap-1.5 font-medium text-ink-muted hover:text-ink">
+                    <i class="ph ph-arrow-left text-xs" aria-hidden="true"></i>
+                    Back to public site
+                </a>
+            </div>
+        </aside>
+
+        <main class="min-w-0 p-5 sm:p-8">
+            @if (session('status'))
+                <div class="mb-5 rounded-md border border-forest/25 bg-forest-soft px-4 py-2.5 text-sm font-medium text-forest-soft-ink" role="status">
+                    {{ session('status') }}
+                </div>
+            @endif
+
+            @if ($errors->any())
+                <div class="mb-5 rounded-md border border-red-300 bg-red-50 px-4 py-2.5 text-sm text-red-800" role="alert">
+                    {{ $errors->first() }}
+                </div>
+            @endif
+
+            @yield('content')
+        </main>
+    </div>
+</body>
+</html>

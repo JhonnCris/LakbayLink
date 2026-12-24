@@ -1,0 +1,374 @@
+<?php
+
+namespace App\Domains\Administration;
+
+use App\Domains\Destinations\Models\Destination;
+use App\Domains\Shared\Security\SafeUrlValidator;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
+
+/**
+ * Automated, SSRF-safe tourism data collection and normalization service.
+ *
+ * Supports structured extraction from permitted HTTP/HTTPS sources:
+ * - JSON-LD (`application/ld+json` Schema.org LocalBusiness/Restaurant/Hotel/Cafe/TouristAttraction)
+ * - JSON dataset arrays (authorized public JSON feeds)
+ * - OpenGraph / HTML title & meta description fallback
+ *
+ * Every discovered record is staged into `source_observations` and enters
+ * `destinations` ONLY as `draft` (never auto-published). Existing published
+ * destinations are never silently overwritten — diffs create `proposed_updates`.
+ */
+class SourceCollectionService
+{
+    public function __construct(
+        private readonly SafeUrlValidator $urlValidator,
+        private readonly AuditLogger $audit,
+    ) {}
+
+    /**
+     * Run collection for a single registered source.
+     *
+     * @param string|null $fixtureBody Optional controlled fixture content for deterministic testing
+     * @return array{job_id: int, status: string, discovered: int, extracted: int, proposed_updates: int, error: ?string}
+     */
+    public function collect(int $sourceId, ?string $fixtureBody = null, string $contentType = 'text/html', ?int $actorId = null): array
+    {
+        $source = DB::table('information_sources')->where('id', $sourceId)->first();
+        if (! $source) {
+            return ['job_id' => 0, 'status' => 'failed', 'discovered' => 0, 'extracted' => 0, 'proposed_updates' => 0, 'error' => 'Source not found.'];
+        }
+
+        $jobId = DB::table('source_collection_jobs')->insertGetId([
+            'information_source_id' => $source->id,
+            'status' => 'running',
+            'items_discovered' => 0,
+            'items_extracted' => 0,
+            'started_at' => now(),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        try {
+            if ($fixtureBody === null) {
+                $resolved = $this->urlValidator->resolveAndValidate((string) $source->base_url);
+                if ($resolved === null) {
+                    throw new \RuntimeException('Blocked unsafe source URL or resolved private IP (SSRF/DNS-rebinding policy).');
+                }
+
+                $pinIp = str_contains($resolved['ip'], ':') ? "[{$resolved['ip']}]" : $resolved['ip'];
+                $response = Http::connectTimeout(5)
+                    ->timeout(10)
+                    ->withoutRedirecting()
+                    ->withOptions([
+                        'curl' => [
+                            CURLOPT_RESOLVE => ["{$resolved['host']}:{$resolved['port']}:{$pinIp}"],
+                        ],
+                    ])
+                    ->withHeaders([
+                        'User-Agent' => 'LakbayLink-Bot/1.0 (+authorized tourism verification)',
+                        'Accept' => 'application/ld+json, application/json, text/html;q=0.9',
+                    ])
+                    ->get((string) $source->base_url);
+
+                if ($response->redirect()) {
+                    throw new \RuntimeException('Redirects are disabled by SSRF policy.');
+                }
+
+                if (! $response->successful()) {
+                    throw new \RuntimeException("Source returned HTTP {$response->status()}.");
+                }
+
+                $declaredLength = (int) $response->header('Content-Length', 0);
+                if ($declaredLength > 1_500_000) {
+                    throw new \RuntimeException('Source response exceeds 1.5 MB size limit.');
+                }
+
+                $body = substr($response->body(), 0, 1_500_000); // cap at 1.5 MB
+                $contentType = (string) $response->header('Content-Type', 'text/html');
+            } else {
+                $body = substr($fixtureBody, 0, 1_500_000);
+            }
+
+            $records = $this->extractRecords($body, $contentType, (string) $source->base_url);
+            $discovered = count($records);
+            $extracted = 0;
+            $proposedCount = 0;
+
+            foreach ($records as $record) {
+                $name = trim((string) ($record['name'] ?? ''));
+                if ($name === '') {
+                    continue;
+                }
+
+                $obsId = DB::table('source_observations')->insertGetId([
+                    'information_source_id' => $source->id,
+                    'destination_id' => null,
+                    'source_url' => (string) ($record['url'] ?? $source->base_url),
+                    'extracted_payload' => json_encode($record),
+                    'review_status' => 'pending',
+                    'retrieved_at' => now(),
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+
+                $existing = Destination::query()
+                    ->whereRaw('LOWER(official_name) = ?', [mb_strtolower($name)])
+                    ->first();
+
+                if ($existing) {
+                    DB::table('source_observations')->where('id', $obsId)->update([
+                        'destination_id' => $existing->id,
+                        'updated_at' => now(),
+                    ]);
+
+                    // Create reviewable proposed updates instead of silently overwriting verified data
+                    foreach ([
+                        'summary' => 'summary',
+                        'address' => 'address_line',
+                        'telephone' => 'contact_phone',
+                        'url' => 'official_website_url',
+                    ] as $srcKey => $destCol) {
+                        $proposed = isset($record[$srcKey]) ? trim((string) $record[$srcKey]) : '';
+                        $current = trim((string) ($existing->{$destCol} ?? ''));
+                        if ($proposed !== '' && $proposed !== $current) {
+                            DB::table('proposed_updates')->insert([
+                                'destination_id' => $existing->id,
+                                'source_observation_id' => $obsId,
+                                'field_name' => $destCol,
+                                'current_value' => $current !== '' ? $current : null,
+                                'proposed_value' => $proposed,
+                                'status' => 'pending',
+                                'created_at' => now(),
+                                'updated_at' => now(),
+                            ]);
+                            $proposedCount++;
+                        }
+                    }
+                    $extracted++;
+                    continue;
+                }
+
+                $cityId = $this->resolveCityId((string) ($record['city'] ?? $record['address'] ?? ''));
+                $categoryId = $this->resolveCategoryId((string) ($record['type'] ?? ''));
+                $slug = Str::slug($name).'-'.substr(md5($name.($record['url'] ?? '')), 0, 6);
+
+                // Ensure newly collected destinations ALWAYS enter as `draft` (never auto-published)
+                $dest = Destination::create([
+                    'city_id' => $cityId,
+                    'primary_category_id' => $categoryId,
+                    'official_name' => Str::limit($name, 180, ''),
+                    'slug' => $slug,
+                    'summary' => ! empty($record['summary']) ? Str::limit(strip_tags((string) $record['summary']), 300) : null,
+                    'address_line' => ! empty($record['address']) ? Str::limit(strip_tags((string) $record['address']), 255) : null,
+                    'latitude' => isset($record['lat']) && is_numeric($record['lat']) ? (float) $record['lat'] : null,
+                    'longitude' => isset($record['lng']) && is_numeric($record['lng']) ? (float) $record['lng'] : null,
+                    'contact_phone' => ! empty($record['telephone']) ? Str::limit(strip_tags((string) $record['telephone']), 64) : null,
+                    'official_website_url' => (! empty($record['url']) && $this->urlValidator->isAllowed((string) $record['url'])) ? (string) $record['url'] : null,
+                    'publication_status' => 'draft',
+                    'verification_status' => 'unverified',
+                    'operating_status' => 'open',
+                    'is_sample_data' => false,
+                ]);
+
+                DB::table('destination_category_assignments')->insertOrIgnore([
+                    'destination_id' => $dest->id,
+                    'category_id' => $categoryId,
+                ]);
+
+                DB::table('source_observations')->where('id', $obsId)->update([
+                    'destination_id' => $dest->id,
+                    'updated_at' => now(),
+                ]);
+
+                $extracted++;
+            }
+
+            DB::table('source_collection_jobs')->where('id', $jobId)->update([
+                'status' => 'completed',
+                'items_discovered' => $discovered,
+                'items_extracted' => $extracted,
+                'finished_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+            $this->audit->log(
+                'source.collected',
+                'information_source',
+                (int) $source->id,
+                ['job_id' => $jobId, 'discovered' => $discovered, 'extracted' => $extracted, 'proposed_updates' => $proposedCount],
+                null,
+                $actorId,
+                $actorId ? 'admin' : 'system'
+            );
+
+            return [
+                'job_id' => $jobId,
+                'status' => 'completed',
+                'discovered' => $discovered,
+                'extracted' => $extracted,
+                'proposed_updates' => $proposedCount,
+                'error' => null,
+            ];
+        } catch (\Throwable $e) {
+            DB::table('source_collection_jobs')->where('id', $jobId)->update([
+                'status' => 'failed',
+                'error_message' => Str::limit($e->getMessage(), 500),
+                'finished_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+            $this->audit->log(
+                'source.collection_failed',
+                'information_source',
+                (int) $source->id,
+                ['job_id' => $jobId, 'error' => Str::limit($e->getMessage(), 300)],
+                null,
+                $actorId,
+                $actorId ? 'admin' : 'system'
+            );
+
+            return [
+                'job_id' => $jobId,
+                'status' => 'failed',
+                'discovered' => 0,
+                'extracted' => 0,
+                'proposed_updates' => 0,
+                'error' => $e->getMessage(),
+            ];
+        }
+    }
+
+    /**
+     * Extract normalized records from JSON feed, JSON-LD scripts, or HTML meta tags.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function extractRecords(string $body, string $contentType, string $fallbackUrl): array
+    {
+        $records = [];
+
+        if (str_contains(strtolower($contentType), 'application/json')) {
+            $decoded = json_decode($body, true);
+            if (is_array($decoded)) {
+                $list = isset($decoded[0]) ? $decoded : ($decoded['items'] ?? $decoded['places'] ?? [$decoded]);
+                foreach ($list as $item) {
+                    if (is_array($item) && ! empty($item['name'])) {
+                        $records[] = $this->normalizeSchemaItem($item, $fallbackUrl);
+                    }
+                }
+            }
+            return $records;
+        }
+
+        // JSON-LD extraction from HTML
+        if (preg_match_all('#<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>#is', $body, $matches)) {
+            foreach ($matches[1] as $jsonRaw) {
+                $decoded = json_decode(trim($jsonRaw), true);
+                if (! is_array($decoded)) {
+                    continue;
+                }
+                $nodes = isset($decoded['@graph']) && is_array($decoded['@graph'])
+                    ? $decoded['@graph']
+                    : (isset($decoded[0]) ? $decoded : [$decoded]);
+
+                foreach ($nodes as $node) {
+                    if (is_array($node) && ! empty($node['name'])) {
+                        $records[] = $this->normalizeSchemaItem($node, $fallbackUrl);
+                    }
+                }
+            }
+        }
+
+        if (! empty($records)) {
+            return $records;
+        }
+
+        // Minimal HTML fallback (title + meta description)
+        $name = '';
+        if (preg_match('#<title[^>]*>(.*?)</title>#is', $body, $tm)) {
+            $name = trim(html_entity_decode(strip_tags($tm[1]), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+        }
+        $summary = '';
+        if (preg_match('#<meta[^>]+name=["\']description["\'][^>]+content=["\'](.*?)["\']#is', $body, $dm)) {
+            $summary = trim(html_entity_decode(strip_tags($dm[1]), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+        }
+
+        if ($name !== '') {
+            $records[] = [
+                'name' => $name,
+                'summary' => $summary,
+                'url' => $fallbackUrl,
+                'type' => 'TouristAttraction',
+            ];
+        }
+
+        return $records;
+    }
+
+    /**
+     * @param array<string, mixed> $item
+     * @return array<string, mixed>
+     */
+    private function normalizeSchemaItem(array $item, string $fallbackUrl): array
+    {
+        $address = '';
+        $city = '';
+        if (is_array($item['address'] ?? null)) {
+            $city = (string) ($item['address']['addressLocality'] ?? '');
+            $address = trim(implode(', ', array_filter([
+                $item['address']['streetAddress'] ?? null,
+                $city,
+                $item['address']['addressRegion'] ?? null,
+            ])));
+        } elseif (is_string($item['address'] ?? null)) {
+            $address = $item['address'];
+        }
+
+        $geo = is_array($item['geo'] ?? null) ? $item['geo'] : [];
+
+        return [
+            'name' => strip_tags((string) $item['name']),
+            'type' => (string) ($item['@type'] ?? $item['type'] ?? ''),
+            'summary' => isset($item['description']) ? strip_tags((string) $item['description']) : null,
+            'address' => $address !== '' ? $address : null,
+            'city' => $city !== '' ? $city : ($item['city'] ?? null),
+            'telephone' => isset($item['telephone']) ? strip_tags((string) $item['telephone']) : null,
+            'url' => isset($item['url']) && is_string($item['url']) ? $item['url'] : null,
+            'lat' => $geo['latitude'] ?? $item['lat'] ?? null,
+            'lng' => $geo['longitude'] ?? $item['lng'] ?? null,
+        ];
+    }
+
+    private function resolveCityId(string $hint): int
+    {
+        $lower = strtolower($hint);
+        if (str_contains($lower, 'samal') || str_contains($lower, 'igacos')) {
+            $samal = DB::table('cities')->where('slug', 'samal-island')->value('id');
+            if ($samal) {
+                return (int) $samal;
+            }
+        }
+
+        return (int) DB::table('cities')->where('slug', 'davao-city')->value('id')
+            ?: (int) DB::table('cities')->value('id');
+    }
+
+    private function resolveCategoryId(string $typeHint): int
+    {
+        $lower = strtolower($typeHint);
+        $slug = match (true) {
+            str_contains($lower, 'cafe'), str_contains($lower, 'coffee') => 'cafes',
+            str_contains($lower, 'restaurant'), str_contains($lower, 'food'), str_contains($lower, 'dining') => 'dining',
+            str_contains($lower, 'beach'), str_contains($lower, 'resort') => 'beaches',
+            str_contains($lower, 'hotel'), str_contains($lower, 'lodging') => 'hotels',
+            str_contains($lower, 'park'), str_contains($lower, 'nature') => 'nature',
+            str_contains($lower, 'museum'), str_contains($lower, 'heritage'), str_contains($lower, 'culture') => 'culture',
+            default => 'recreation',
+        };
+
+        return (int) DB::table('destination_categories')->where('slug', $slug)->value('id')
+            ?: (int) DB::table('destination_categories')->value('id');
+    }
+}

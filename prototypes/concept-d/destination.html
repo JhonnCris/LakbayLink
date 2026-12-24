@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LakbayLink — Destination Details (Concept D)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./tokens.css" />
+  <style>
+    .breadcrumb {
+      padding: 18px 0 12px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .detail-header {
+      margin-bottom: 20px;
+    }
+
+    .detail-header h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 500;
+      margin: 4px 0 6px;
+      line-height: 1.15;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .gallery-grid > * { min-width: 0; }
+
+    .gallery-main {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      display: block;
+    }
+
+    .gallery-thumbs {
+      display: grid;
+      gap: 12px;
+    }
+
+    .thumb-btn {
+      padding: 0;
+      border: 2px solid transparent;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      cursor: pointer;
+      background: none;
+      height: 183px;
+    }
+
+    .thumb-btn.active { border-color: var(--accent); }
+    .thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .detail-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .detail-layout > * { min-width: 0; }
+
+    .info-section {
+      padding-bottom: 22px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .info-section h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 500;
+      margin: 0 0 10px;
+    }
+
+    .fact-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .fact-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+      gap: 12px;
+    }
+
+    .fact-row:last-of-type { border-bottom: none; }
+
+    .btn-save {
+      width: 100%;
+      margin-top: 14px;
+      min-height: 44px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+
+    .related-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .related-row > * { min-width: 0; }
+
+    .related-item {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      gap: 12px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+    }
+
+    .related-item img {
+      width: 88px;
+      height: 70px;
+      object-fit: cover;
+      border-radius: var(--radius-sm);
+      display: block;
+    }
+
+    @media (max-width: 820px) {
+      .gallery-grid, .detail-layout { grid-template-columns: 1fr; }
+      .gallery-thumbs { grid-template-columns: repeat(2, 1fr); }
+      .thumb-btn { height: 110px; }
+      .related-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .gallery-main { height: 240px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="wordmark">LakbayLink<span class="wordmark-dot">.</span></a>
+      <nav class="header-nav" aria-label="Primary Navigation">
+        <a href="./index.html">Discover</a>
+        <a href="./results.html">Explore</a>
+        <a href="./results.html?saved=1" class="hide-mobile">My trips</a>
+      </nav>
+      <div class="header-utilities">
+        <button class="util-btn hide-mobile" type="button">PHP ₱ · EN</button>
+        <button class="util-btn" type="button">Sign in</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="./index.html">Discover</a> /
+      <a href="./results.html">Davao &amp; Samal</a> /
+      <span id="crumbName" aria-current="page"></span>
+    </nav>
+
+    <div class="detail-header">
+      <span id="detailCat" style="font-size:0.84rem;color:var(--accent);font-weight:600"></span>
+      <h1 id="detailName"></h1>
+      <p id="detailLocation" style="color:var(--ink-muted);margin:0"></p>
+    </div>
+
+    <div class="gallery-grid">
+      <img id="mainPhoto" class="gallery-main" src="" alt="" />
+      <div id="thumbList" class="gallery-thumbs"></div>
+    </div>
+
+    <div class="detail-layout">
+      <div>
+        <section class="info-section">
+          <h2>Overview</h2>
+          <p id="detailSummary" style="margin:0;color:var(--ink)"></p>
+        </section>
+
+        <section class="info-section">
+          <h2>Amenities &amp; policies</h2>
+          <ul id="detailPolicies" style="margin:0;padding-left:20px;color:var(--ink-muted)"></ul>
+        </section>
+
+        <section class="info-section">
+          <h2>Getting there</h2>
+          <p id="detailTransport" style="margin:0;color:var(--ink-muted)"></p>
+        </section>
+
+        <section>
+          <h2>Information provenance</h2>
+          <p id="detailProvenance" style="margin:0;font-size:0.88rem;color:var(--ink-muted)"></p>
+        </section>
+      </div>
+
+      <aside class="fact-card" aria-label="Decision support details">
+        <h2 class="editorial-serif" style="margin:0 0 12px;font-size:1.3rem">Key details</h2>
+        <div class="fact-row">
+          <span style="color:var(--ink-muted)">Estimated price</span>
+          <strong id="detailPrice"></strong>
+        </div>
+        <div class="fact-row">
+          <span style="color:var(--ink-muted)">Operating hours</span>
+          <span id="detailHours" style="text-align:right"></span>
+        </div>
+        <div class="fact-row">
+          <span style="color:var(--ink-muted)">Distance</span>
+          <span id="detailDistance" style="text-align:right"></span>
+        </div>
+        <button id="saveBtn" class="btn-save" type="button">Save to trip</button>
+      </aside>
+    </div>
+
+    <section style="margin-top:40px" aria-label="Related destinations">
+      <h2 class="editorial-serif" style="font-size:1.4rem;font-weight:500;margin:0">Nearby &amp; related</h2>
+      <div id="relatedRow" class="related-row"></div>
+    </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>LakbayLink · Davao City &amp; Samal Island</span>
+    <span>Sample Prototype Data · Illustrative travel photography does not depict specific establishments.</span>
+  </footer>
+
+  <script src="./lakbay-engine.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id") || "pearl-farm-samal";
+    const list = window.LakbayEngine.SAMPLE_DESTINATIONS;
+    const item = list.find(d => d.id === id) || list[0];
+
+    document.getElementById("crumbName").textContent = item.name;
+    document.getElementById("detailCat").textContent = item.categoryLabel;
+    document.getElementById("detailName").textContent = item.name;
+    document.getElementById("detailLocation").textContent = item.location;
+    document.getElementById("detailSummary").textContent = item.summary;
+    document.getElementById("detailPrice").textContent = `₱${item.priceMin.toLocaleString()}–₱${item.priceMax.toLocaleString()} ${item.priceUnit}`;
+    document.getElementById("detailHours").textContent = item.hours;
+    document.getElementById("detailDistance").textContent = item.distance;
+    document.getElementById("detailTransport").textContent = item.transport;
+    document.getElementById("detailProvenance").textContent = `${item.provenance}. Production records will display verified source URLs and administrator review dates.`;
+
+    document.getElementById("detailPolicies").innerHTML = [
+      ...item.amenities.map(a => `Amenity: ${a.replace("_", " ")}`),
+      ...item.policies
+    ].map(line => `<li style="margin-bottom:6px">${line}</li>`).join("");
+
+    const mainPhoto = document.getElementById("mainPhoto");
+    mainPhoto.src = item.gallery[0];
+    mainPhoto.alt = `${item.name} illustrative photo`;
+
+    const thumbList = document.getElementById("thumbList");
+    thumbList.innerHTML = item.gallery.map((src, i) => `
+      <button class="thumb-btn ${i === 0 ? "active" : ""}" type="button" aria-label="View photo ${i + 1}">
+        <img src="${src}" alt="${item.name} photo ${i + 1}" />
+      </button>
+    `).join("");
+
+    thumbList.addEventListener("click", (e) => {
+      const btn = e.target.closest(".thumb-btn");
+      if (!btn) return;
+      thumbList.querySelectorAll(".thumb-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      mainPhoto.src = btn.querySelector("img").src;
+    });
+
+    const saveBtn = document.getElementById("saveBtn");
+    saveBtn.addEventListener("click", () => {
+      const saved = saveBtn.dataset.saved === "1";
+      saveBtn.dataset.saved = saved ? "0" : "1";
+      saveBtn.textContent = saved ? "Save to trip" : "Saved to trip";
+    });
+
+    const related = list.filter(d => d.id !== item.id).slice(0, 3);
+    document.getElementById("relatedRow").innerHTML = related.map(r => `
+      <a href="./destination.html?id=${r.id}" class="related-item">
+        <img src="${r.image}" alt="${r.name}" />
+        <div>
+          <strong style="font-size:0.92rem;display:block">${r.name}</strong>
+          <span style="font-size:0.8rem;color:var(--ink-muted)">${r.location}</span>
+        </div>
+      </a>
+    `).join("");
+  </script>
+</body>
+</html>

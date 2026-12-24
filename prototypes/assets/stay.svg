@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2B4257"/><stop offset="100%" stop-color="#607D8B"/></linearGradient></defs>
+  <rect width="800" height="500" fill="url(#g)"/>
+  <rect x="140" y="260" width="520" height="170" rx="6" fill="#EAE0D0" opacity="0.25"/>
+  <text x="400" y="215" text-anchor="middle" fill="#FFFFFF" font-family="Georgia,serif" font-size="28" opacity="0.95">Coastal Staycation &amp; Villas</text>
+  <text x="400" y="250" text-anchor="middle" fill="#DCE6EC" font-family="sans-serif" font-size="15" opacity="0.8">SAMPLE PROTOTYPE PHOTO PLACEHOLDER</text>
+</svg>

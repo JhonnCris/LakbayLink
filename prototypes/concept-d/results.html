@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LakbayLink — Explore &amp; Search Results (Concept D)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./tokens.css" />
+  <style>
+    .results-toolbar {
+      padding: 20px 0 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .search-inline {
+      flex: 1;
+      min-width: 240px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 6px 8px 6px 14px;
+    }
+
+    .search-inline input {
+      flex: 1;
+      min-width: 0;
+      border: none;
+      background: transparent;
+      min-height: 40px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 0 14px;
+      min-height: 40px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+    }
+
+    .chips-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .chip-explicit {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .chip-soft {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .chip-remove {
+      border: none;
+      background: none;
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+    }
+
+    .suggestions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .suggest-pill {
+      background: var(--accent-soft);
+      color: var(--accent-soft-ink);
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 5px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .suggest-pill:hover { border-color: var(--accent); }
+
+    /* Contextual Filter Popover / Mobile Bottom Sheet */
+    .filter-popover {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      width: 320px;
+      max-width: calc(100vw - 36px);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-popover);
+      padding: 18px;
+      z-index: 40;
+    }
+
+    .filter-popover.open { display: block; }
+
+    .filter-group { margin-bottom: 14px; }
+    .filter-group label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--ink-muted); margin-bottom: 5px; }
+    .filter-group select {
+      width: 100%;
+      min-height: 40px;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+    }
+
+    /* Results Layout + Optional Map Split */
+    .results-layout {
+      padding: 28px 0;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .results-layout.with-map {
+      grid-template-columns: 1.35fr 1fr;
+      align-items: start;
+    }
+
+    .results-layout > * { min-width: 0; }
+
+    .results-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 18px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .results-meta h1 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .results-layout.with-map .results-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .results-grid > * { min-width: 0; }
+
+    .dest-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dest-card img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .dest-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .dest-meta-line {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .dest-card h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.24rem;
+      font-weight: 500;
+      margin: 4px 0 6px;
+    }
+
+    .dest-summary {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .fit-note {
+      font-size: 0.82rem;
+      color: var(--accent-soft-ink);
+      background: var(--accent-soft);
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+    }
+
+    .dest-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    .dest-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .text-action {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      padding: 6px 4px;
+      min-height: 36px;
+    }
+
+    /* Optional Map Panel */
+    .map-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      position: sticky;
+      top: 20px;
+    }
+
+    .map-panel.open { display: block; }
+
+    .map-canvas {
+      background: #E8EFEA;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .map-pin-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .map-pin-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+    }
+
+    /* Quick Preview Dialog */
+    .preview-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 36, 32, 0.45);
+      z-index: 70;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .preview-backdrop.open { display: flex; }
+
+    .preview-dialog {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      max-width: 560px;
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .preview-dialog img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .preview-content { padding: 20px; }
+
+    @media (max-width: 1024px) {
+      .results-grid { grid-template-columns: repeat(2, 1fr); }
+      .results-layout.with-map { grid-template-columns: 1fr; }
+      .map-panel { position: static; }
+    }
+
+    @media (max-width: 640px) {
+      .results-grid, .results-layout.with-map .results-grid { grid-template-columns: 1fr; }
+      .search-inline { min-width: 100%; }
+      .filter-popover {
+        position: fixed;
+        left: 0;
+        right: 0;
+        top: auto;
+        bottom: 0;
+        width: 100%;
+        max-width: 100%;
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        z-index: 60;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="./index.html" class="wordmark">LakbayLink<span class="wordmark-dot">.</span></a>
+      <nav class="header-nav" aria-label="Primary Navigation">
+        <a href="./index.html">Discover</a>
+        <a href="./results.html" aria-current="page">Explore</a>
+        <a href="./results.html?saved=1" class="hide-mobile">My trips</a>
+      </nav>
+      <div class="header-utilities">
+        <button class="util-btn hide-mobile" type="button">PHP ₱ · EN</button>
+        <button class="util-btn" type="button">Sign in</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="results-toolbar" aria-label="Search and Filters">
+    <div class="container">
+      <div class="toolbar-row">
+        <form id="resultsSearchForm" class="search-inline" role="search">
+          <svg width="18" height="18" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" aria-hidden="true" style="flex-shrink:0;color:var(--ink-muted)"><circle cx="112" cy="112" r="80"/><line x1="168.57" y1="168.57" x2="224" y2="224"/></svg>
+          <input id="resultsInput" type="text" aria-label="Search destinations" placeholder="Search places, budget, or mood..." />
+          <button class="btn-primary" type="submit" aria-label="Find places">
+            <span class="hide-mobile">Find places</span>
+            <svg width="16" height="16" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="20" aria-hidden="true"><line x1="40" y1="128" x2="216" y2="128"/><polyline points="144 56 216 128 144 200"/></svg>
+          </button>
+        </form>
+
+        <div class="toolbar-actions">
+          <button id="refineBtn" class="util-btn" type="button" aria-expanded="false" aria-controls="filterPopover">
+            <svg width="16" height="16" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" aria-hidden="true"><line x1="40" y1="80" x2="216" y2="80"/><line x1="72" y1="128" x2="184" y2="128"/><line x1="104" y1="176" x2="152" y2="176"/></svg>
+            Refine results
+          </button>
+          <button id="mapToggleBtn" class="util-btn" type="button" aria-pressed="false">
+            <svg width="16" height="16" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" aria-hidden="true"><polygon points="96 184 32 200 32 56 96 40 160 72 224 56 224 200 160 216 96 184"/></svg>
+            Map view
+          </button>
+
+          <div id="filterPopover" class="filter-popover" role="region" aria-label="Refine results">
+            <div class="filter-group">
+              <label for="fCat">Category</label>
+              <select id="fCat">
+                <option value="">All categories</option>
+                <option value="cafes">Cafés</option>
+                <option value="dining">Dining</option>
+                <option value="beaches">Beaches &amp; Resorts</option>
+                <option value="stays">Stays</option>
+                <option value="nature">Nature</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="fBudget">Maximum budget (PHP)</label>
+              <select id="fBudget">
+                <option value="">Any budget</option>
+                <option value="500">Under ₱500</option>
+                <option value="1000">Under ₱1,000</option>
+                <option value="3000">Under ₱3,000</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label for="fArea">Area</label>
+              <select id="fArea">
+                <option value="">Davao &amp; Samal</option>
+                <option value="davao">Davao City</option>
+                <option value="samal">Samal Island</option>
+              </select>
+            </div>
+            <div style="display:flex;justify-content:flex-end;gap:8px">
+              <button id="closeFilterBtn" class="util-btn" type="button">Done</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="chipsBar" class="chips-bar" aria-live="polite"></div>
+      <div id="suggestionsBar" class="suggestions-bar"></div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div id="resultsLayout" class="results-layout">
+      <section aria-label="Destination results">
+        <div class="results-meta">
+          <h1 id="resultsTitle">Places in Davao &amp; Samal</h1>
+          <span id="resultsCount" style="font-size:0.88rem;color:var(--ink-muted)"></span>
+        </div>
+        <div id="resultsGrid" class="results-grid"></div>
+      </section>
+
+      <aside id="mapPanel" class="map-panel" aria-label="Optional map view">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <strong>Davao &amp; Samal Map Preview</strong>
+          <button id="closeMapBtn" class="text-action" type="button">Hide map</button>
+        </div>
+        <div class="map-canvas">
+          <div style="font-size:0.82rem;color:var(--ink-muted)">Interactive Leaflet/OpenStreetMap integration in Batch 2. Showing matched locations:</div>
+          <div id="mapPinList" class="map-pin-list"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="previewBackdrop" class="preview-backdrop" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="preview-dialog">
+      <img id="previewImg" src="" alt="" />
+      <div class="preview-content">
+        <div id="previewMeta" class="dest-meta-line"></div>
+        <h2 id="previewTitle" class="editorial-serif" style="margin:6px 0 8px"></h2>
+        <p id="previewSummary" style="font-size:0.9rem;color:var(--ink-muted);margin:0 0 12px"></p>
+        <p id="previewHours" style="font-size:0.84rem;margin:0 0 16px"></p>
+        <div style="display:flex;justify-content:flex-end;gap:10px">
+          <button id="closePreviewBtn" class="util-btn" type="button">Close</button>
+          <a id="previewDetailLink" href="./destination.html" class="btn-primary" style="display:inline-flex;align-items:center">View full details</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="container site-footer">
+    <span>LakbayLink · Davao City &amp; Samal Island</span>
+    <span>Sample Prototype Data · Illustrative travel photography does not depict specific establishments.</span>
+  </footer>
+
+  <script src="./lakbay-engine.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const initialQ = params.get("q") !== null ? params.get("q") : "Kanang barato lang sa Samal";
+    const inputEl = document.getElementById("resultsInput");
+    inputEl.value = initialQ;
+
+    let intent = window.LakbayEngine.interpretQuery(initialQ);
+    if (params.get("cat")) intent.explicit.push({ key: "category", value: params.get("cat"), label: params.get("cat"), kind: "explicit" });
+    if (params.get("area")) intent.explicit.push({ key: "area", value: params.get("area"), label: params.get("area") === "samal" ? "Samal Island" : "Davao City", kind: "explicit" });
+    if (params.get("budget")) intent.explicit.push({ key: "budget", value: +params.get("budget"), label: `Under ₱${(+params.get("budget")).toLocaleString()}`, kind: "explicit" });
+
+    function render() {
+      const chipsBar = document.getElementById("chipsBar");
+      const allChips = [
+        ...intent.explicit.map((c, i) => ({ ...c, group: "explicit", idx: i })),
+        ...intent.soft.map((c, i) => ({ ...c, group: "soft", idx: i }))
+      ];
+
+      chipsBar.innerHTML = allChips.length === 0
+        ? '<span style="font-size:0.84rem;color:var(--ink-muted)">Showing all sample destinations</span>'
+        : allChips.map(c => `
+            <span class="${c.group === "explicit" ? "chip-explicit" : "chip-soft"}">
+              ${c.label}
+              <button class="chip-remove" type="button" aria-label="Remove ${c.label}" data-group="${c.group}" data-idx="${c.idx}">&times;</button>
+            </span>
+          `).join("");
+
+      const sugBar = document.getElementById("suggestionsBar");
+      if (intent.suggestions && intent.suggestions.length > 0) {
+        sugBar.innerHTML = '<span>Suggested refinements:</span>' + intent.suggestions.map((s, i) =>
+          `<button class="suggest-pill" type="button" data-sidx="${i}">${s.label}</button>`
+        ).join("");
+      } else {
+        sugBar.innerHTML = "";
+      }
+
+      const results = window.LakbayEngine.rankDestinations(intent);
+      document.getElementById("resultsCount").textContent = `${results.length} place${results.length === 1 ? "" : "s"}`;
+
+      const grid = document.getElementById("resultsGrid");
+      if (results.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column:1/-1;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:32px;text-align:center">
+            <h2 class="editorial-serif" style="margin:0 0 8px">No exact matches</h2>
+            <p style="color:var(--ink-muted);margin:0 0 14px">Try removing a budget or category filter to see more places.</p>
+            <button class="btn-primary" type="button" onclick="resetAll()">Show all places</button>
+          </div>`;
+      } else {
+        grid.innerHTML = results.map(item => `
+          <article class="dest-card">
+            <a href="./destination.html?id=${item.id}"><img src="${item.image}" alt="${item.name} illustrative photo" /></a>
+            <div class="dest-body">
+              <div>
+                <div class="dest-meta-line">${item.categoryLabel} · ${item.location}</div>
+                <h2><a href="./destination.html?id=${item.id}">${item.name}</a></h2>
+                <p class="dest-summary">${item.summary}</p>
+              </div>
+              <div>
+                <div class="fit-note">${item.explanation}</div>
+                <div class="dest-footer" style="margin-top:10px">
+                  <span><strong>₱${item.priceMin.toLocaleString()}–₱${item.priceMax.toLocaleString()}</strong> <span style="color:var(--ink-muted);font-size:0.78rem">${item.priceUnit}</span></span>
+                  <div class="dest-actions">
+                    <button class="text-action" type="button" onclick="openPreview('${item.id}')">Quick preview</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      document.getElementById("mapPinList").innerHTML = results.map(r => `
+        <div class="map-pin-item">
+          <strong>${r.name}</strong>
+          <span style="color:var(--ink-muted)">${r.distance}</span>
+        </div>
+      `).join("");
+    }
+
+    window.resetAll = function () {
+      inputEl.value = "";
+      intent = window.LakbayEngine.interpretQuery("");
+      render();
+    };
+
+    window.openPreview = function (id) {
+      const item = window.LakbayEngine.SAMPLE_DESTINATIONS.find(d => d.id === id);
+      if (!item) return;
+      document.getElementById("previewImg").src = item.image;
+      document.getElementById("previewImg").alt = item.name;
+      document.getElementById("previewMeta").textContent = `${item.categoryLabel} · ${item.location} · ${item.provenance}`;
+      document.getElementById("previewTitle").textContent = item.name;
+      document.getElementById("previewSummary").textContent = item.summary;
+      document.getElementById("previewHours").textContent = `Hours: ${item.hours} · Estimated: ₱${item.priceMin.toLocaleString()}–₱${item.priceMax.toLocaleString()} ${item.priceUnit}`;
+      document.getElementById("previewDetailLink").href = `./destination.html?id=${item.id}`;
+      document.getElementById("previewBackdrop").classList.add("open");
+    };
+
+    document.getElementById("closePreviewBtn").addEventListener("click", () => {
+      document.getElementById("previewBackdrop").classList.remove("open");
+    });
+
+    document.getElementById("resultsSearchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      intent = window.LakbayEngine.interpretQuery(inputEl.value);
+      render();
+    });
+
+    document.getElementById("chipsBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip-remove");
+      if (!btn) return;
+      intent[btn.dataset.group].splice(+btn.dataset.idx, 1);
+      render();
+    });
+
+    document.getElementById("suggestionsBar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".suggest-pill");
+      if (!btn) return;
+      const sug = intent.suggestions[+btn.dataset.sidx];
+      intent.explicit = intent.explicit.filter(c => c.key !== sug.key);
+      intent.explicit.push({ key: sug.key, value: sug.value, label: sug.label.replace("Try ", ""), kind: "explicit" });
+      intent.suggestions = intent.suggestions.filter(s => s.key !== sug.key);
+      render();
+    });
+
+    const refineBtn = document.getElementById("refineBtn");
+    const filterPopover = document.getElementById("filterPopover");
+    refineBtn.addEventListener("click", () => {
+      const open = filterPopover.classList.toggle("open");
+      refineBtn.setAttribute("aria-expanded", String(open));
+    });
+    document.getElementById("closeFilterBtn").addEventListener("click", () => {
+      filterPopover.classList.remove("open");
+      refineBtn.setAttribute("aria-expanded", "false");
+    });
+
+    ["fCat", "fBudget", "fArea"].forEach(id => {
+      document.getElementById(id).addEventListener("change", () => {
+        const cat = document.getElementById("fCat").value;
+        const bud = document.getElementById("fBudget").value;
+        const area = document.getElementById("fArea").value;
+        intent.explicit = [];
+        if (cat) intent.explicit.push({ key: "category", value: cat, label: cat, kind: "explicit" });
+        if (bud) intent.explicit.push({ key: "budget", value: +bud, label: `Under ₱${(+bud).toLocaleString()}`, kind: "explicit" });
+        if (area) intent.explicit.push({ key: "area", value: area, label: area === "samal" ? "Samal Island" : "Davao City", kind: "explicit" });
+        render();
+      });
+    });
+
+    const mapToggleBtn = document.getElementById("mapToggleBtn");
+    const mapPanel = document.getElementById("mapPanel");
+    const resultsLayout = document.getElementById("resultsLayout");
+    function toggleMap(force) {
+      const open = force !== undefined ? force : !mapPanel.classList.contains("open");
+      mapPanel.classList.toggle("open", open);
+      resultsLayout.classList.toggle("with-map", open);
+      mapToggleBtn.setAttribute("aria-pressed", String(open));
+    }
+    mapToggleBtn.addEventListener("click", () => toggleMap());
+    document.getElementById("closeMapBtn").addEventListener("click", () => toggleMap(false));
+
+    render();
+  </script>
+</body>
+</html>

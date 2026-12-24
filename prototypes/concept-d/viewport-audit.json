@@ -1,0 +1,22 @@
+{
+  "index.html": [
+    {
+      "width": 320,
+      "innerWidth": 412,
+      "scrollWidth": 412,
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "innerWidth": 412,
+      "scrollWidth": 412,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "innerWidth": 413,
+      "scrollWidth": 413,
+      "overflow": false
+    }
+  ]
+}

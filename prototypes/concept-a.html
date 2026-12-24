@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LakbayLink — Concept A: Refined Editorial Travel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F7F4EE;
+      --surface: #FDFBF7;
+      --surface-alt: #EFEAE0;
+      --ink: #1F1C18;
+      --ink-muted: #5C554C;
+      --border: #DDD6C8;
+      --accent: #B85233;
+      --accent-hover: #9C4226;
+      --sage: #3F5744;
+      --sage-bg: #E7EDE8;
+      --focus: #1F1C18;
+    }
+    * { box-sizing: border-box; }
+    html, body { overflow-x: hidden; max-width: 100%; }
+    .discovery-grid > *, .editorial-split > *, .feature-lead > *, .results-grid > * { min-width: 0; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .serif { font-family: 'Newsreader', Georgia, serif; }
+    .container { max-width: 1360px; margin: 0 auto; padding: 0 32px; }
+    a { color: inherit; text-decoration: none; }
+    button:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Top Editorial Navigation */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 24px;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .brand-name {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .brand-edition {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+      border-left: 1px solid var(--border);
+      padding-left: 10px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--ink); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.85rem;
+    }
+    .locale-tag {
+      color: var(--ink-muted);
+      font-weight: 500;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+    }
+    .btn-outline {
+      padding: 8px 14px;
+      border: 1px solid var(--ink);
+      border-radius: 3px;
+      font-weight: 600;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .btn-outline:hover { background: var(--ink); color: var(--surface); }
+
+    /* Level 2: Immediate Editorial Discovery Band (No oversized hero) */
+    .discovery-band {
+      padding: 36px 0 32px;
+      border-bottom: 1px solid var(--border);
+    }
+    .discovery-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1.85fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .eyebrow {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: block;
+    }
+    h1.editorial-title {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: clamp(1.9rem, 2.8vw, 2.55rem);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+    }
+    .editorial-sub {
+      color: var(--ink-muted);
+      font-size: 0.95rem;
+      margin: 0;
+      max-width: 44ch;
+    }
+
+    /* Discovery Composer */
+    .composer-box {
+      background: var(--surface);
+      border: 1px solid var(--ink);
+      border-radius: 4px;
+      padding: 16px 18px;
+    }
+    .composer-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .composer-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--ink);
+      padding: 6px 0;
+      min-width: 0;
+    }
+    .composer-input::placeholder { color: #8A8175; }
+    .composer-input:focus { outline: none; }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 3px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .composer-footer {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .chip button {
+      border: none;
+      background: none;
+      color: var(--ink-muted);
+      cursor: pointer;
+      padding: 0 2px;
+      font-size: 0.9rem;
+      line-height: 1;
+    }
+    .sample-prompts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+    .sample-label {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+    .prompt-link {
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      padding: 4px 9px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .prompt-link:hover { border-color: var(--ink); color: var(--ink); }
+    .guided-trigger {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      padding: 4px 0;
+    }
+
+    /* Guided Discovery Drawer */
+    .guided-panel {
+      display: none;
+      margin-top: 14px;
+      padding: 16px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    .guided-panel.open { display: block; }
+    .guided-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .guided-step label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .guided-step select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    /* Category Strip */
+    .category-bar {
+      display: flex;
+      gap: 24px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      font-size: 0.88rem;
+    }
+    .cat-btn {
+      background: none;
+      border: none;
+      padding: 4px 0;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+    .cat-btn.active {
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom-color: var(--accent);
+    }
+
+    /* Level 3: Asymmetric Editorial Showcase */
+    .section { padding: 36px 0; }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      gap: 16px;
+    }
+    .section-head h2 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 500;
+      margin: 0;
+    }
+    .sample-notice {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 3px;
+    }
+
+    .editorial-split {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 28px;
+      margin-bottom: 40px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--border);
+    }
+    .feature-lead {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 18px;
+      border-radius: 4px;
+    }
+    .feature-lead img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 2px;
+      display: block;
+    }
+    .feature-body { display: flex; flex-direction: column; justify-content: space-between; }
+    .meta-line {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .verified-tag {
+      color: var(--sage);
+      background: var(--sage-bg);
+      padding: 2px 7px;
+      border-radius: 2px;
+      font-weight: 600;
+    }
+    .feature-body h3 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.5rem;
+      margin: 10px 0 8px;
+      font-weight: 500;
+      line-height: 1.22;
+    }
+    .feature-body p {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin: 0 0 14px;
+    }
+    .facts-row {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      font-size: 0.85rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .stack-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .stack-item {
+      display: grid;
+      grid-template-columns: 108px 1fr;
+      gap: 14px;
+      padding: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      align-items: center;
+    }
+    .stack-item img {
+      width: 108px;
+      height: 82px;
+      object-fit: cover;
+      border-radius: 2px;
+      display: block;
+    }
+    .stack-item h4 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.1rem;
+      margin: 4px 0;
+      font-weight: 500;
+    }
+
+    /* Results Grid */
+    .results-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .result-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .result-card img {
+      width: 100%;
+      height: 196px;
+      object-fit: cover;
+      display: block;
+    }
+    .result-content {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .result-content h3 {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.22rem;
+      margin: 6px 0 4px;
+      font-weight: 500;
+    }
+    .match-reason {
+      font-size: 0.82rem;
+      color: var(--sage);
+      background: var(--sage-bg);
+      padding: 6px 10px;
+      border-radius: 3px;
+      font-weight: 500;
+    }
+    .empty-state {
+      padding: 40px 24px;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 1024px) {
+      .discovery-grid, .editorial-split, .feature-lead { grid-template-columns: 1fr; }
+      .results-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 0 18px; }
+      .nav-links, .locale-tag { display: none; }
+      .discovery-band { padding: 24px 0; }
+      .composer-row { flex-direction: column; align-items: stretch; }
+      .guided-steps { grid-template-columns: 1fr; }
+      .results-grid { grid-template-columns: 1fr; }
+      .feature-lead img { height: 210px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-name">LakbayLink</span>
+        <span class="brand-edition">Davao &amp; Samal</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#" aria-current="page">Discover</a>
+        <a href="#">Explore</a>
+        <a href="#">Saved</a>
+        <a href="#">Trip Planner</a>
+      </nav>
+      <div class="nav-actions">
+        <span class="locale-tag">PHP ₱ · EN</span>
+        <button class="btn-outline" type="button">Sign in</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="discovery-band" aria-label="Preference Discovery">
+      <div class="container discovery-grid">
+        <div>
+          <span class="eyebrow">Davao Region · Editorial Discovery</span>
+          <h1 class="editorial-title">Find places that fit your pace, budget, and company.</h1>
+          <p class="editorial-sub">Describe what you have in mind in English, Filipino, or Bisaya—no long forms or sign-up required.</p>
+        </div>
+
+        <div>
+          <div class="composer-box">
+            <div class="composer-row">
+              <svg width="20" height="20" viewBox="0 0 256 256" fill="none" stroke="currentColor" stroke-width="18" aria-hidden="true"><circle cx="112" cy="112" r="80"/><line x1="168.57" y1="168.57" x2="224" y2="224"/></svg>
+              <input id="composerInput" class="composer-input" type="text" aria-label="Describe your ideal destination" placeholder="e.g., Quiet café in Davao with Wi-Fi under ₱500" value="Quiet café in Davao with Wi-Fi under ₱500" />
+              <button id="searchBtn" class="btn-primary" type="button">Find matches</button>
+            </div>
+            <div class="composer-footer">
+              <div id="chipsContainer" class="chips-wrap" aria-live="polite"></div>
+              <button id="guidedToggle" class="guided-trigger" type="button">Need help? 3-step guide</button>
+            </div>
+          </div>
+
+          <div class="sample-prompts">
+            <span class="sample-label">Try:</span>
+            <button class="prompt-link" type="button" data-query="Kanang barato lang sa Samal">Kanang barato lang sa Samal</button>
+            <button class="prompt-link" type="button" data-query="Romantic dinner in Davao under ₱1000">Romantic dinner under ₱1,000</button>
+            <button class="prompt-link" type="button" data-query="Peaceful staycation in Samal with pool">Peaceful Samal stay with pool</button>
+            <button class="prompt-link" type="button" data-query="">Clear all</button>
+          </div>
+
+          <div id="guidedPanel" class="guided-panel" aria-label="Optional 3-step guided discovery">
+            <div class="guided-steps">
+              <div class="guided-step">
+                <label for="gCategory">1. Experience</label>
+                <select id="gCategory">
+                  <option value="">Any category</option>
+                  <option value="cafes">Cafés &amp; Study Spots</option>
+                  <option value="dining">Food &amp; Dining</option>
+                  <option value="beaches">Beaches &amp; Resorts</option>
+                  <option value="stays">Staycations</option>
+                  <option value="nature">Nature &amp; Adventure</option>
+                </select>
+              </div>
+              <div class="guided-step">
+                <label for="gBudget">2. Budget Cap</label>
+                <select id="gBudget">
+                  <option value="">Flexible budget</option>
+                  <option value="500">Under ₱500</option>
+                  <option value="1000">Under ₱1,000</option>
+                  <option value="3000">Under ₱3,000</option>
+                </select>
+              </div>
+              <div class="guided-step">
+                <label for="gArea">3. Area</label>
+                <select id="gArea">
+                  <option value="">Davao &amp; Samal</option>
+                  <option value="davao">Davao City</option>
+                  <option value="samal">Samal Island</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="category-bar" role="tablist" aria-label="Destination categories">
+        <button class="cat-btn active" data-cat="">All Experiences</button>
+        <button class="cat-btn" data-cat="dining">Dining</button>
+        <button class="cat-btn" data-cat="cafes">Cafés</button>
+        <button class="cat-btn" data-cat="beaches">Beaches &amp; Resorts</button>
+        <button class="cat-btn" data-cat="stays">Staycations</button>
+        <button class="cat-btn" data-cat="nature">Nature &amp; Adventure</button>
+      </div>
+    </div>
+
+    <section class="section container">
+      <div class="section-head">
+        <h2>Curated Highlights</h2>
+        <span class="sample-notice">Sample Prototype Data · Concept A</span>
+      </div>
+
+      <div class="editorial-split">
+        <article class="feature-lead">
+          <img src="./assets/dining.svg" alt="Huckleberry Southern Kitchen interior" />
+          <div class="feature-body">
+            <div>
+              <div class="meta-line">
+                <span>Dining · J. Camus St</span>
+                <span class="verified-tag">Verified Dec 2026</span>
+              </div>
+              <h3>Huckleberry Southern Kitchen</h3>
+              <p>Restored 1930s ancestral home in downtown Davao offering intimate heritage dining without the rush.</p>
+            </div>
+            <div class="facts-row">
+              <strong>₱450 – ₱950 / person</strong>
+              <span>0.8 km from Poblacion</span>
+            </div>
+          </div>
+        </article>
+
+        <div class="stack-list">
+          <article class="stack-item">
+            <img src="./assets/beach.svg" alt="Pearl Farm Beach Resort shoreline" />
+            <div>
+              <div class="meta-line"><span>Samal Island</span><span class="verified-tag">Verified</span></div>
+              <h4>Pearl Farm Beach Resort</h4>
+              <div style="font-size:0.82rem;color:var(--ink-muted)">₱2,500+ · 45 min boat</div>
+            </div>
+          </article>
+          <article class="stack-item">
+            <img src="./assets/nature.svg" alt="Eden Nature Park pine forest" />
+            <div>
+              <div class="meta-line"><span>Toril, Davao</span><span class="verified-tag">Verified</span></div>
+              <h4>Eden Nature Park &amp; Resort</h4>
+              <div style="font-size:0.82rem;color:var(--ink-muted)">₱350 – ₱1,200 · Cool climate</div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2 id="resultsHeading">Recommended for your intent</h2>
+        <span id="resultsCount" style="font-size:0.88rem;color:var(--ink-muted)"></span>
+      </div>
+      <div id="resultsGrid" class="results-grid"></div>
+    </section>
+  </main>
+
+  <script src="./shared-composer.js"></script>
+  <script>
+    const input = document.getElementById("composerInput");
+    const chipsEl = document.getElementById("chipsContainer");
+    const gridEl = document.getElementById("resultsGrid");
+    const countEl = document.getElementById("resultsCount");
+    const guidedPanel = document.getElementById("guidedPanel");
+
+    let activeChips = window.interpretLakbayQuery(input.value);
+
+    function render() {
+      // Render chips
+      if (activeChips.length === 0) {
+        chipsEl.innerHTML = '<span style="font-size:0.82rem;color:var(--ink-muted)">No active constraints — showing all verified places</span>';
+      } else {
+        chipsEl.innerHTML = activeChips.map((c, idx) =>
+          `<span class="chip">${c.label}<button type="button" aria-label="Remove ${c.label}" data-idx="${idx}">&times;</button></span>`
+        ).join("");
+      }
+
+      // Rank & render results
+      const results = window.rankLakbayDestinations(activeChips);
+      countEl.textContent = `${results.length} matching destination${results.length === 1 ? "" : "s"}`;
+
+      if (results.length === 0) {
+        gridEl.innerHTML = `
+          <div class="empty-state">
+            <h3 class="serif" style="margin:0 0 8px">No exact matches found</h3>
+            <p style="color:var(--ink-muted);margin:0 0 14px">We did not relax your mandatory filters. Try removing a budget or amenity constraint.</p>
+            <button class="btn-outline" type="button" onclick="activeChips=[];input.value='';render()">Reset filters</button>
+          </div>`;
+        return;
+      }
+
+      gridEl.innerHTML = results.map(item => `
+        <article class="result-card">
+          <img src="${item.image}" alt="${item.name}" />
+          <div class="result-content">
+            <div>
+              <div class="meta-line">
+                <span>${item.categoryLabel} · ${item.location}</span>
+                <span class="verified-tag">${item.verification === "verified" ? "Verified" : "Estimated"}</span>
+              </div>
+              <h3>${item.name}</h3>
+              <p style="font-size:0.86rem;color:var(--ink-muted);margin:0 0 10px">${item.summary}</p>
+            </div>
+            <div>
+              <div class="match-reason">${item.explanation}</div>
+              <div class="facts-row" style="margin-top:10px">
+                <strong>₱${item.priceMin.toLocaleString()} – ₱${item.priceMax.toLocaleString()}</strong>
+                <span style="color:var(--ink-muted)">${item.priceUnit}</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("searchBtn").addEventListener("click", () => {
+      activeChips = window.interpretLakbayQuery(input.value);
+      render();
+    });
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        activeChips = window.interpretLakbayQuery(input.value);
+        render();
+      }
+    });
+    chipsEl.addEventListener("click", (e) => {
+      if (e.target.dataset.idx !== undefined) {
+        activeChips.splice(parseInt(e.target.dataset.idx, 10), 1);
+        render();
+      }
+    });
+    document.querySelectorAll(".prompt-link").forEach(btn => {
+      btn.addEventListener("click", () => {
+        input.value = btn.dataset.query;
+        activeChips = window.interpretLakbayQuery(input.value);
+        render();
+      });
+    });
+    document.getElementById("guidedToggle").addEventListener("click", () => {
+      guidedPanel.classList.toggle("open");
+    });
+    ["gCategory", "gBudget", "gArea"].forEach(id => {
+      document.getElementById(id).addEventListener("change", () => {
+        const next = [];
+        const cat = document.getElementById("gCategory").value;
+        const bud = document.getElementById("gBudget").value;
+        const area = document.getElementById("gArea").value;
+        if (cat) next.push({ key: "category", value: cat, label: `Category: ${cat}` });
+        if (bud) next.push({ key: "budget", value: parseInt(bud, 10), label: `Budget: ≤ ₱${parseInt(bud, 10).toLocaleString()}` });
+        if (area) next.push({ key: "area", value: area, label: `Location: ${area === "samal" ? "Samal Island" : "Davao City"}` });
+        activeChips = next;
+        render();
+      });
+    });
+    document.querySelectorAll(".cat-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const cat = btn.dataset.cat;
+        activeChips = cat ? [{ key: "category", value: cat, label: `Category: ${btn.textContent}` }] : [];
+        render();
+      });
+    });
+
+    render();
+  </script>
+</body>
+</html>

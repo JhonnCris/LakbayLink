@@ -1,0 +1,185 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Domains\Administration\SourceCollectionService;
+use App\Domains\Administration\TotpMfaService;
+use App\Domains\Destinations\Models\Destination;
+use App\Models\User;
+use Database\Seeders\DatabaseSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Tests\TestCase;
+
+class SourceCollectionAndMfaTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(DatabaseSeeder::class);
+    }
+
+    private function makeAdmin(): User
+    {
+        $admin = User::factory()->create();
+        $roleId = DB::table('roles')->where('name', 'admin')->value('id');
+        DB::table('role_user')->insert(['role_id' => $roleId, 'user_id' => $admin->id, 'assigned_at' => now()]);
+        return $admin;
+    }
+
+    public function test_json_ld_collection_stages_new_destination_as_draft_and_never_auto_publishes(): void
+    {
+        $sourceId = DB::table('information_sources')->insertGetId([
+            'name' => 'DOT Davao Tourism Feed',
+            'source_type' => 'official_tourism',
+            'base_url' => 'https://tourism.gov.ph/davao-feed',
+            'reliability_tier' => 'authoritative',
+            'is_active' => true,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $htmlFixture = <<<'HTML'
+<!DOCTYPE html>
+<html>
+<head>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CafeOrCoffeeShop",
+  "name": "Malagos Cacao House",
+  "description": "Single-estate cacao drinks and Davao pastries.",
+  "telephone": "+63 82 221 0000",
+  "url": "https://tourism.gov.ph/places/malagos-cacao-house",
+  "address": {
+    "streetAddress": "Calinan-Baguio Road",
+    "addressLocality": "Davao City",
+    "addressRegion": "Davao Region"
+  },
+  "geo": { "latitude": 7.1852, "longitude": 125.4321 }
+}
+</script>
+</head>
+<body></body>
+</html>
+HTML;
+
+        $collector = app(SourceCollectionService::class);
+        $result = $collector->collect($sourceId, $htmlFixture, 'text/html');
+
+        $this->assertSame('completed', $result['status']);
+        $this->assertSame(1, $result['discovered']);
+        $this->assertSame(1, $result['extracted']);
+
+        $created = Destination::where('official_name', 'Malagos Cacao House')->firstOrFail();
+        $this->assertSame('draft', $created->publication_status);
+        $this->assertFalse($created->is_sample_data);
+        $this->assertDatabaseHas('source_observations', ['destination_id' => $created->id]);
+
+        // Must remain hidden from public routes!
+        $this->get("/destinations/{$created->slug}")->assertStatus(404);
+    }
+
+    public function test_collection_creates_proposed_update_instead_of_overwriting_published_record(): void
+    {
+        $admin = $this->makeAdmin();
+        $dest = Destination::where('slug', 'kapewenos-roastery-demo')->firstOrFail();
+        $originalSummary = $dest->summary;
+
+        $sourceId = DB::table('information_sources')->insertGetId([
+            'name' => 'Official Update Feed',
+            'source_type' => 'official_website',
+            'base_url' => 'https://example.org/feed.json',
+            'reliability_tier' => 'high',
+            'is_active' => true,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $jsonFixture = json_encode([[
+            'name' => $dest->official_name,
+            'description' => 'Updated roastery summary from official site.',
+            'telephone' => '+63 82 555 0199',
+        ]]);
+
+        $collector = app(SourceCollectionService::class);
+        $result = $collector->collect($sourceId, $jsonFixture, 'application/json', $admin->id);
+
+        $this->assertSame(2, $result['proposed_updates']);
+        $dest->refresh();
+        // Original value MUST NOT be silently overwritten!
+        $this->assertSame($originalSummary, $dest->summary);
+
+        // Admin approves the summary update
+        $update = DB::table('proposed_updates')
+            ->where('destination_id', $dest->id)
+            ->where('field_name', 'summary')
+            ->firstOrFail();
+
+        $this->actingAs($admin)->post("/admin/updates/{$update->id}/resolve", [
+            'decision' => 'approve',
+        ])->assertRedirect();
+
+        $dest->refresh();
+        $this->assertSame('Updated roastery summary from official site.', $dest->summary);
+        $this->assertDatabaseHas('audit_logs', ['action' => 'proposed_update.approve', 'entity_id' => $dest->id]);
+    }
+
+    public function test_admin_totp_mfa_enrollment_encrypts_secret_and_issues_recovery_codes(): void
+    {
+        $admin = $this->makeAdmin();
+        $totp = app(TotpMfaService::class);
+
+        $this->actingAs($admin)->get('/admin/security')->assertStatus(200);
+        $pendingSecret = session('admin_mfa_pending_secret');
+        $this->assertNotEmpty($pendingSecret);
+
+        $validCode = $totp->codeAt($pendingSecret, time());
+        $response = $this->actingAs($admin)->post('/admin/security/enable', ['code' => $validCode]);
+        $response->assertRedirect();
+        $response->assertSessionHas('recovery_codes');
+
+        $recoveryCodes = session('recovery_codes');
+        $this->assertIsArray($recoveryCodes);
+        $this->assertNotEmpty($recoveryCodes);
+        $plainRecovery = $recoveryCodes[0];
+
+        $admin->refresh();
+        $this->assertTrue($admin->mfa_enabled);
+        $this->assertNotSame($pendingSecret, $admin->totp_secret); // encrypted at rest!
+        $this->assertSame($pendingSecret, $totp->decryptSecret($admin->totp_secret));
+        $this->assertCount(8, $admin->mfa_recovery_codes);
+        $this->assertDatabaseHas('audit_logs', ['action' => 'admin.mfa_enabled', 'entity_id' => $admin->id]);
+
+        // Clear MFA session flag — must be redirected to /admin/mfa-challenge (cannot bypass!)
+        $this->actingAs($admin)
+            ->withSession(['admin_mfa_verified' => false])
+            ->get('/admin')
+            ->assertRedirect(route('admin.mfa.challenge'));
+
+        // Recovery code works ONCE and is rejected on replay
+        $this->actingAs($admin)
+            ->withSession(['admin_mfa_verified' => false])
+            ->post('/admin/mfa-challenge', ['code' => $plainRecovery])
+            ->assertRedirect(route('admin.overview'));
+
+        $this->actingAs($admin)
+            ->withSession(['admin_mfa_verified' => false])
+            ->post('/admin/mfa-challenge', ['code' => $plainRecovery])
+            ->assertSessionHasErrors('code');
+    }
+
+    public function test_password_reset_pages_render_for_guests(): void
+    {
+        $this->get('/forgot-password')->assertStatus(200)->assertSee('Forgot your password?');
+        $this->get('/reset-password/test-token?email=user@example.com')->assertStatus(200)->assertSee('Set a new password');
+    }
+
+    public function test_demo_seeder_is_guarded_in_production_environment(): void
+    {
+        $seederContent = file_get_contents(database_path('seeders/DatabaseSeeder.php'));
+        $this->assertStringContainsString("environment('production')", (string) $seederContent);
+    }
+}
