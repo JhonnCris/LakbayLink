@@ -1,10 +1,12 @@
 <#
 .SYNOPSIS
     Safely initializes LakbayLink's Neon PostgreSQL database (project: gentle-scene-12341909).
-    - Prompts interactively for the DIRECT Neon PostgreSQL connection URI (hidden input, never logged or committed).
+    - Single hidden prompt for the Neon DIRECT connection URI (never logged or committed).
+    - Rejects pooled (`-pooler.`) endpoints for schema migrations.
+    - Verifies actual CLIENT-SIDE TLS negotiation via native PostgreSQL 18 `psql \conninfo`
+      (distinguishing client-to-Neon-proxy TLS from proxy-to-backend `pg_stat_ssl`).
     - Leaves your local `.env` (`lakbaylink_dev`) completely untouched.
-    - Enforces TLS (fail-closed) before any writes.
-    - Runs all 13 migrations non-destructively (never `migrate:fresh`).
+    - Applies all 13 migrations non-destructively (never `migrate:fresh`).
     - Seeds production taxonomy (ZERO demo destinations, ZERO test accounts).
     - Idempotently transfers all 67 real Davao/Samal candidates as `draft`.
 #>
@@ -12,7 +14,10 @@ $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 Push-Location $projectRoot
 
-$secureUrl = Read-Host -Prompt 'Paste your Neon DIRECT connection URI (postgresql://...?sslmode=require)' -AsSecureString
+$psql = 'C:\Program Files\PostgreSQL\18\bin\psql.exe'
+$caBundle = 'C:\xampp\apache\bin\curl-ca-bundle.crt'
+
+$secureUrl = Read-Host -Prompt 'Paste your Neon DIRECT connection URI (postgresql://...)' -AsSecureString
 $bstr = [System.Runtime.InteropServices.Marshal]::SecureStringToBSTR($secureUrl)
 
 try {
@@ -21,22 +26,49 @@ try {
         throw "Invalid PostgreSQL URI. Expected postgresql:// or postgres://"
     }
     if ($plainUrl -match '-pooler\.') {
-        Write-Warning "Detected a POOLED Neon endpoint (-pooler). For schema migrations, Neon recommends using the DIRECT endpoint."
+        throw "ABORT: Detected a pooled Neon endpoint (-pooler). Use the DIRECT endpoint for migrations."
     }
 
-    # Ensure sslmode=require is present in URI
+    # Preserve channel_binding=require and enforce sslmode=require minimum
     if ($plainUrl -notmatch 'sslmode=') {
         $sep = if ($plainUrl.Contains('?')) { '&' } else { '?' }
         $plainUrl = "${plainUrl}${sep}sslmode=require"
     }
 
+    # Test strict client-side TLS negotiation using psql \conninfo
+    Write-Host "`n[1/4] Verifying client-side TLS negotiation via psql \conninfo (fail-closed)..." -ForegroundColor Cyan
+    if (Test-Path $caBundle) {
+        $env:PGSSLROOTCERT = $caBundle
+    }
+    $verifyFullUrl = $plainUrl -replace 'sslmode=[^&]+', 'sslmode=verify-full'
+    $conninfoOut = & $psql $verifyFullUrl -v ON_ERROR_STOP=1 -c '\conninfo' 2>&1 | Out-String
+    $effectiveSslMode = 'verify-full'
+
+    if ($LASTEXITCODE -ne 0) {
+        Write-Warning "verify-full check did not succeed; retrying with explicit sslmode=require (still encrypted TLS, never downgraded to prefer)."
+        Remove-Item Env:PGSSLROOTCERT -ErrorAction SilentlyContinue
+        $conninfoOut = & $psql $plainUrl -v ON_ERROR_STOP=1 -c '\conninfo' 2>&1 | Out-String
+        $effectiveSslMode = 'require'
+        if ($LASTEXITCODE -ne 0) {
+            throw "ABORT (fail-closed): Client-side TLS connection to Neon failed.`n$conninfoOut"
+        }
+    }
+
+    $sslConfirmed = ($conninfoOut -match '(?i)SSL connection\s*\(|TLSv1\.')
+    Write-Host "Effective sslmode: $effectiveSslMode" -ForegroundColor Green
+    Write-Host $conninfoOut.Trim()
+    if (-not $sslConfirmed) {
+        throw "ABORT (fail-closed): psql \conninfo did not confirm an encrypted SSL/TLS client connection."
+    }
+
+    # Pass verified connection settings scoped ONLY to this process (local .env untouched)
     $env:APP_ENV = 'production'
     $env:DB_CONNECTION = 'pgsql'
-    $env:DB_URL = $plainUrl
-    $env:DB_SSLMODE = 'require'
+    $env:DB_URL = if ($effectiveSslMode -eq 'verify-full') { $verifyFullUrl } else { $plainUrl }
+    $env:DB_SSLMODE = $effectiveSslMode
 
-    Write-Host "`n[1/4] Verifying Neon TLS connectivity & server version (fail-closed)..." -ForegroundColor Cyan
-    $verifyPhp = @'
+    # Supplementary server/backend metadata (pg_stat_ssl reflects proxy->backend leg on Neon)
+    $metaPhp = @'
 <?php
 require 'vendor/autoload.php';
 $app = require 'bootstrap/app.php';
@@ -45,26 +77,18 @@ use Illuminate\Support\Facades\DB;
 
 $row = DB::selectOne("SELECT current_database() AS db, current_user AS usr, version() AS ver");
 $ssl = DB::selectOne("SELECT ssl, version AS tls_version, cipher FROM pg_stat_ssl WHERE pid = pg_backend_pid()");
-$sslActive = (bool) ($ssl->ssl ?? false);
-
 echo json_encode([
     'database' => $row->db,
     'user' => $row->usr,
     'server_version' => $row->ver,
-    'ssl_active' => $sslActive,
-    'tls_version' => $ssl->tls_version ?? null,
-    'cipher' => $ssl->cipher ?? null,
+    'backend_pg_stat_ssl_supplementary' => (bool) ($ssl->ssl ?? false),
+    'configured_laravel_sslmode' => config('database.connections.pgsql.sslmode'),
 ], JSON_PRETTY_PRINT) . PHP_EOL;
-
-if (! $sslActive) {
-    fwrite(STDERR, "ABORT (fail-closed): TLS is NOT active on this PostgreSQL connection.\n");
-    exit(1);
-}
 '@
-    $tmpVerify = Join-Path $projectRoot 'storage/app/_n_verify.php'
-    Set-Content -Path $tmpVerify -Value $verifyPhp -Encoding UTF8
-    php $tmpVerify
-    if ($LASTEXITCODE -ne 0) { throw "Neon TLS preflight failed. No migrations were executed." }
+    $tmpMeta = Join-Path $projectRoot 'storage/app/_n_meta.php'
+    Set-Content -Path $tmpMeta -Value $metaPhp -Encoding UTF8
+    php $tmpMeta
+    if ($LASTEXITCODE -ne 0) { throw "Laravel PDO connection check failed." }
 
     Write-Host "`n[2/4] Applying all 13 migrations (non-destructive)..." -ForegroundColor Cyan
     php artisan migrate --force
@@ -106,6 +130,8 @@ $batch = $collector->collect((int) $srcId, $json, 'application/json');
 
 $tables = DB::selectOne("SELECT count(*) AS cnt FROM information_schema.tables WHERE table_schema = 'public'")->cnt;
 $migrations = DB::table('migrations')->count();
+$fks = DB::selectOne("SELECT count(*) AS cnt FROM information_schema.table_constraints WHERE constraint_type = 'FOREIGN KEY' AND table_schema = 'public'")->cnt;
+$uniques = DB::selectOne("SELECT count(*) AS cnt FROM information_schema.table_constraints WHERE constraint_type = 'UNIQUE' AND table_schema = 'public'")->cnt;
 $demoCount = Destination::where('is_sample_data', true)->count();
 $realDraft = Destination::where('is_sample_data', false)->where('publication_status', 'draft')->count();
 $realPub = Destination::where('is_sample_data', false)->where('publication_status', 'published')->count();
@@ -118,6 +144,8 @@ $snapCount = $monitor->recordSnapshot();
 echo json_encode([
     'tables' => (int) $tables,
     'migrations_applied' => (int) $migrations,
+    'foreign_keys' => (int) $fks,
+    'unique_constraints' => (int) $uniques,
     'batch_collection' => $batch,
     'demo_destinations' => (int) $demoCount,
     'real_draft_destinations' => (int) $realDraft,
@@ -139,9 +167,9 @@ echo json_encode([
     Write-Host "`nNeon PostgreSQL initialization completed cleanly. Local .env untouched." -ForegroundColor Green
 }
 finally {
-    Remove-Item (Join-Path $projectRoot 'storage/app/_n_verify.php') -ErrorAction SilentlyContinue
+    Remove-Item (Join-Path $projectRoot 'storage/app/_n_meta.php') -ErrorAction SilentlyContinue
     Remove-Item (Join-Path $projectRoot 'storage/app/_n_stage.php') -ErrorAction SilentlyContinue
-    foreach ($v in @('APP_ENV','DB_CONNECTION','DB_URL','DB_SSLMODE')) {
+    foreach ($v in @('APP_ENV','DB_CONNECTION','DB_URL','DB_SSLMODE','PGSSLROOTCERT')) {
         Remove-Item "Env:$v" -ErrorAction SilentlyContinue
     }
     if ($bstr -ne [IntPtr]::Zero) {
