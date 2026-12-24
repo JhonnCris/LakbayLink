@@ -18,7 +18,7 @@ class AdminController extends Controller
         private readonly DuplicateDetector $duplicates,
     ) {}
 
-    public function overview(): View
+    public function overview(VisitorAnalyticsService $analytics, ResourceMonitoringService $resources): View
     {
         $counts = [
             'published' => Destination::query()->where('publication_status', 'published')->count(),
@@ -30,6 +30,9 @@ class AdminController extends Controller
             'failed_jobs' => DB::table('source_collection_jobs')->where('status', 'failed')->count(),
         ];
 
+        $todayReport = $analytics->buildReport('today');
+        $resourceSummary = $resources->collectOverview();
+
         $recentLogs = DB::table('audit_logs')
             ->orderByDesc('created_at')
             ->limit(10)
@@ -38,6 +41,8 @@ class AdminController extends Controller
         return view('admin.overview', [
             'counts' => $counts,
             'recentLogs' => $recentLogs,
+            'todayMetrics' => $todayReport['metrics'],
+            'resourceSummary' => $resourceSummary,
         ]);
     }
 

@@ -23,6 +23,29 @@
         @endforeach
     </div>
 
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <a href="{{ route('admin.analytics', ['range' => 'today']) }}" class="rounded-lg border border-border-subtle bg-surface p-4 hover:border-forest">
+            <p class="text-xs font-medium text-ink-muted">Today's page views</p>
+            <p class="mt-1 text-xl font-semibold text-ink">{{ $todayMetrics['page_views'] }}</p>
+            <p class="mt-0.5 text-[11px] text-ink-muted">~{{ $todayMetrics['unique_visitors_est'] }} est. unique</p>
+        </a>
+        <a href="{{ route('admin.analytics', ['range' => 'today']) }}" class="rounded-lg border border-border-subtle bg-surface p-4 hover:border-forest">
+            <p class="text-xs font-medium text-ink-muted">New registrations (today)</p>
+            <p class="mt-1 text-xl font-semibold text-ink">{{ $todayMetrics['new_registrations'] }}</p>
+            <p class="mt-0.5 text-[11px] text-ink-muted">{{ $todayMetrics['total_users'] }} total accounts</p>
+        </a>
+        <a href="{{ route('admin.resources') }}" class="rounded-lg border border-border-subtle bg-surface p-4 hover:border-forest">
+            <p class="text-xs font-medium text-ink-muted">Resource warnings</p>
+            <p class="mt-1 text-xl font-semibold text-ink">{{ count($resourceSummary['warnings']) }}</p>
+            <p class="mt-0.5 text-[11px] text-ink-muted">DB: {{ $resourceSummary['database']['size_mb'] !== null ? $resourceSummary['database']['size_mb'] . ' MB' : 'unavailable' }}</p>
+        </a>
+        <a href="{{ route('admin.resources') }}" class="rounded-lg border border-border-subtle bg-surface p-4 hover:border-forest">
+            <p class="text-xs font-medium text-ink-muted">Configured monthly cost</p>
+            <p class="mt-1 text-xl font-semibold text-ink">₱{{ number_format($resourceSummary['cost']['configured_monthly_php'], 2) }}</p>
+            <p class="mt-0.5 text-[11px] text-ink-muted">Target free tier (unverified billing)</p>
+        </a>
+    </div>
+
     <section class="rounded-lg border border-border-subtle bg-surface">
         <div class="border-b border-border-subtle px-5 py-3.5 flex items-center justify-between">
             <h2 class="text-sm font-semibold text-ink">Recent administrative activity</h2>

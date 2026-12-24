@@ -17,14 +17,41 @@
             </a>
 
             <nav aria-label="Admin Navigation" class="mt-6 flex flex-wrap gap-1 md:flex-col text-sm">
+                <p class="hidden px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-wider text-ink-muted md:block">Overview</p>
                 @foreach ([
-                    ['route' => 'admin.overview', 'label' => 'Overview', 'icon' => 'ph-squares-four'],
-                    ['route' => 'admin.queue', 'label' => 'Verification queue', 'icon' => 'ph-check-square-offset'],
-                    ['route' => 'admin.catalog', 'label' => 'Catalog', 'icon' => 'ph-database'],
-                    ['route' => 'admin.sources', 'label' => 'Sources', 'icon' => 'ph-globe'],
-                    ['route' => 'admin.updates', 'label' => 'Proposed updates', 'icon' => 'ph-git-diff'],
-                    ['route' => 'admin.duplicates', 'label' => 'Duplicates', 'icon' => 'ph-copy'],
-                    ['route' => 'admin.audit', 'label' => 'Audit log', 'icon' => 'ph-clock-counter-clockwise'],
+                    ['route' => 'admin.overview', 'label' => 'Dashboard', 'icon' => 'ph-squares-four'],
+                    ['route' => 'admin.analytics', 'label' => 'Visitor Analytics', 'icon' => 'ph-chart-line-up'],
+                    ['route' => 'admin.resources', 'label' => 'Resource Usage', 'icon' => 'ph-gauge'],
+                ] as $item)
+                    <a
+                        href="{{ route($item['route']) }}"
+                        class="inline-flex min-h-10 items-center gap-2 rounded-md px-3 font-medium {{ request()->routeIs($item['route']) ? 'bg-forest-soft text-forest-soft-ink' : 'text-ink-muted hover:bg-canvas hover:text-ink' }}"
+                    >
+                        <i class="ph {{ $item['icon'] }} text-base shrink-0" aria-hidden="true"></i>
+                        <span>{{ $item['label'] }}</span>
+                    </a>
+                @endforeach
+
+                <p class="hidden px-3 pb-1 pt-3 text-[10px] font-semibold uppercase tracking-wider text-ink-muted md:block">Tourism Management</p>
+                @foreach ([
+                    ['route' => 'admin.catalog', 'label' => 'Destination Catalog', 'icon' => 'ph-database'],
+                    ['route' => 'admin.queue', 'label' => 'Review Queue', 'icon' => 'ph-check-square-offset'],
+                    ['route' => 'admin.updates', 'label' => 'Proposed Updates', 'icon' => 'ph-git-diff'],
+                    ['route' => 'admin.duplicates', 'label' => 'Duplicate Candidates', 'icon' => 'ph-copy'],
+                ] as $item)
+                    <a
+                        href="{{ route($item['route']) }}"
+                        class="inline-flex min-h-10 items-center gap-2 rounded-md px-3 font-medium {{ request()->routeIs($item['route']) ? 'bg-forest-soft text-forest-soft-ink' : 'text-ink-muted hover:bg-canvas hover:text-ink' }}"
+                    >
+                        <i class="ph {{ $item['icon'] }} text-base shrink-0" aria-hidden="true"></i>
+                        <span>{{ $item['label'] }}</span>
+                    </a>
+                @endforeach
+
+                <p class="hidden px-3 pb-1 pt-3 text-[10px] font-semibold uppercase tracking-wider text-ink-muted md:block">System Operations</p>
+                @foreach ([
+                    ['route' => 'admin.sources', 'label' => 'Information Sources', 'icon' => 'ph-globe'],
+                    ['route' => 'admin.audit', 'label' => 'Audit Logs', 'icon' => 'ph-clock-counter-clockwise'],
                     ['route' => 'admin.security', 'label' => 'Security & MFA', 'icon' => 'ph-shield-check'],
                 ] as $item)
                     <a

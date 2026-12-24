@@ -14,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->web(append: [
             \App\Domains\Shared\Middleware\SecurityHeadersMiddleware::class,
+            \App\Domains\Administration\TrackVisitorMiddleware::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

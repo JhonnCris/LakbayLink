@@ -67,5 +67,20 @@ Artisan::command('lakbay:create-admin {email} {name=LakbayLink Owner}', function
     return 0;
 })->purpose('Securely provision an administrator account (no hardcoded defaults)');
 
+Artisan::command('lakbay:prune-analytics {--days=90}', function (\App\Domains\Administration\VisitorAnalyticsService $analytics) {
+    $days = (int) $this->option('days');
+    $result = $analytics->pruneExpired($days);
+    $this->info("Pruned {$result['events_deleted']} event(s) and {$result['sessions_deleted']} session(s) older than {$days} days.");
+    return 0;
+})->purpose('Delete expired raw analytics records per privacy retention policy');
+
+Artisan::command('lakbay:snapshot-resources', function (\App\Domains\Administration\ResourceMonitoringService $resources) {
+    $count = $resources->recordSnapshot();
+    $this->info("Captured {$count} resource monitoring snapshot metric(s).");
+    return 0;
+})->purpose('Record free-tier resource usage snapshot');
+
 Schedule::command('lakbay:collect-sources')->weekly()->withoutOverlapping();
 Schedule::command('lakbay:check-stale')->daily()->withoutOverlapping();
+Schedule::command('lakbay:prune-analytics')->daily()->withoutOverlapping();
+Schedule::command('lakbay:snapshot-resources')->daily()->withoutOverlapping();

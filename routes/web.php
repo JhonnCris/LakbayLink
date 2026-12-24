@@ -1,6 +1,7 @@
 <?php
 
 use App\Domains\Administration\AdminController;
+use App\Domains\Administration\AnalyticsAndResourcesController;
 use App\Domains\Administration\EnsureAdminRole;
 use App\Domains\Discovery\DiscoveryController;
 use App\Domains\Recommendation\PreferenceInterpreter;
@@ -78,6 +79,11 @@ Route::prefix('admin')
     ->name('admin.')
     ->group(function () {
         Route::get('/', [AdminController::class, 'overview'])->name('overview');
+        Route::get('/analytics', [AnalyticsAndResourcesController::class, 'analytics'])->name('analytics');
+        Route::get('/analytics/export', [AnalyticsAndResourcesController::class, 'exportAnalyticsCsv'])->name('analytics.export');
+        Route::get('/resources', [AnalyticsAndResourcesController::class, 'resources'])->name('resources');
+        Route::post('/resources/snapshot', [AnalyticsAndResourcesController::class, 'captureSnapshot'])->name('resources.snapshot');
+        Route::post('/resources/{serviceKey}/config', [AnalyticsAndResourcesController::class, 'updateQuotaConfig'])->name('resources.config');
         Route::get('/queue', [AdminController::class, 'queue'])->name('queue');
         Route::get('/catalog', [AdminController::class, 'catalog'])->name('catalog');
         Route::post('/destinations/{destination}/publication', [AdminController::class, 'transitionPublication'])->name('destinations.publication');
