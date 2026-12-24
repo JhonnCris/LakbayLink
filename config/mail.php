@@ -37,7 +37,14 @@ return [
 
     'mailers' => [
 
+        'mailjet' => [
+            'transport' => 'mailjet',
+            'username' => env('MAIL_USERNAME'),
+            'password' => env('MAIL_PASSWORD'),
+        ],
+
         'smtp' => [
+            'require_tls' => env('MAIL_HOST') === 'in-v3.mailjet.com',
             'transport' => 'smtp',
             'scheme' => env('MAIL_SCHEME'),
             'url' => env('MAIL_URL'),

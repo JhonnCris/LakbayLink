@@ -29,6 +29,8 @@
         <env name="DB_DATABASE" value="lakbaylink_test"/>
         <env name="DB_USERNAME" value="lakbaylink_role"/>
         <env name="MAIL_MAILER" value="array"/>
+        <env name="MAIL_HOST" value="in-v3.mailjet.com"/>
+        <env name="MAIL_PORT" value="587"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>
         <env name="PULSE_ENABLED" value="false"/>

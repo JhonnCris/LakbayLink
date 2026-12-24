@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Password as PasswordBroker;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\View\View;
+use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
 class AuthController extends Controller
 {
@@ -71,6 +72,12 @@ class AuthController extends Controller
 
         Auth::login($user);
         $request->session()->regenerate();
+
+        try {
+            event(new Registered($user));
+        } catch (TransportExceptionInterface) {
+            return redirect()->route('account')->with('status', 'Account created. Please request a new verification link.');
+        }
 
         return redirect()->route('trips.index')->with('status', 'Account created. Your saved places and trips are now stored privately.');
     }
@@ -159,7 +166,7 @@ class AuthController extends Controller
 
         $request->user()->sendEmailVerificationNotification();
 
-        return back()->with('status', 'Verification link sent (check local mail log when running without SMTP).');
+        return back()->with('status', 'Verification link sent.');
     }
 
     public function verifyEmail(EmailVerificationRequest $request): RedirectResponse
