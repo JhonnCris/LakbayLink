@@ -7,7 +7,7 @@ Tracks LakbayLink's **₱0/month target operating stack** using honest measureme
 | Service | Provisional Limit | Measurement Source | Notes |
 |---|---|---|---|
 | **Render Web Service** | 750 instance hrs/mo, 512 MB RAM | `unavailable` (link to dashboard) | Sleeps after 15 min idle; no free background workers |
-| **MonsterASP PostgreSQL 18** | 1,024 MB storage cap | `direct_measured` (`pg_database_size()` on pgsql; file size on SQLite) | Strict 1 GB cap |
+| **Neon PostgreSQL (Project: `gentle-scene-12341909`)** | **1 GB storage**, **100 CU-hrs/mo**, **5 GB/mo egress** | `direct_measured` (`pg_database_size()`) / `unavailable` (CU-hrs & egress) | Scales to zero after 5 min idle; no artificial keep-alive traffic |
 | **Mailjet SMTP** | 6,000/mo · 200/day | `app_tracked` (`email_sent` events) | Distinguished from provider-wide account quota |
 | **GitHub Repository & CI** | 2,000 Actions min/mo | `unavailable` (link to Actions tab) | Unlimited on public repos |
 | **LakbayLink App** | 50 MB log threshold | `direct_measured` (`storage/logs`) | Also tracks failed jobs, review queue, stale records |

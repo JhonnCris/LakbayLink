@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\File;
 /**
  * Free-tier resource usage monitoring for LakbayLink's ₱0/month target stack:
  * - Render Web Service
- * - MonsterASP PostgreSQL 18 (or local SQLite during dev)
+ * - Neon PostgreSQL (or local PostgreSQL / SQLite during dev)
  * - Mailjet Transactional Email
  * - GitHub CI / Repository
  * - LakbayLink Application internals
@@ -36,18 +36,18 @@ class ResourceMonitoringService
                 'notes' => '512 MB RAM, sleeps after 15 min idle, ephemeral disk, no free workers/cron.',
             ],
             [
-                'service_key' => 'monsterasp_postgres',
-                'service_name' => 'MonsterASP PostgreSQL 18',
-                'plan_name' => 'Free Tier (provisional)',
+                'service_key' => 'neon_postgres',
+                'service_name' => 'Neon PostgreSQL',
+                'plan_name' => 'Free Plan (verified Dec 2026)',
                 'monthly_cost_centavos' => 0,
                 'currency' => 'PHP',
-                'monthly_allowance' => null,
+                'monthly_allowance' => 100,
                 'daily_allowance' => null,
                 'storage_allowance_mb' => 1024,
-                'measurement_unit' => 'MB',
-                'reset_period' => 'storage_cap',
-                'official_url' => 'https://www.monsterasp.net',
-                'notes' => '1 GB strict storage cap, EU datacenter, archives after 6 months inactivity.',
+                'measurement_unit' => 'cu_hours',
+                'reset_period' => 'monthly',
+                'official_url' => 'https://console.neon.tech/app/projects/gentle-scene-12341909',
+                'notes' => '1 GB storage cap, 100 CU-hours/mo, 5 GB/mo public egress, scales to zero after 5 min idle. No artificial keep-alive traffic.',
             ],
             [
                 'service_key' => 'mailjet',
@@ -151,7 +151,7 @@ class ResourceMonitoringService
             }
         }
 
-        $pgCfg = $configs->get('monsterasp_postgres');
+        $pgCfg = $configs->get('neon_postgres');
         $pgAllowance = $pgCfg?->storage_allowance_mb ? (float) $pgCfg->storage_allowance_mb : 1024.0;
         $pgUtil = $dbSizeMb !== null && $pgAllowance > 0 ? round(($dbSizeMb / $pgAllowance) * 100, 2) : null;
 
@@ -200,7 +200,7 @@ class ResourceMonitoringService
 
         $metrics = [
             [
-                'service_key' => 'monsterasp_postgres',
+                'service_key' => 'neon_postgres',
                 'label' => 'Database storage (' . strtoupper($driver) . ')',
                 'used' => $dbSizeMb,
                 'allowance' => $pgAllowance,
@@ -210,6 +210,30 @@ class ResourceMonitoringService
                 'source' => $driver === 'pgsql' ? 'pg_database_size()' : 'SQLite file size',
                 'warning_level' => $this->classifyWarning($pgUtil, (int) ($pgCfg->warn_approaching_pct ?? 70), (int) ($pgCfg->warn_high_pct ?? 85), (int) ($pgCfg->warn_critical_pct ?? 95)),
                 'recommendation' => $pgUtil !== null && $pgUtil >= 70 ? 'Review analytics retention and prune expired raw events.' : null,
+            ],
+            [
+                'service_key' => 'neon_postgres',
+                'label' => 'Neon compute allowance',
+                'used' => null,
+                'allowance' => $pgCfg?->monthly_allowance ? (float) $pgCfg->monthly_allowance : 100,
+                'unit' => 'CU-hrs',
+                'utilization_pct' => null,
+                'measurement_type' => 'unavailable',
+                'source' => 'Neon API key not configured — verify in Neon Console',
+                'warning_level' => 'unavailable',
+                'recommendation' => 'Free plan suspends compute after 5 min idle to conserve the 100 CU-hr/mo budget.',
+            ],
+            [
+                'service_key' => 'neon_postgres',
+                'label' => 'Neon public network egress',
+                'used' => null,
+                'allowance' => 5120,
+                'unit' => 'MB',
+                'utilization_pct' => null,
+                'measurement_type' => 'unavailable',
+                'source' => 'Neon API key not configured — verify in Neon Console',
+                'warning_level' => 'unavailable',
+                'recommendation' => 'Free plan includes 5 GB/mo public network transfer per project.',
             ],
             [
                 'service_key' => 'mailjet',

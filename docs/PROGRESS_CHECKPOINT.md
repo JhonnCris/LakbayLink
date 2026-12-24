@@ -23,7 +23,10 @@
 - [x] **PostgreSQL 18 Local Integration COMPLETE:** Connected Laravel to `PostgreSQL 18.6` (`lakbaylink_dev` as `lakbaylink_role`); applied all **13 migrations** (`53` tables); transferred all **67 real Davao/Samal `draft` candidates** (`0` duplicates, `0` published real, `12` isolated demo records); verified `pg_database_size()` (`10.83 MB`), connections (`1`), and top table sizes in `ResourceMonitoringService`.
 - [x] **Dual-Engine PHPUnit Suites Passed:** SQLite (`phpunit.xml`) → **Exit 0 · 58/58 passed · 338 assertions · 5.71s** · PostgreSQL 18 (`phpunit.pgsql.xml` on `lakbaylink_test`) → **Exit 0 · 58/58 passed · 338 assertions · 13.83s**.
 
+- [x] **Switched Hosted DB Target to Neon PostgreSQL:** Retired MonsterASP from active configs (`render.yaml`, `.env.production.example`, `ResourceMonitoringService`); updated monitoring to Neon Free Plan (`1 GB` storage, `100 CU-hrs/mo`, `5 GB/mo` egress, scale-to-zero after 5 min idle; project `gentle-scene-12341909`, org `org-noisy-scene-05412837`). Created fail-closed TLS init script `scripts/init-neon.ps1`. Kept `scripts/init-monsterasp.ps1` and `scripts/diagnose-monsterasp.ps1` solely as historical diagnostics.
+
 ## Pending Owner Actions (External / System-Level)
-1. Configure Render + MonsterASP PostgreSQL 18 + Mailjet credentials using `.env.production.example` (**₱0/mo** target).
-2. Provision admin account (`php artisan lakbay:create-admin <email>`), enroll TOTP MFA at `/admin/security`, review staged **67** `draft` candidates in `/admin/queue`, attach authorized photography, and confirm legal contact details.
-3. Complete manual screen-reader / physical-device accessibility verification before public production activation.
+1. Run `.\scripts\init-neon.ps1` with your Neon **direct** connection URI (`sslmode=require`) to verify TLS, apply 13 migrations, seed production taxonomy (0 demo data), and transfer all 67 real `draft` candidates.
+2. Connect Render Web Service (`render.yaml`, `autoDeploy: false`) with Neon `DB_URL`, fresh `APP_KEY`, and Mailjet SMTP credentials (**₱0/mo** target).
+3. Provision admin account (`php artisan lakbay:create-admin <email>`), enroll TOTP MFA at `/admin/security`, review staged **67** `draft` candidates in `/admin/queue`, attach authorized photography, and confirm legal contact details.
+4. Complete manual screen-reader / physical-device accessibility verification before public production activation.
