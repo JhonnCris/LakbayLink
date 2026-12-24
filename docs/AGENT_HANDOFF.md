@@ -9,6 +9,13 @@
 3. Review commit `1d467b0a09b101d54d1e38757d38ab142588de45`, especially `app/Mail/MailjetTransport.php`, `app/Providers/AppServiceProvider.php`, `app/Domains/TripPlanning/AuthController.php`, `config/mail.php`, `render.yaml` and `tests/Feature/MailjetTest.php`. Continue from the verified baseline. Preserve architecture, authentication, recommendation engine, UI, database records and owner-approved requirements. Do not reinitialize Neon, publish drafts or repeat completed work and full suites without cause.
 4. When the owner resumes work, present a recommended email approach before modifying external services. Update the shared checkpoint after every significant implementation batch.
 
+## Approved Brand Identity & UI Refinement State
+
+- **Approved Visual Direction:** **Immersive Cartographic Editorial Design** (Concept D brand identity selected by owner).
+- **Approved Palette:** Deep evergreen `#17372C`, Forest green `#234E3E` (primary interactive), Terracotta `#B97550` (sparingly for decorative pathways, cartographic accents, gallery indicators), Muted sage `#A8B8A5`, Warm ivory `#F7F5EF`.
+- **Owner Logo Status:** Pending finalized files in `brand-assets/` (`lakbaylink-logo.svg`, `lakbaylink-mark.svg`, `lakbaylink-logo.png`). `<x-brand-logo />` renders the temporary Concept D wordmark and automatically adopts owner assets once placed.
+- **Completed UI/UX Batches A–D:** Functional currency/language selector (`PreferencesController`, ECB/Frankfurter cached reference rates), automatic debounced search (`400ms` + `AbortController`), aligned search toolbar, numbered pagination (`components/pagination.blade.php`), guest `/my-trips` landing + `lakbay:create-local-traveler` (`traveler@lakbaylink.test` on local DB only), cartographic SVG backgrounds (`<x-cartographic-bg />`), evergreen footer, shared `<x-image-gallery />`, directly clickable Explore cards (removed `Quick preview`), and vertical-bordered sticky-column comparison table. Verified via Playwright (`32/32` viewports `320px`–`1920px`, `0` overflow; `5/5` A11y audits, `0` issues) and dual-engine PHPUnit (`67/67`, `404` assertions each).
+
 ## Email decision and evidence
 
 IskoLink’s Mailjet and DNS configuration remains untouched. ClouDNS rejected `lakbaylink.abrdns.com` because IskoLink occupies its only free zone. FreeDNS rejected SPF for `lakbaylink.8bit.ca` because the shared parent restricts SPF to its owner. Neither is a verified LakbayLink sender domain. The owner suspended FreeDNS pending alternatives.

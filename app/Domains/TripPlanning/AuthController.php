@@ -19,8 +19,13 @@ use Symfony\Component\Mailer\Exception\TransportExceptionInterface;
 
 class AuthController extends Controller
 {
-    public function showLogin(): View
+    public function showLogin(Request $request): View
     {
+        $intended = (string) $request->query('intended', '');
+        if ($intended !== '' && str_starts_with($intended, url('/'))) {
+            $request->session()->put('url.intended', $intended);
+        }
+
         return view('auth.login');
     }
 

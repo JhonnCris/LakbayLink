@@ -80,6 +80,56 @@ Artisan::command('lakbay:snapshot-resources', function (\App\Domains\Administrat
     return 0;
 })->purpose('Record free-tier resource usage snapshot');
 
+Artisan::command('lakbay:create-local-traveler {email=traveler@lakbaylink.test} {name=Local Traveler}', function () {
+    if (! app()->environment('local', 'testing')) {
+        $this->error('Refusing to create a local test account outside local/testing environment.');
+        return 1;
+    }
+
+    $driver = config('database.default');
+    $host = (string) config("database.connections.{$driver}.host", '');
+    $url = (string) config("database.connections.{$driver}.url", '');
+    $isLocalDb = $driver === 'sqlite' || (in_array($host, ['127.0.0.1', 'localhost', ''], true) && ! str_contains($url, 'neon.tech'));
+
+    if (! $isLocalDb) {
+        $this->error('Refusing to provision local test account on a non-local database host.');
+        return 1;
+    }
+
+    $email = (string) $this->argument('email');
+    $name = (string) $this->argument('name');
+    $password = (string) $this->secret('Enter password for local traveler (leave blank to generate a random local password)');
+    $generated = false;
+
+    if ($password === '') {
+        $password = \Illuminate\Support\Str::password(14, true, true, false);
+        $generated = true;
+    } elseif (strlen($password) < 8) {
+        $this->error('Password must be at least 8 characters.');
+        return 1;
+    }
+
+    $user = \App\Models\User::updateOrCreate(
+        ['email' => $email],
+        ['name' => $name, 'password' => \Illuminate\Support\Facades\Hash::make($password), 'email_verified_at' => now()]
+    );
+
+    $roleId = DB::table('roles')->where('name', 'traveler')->value('id');
+    if ($roleId) {
+        DB::table('role_user')->insertOrIgnore([
+            'role_id' => $roleId,
+            'user_id' => $user->id,
+            'assigned_at' => now(),
+        ]);
+    }
+
+    $this->info("Verified local traveler provisioned: {$email}");
+    if ($generated) {
+        $this->line("Generated local-only password (save this now, not stored in source): {$password}");
+    }
+    return 0;
+})->purpose('Provision a verified local-only tourist account for development testing');
+
 Schedule::command('lakbay:collect-sources')->weekly()->withoutOverlapping();
 Schedule::command('lakbay:check-stale')->daily()->withoutOverlapping();
 Schedule::command('lakbay:prune-analytics')->daily()->withoutOverlapping();

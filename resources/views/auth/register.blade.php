@@ -3,8 +3,10 @@
 @section('title', 'Create account — LakbayLink')
 
 @section('content')
-<div class="lakbay-container py-12">
-    <div class="mx-auto max-w-md rounded-lg border border-border-subtle bg-surface p-6 sm:p-8">
+<div class="relative overflow-x-clip py-12">
+    <x-cartographic-bg variant="auth" />
+    <div class="lakbay-container relative z-10">
+        <div class="mx-auto max-w-md rounded-xl border border-border-subtle bg-surface p-6 sm:p-8 shadow-sm">
         <h1 class="font-serif text-2xl font-medium text-ink">Create your account</h1>
         <p class="mt-1 text-sm text-ink-muted">Keep your saved places and itineraries synced privately. No payment required.</p>
 
@@ -44,6 +46,7 @@
         <p class="mt-5 text-center text-xs text-ink-muted">
             Already have an account? <a href="{{ route('login') }}" class="font-semibold text-forest hover:underline">Sign in</a>
         </p>
+        </div>
     </div>
 </div>
 @endsection

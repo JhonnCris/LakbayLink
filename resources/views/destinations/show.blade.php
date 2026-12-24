@@ -3,7 +3,9 @@
 @section('title', $destination->official_name . ' — LakbayLink')
 
 @section('content')
-<div class="lakbay-container py-6 sm:py-8">
+<div class="relative overflow-x-clip">
+    <x-cartographic-bg variant="heading" />
+    <div class="lakbay-container relative z-10 py-6 sm:py-8">
     <nav aria-label="Breadcrumb" class="mb-4 flex flex-wrap items-center gap-1.5 text-xs text-ink-muted">
         <a href="{{ route('home') }}" class="hover:text-ink">Discover</a>
         <i class="ph ph-caret-right text-[10px]" aria-hidden="true"></i>
@@ -28,29 +30,18 @@
         </p>
     </div>
 
-    <!-- Responsive Photo Gallery -->
-    <div
-        x-data="{ activeSrc: @js($destination->primary_image), activeAlt: @js($destination->media->first()?->alt_text ?? $destination->official_name) }"
-        class="mb-8 grid gap-3 lg:grid-cols-[1.65fr_1fr]"
-    >
-        <div class="h-64 overflow-hidden rounded-lg bg-surface-warm sm:h-80 lg:h-[390px]">
-            <img :src="activeSrc" :alt="activeAlt" class="h-full w-full object-cover">
-        </div>
-
-        @if ($destination->media->count() > 1)
-            <div class="grid grid-cols-2 gap-3 lg:grid-cols-1">
-                @foreach ($destination->media->take(3) as $media)
-                    <button
-                        type="button"
-                        @click="activeSrc = @js(asset($media->file_path)); activeAlt = @js($media->alt_text)"
-                        class="h-28 overflow-hidden rounded-lg border border-border-subtle bg-surface-warm focus:border-forest lg:h-[122px] cursor-pointer"
-                        aria-label="View photo {{ $loop->iteration }}"
-                    >
-                        <img src="{{ asset($media->file_path) }}" alt="{{ $media->alt_text }}" loading="lazy" class="h-full w-full object-cover">
-                    </button>
-                @endforeach
-            </div>
-        @endif
+    <!-- Responsive Shared Photo Gallery -->
+    @php
+        $detailGallery = $destination->media->map(fn ($m) => [
+            'src' => asset($m->file_path),
+            'alt' => $m->alt_text ?: $destination->official_name,
+        ])->values()->all();
+        if ($detailGallery === []) {
+            $detailGallery = [['src' => $destination->primary_image, 'alt' => $destination->official_name]];
+        }
+    @endphp
+    <div class="mb-8">
+        <x-image-gallery :images="$detailGallery" :eager="true" aspect-class="h-64 sm:h-80 lg:h-[410px]" rounded-class="rounded-xl" />
     </div>
 
     <div class="grid gap-8 lg:grid-cols-[1.55fr_1fr] lg:items-start">
@@ -188,5 +179,6 @@
             </div>
         </section>
     @endif
+    </div>
 </div>
 @endsection

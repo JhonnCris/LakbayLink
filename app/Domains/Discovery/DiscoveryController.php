@@ -44,7 +44,7 @@ class DiscoveryController extends Controller
         ]);
     }
 
-    public function explore(Request $request): View
+    public function explore(Request $request): View|JsonResponse
     {
         $validated = $request->validate([
             'q' => ['nullable', 'string', 'max:200'],
@@ -60,7 +60,7 @@ class DiscoveryController extends Controller
         $page = max(1, (int) $request->query('page', 1));
         $result = $this->discovery->search($validated, 9, $page);
 
-        return view('explore', [
+        $viewData = [
             'destinations' => $result['destinations'],
             'needsConfirmation' => $result['needs_confirmation'],
             'intent' => $result['intent'],
@@ -79,7 +79,24 @@ class DiscoveryController extends Controller
                 'hotels' => ['wifi', 'aircon', 'parking', 'accessible'],
                 'nature' => ['parking', 'accessible'],
             ],
-        ]);
+        ];
+
+        if ($request->boolean('partial') || $request->header('X-Lakbay-Partial') === '1') {
+            $area = $result['active_filters']['area'] ?? '';
+            $headingLocation = in_array($area, ['samal', 'samal-island'], true)
+                ? 'Samal Island'
+                : (in_array($area, ['davao', 'davao-city'], true) ? 'Davao City' : 'Davao & Samal');
+
+            return response()->json([
+                'heading' => "Places in {$headingLocation}",
+                'total_label' => $result['destinations']->total() . ' ' . \Illuminate\Support\Str::plural('destination', $result['destinations']->total()),
+                'intent_html' => view('partials.explore-intent', $viewData)->render(),
+                'results_html' => view('partials.explore-results', $viewData)->render(),
+                'markers' => $result['map_markers'],
+            ]);
+        }
+
+        return view('explore', $viewData);
     }
 
     public function show(string $slug): View

@@ -4,12 +4,14 @@
 
 ## Latest verified baseline
 
-- Branch `main`. Last email implementation pushed at `1d467b0a09b101d54d1e38757d38ab142588de45`. Laravel 13, visitor analytics and resource monitoring are implemented.
+- Branch `main`. Latest UI/UX refinement, Cartographic Editorial Design (Concept D brand identity), automatic search, currency/language selector, numbered pagination, and local traveler provisioning completed after `bd492c0`.
+- **Approved Brand Identity (Concept D):** Deep evergreen (`#17372C`), Forest green (`#234E3E`), Terracotta (`#B97550` — decorative pathways/indicators), Muted sage (`#A8B8A5`), Warm ivory (`#F7F5EF`). Owner logo assets pending in `brand-assets/` (reusable `<x-brand-logo />` component prepared with temporary Concept D wordmark).
+- **Regression Baselines:** SQLite (`phpunit.xml`) → **67/67 passed · 404 assertions · 4.10s** · PostgreSQL 18 (`phpunit.pgsql.xml`) → **67/67 passed · 404 assertions · 15.09s**.
+- **Responsive & Interactive Playwright Audit (`tests/playwright/verify-refinement.mjs`):** **32/32 viewport checks (`320px`–`1920px`, `0` overflow)**, **5/5 A11y route audits (`0` issues)**, verified currency/language popover + Escape dismissal, automatic debounced search (`Places in Samal Island`), `Quick preview` removal, and numbered pagination (`tests/playwright/screenshots/after-*.png`).
 - Local SQLite tests use in-memory SQLite (`phpunit.xml`). Local PostgreSQL uses `lakbaylink_dev` and isolated `lakbaylink_test` (`phpunit.pgsql.xml`). Preserve local settings.
-- Prior Neon production database acceptance in `docs/FINAL_ACCEPTANCE_REPORT.md` and `docs/DEPLOYMENT_GUIDE.md` recorded 13 applied migrations, 53 tables, 67 real tourism drafts, zero published real destinations and no demo data. The repository contains 13 migrations. No live database recheck during this checkpoint.
-- Last regression runs after the email changes passed **61 tests with 368 assertions on each engine**. These supersede the earlier 58/338 results. Mailjet API responses were simulated. No tests were rerun for this documentation update.
-- Mailjet HTTPS transport implemented for Render Free. Local SMTP STARTTLS handshake passed without authentication. Live sending, credentials and sender authentication remain pending.
-- Owner reports a partially filled, unsubmitted Render Blueprint. Mandatory monthly cost remains **₱0**. FreeDNS work is suspended. Evaluate alternatives first.
+- Local verified test tourist account provisioned in `lakbaylink_dev`: `traveler@lakbaylink.test` (via `php artisan lakbay:create-local-traveler`, refuses non-local DBs; password never committed).
+- Prior Neon production database acceptance in `docs/FINAL_ACCEPTANCE_REPORT.md` and `docs/DEPLOYMENT_GUIDE.md` recorded 13 applied migrations, 53 tables, 67 real tourism drafts, zero published real destinations and no demo data. No live Neon changes made in this batch.
+- Mailjet HTTPS transport implemented for Render Free; FreeDNS work remains suspended. Public deployment remains paused pending owner authorization.
 
 ## Historical milestones
 

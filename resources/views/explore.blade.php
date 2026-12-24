@@ -8,11 +8,81 @@
         filtersOpen: false,
         showMap: false,
         mapInitialized: false,
-        previewOpen: false,
-        previewLoading: false,
-        preview: null,
         compareSlugs: [],
         markers: @js($mapMarkers),
+        query: @js($activeFilters['q']),
+        isSearching: false,
+        debounceTimer: null,
+        abortCtrl: null,
+        headingText: @js('Places in ' . (in_array($activeFilters['area'], ['samal', 'samal-island'], true) ? 'Samal Island' : (in_array($activeFilters['area'], ['davao', 'davao-city'], true) ? 'Davao City' : 'Davao & Samal'))),
+        totalLabel: @js($destinations->total() . ' ' . \Illuminate\Support\Str::plural('destination', $destinations->total())),
+
+        init() {
+            window.addEventListener('popstate', () => {
+                const params = new URLSearchParams(window.location.search);
+                this.query = params.get('q') || '';
+                this.fetchResults(window.location.href, false);
+            });
+        },
+
+        scheduleSearch() {
+            clearTimeout(this.debounceTimer);
+            this.debounceTimer = setTimeout(() => {
+                this.runSearch(true);
+            }, 400);
+        },
+
+        clearSearch() {
+            this.query = '';
+            this.runSearch(true);
+        },
+
+        async runSearch(replaceHistory = true) {
+            clearTimeout(this.debounceTimer);
+            const params = new URLSearchParams(window.location.search);
+            if (this.query.trim()) {
+                params.set('q', this.query.trim());
+            } else {
+                params.delete('q');
+            }
+            params.delete('page');
+            const qs = params.toString();
+            const targetUrl = '{{ route('explore') }}' + (qs ? '?' + qs : '');
+            if (replaceHistory) {
+                window.history.replaceState({}, '', targetUrl);
+            }
+            await this.fetchResults(targetUrl, true);
+        },
+
+        async fetchResults(targetUrl) {
+            if (this.abortCtrl) this.abortCtrl.abort();
+            this.abortCtrl = new AbortController();
+            this.isSearching = true;
+
+            try {
+                const sep = targetUrl.includes('?') ? '&' : '?';
+                const res = await fetch(targetUrl + sep + 'partial=1', {
+                    signal: this.abortCtrl.signal,
+                    headers: { 'X-Lakbay-Partial': '1', 'Accept': 'application/json' }
+                });
+                if (!res.ok) return;
+                const data = await res.json();
+                this.headingText = data.heading;
+                this.totalLabel = data.total_label;
+                this.markers = data.markers || [];
+                const intentEl = document.getElementById('explore-intent-region');
+                const resultsEl = document.getElementById('explore-results-region');
+                if (intentEl) intentEl.innerHTML = data.intent_html;
+                if (resultsEl) resultsEl.innerHTML = data.results_html;
+                if (this.showMap && window.L) this.initMap();
+            } catch (e) {
+                if (e.name !== 'AbortError') {
+                    // Fallback gracefully without breaking UI
+                }
+            } finally {
+                this.isSearching = false;
+            }
+        },
 
         toggleCompare(slug) {
             if (this.compareSlugs.includes(slug)) {
@@ -20,27 +90,6 @@
             } else if (this.compareSlugs.length < 3) {
                 this.compareSlugs.push(slug);
             }
-        },
-
-        async openPreview(slug) {
-            this.previewOpen = true;
-            this.previewLoading = true;
-            this.preview = null;
-            try {
-                const res = await fetch(`/api/destinations/${encodeURIComponent(slug)}/preview`, {
-                    headers: { 'Accept': 'application/json' }
-                });
-                if (!res.ok) throw new Error('Failed to load preview');
-                this.preview = await res.json();
-            } catch (e) {
-                this.preview = { error: true };
-            } finally {
-                this.previewLoading = false;
-            }
-        },
-
-        closePreview() {
-            this.previewOpen = false;
         },
 
         async toggleMap() {
@@ -73,7 +122,9 @@
         initMap() {
             const el = document.getElementById('lakbay-map');
             if (!el || !window.L) return;
+            if (el._leaflet_map) el._leaflet_map.remove();
             const map = window.L.map(el).setView([7.0731, 125.645], 11);
+            el._leaflet_map = map;
             window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 maxZoom: 18,
                 attribution: '&copy; OpenStreetMap contributors'
@@ -90,19 +141,27 @@
             }
         }
     }"
-    @keydown.escape.window="filtersOpen = false; closePreview();"
+    @keydown.escape.window="filtersOpen = false;"
     class="pb-20"
 >
-    <!-- Search & Contextual Filter Bar -->
-    <section class="border-b border-border-subtle bg-canvas py-5" aria-label="Search and refine">
-        <div class="lakbay-container space-y-3">
-            <div class="flex flex-wrap items-center gap-2.5">
-                <form action="{{ route('explore') }}" method="get" role="search" class="flex min-w-0 flex-1 basis-[260px] items-center gap-2 rounded-lg border border-border-strong bg-surface p-1.5 pl-3.5 focus-within:border-forest">
-                    <i class="ph ph-magnifying-glass text-lg text-ink-muted shrink-0" aria-hidden="true"></i>
+    <!-- Unified Responsive Search & Contextual Filter Toolbar -->
+    <section class="relative overflow-x-clip border-b border-border-subtle bg-canvas py-5" aria-label="Search and refine">
+        <x-cartographic-bg variant="heading" />
+        <div class="lakbay-container relative z-10 space-y-3">
+            <div class="flex flex-wrap items-stretch gap-2.5">
+                <form
+                    action="{{ route('explore') }}"
+                    method="get"
+                    role="search"
+                    @submit.prevent="runSearch(true)"
+                    class="flex min-h-11 min-w-0 flex-1 basis-[260px] items-center gap-2 rounded-lg border border-border-strong bg-surface px-3.5 focus-within:border-forest"
+                >
+                    <i class="ph ph-magnifying-glass text-base text-ink-muted shrink-0" aria-hidden="true"></i>
                     <input
                         type="text"
                         name="q"
-                        value="{{ $activeFilters['q'] }}"
+                        x-model="query"
+                        @input="scheduleSearch()"
                         autocomplete="off"
                         aria-label="Search destinations"
                         placeholder="Search places, budget, or mood (EN / Filipino / Bisaya)..."
@@ -111,19 +170,30 @@
                     @if ($activeFilters['cat']) <input type="hidden" name="cat" value="{{ $activeFilters['cat'] }}"> @endif
                     @if ($activeFilters['area']) <input type="hidden" name="area" value="{{ $activeFilters['area'] }}"> @endif
                     @if ($activeFilters['budget'] !== null) <input type="hidden" name="budget" value="{{ $activeFilters['budget'] }}"> @endif
-                    <button type="submit" class="inline-flex min-h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 rounded-md bg-forest px-3.5 text-sm font-semibold text-white hover:bg-forest-hover cursor-pointer">
-                        <span class="hidden sm:inline">Find places</span>
-                        <i class="ph ph-arrow-right text-base" aria-hidden="true"></i>
+
+                    <span x-show="isSearching" x-cloak class="inline-flex items-center text-xs text-forest" role="status" aria-label="Updating results">
+                        <i class="ph ph-circle-notch animate-spin text-base" aria-hidden="true"></i>
+                    </span>
+
+                    <button
+                        type="button"
+                        x-show="query.length > 0 && !isSearching"
+                        x-cloak
+                        @click="clearSearch()"
+                        aria-label="Clear search"
+                        class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-ink-muted hover:bg-canvas hover:text-ink cursor-pointer"
+                    >
+                        <i class="ph ph-x text-sm" aria-hidden="true"></i>
                     </button>
                 </form>
 
-                <div class="relative flex items-center gap-2 shrink-0">
+                <div class="relative flex flex-wrap items-stretch gap-2 shrink-0">
                     <button
                         type="button"
                         @click="filtersOpen = !filtersOpen"
                         :aria-expanded="filtersOpen.toString()"
                         aria-controls="contextual-filters"
-                        class="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-border-strong bg-surface px-3 text-sm font-medium text-ink hover:border-forest cursor-pointer"
+                        class="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3.5 text-sm font-medium text-ink hover:border-forest cursor-pointer"
                     >
                         <i class="ph ph-sliders-horizontal text-base" aria-hidden="true"></i>
                         <span>Refine results</span>
@@ -133,7 +203,7 @@
                         type="button"
                         @click="toggleMap()"
                         :aria-pressed="showMap.toString()"
-                        class="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-border-subtle bg-surface px-3 text-sm font-medium text-ink hover:border-border-strong cursor-pointer"
+                        class="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3.5 text-sm font-medium text-ink hover:border-forest cursor-pointer"
                     >
                         <i class="ph ph-map-trifold text-base" aria-hidden="true"></i>
                         <span x-text="showMap ? 'Hide map' : 'Map view'">Map view</span>
@@ -149,7 +219,7 @@
                         @click.outside="filtersOpen = false"
                         class="composer-shadow fixed inset-x-0 bottom-0 z-50 max-h-[82vh] overflow-y-auto rounded-t-2xl border border-border-strong bg-surface p-5 sm:absolute sm:inset-x-auto sm:bottom-auto sm:right-0 sm:top-[calc(100%+8px)] sm:w-80 sm:rounded-lg"
                     >
-                        <input type="hidden" name="q" value="{{ $activeFilters['q'] }}">
+                        <input type="hidden" name="q" :value="query">
                         <div class="mb-4 flex items-center justify-between">
                             <h2 class="text-sm font-semibold text-ink">Refine results</h2>
                             <button type="button" @click="filtersOpen = false" class="text-xs font-medium text-ink-muted hover:text-ink cursor-pointer">Close</button>
@@ -222,179 +292,32 @@
                 </div>
             </div>
 
-            <!-- Recognized Explicit vs. Soft Preferences + Exclusions + Suggested Refinements -->
-            @if (!empty($intent['explicit']) || !empty($intent['soft']) || !empty($intent['exclusions']) || !empty($intent['suggestions']) || $activeFilters['cat'] || $activeFilters['area'] || $activeFilters['budget'] !== null)
-                <div class="flex flex-wrap items-center gap-2 text-xs" aria-live="polite">
-                    @foreach ($intent['explicit'] as $chip)
-                        <span class="inline-flex items-center gap-1 rounded-md border border-border-strong bg-surface px-2.5 py-1 font-semibold text-ink">
-                            {{ $chip['label'] }}
-                        </span>
-                    @endforeach
-                    @foreach ($intent['exclusions'] ?? [] as $chip)
-                        <span class="inline-flex items-center gap-1 rounded-md border border-ink/30 bg-surface px-2.5 py-1 font-semibold text-ink">
-                            <i class="ph ph-prohibit text-xs" aria-hidden="true"></i>
-                            {{ $chip['label'] }}
-                        </span>
-                    @endforeach
-                    @foreach ($intent['soft'] as $chip)
-                        <span class="inline-flex items-center gap-1 rounded-md border border-border-subtle bg-surface-warm px-2.5 py-1 font-medium text-ink">
-                            {{ $chip['label'] }}
-                        </span>
-                    @endforeach
-
-                    @if (!empty($intent['suggestions']))
-                        <span class="ml-1 text-ink-muted">Suggested refinements:</span>
-                        @foreach ($intent['suggestions'] as $sug)
-                            @php
-                                $sugKey = $sug['key'] === 'category' ? 'cat' : ($sug['key'] === 'budget' ? 'budget' : 'area');
-                                $sugParams = array_merge(request()->query(), [$sugKey => $sug['value']]);
-                            @endphp
-                            <a href="{{ route('explore', $sugParams) }}" class="rounded-md bg-forest-soft px-2.5 py-1 font-semibold text-forest-soft-ink hover:underline">
-                                {{ $sug['label'] }}
-                            </a>
-                        @endforeach
-                    @endif
-
-                    <a href="{{ route('explore') }}" class="ml-auto text-xs font-medium text-ink-muted hover:text-ink">Clear all</a>
-                </div>
-            @endif
+            <div id="explore-intent-region">
+                @include('partials.explore-intent')
+            </div>
         </div>
     </section>
 
     <!-- Results + Optional Map Split -->
     <div class="lakbay-container py-7">
         <div class="mb-5 flex flex-wrap items-baseline justify-between gap-3">
-            <h1 class="font-serif text-[clamp(1.65rem,2.6vw,2.1rem)] font-medium text-ink">
+            <h1 class="font-serif text-[clamp(1.65rem,2.6vw,2.1rem)] font-medium text-ink" x-text="headingText">
                 Places in {{ in_array($activeFilters['area'], ['samal', 'samal-island'], true) ? 'Samal Island' : (in_array($activeFilters['area'], ['davao', 'davao-city'], true) ? 'Davao City' : 'Davao & Samal') }}
             </h1>
-            <span class="text-sm text-ink-muted">
+            <span class="text-sm text-ink-muted" x-text="totalLabel">
                 {{ $destinations->total() }} {{ \Illuminate\Support\Str::plural('destination', $destinations->total()) }}
             </span>
         </div>
 
         <div class="grid gap-6" :class="showMap ? 'lg:grid-cols-[1.35fr_1fr] lg:items-start' : ''">
-            <div>
-                @if ($destinations->isEmpty())
-                    <div class="rounded-lg border border-border-subtle bg-surface p-8 text-center">
-                        <i class="ph ph-compass text-3xl text-ink-muted" aria-hidden="true"></i>
-                        <h2 class="mt-2 font-serif text-xl font-medium text-ink">No matching destinations found</h2>
-                        <p class="mx-auto mt-1 max-w-md text-sm text-ink-muted">
-                            We kept your explicit requirements intact. Try adjusting your budget, category, or amenities to explore nearby options.
-                        </p>
-                        <a href="{{ route('explore') }}" class="mt-4 inline-flex min-h-11 items-center rounded-md bg-forest px-5 text-sm font-semibold text-white hover:bg-forest-hover">
-                            Show all places
-                        </a>
-                    </div>
-                @else
-                    <div class="grid gap-5" :class="showMap ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3'">
-                        @foreach ($destinations as $dest)
-                            <article class="flex flex-col overflow-hidden rounded-lg border border-border-subtle bg-surface">
-                                <a href="{{ route('destinations.show', $dest->slug) }}" class="block h-48 overflow-hidden bg-surface-warm">
-                                    <img src="{{ $dest->primary_image }}" alt="{{ $dest->media->first()?->alt_text ?? $dest->official_name }}" loading="lazy" class="h-full w-full object-cover">
-                                </a>
-                                <div class="flex flex-1 flex-col justify-between gap-3 p-4">
-                                    <div>
-                                        <p class="text-xs font-medium text-ink-muted">
-                                            {{ $dest->primaryCategory?->name }} · {{ $dest->city?->name }}
-                                        </p>
-                                        <h2 class="mt-1 font-serif text-xl font-medium leading-snug text-ink">
-                                            <a href="{{ route('destinations.show', $dest->slug) }}" class="hover:text-forest">{{ $dest->official_name }}</a>
-                                        </h2>
-                                        <p class="mt-1.5 text-sm text-ink-muted">{{ $dest->summary }}</p>
-                                    </div>
-
-                                    <div class="space-y-2.5" x-data="{ whyOpen: false }">
-                                        <div class="rounded-md bg-forest-soft px-2.5 py-1.5 text-xs font-medium text-forest-soft-ink">
-                                            <div class="flex items-start justify-between gap-2">
-                                                <span>{{ $dest->getAttribute('match_explanation') }}</span>
-                                                @if (!empty($dest->getAttribute('why_details')))
-                                                    <button
-                                                        type="button"
-                                                        @click="whyOpen = !whyOpen"
-                                                        :aria-expanded="whyOpen.toString()"
-                                                        class="shrink-0 font-semibold underline underline-offset-2 hover:text-ink cursor-pointer"
-                                                    >
-                                                        Why?
-                                                    </button>
-                                                @endif
-                                            </div>
-                                            <ul x-show="whyOpen" x-cloak class="mt-2 space-y-1 border-t border-forest/15 pt-1.5 text-[11px] font-normal text-ink">
-                                                @foreach ($dest->getAttribute('why_details') ?? [] as $wd)
-                                                    <li><strong>{{ $wd['dimension'] }}:</strong> {{ $wd['detail'] }}</li>
-                                                @endforeach
-                                            </ul>
-                                        </div>
-                                        <div class="flex items-center justify-between gap-2 border-t border-border-subtle pt-2.5 text-xs">
-                                            <span class="font-semibold text-ink">{{ $dest->formatted_price }}</span>
-                                            <div class="flex items-center gap-2">
-                                                <button
-                                                    type="button"
-                                                    @click="toggleCompare(@js($dest->slug))"
-                                                    class="inline-flex min-h-8 items-center gap-1 rounded px-1.5 font-medium cursor-pointer"
-                                                    :class="compareSlugs.includes(@js($dest->slug)) ? 'text-forest bg-forest-soft' : 'text-ink-muted hover:text-ink'"
-                                                >
-                                                    <i class="ph ph-scales text-sm" aria-hidden="true"></i>
-                                                    <span x-text="compareSlugs.includes(@js($dest->slug)) ? 'Added' : 'Compare'">Compare</span>
-                                                </button>
-                                                <button
-                                                    type="button"
-                                                    @click="openPreview(@js($dest->slug))"
-                                                    class="inline-flex min-h-8 items-center font-semibold text-forest hover:underline cursor-pointer"
-                                                >
-                                                    Quick preview
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </article>
-                        @endforeach
-                    </div>
-
-                    <div class="mt-8">
-                        {{ $destinations->links() }}
-                    </div>
-                @endif
-
-                <!-- Separately disclosed section for items where a mandatory requirement is UNKNOWN -->
-                @if (isset($needsConfirmation) && $needsConfirmation->isNotEmpty())
-                    <section class="mt-10 border-t border-border-subtle pt-7" aria-label="Places requiring confirmation">
-                        <h2 class="font-serif text-xl font-medium text-ink">May fit — needs confirmation</h2>
-                        <p class="mt-1 text-xs text-ink-muted">
-                            These published places match your general search, but one or more of your required details is not yet confirmed.
-                        </p>
-                        <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                            @foreach ($needsConfirmation as $item)
-                                <article class="flex flex-col justify-between rounded-lg border border-dashed border-border-strong bg-surface p-4">
-                                    <div>
-                                        <p class="text-xs text-ink-muted">{{ $item->primaryCategory?->name }} · {{ $item->city?->name }}</p>
-                                        <h3 class="mt-0.5 font-serif text-lg font-medium text-ink">
-                                            <a href="{{ route('destinations.show', $item->slug) }}" class="hover:text-forest">{{ $item->official_name }}</a>
-                                        </h3>
-                                        <ul class="mt-2 space-y-1 text-xs text-ink-muted">
-                                            @foreach ($item->getAttribute('unconfirmed_requirements') ?? [] as $note)
-                                                <li class="flex items-start gap-1.5">
-                                                    <i class="ph ph-question mt-0.5 shrink-0" aria-hidden="true"></i>
-                                                    <span>{{ $note }}</span>
-                                                </li>
-                                            @endforeach
-                                        </ul>
-                                    </div>
-                                    <div class="mt-3 flex items-center justify-between border-t border-border-subtle pt-2.5 text-xs">
-                                        <span class="font-semibold text-ink">{{ $item->formatted_price }}</span>
-                                        <a href="{{ route('destinations.show', $item->slug) }}" class="font-semibold text-forest hover:underline">View details</a>
-                                    </div>
-                                </article>
-                            @endforeach
-                        </div>
-                    </section>
-                @endif
+            <div id="explore-results-region">
+                @include('partials.explore-results')
             </div>
 
             <!-- Lazy-loaded Optional Leaflet Map -->
-            <aside x-show="showMap" x-cloak class="rounded-lg border border-border-subtle bg-surface p-3 lg:sticky lg:top-6" aria-label="Interactive map view">
+            <aside x-show="showMap" x-cloak class="rounded-lg border border-border-subtle bg-surface p-3 lg:sticky lg:top-20" aria-label="Interactive map view">
                 <div class="mb-2 flex items-center justify-between px-1">
-                    <span class="text-xs font-semibold text-ink">Map view · {{ count($mapMarkers) }} mapped places</span>
+                    <span class="text-xs font-semibold text-ink">Map view · <span x-text="markers.length"></span> mapped places</span>
                     <button type="button" @click="showMap = false" class="text-xs font-medium text-ink-muted hover:text-ink cursor-pointer">Hide</button>
                 </div>
                 <div id="lakbay-map" class="h-[380px] w-full rounded-md bg-surface-warm"></div>
@@ -423,57 +346,6 @@
             >
                 Compare now
             </a>
-        </div>
-    </div>
-
-    <!-- Accessible Quick Preview Dialog (desktop) / Bottom Sheet (mobile) -->
-    <div
-        x-show="previewOpen"
-        x-cloak
-        class="fixed inset-0 z-50 flex items-end justify-center bg-ink/45 p-0 sm:items-center sm:p-5"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Destination quick preview"
-        @click.self="closePreview()"
-    >
-        <div class="composer-shadow w-full max-w-lg overflow-hidden rounded-t-2xl border border-border-subtle bg-surface sm:rounded-lg">
-            <template x-if="previewLoading">
-                <div class="p-8 text-center text-sm text-ink-muted">Loading destination preview…</div>
-            </template>
-
-            <template x-if="!previewLoading && preview && preview.error">
-                <div class="p-6 text-center">
-                    <p class="text-sm text-ink">Unable to load this preview right now.</p>
-                    <button type="button" @click="closePreview()" class="mt-3 rounded-md border border-border-subtle px-4 py-2 text-xs font-medium cursor-pointer">Close</button>
-                </div>
-            </template>
-
-            <template x-if="!previewLoading && preview && !preview.error">
-                <div>
-                    <img :src="preview.image" :alt="preview.name" class="h-52 w-full object-cover">
-                    <div class="p-5 space-y-3">
-                        <div>
-                            <p class="text-xs font-medium text-ink-muted" x-text="`${preview.category} · ${preview.location}`"></p>
-                            <h2 class="mt-0.5 font-serif text-2xl font-medium text-ink" x-text="preview.name"></h2>
-                        </div>
-                        <p class="text-sm text-ink-muted" x-text="preview.summary"></p>
-                        <p class="text-sm font-semibold text-ink" x-text="preview.price"></p>
-                        <div class="flex flex-wrap gap-1.5" x-show="preview.amenities && preview.amenities.length > 0">
-                            <template x-for="am in preview.amenities" :key="am.name">
-                                <span
-                                    class="rounded-md px-2 py-0.5 text-xs"
-                                    :class="am.status === 'confirmed_yes' ? 'bg-forest-soft text-forest-soft-ink font-medium' : 'bg-surface-warm text-ink-muted'"
-                                    x-text="am.status === 'confirmed_yes' ? am.name : `${am.name} (${am.status === 'confirmed_no' ? 'unavailable' : 'unconfirmed'})`"
-                                ></span>
-                            </template>
-                        </div>
-                        <div class="flex items-center justify-end gap-2 border-t border-border-subtle pt-3">
-                            <button type="button" @click="closePreview()" class="inline-flex min-h-10 items-center rounded-md border border-border-subtle px-3.5 text-xs font-medium text-ink-muted hover:text-ink cursor-pointer">Close</button>
-                            <a :href="preview.detail_url" class="inline-flex min-h-10 items-center rounded-md bg-forest px-4 text-xs font-semibold text-white hover:bg-forest-hover">View full details</a>
-                        </div>
-                    </div>
-                </div>
-            </template>
         </div>
     </div>
 </div>

@@ -5,6 +5,7 @@ use App\Domains\Administration\AnalyticsAndResourcesController;
 use App\Domains\Administration\EnsureAdminRole;
 use App\Domains\Discovery\DiscoveryController;
 use App\Domains\Recommendation\PreferenceInterpreter;
+use App\Domains\Shared\Http\PreferencesController;
 use App\Domains\TripPlanning\AuthController;
 use App\Domains\TripPlanning\SavedDestinationController;
 use App\Domains\TripPlanning\TripController;
@@ -13,6 +14,8 @@ use Illuminate\Support\Facades\Route;
 
 // Public discovery (zero registration required)
 Route::get('/', [DiscoveryController::class, 'home'])->name('home');
+Route::post('/preferences', [PreferencesController::class, 'update'])->name('preferences.update');
+Route::get('/my-trips', fn () => auth()->check() ? redirect()->route('trips.index') : view('trips.guest'))->name('trips.guest');
 
 Route::middleware('throttle:60,1')->group(function () {
     Route::get('/explore', [DiscoveryController::class, 'explore'])->name('explore');
