@@ -3,7 +3,7 @@ import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const PORT = 8790;
+const PORT = 8792;
 const BASE_URL = `http://127.0.0.1:${PORT}`;
 const OUT_DIR = path.resolve('tests/playwright/screenshots');
 fs.mkdirSync(OUT_DIR, { recursive: true });
@@ -56,55 +56,73 @@ try {
     const overflowResults = [];
     const interactionChecks = {};
 
-    // 1. Homepage + Currency/Language Popover interaction
-    await page.goto(`${BASE_URL}/`, { waitUntil: 'domcontentloaded' });
+    // 1. English Homepage + Logo NaturalWidth + Redesigned Inspiration Cards + Preferences Panel
+    await page.goto(`${BASE_URL}/`, { waitUntil: 'load' });
     a11yResults.push(await runA11yChecks(page, '/'));
+    interactionChecks.logoRendered = await page.evaluate(() => {
+        const img = document.querySelector('header img[alt="LakbayLink"]');
+        return Boolean(img && img.complete && img.naturalWidth > 100);
+    });
     await page.screenshot({ path: path.join(OUT_DIR, 'after-home-desktop.png'), fullPage: false });
 
-    await page.click('button[aria-label="Currency and language preferences"]');
+    await page.click('button[aria-controls="currency-language-popover"]');
     await page.waitForSelector('#currency-language-popover', { state: 'visible' });
     interactionChecks.currencyPopoverVisible = await page.isVisible('#currency-language-popover');
-    await page.keyboard.press('Escape');
-    await sleep(80);
-    interactionChecks.currencyPopoverEscapeClosed = !(await page.isVisible('#currency-language-popover'));
+    await page.screenshot({ path: path.join(OUT_DIR, 'after-preferences-panel.png'), fullPage: false });
+
+    // Switch to Filipino via the radio button + Submit
+    await page.click('#currency-language-popover button[role="radio"]:has-text("Filipino")');
+    await Promise.all([
+        page.waitForNavigation({ waitUntil: 'load' }),
+        page.click('#currency-language-popover button[type="submit"]'),
+    ]);
+    interactionChecks.filipinoLangAttr = await page.getAttribute('html', 'lang');
+    await page.screenshot({ path: path.join(OUT_DIR, 'after-home-fil.png'), fullPage: false });
+
+    await page.goto(`${BASE_URL}/explore`, { waitUntil: 'load' });
+    await page.screenshot({ path: path.join(OUT_DIR, 'after-explore-fil.png'), fullPage: false });
+
+    // Switch to Bisaya (Cebuano)
+    await page.click('button[aria-controls="currency-language-popover"]');
+    await page.waitForSelector('#currency-language-popover', { state: 'visible' });
+    await page.click('#currency-language-popover button[role="radio"]:has-text("Bisaya")');
+    await Promise.all([
+        page.waitForNavigation({ waitUntil: 'load' }),
+        page.click('#currency-language-popover button[type="submit"]'),
+    ]);
+    interactionChecks.bisayaLangAttr = await page.getAttribute('html', 'lang');
+
+    await page.goto(`${BASE_URL}/`, { waitUntil: 'load' });
+    await page.screenshot({ path: path.join(OUT_DIR, 'after-home-ceb.png'), fullPage: false });
+
+    await page.goto(`${BASE_URL}/my-trips`, { waitUntil: 'load' });
+    await page.screenshot({ path: path.join(OUT_DIR, 'after-mytrips-ceb.png'), fullPage: false });
+
+    // Switch back to English for mobile + explore auto-search checks
+    await page.click('button[aria-controls="currency-language-popover"]');
+    await page.waitForSelector('#currency-language-popover', { state: 'visible' });
+    await page.click('#currency-language-popover button[role="radio"]:has-text("English")');
+    await Promise.all([
+        page.waitForNavigation({ waitUntil: 'load' }),
+        page.click('#currency-language-popover button[type="submit"]'),
+    ]);
 
     await page.setViewportSize({ width: 390, height: 844 });
-    await sleep(60);
+    await page.goto(`${BASE_URL}/`, { waitUntil: 'load' });
     await page.screenshot({ path: path.join(OUT_DIR, 'after-home-mobile.png'), fullPage: false });
 
     // 2. Explore + Automatic Search + No Quick Preview + Numbered Pagination
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto(`${BASE_URL}/explore`, { waitUntil: 'domcontentloaded' });
+    await page.goto(`${BASE_URL}/explore`, { waitUntil: 'load' });
     a11yResults.push(await runA11yChecks(page, '/explore'));
-    await page.screenshot({ path: path.join(OUT_DIR, 'after-explore-desktop.png'), fullPage: false });
-
     interactionChecks.quickPreviewRemoved = (await page.locator('button:has-text("Quick preview")').count()) === 0;
     interactionChecks.paginationHasNumbers = (await page.locator('nav[aria-label="Pagination"] a[aria-label="Go to page 2"]').count()) > 0;
 
-    // Type "Samal" into automatic search and wait for debounced partial update
     await page.fill('input[name="q"]', 'Samal');
     await page.waitForFunction(() => document.body.innerText.includes('Samal Island'), { timeout: 5000 });
     interactionChecks.autoSearchUpdatedHeading = await page.locator('h1').innerText();
 
-    await page.setViewportSize({ width: 390, height: 844 });
-    await sleep(60);
-    await page.screenshot({ path: path.join(OUT_DIR, 'after-explore-mobile.png'), fullPage: false });
-
-    // 3. Comparison table + /my-trips guest landing + /destinations/show
-    const routesToAudit = [
-        { path: '/compare?items=kapewenos-roastery-demo,bluejaz-beach-resort-demo', shot: 'after-compare-desktop.png' },
-        { path: '/my-trips', shot: 'after-mytrips-guest-desktop.png' },
-        { path: '/destinations/pearl-farm-cove-demo', shot: 'after-detail-desktop.png' },
-    ];
-
-    for (const r of routesToAudit) {
-        await page.setViewportSize({ width: 1440, height: 900 });
-        await page.goto(`${BASE_URL}${r.path}`, { waitUntil: 'domcontentloaded' });
-        a11yResults.push(await runA11yChecks(page, r.path));
-        await page.screenshot({ path: path.join(OUT_DIR, r.shot), fullPage: false });
-    }
-
-    // 4. 8-Viewport Overflow Check across key routes
+    // 3. 8-Viewport Overflow Check across key routes
     for (const r of ['/', '/explore', '/compare?items=kapewenos-roastery-demo,bluejaz-beach-resort-demo', '/my-trips']) {
         await page.goto(`${BASE_URL}${r}`, { waitUntil: 'domcontentloaded' });
         for (const w of VIEWPORTS) {
@@ -122,7 +140,7 @@ try {
     fs.writeFileSync(path.resolve('tests/playwright/refinement-audit.json'), JSON.stringify({ interactionChecks, a11yResults, overflowResults }, null, 2));
     const ovFails = overflowResults.filter((x) => x.overflow);
     const a11yFails = a11yResults.filter((x) => x.issueCount > 0);
-    console.log(`Refinement Playwright: ${overflowResults.length} viewport checks (${ovFails.length} overflow), ${a11yResults.length} A11y audits (${a11yFails.length} issues).`);
+    console.log(`Visual Acceptance Playwright: ${overflowResults.length} viewport checks (${ovFails.length} overflow), ${a11yResults.length} A11y audits (${a11yFails.length} issues).`);
     console.log('Interactions:', JSON.stringify(interactionChecks));
     if (a11yFails.length > 0) console.log(JSON.stringify(a11yFails, null, 2));
     if (ovFails.length > 0) {

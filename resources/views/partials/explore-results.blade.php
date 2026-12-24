@@ -8,12 +8,12 @@
 @if ($destinations->isEmpty())
     <div class="rounded-lg border border-border-subtle bg-surface p-8 text-center">
         <i class="ph ph-compass text-3xl text-ink-muted" aria-hidden="true"></i>
-        <h2 class="mt-2 font-serif text-xl font-medium text-ink">No matching destinations found</h2>
+        <h2 class="mt-2 font-serif text-xl font-medium text-ink">{{ __('lakbay.explore.no_matches_title') }}</h2>
         <p class="mx-auto mt-1 max-w-md text-sm text-ink-muted">
-            We kept your explicit requirements intact. Try adjusting your budget, category, or amenities to explore nearby options.
+            {{ __('lakbay.explore.no_matches_body') }}
         </p>
         <a href="{{ route('explore') }}" class="mt-4 inline-flex min-h-11 items-center rounded-md bg-forest px-5 text-sm font-semibold text-white hover:bg-forest-hover">
-            Show all places
+            {{ __('lakbay.explore.show_all') }}
         </a>
     </div>
 @else
@@ -112,7 +112,7 @@
                                         :aria-expanded="whyOpen.toString()"
                                         class="shrink-0 font-semibold text-forest underline underline-offset-2 hover:text-ink cursor-pointer"
                                     >
-                                        Why?
+                                        {{ __('lakbay.explore.why') }}
                                     </button>
                                 @endif
                             </div>
@@ -137,7 +137,7 @@
                                 :class="compareSlugs.includes(@js($dest->slug)) ? 'border-forest bg-forest-soft text-forest-soft-ink' : 'bg-surface text-ink-muted hover:border-border-strong hover:text-ink'"
                             >
                                 <i class="ph ph-scales text-sm" aria-hidden="true"></i>
-                                <span x-text="compareSlugs.includes(@js($dest->slug)) ? 'Added' : 'Compare'">Compare</span>
+                                <span x-text="compareSlugs.includes(@js($dest->slug)) ? @js(__('lakbay.explore.added')) : @js(__('lakbay.explore.compare'))">{{ __('lakbay.explore.compare') }}</span>
                             </button>
                         </div>
                     </div>

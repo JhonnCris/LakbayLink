@@ -14,8 +14,8 @@
         isSearching: false,
         debounceTimer: null,
         abortCtrl: null,
-        headingText: @js('Places in ' . (in_array($activeFilters['area'], ['samal', 'samal-island'], true) ? 'Samal Island' : (in_array($activeFilters['area'], ['davao', 'davao-city'], true) ? 'Davao City' : 'Davao & Samal'))),
-        totalLabel: @js($destinations->total() . ' ' . \Illuminate\Support\Str::plural('destination', $destinations->total())),
+        headingText: @js(__('lakbay.explore.places_in', ['area' => in_array($activeFilters['area'], ['samal', 'samal-island'], true) ? 'Samal Island' : (in_array($activeFilters['area'], ['davao', 'davao-city'], true) ? 'Davao City' : __('lakbay.explore.davao_and_samal'))])),
+        totalLabel: @js($destinations->total() . ' ' . ($destinations->total() === 1 ? __('lakbay.explore.destination_singular') : __('lakbay.explore.destination_plural'))),
 
         init() {
             window.addEventListener('popstate', () => {
@@ -164,7 +164,7 @@
                         @input="scheduleSearch()"
                         autocomplete="off"
                         aria-label="Search destinations"
-                        placeholder="Search places, budget, or mood (EN / Filipino / Bisaya)..."
+                        placeholder="{{ __('lakbay.explore.search_placeholder') }}"
                         class="min-w-0 flex-1 bg-transparent py-2 text-sm text-ink placeholder:text-ink-muted/80 focus:outline-none"
                     >
                     @if ($activeFilters['cat']) <input type="hidden" name="cat" value="{{ $activeFilters['cat'] }}"> @endif
@@ -180,7 +180,7 @@
                         x-show="query.length > 0 && !isSearching"
                         x-cloak
                         @click="clearSearch()"
-                        aria-label="Clear search"
+                        aria-label="{{ __('lakbay.explore.clear_search') }}"
                         class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-ink-muted hover:bg-canvas hover:text-ink cursor-pointer"
                     >
                         <i class="ph ph-x text-sm" aria-hidden="true"></i>
@@ -196,7 +196,7 @@
                         class="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3.5 text-sm font-medium text-ink hover:border-forest cursor-pointer"
                     >
                         <i class="ph ph-sliders-horizontal text-base" aria-hidden="true"></i>
-                        <span>Refine results</span>
+                        <span>{{ __('lakbay.explore.refine_results') }}</span>
                     </button>
 
                     <button
@@ -206,7 +206,7 @@
                         class="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3.5 text-sm font-medium text-ink hover:border-forest cursor-pointer"
                     >
                         <i class="ph ph-map-trifold text-base" aria-hidden="true"></i>
-                        <span x-text="showMap ? 'Hide map' : 'Map view'">Map view</span>
+                        <span x-text="showMap ? @js(__('lakbay.explore.hide_map')) : @js(__('lakbay.explore.map_view'))">{{ __('lakbay.explore.map_view') }}</span>
                     </button>
 
                     <!-- Contextual Filter Popover (desktop) / Bottom Sheet (mobile) -->

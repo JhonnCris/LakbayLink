@@ -85,11 +85,12 @@ class DiscoveryController extends Controller
             $area = $result['active_filters']['area'] ?? '';
             $headingLocation = in_array($area, ['samal', 'samal-island'], true)
                 ? 'Samal Island'
-                : (in_array($area, ['davao', 'davao-city'], true) ? 'Davao City' : 'Davao & Samal');
+                : (in_array($area, ['davao', 'davao-city'], true) ? 'Davao City' : __('lakbay.explore.davao_and_samal'));
+            $totalCount = $result['destinations']->total();
 
             return response()->json([
-                'heading' => "Places in {$headingLocation}",
-                'total_label' => $result['destinations']->total() . ' ' . \Illuminate\Support\Str::plural('destination', $result['destinations']->total()),
+                'heading' => __('lakbay.explore.places_in', ['area' => $headingLocation]),
+                'total_label' => $totalCount . ' ' . ($totalCount === 1 ? __('lakbay.explore.destination_singular') : __('lakbay.explore.destination_plural')),
                 'intent_html' => view('partials.explore-intent', $viewData)->render(),
                 'results_html' => view('partials.explore-results', $viewData)->render(),
                 'markers' => $result['map_markers'],

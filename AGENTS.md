@@ -1,6 +1,6 @@
 # Required first steps for every coding agent
 
-**Before implementation or setup, read [PROGRESS_CHECKPOINT.md](PROGRESS_CHECKPOINT.md) and [docs/AGENT_HANDOFF.md](docs/AGENT_HANDOFF.md).** Follow the latest owner decision there. Concept D (Immersive Cartographic Editorial Design) UI/UX refinement is complete locally; email sender verification and public Render deployment remain paused pending owner authorization. Preserve local work and update the checkpoint after every significant implementation batch.
+**Before implementation or setup, read [PROGRESS_CHECKPOINT.md](PROGRESS_CHECKPOINT.md) and [docs/AGENT_HANDOFF.md](docs/AGENT_HANDOFF.md).** Follow the latest owner decision there. Concept D logo integration, `en`/`fil`/`ceb` localization, and inspiration card redesign are complete locally (awaiting owner visual inspection); email sender verification and public Render deployment remain paused pending owner authorization. Preserve local work and update the checkpoint after every significant implementation batch.
 
 <laravel-boost-guidelines>
 === foundation rules ===

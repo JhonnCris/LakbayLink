@@ -6,20 +6,20 @@
 <div class="lakbay-container py-8">
     <div class="mb-6 flex flex-wrap items-baseline justify-between gap-4">
         <div>
-            <h1 class="font-serif text-3xl font-medium text-ink">Compare destinations</h1>
-            <p class="mt-1 text-sm text-ink-muted">Compare up to three places side by side. Prices show their exact unit so different rates are never mixed.</p>
+            <h1 class="font-serif text-3xl font-medium text-ink">{{ __('lakbay.compare.title') }}</h1>
+            <p class="mt-1 text-sm text-ink-muted">{{ __('lakbay.compare.subtitle') }}</p>
         </div>
         <a href="{{ route('explore') }}" class="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-forest hover:underline">
             <i class="ph ph-arrow-left text-sm" aria-hidden="true"></i>
-            Back to Explore
+            {{ __('lakbay.compare.back_to_explore') }}
         </a>
     </div>
 
     @if ($destinations->isEmpty())
         <div class="rounded-lg border border-border-subtle bg-surface p-8 text-center">
-            <p class="font-serif text-xl text-ink">No destinations selected yet</p>
-            <p class="mt-1 text-sm text-ink-muted">Select up to three places on the Explore page to compare them here.</p>
-            <a href="{{ route('explore') }}" class="mt-4 inline-flex min-h-11 items-center rounded-md bg-forest px-5 text-sm font-semibold text-white hover:bg-forest-hover">Browse places</a>
+            <p class="font-serif text-xl text-ink">{{ __('lakbay.compare.empty_title') }}</p>
+            <p class="mt-1 text-sm text-ink-muted">{{ __('lakbay.compare.empty_body') }}</p>
+            <a href="{{ route('explore') }}" class="mt-4 inline-flex min-h-11 items-center rounded-md bg-forest px-5 text-sm font-semibold text-white hover:bg-forest-hover">{{ __('lakbay.compare.browse_places') }}</a>
         </div>
     @else
         @php

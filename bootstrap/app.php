@@ -14,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->trustProxies(at: '*');
         $middleware->web(append: [
+            \App\Domains\Shared\Middleware\SetLocaleMiddleware::class,
             \App\Domains\Shared\Middleware\SecurityHeadersMiddleware::class,
             \App\Domains\Administration\TrackVisitorMiddleware::class,
         ]);

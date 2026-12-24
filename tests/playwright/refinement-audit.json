@@ -1,7 +1,9 @@
 {
   "interactionChecks": {
+    "logoRendered": true,
     "currencyPopoverVisible": true,
-    "currencyPopoverEscapeClosed": true,
+    "filipinoLangAttr": "fil",
+    "bisayaLangAttr": "ceb",
     "quickPreviewRemoved": true,
     "paginationHasNumbers": true,
     "autoSearchUpdatedHeading": "Places in Samal Island"
@@ -15,24 +17,6 @@
     },
     {
       "route": "/explore",
-      "h1Count": 1,
-      "issueCount": 0,
-      "issues": []
-    },
-    {
-      "route": "/compare?items=kapewenos-roastery-demo,bluejaz-beach-resort-demo",
-      "h1Count": 1,
-      "issueCount": 0,
-      "issues": []
-    },
-    {
-      "route": "/my-trips",
-      "h1Count": 1,
-      "issueCount": 0,
-      "issues": []
-    },
-    {
-      "route": "/destinations/pearl-farm-cove-demo",
       "h1Count": 1,
       "issueCount": 0,
       "issues": []

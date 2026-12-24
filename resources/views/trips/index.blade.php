@@ -6,12 +6,12 @@
 <div class="lakbay-container py-8" x-data="{ createOpen: false }">
     <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-            <h1 class="font-serif text-3xl font-medium text-ink">My trips</h1>
-            <p class="mt-1 text-sm text-ink-muted">Organize saved places into day-by-day plans with clear budget estimates.</p>
+            <h1 class="font-serif text-3xl font-medium text-ink">{{ __('lakbay.trips.workspace_title') }}</h1>
+            <p class="mt-1 text-sm text-ink-muted">{{ __('lakbay.trips.workspace_subtitle') }}</p>
         </div>
         <button type="button" @click="createOpen = !createOpen" class="inline-flex min-h-11 items-center gap-2 rounded-md bg-forest px-4 text-sm font-semibold text-white hover:bg-forest-hover cursor-pointer">
             <i class="ph ph-plus text-base" aria-hidden="true"></i>
-            <span>New trip</span>
+            <span>{{ __('lakbay.trips.new_trip_title') }}</span>
         </button>
     </div>
 

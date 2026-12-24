@@ -47,8 +47,9 @@
     <div class="grid gap-8 lg:grid-cols-[1.55fr_1fr] lg:items-start">
         <div class="space-y-8 min-w-0">
             <section class="border-b border-border-subtle pb-6">
-                <h2 class="font-serif text-xl font-medium text-ink">Overview</h2>
+                <h2 class="font-serif text-xl font-medium text-ink">{{ __('lakbay.detail.overview') }}</h2>
                 <p class="mt-2 text-[0.95rem] leading-relaxed text-ink">{{ $destination->description ?? $destination->summary }}</p>
+                <p class="mt-2 text-[11px] text-ink-muted">{{ __('lakbay.detail.description_note') }}</p>
             </section>
 
             @if (!empty($destination->category_attributes))

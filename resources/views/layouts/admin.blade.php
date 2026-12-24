@@ -5,15 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <title>@yield('title', 'Admin') — LakbayLink Operations</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen bg-[#F3F4F2] text-ink antialiased">
     <div class="min-h-screen md:grid md:grid-cols-[230px_1fr]">
         <aside class="border-b border-border-subtle bg-surface p-4 md:border-b-0 md:border-r">
-            <a href="{{ route('admin.overview') }}" class="block font-serif text-xl font-semibold text-ink">
-                LakbayLink<span class="text-forest">.</span>
-                <span class="mt-0.5 block font-sans text-[11px] font-medium uppercase tracking-wider text-ink-muted">Admin &amp; Verification</span>
+            <a href="{{ route('admin.overview') }}" class="block">
+                <x-brand-logo />
+                <span class="mt-1 block font-sans text-[11px] font-medium uppercase tracking-wider text-ink-muted">Admin &amp; Verification</span>
             </a>
 
             <nav aria-label="Admin Navigation" class="mt-6 flex flex-wrap gap-1 md:flex-col text-sm">

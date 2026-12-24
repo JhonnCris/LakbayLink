@@ -21,17 +21,68 @@ class UiRefinementAndPreferencesTest extends TestCase
     public function test_currency_and_language_preferences_persist_and_reject_unsupported_values(): void
     {
         $this->from('/')
-            ->post('/preferences', ['currency' => 'USD', 'locale' => 'en'])
+            ->post('/preferences', ['currency' => 'USD', 'locale' => 'fil'])
             ->assertRedirect('/')
             ->assertSessionHas('lakbay_currency', 'USD')
-            ->assertCookie('lakbay_currency', 'USD');
+            ->assertSessionHas('lakbay_locale', 'fil')
+            ->assertCookie('lakbay_currency', 'USD')
+            ->assertCookie('lakbay_locale', 'fil');
 
         $this->get('/')
             ->assertStatus(200)
-            ->assertSee('USD $ · EN');
+            ->assertSee('lang="fil"', false)
+            ->assertSee('USD $ · FIL')
+            ->assertSee('Hanapin ang biyaheng bagay sa’yo.');
 
+        // Switch to Bisaya (ceb) while keeping USD currency
+        $this->from('/explore')
+            ->post('/preferences', ['currency' => 'USD', 'locale' => 'ceb'])
+            ->assertRedirect('/explore')
+            ->assertSessionHas('lakbay_locale', 'ceb');
+
+        $this->get('/explore')
+            ->assertStatus(200)
+            ->assertSee('lang="ceb"', false)
+            ->assertSee('USD $ · CEB')
+            ->assertSee('Mga lugar sa');
+
+        // Unsupported locale/currency rejected with localized validation message in active ceb locale
         $this->post('/preferences', ['currency' => 'XYZ', 'locale' => 'fr'])
             ->assertSessionHasErrors(['currency', 'locale']);
+    }
+
+    public function test_localized_ajax_partial_and_multilingual_search_independence(): void
+    {
+        // User browsing in English can still search in Bisaya
+        $enRes = $this->withSession(['lakbay_locale' => 'en'])
+            ->get('/explore?q=Kanang+barato+lang+sa+Samal&partial=1', ['X-Lakbay-Partial' => '1']);
+        $enRes->assertStatus(200);
+        $this->assertStringContainsString('Samal Island', (string) $enRes->json('heading'));
+
+        // AJAX partial respects Filipino locale
+        $filRes = $this->withSession(['lakbay_locale' => 'fil'])
+            ->get('/explore?q=Samal&partial=1', ['X-Lakbay-Partial' => '1']);
+        $filRes->assertStatus(200);
+        $this->assertStringContainsString('Mga lugar sa', (string) $filRes->json('heading'));
+    }
+
+    public function test_missing_translation_falls_back_to_english_and_brand_assets_render(): void
+    {
+        app()->setLocale('ceb');
+        $this->assertSame('LakbayLink', __('lakbay.brand'));
+
+        $this->assertFileExists(public_path('brand-assets/lakbaylink-logo.png'));
+        $this->assertFileExists(public_path('brand-assets/lakbaylink-logo-white.png'));
+        $this->assertFileExists(public_path('brand-assets/lakbaylink-mark.png'));
+        $this->assertFileExists(public_path('brand-assets/lakbaylink-mark.svg'));
+        $this->assertFileExists(public_path('favicon.png'));
+        $this->assertFileExists(public_path('manifest.webmanifest'));
+
+        $this->get('/')
+            ->assertStatus(200)
+            ->assertSee('brand-assets/lakbaylink-logo.png')
+            ->assertSee('brand-assets/lakbaylink-logo-white.png')
+            ->assertSee('manifest.webmanifest');
     }
 
     public function test_explore_partial_search_and_clickable_cards_without_quick_preview(): void

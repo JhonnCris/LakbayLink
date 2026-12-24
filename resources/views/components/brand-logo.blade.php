@@ -3,20 +3,28 @@
 ])
 
 @php
-    $assetDir = base_path('brand-assets');
-    $customSvg = is_file($assetDir . '/lakbaylink-logo.svg') && is_file(public_path('brand-assets/lakbaylink-logo.svg'));
-    $customPng = is_file(public_path('brand-assets/lakbaylink-logo.png'));
+    $assetFile = match ($variant) {
+        'light' => 'brand-assets/lakbaylink-logo-white.png',
+        'compact' => 'brand-assets/lakbaylink-mark.png',
+        default => 'brand-assets/lakbaylink-logo.png',
+    };
+    $svgFallback = match ($variant) {
+        'light' => 'brand-assets/lakbaylink-logo-white.svg',
+        'compact' => 'brand-assets/lakbaylink-mark.svg',
+        default => 'brand-assets/lakbaylink-logo.svg',
+    };
+    $resolved = is_file(public_path($assetFile))
+        ? $assetFile
+        : (is_file(public_path($svgFallback)) ? $svgFallback : null);
     $isLight = $variant === 'light';
+    $sizeClass = $variant === 'compact' ? 'h-8 w-8' : 'h-6 sm:h-9 w-auto';
 @endphp
 
-@if ($customSvg)
-    <img src="{{ asset('brand-assets/lakbaylink-logo.svg') }}" alt="LakbayLink" class="h-8 w-auto">
-@elseif ($customPng)
-    <img src="{{ asset('brand-assets/lakbaylink-logo.png') }}" alt="LakbayLink" class="h-8 w-auto">
+@if ($resolved)
+    <img src="{{ asset($resolved) }}" alt="LakbayLink" class="{{ $sizeClass }} object-contain select-none">
 @else
-    {{-- Temporary Concept D editorial wordmark until finalized owner logo assets are placed in brand-assets/ --}}
     <span class="inline-flex items-baseline gap-1 font-serif text-[1.06rem] sm:text-[1.48rem] font-semibold tracking-tight {{ $isLight ? 'text-canvas' : 'text-evergreen' }} whitespace-nowrap">
         <span>LakbayLink</span>
-        <span class="inline-block h-1.5 w-1.5 rounded-full {{ $isLight ? 'bg-terracotta' : 'bg-terracotta' }}" aria-hidden="true"></span>
+        <span class="inline-block h-1.5 w-1.5 rounded-full bg-terracotta" aria-hidden="true"></span>
     </span>
 @endif

@@ -16,20 +16,19 @@
     }
 }">
     <div class="mx-auto max-w-2xl rounded-xl border border-border-subtle bg-surface p-7 sm:p-9">
-        <p class="text-xs font-semibold uppercase tracking-[0.08em] text-forest">Trip Planning &amp; Budgeting</p>
-        <h1 class="mt-2 font-serif text-3xl font-medium text-ink">Organize your Davao &amp; Samal itinerary</h1>
+        <p class="text-xs font-semibold uppercase tracking-[0.08em] text-forest">{{ __('lakbay.trips.guest_kicker') }}</p>
+        <h1 class="mt-2 font-serif text-3xl font-medium text-ink">{{ __('lakbay.trips.guest_title') }}</h1>
         <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-            Sign in or create a free tourist account to save your itineraries across devices, organize day-by-day plans, track exact PHP trip budgets, and share private read-only links.
+            {{ __('lakbay.trips.guest_body') }}
         </p>
 
         <template x-if="savedCount > 0 || draftTitle">
             <div class="mt-5 rounded-lg border border-forest/25 bg-forest-soft px-4 py-3 text-xs text-forest-soft-ink">
-                <p class="font-semibold">Your guest selections are preserved locally</p>
+                <p class="font-semibold">{{ __('lakbay.trips.guest_preserved') }}</p>
                 <p class="mt-0.5">
                     <span x-show="savedCount > 0" x-text="`${savedCount} saved place(s)`"></span>
                     <span x-show="savedCount > 0 && draftTitle"> · </span>
-                    <span x-show="draftTitle" x-text="`Draft trip: ${draftTitle}`"></span>
-                    — signing in will merge them into your private workspace.
+                    <span x-show="draftTitle" x-text="draftTitle"></span>
                 </p>
             </div>
         </template>
@@ -37,13 +36,13 @@
         <div class="mt-6 flex flex-wrap items-center gap-3">
             <a href="{{ route('login', ['intended' => route('trips.index')]) }}" class="inline-flex min-h-11 items-center gap-2 rounded-md bg-forest px-5 text-sm font-semibold text-white hover:bg-forest-hover">
                 <i class="ph ph-sign-in text-base" aria-hidden="true"></i>
-                Sign in to My Trips
+                {{ __('lakbay.trips.sign_in_cta') }}
             </a>
             <a href="{{ route('register') }}" class="inline-flex min-h-11 items-center gap-2 rounded-md border border-border-strong bg-canvas px-5 text-sm font-semibold text-ink hover:border-forest">
-                Create free account
+                {{ __('lakbay.trips.create_account_cta') }}
             </a>
             <a href="{{ route('explore') }}" class="ml-auto text-sm font-medium text-ink-muted hover:text-ink">
-                Continue browsing as guest
+                {{ __('lakbay.trips.continue_guest') }}
             </a>
         </div>
     </div>

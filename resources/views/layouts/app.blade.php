@@ -3,15 +3,21 @@
     if (! in_array($activeCurrency, \App\Domains\Shared\Support\CurrencyFormatter::SUPPORTED_CURRENCIES, true)) {
         $activeCurrency = 'PHP';
     }
+    $activeLocale = app()->getLocale();
+    $activeLocaleBadge = strtoupper($activeLocale);
     $activeSymbol = \App\Domains\Shared\Support\CurrencyFormatter::CURRENCY_META[$activeCurrency]['symbol'] ?? '₱';
     $fxBundle = $activeCurrency !== 'PHP' ? \App\Domains\Shared\Support\CurrencyFormatter::referenceRates() : null;
 @endphp
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', $activeLocale) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="theme-color" content="#17372C">
+    <link rel="icon" type="image/png" href="{{ asset('favicon.png') }}">
+    <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
+    <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
     <title>@yield('title', __('lakbay.brand') . ' — Davao & Samal Discovery')</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +26,7 @@
 </head>
 <body class="min-h-screen flex flex-col bg-canvas text-ink antialiased">
     <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-forest focus:px-4 focus:py-2 focus:text-white">
-        Skip to main content
+        {{ __('lakbay.nav.skip_to_content') }}
     </a>
 
     <header class="border-b border-border-subtle bg-canvas/95 backdrop-blur-sm sticky top-0 z-30">
@@ -41,82 +47,106 @@
                 </a>
             </nav>
 
-            <div class="flex items-center gap-1 sm:gap-2 shrink-0" x-data="{ prefsOpen: false }" @keydown.escape.window="prefsOpen = false">
+            <div class="flex items-center gap-1 sm:gap-2 shrink-0" x-data="{ prefsOpen: false, selectedLocale: @js($activeLocale) }" @keydown.escape.window="prefsOpen = false">
                 <div class="relative">
                     <button
                         type="button"
                         @click="prefsOpen = !prefsOpen"
                         :aria-expanded="prefsOpen.toString()"
                         aria-controls="currency-language-popover"
-                        aria-label="Currency and language preferences"
+                        aria-label="{{ __('lakbay.prefs.button_aria') }}"
                         class="inline-flex min-h-9 sm:min-h-10 items-center gap-1 rounded-md border border-border-subtle bg-surface px-1.5 sm:px-3 text-xs font-medium text-ink hover:border-border-strong cursor-pointer whitespace-nowrap"
                     >
                         <i class="ph ph-globe text-sm text-forest shrink-0" aria-hidden="true"></i>
-                        <span class="sm:hidden">{{ $activeSymbol }}</span>
-                        <span class="hidden sm:inline">{{ $activeCurrency }} {{ $activeSymbol }} · EN</span>
+                        <span class="sm:hidden">{{ $activeLocaleBadge }}</span>
+                        <span class="hidden sm:inline">{{ $activeCurrency }} {{ $activeSymbol }} · {{ $activeLocaleBadge }}</span>
                         <i class="ph ph-caret-down text-[10px] text-ink-muted shrink-0 hidden sm:inline" aria-hidden="true"></i>
                     </button>
 
-                    <!-- Anchored desktop popover / Mobile bottom sheet -->
+                    <!-- Refined Display Preferences Panel (Desktop Popover / Mobile Bottom Sheet) -->
                     <div
                         x-show="prefsOpen"
                         x-cloak
                         @click.outside="prefsOpen = false"
                         id="currency-language-popover"
                         role="dialog"
-                        aria-label="Currency and language settings"
-                        class="composer-shadow fixed inset-x-0 bottom-0 z-50 rounded-t-2xl border border-border-strong bg-surface p-5 sm:absolute sm:inset-x-auto sm:bottom-auto sm:right-0 sm:top-[calc(100%+8px)] sm:w-80 sm:rounded-lg"
+                        aria-label="{{ __('lakbay.prefs.title') }}"
+                        class="composer-shadow fixed inset-x-0 bottom-0 z-50 rounded-t-2xl border border-border-strong bg-surface p-5 sm:absolute sm:inset-x-auto sm:bottom-auto sm:right-0 sm:top-[calc(100%+8px)] sm:w-[340px] sm:rounded-xl"
                     >
-                        <div class="mb-3 flex items-center justify-between">
-                            <h2 class="text-sm font-semibold text-ink">Display preferences</h2>
-                            <button type="button" @click="prefsOpen = false" class="inline-flex min-h-8 min-w-8 items-center justify-center rounded text-ink-muted hover:text-ink cursor-pointer" aria-label="Close preferences">
+                        <div class="mb-4 flex items-center justify-between border-b border-border-subtle pb-3">
+                            <h2 class="text-sm font-semibold text-ink">{{ __('lakbay.prefs.title') }}</h2>
+                            <button type="button" @click="prefsOpen = false" class="inline-flex min-h-8 min-w-8 items-center justify-center rounded-md text-ink-muted hover:bg-canvas hover:text-ink cursor-pointer" aria-label="{{ __('lakbay.explore.close') }}">
                                 <i class="ph ph-x text-sm" aria-hidden="true"></i>
                             </button>
                         </div>
 
                         <form method="post" action="{{ route('preferences.update') }}" class="space-y-4 text-xs">
                             @csrf
+                            <input type="hidden" name="locale" :value="selectedLocale">
+
                             <div>
-                                <label for="pref-currency" class="mb-1 block font-semibold text-ink-muted">Currency display</label>
-                                <select id="pref-currency" name="currency" class="min-h-10 w-full rounded-md border border-border-strong bg-canvas px-3 text-xs text-ink">
+                                <p class="mb-2 flex items-center gap-1.5 font-semibold text-ink">
+                                    <i class="ph ph-translate text-sm text-forest" aria-hidden="true"></i>
+                                    <span>{{ __('lakbay.prefs.language_heading') }}</span>
+                                </p>
+                                <div class="grid gap-1.5" role="radiogroup" aria-label="{{ __('lakbay.prefs.language_heading') }}">
+                                    @foreach (['en', 'fil', 'ceb'] as $langCode)
+                                        <button
+                                            type="button"
+                                            role="radio"
+                                            @click="selectedLocale = '{{ $langCode }}'"
+                                            :aria-checked="(selectedLocale === '{{ $langCode }}').toString()"
+                                            :class="selectedLocale === '{{ $langCode }}' ? 'border-forest bg-forest-soft text-forest-soft-ink font-semibold' : 'border-border-subtle bg-canvas text-ink hover:border-border-strong'"
+                                            class="flex min-h-10 w-full items-center justify-between rounded-lg border px-3 text-left transition-colors cursor-pointer"
+                                        >
+                                            <span>{{ __('lakbay.prefs.languages.' . $langCode) }}</span>
+                                            <i
+                                                x-show="selectedLocale === '{{ $langCode }}'"
+                                                class="ph-fill ph-check-circle text-base text-forest shrink-0"
+                                                aria-hidden="true"
+                                            ></i>
+                                        </button>
+                                    @endforeach
+                                </div>
+                                <p class="mt-1.5 text-[11px] leading-snug text-ink-muted">
+                                    {{ __('lakbay.prefs.language_note') }}
+                                </p>
+                            </div>
+
+                            <div class="border-t border-border-subtle pt-3.5">
+                                <label for="pref-currency" class="mb-1.5 flex items-center gap-1.5 font-semibold text-ink">
+                                    <i class="ph ph-coins text-sm text-forest" aria-hidden="true"></i>
+                                    <span>{{ __('lakbay.prefs.currency_heading') }}</span>
+                                </label>
+                                <select id="pref-currency" name="currency" class="min-h-10 w-full rounded-lg border border-border-strong bg-canvas px-3 text-xs text-ink">
                                     @foreach (\App\Domains\Shared\Support\CurrencyFormatter::CURRENCY_META as $code => $meta)
                                         <option value="{{ $code }}" @selected($activeCurrency === $code)>{{ $meta['label'] }}</option>
                                     @endforeach
                                 </select>
                                 <p class="mt-1.5 text-[11px] leading-snug text-ink-muted">
                                     @if ($activeCurrency === 'PHP')
-                                        Showing original establishment PHP (₱) prices.
+                                        {{ __('lakbay.prefs.currency_php_note') }}
                                     @elseif ($fxBundle)
-                                        Reference conversion via ECB ({{ $fxBundle['date'] }}) shown alongside native PHP (₱) prices.
+                                        {{ __('lakbay.prefs.currency_fx_note', ['date' => $fxBundle['date']]) }}
                                     @else
-                                        Reference exchange rates unavailable offline — displaying original PHP (₱) prices.
+                                        {{ __('lakbay.prefs.currency_offline_note') }}
                                     @endif
                                 </p>
                             </div>
 
-                            <div>
-                                <label for="pref-locale" class="mb-1 block font-semibold text-ink-muted">Interface language</label>
-                                <select id="pref-locale" name="locale" class="min-h-10 w-full rounded-md border border-border-strong bg-canvas px-3 text-xs text-ink">
-                                    <option value="en" selected>English (EN — Full interface)</option>
-                                </select>
-                                <p class="mt-1.5 text-[11px] leading-snug text-ink-muted">
-                                    Interface text is in English. Natural-language search understands English, Filipino, and Bisaya.
-                                </p>
-                            </div>
-
                             <div class="flex items-center justify-end gap-2 border-t border-border-subtle pt-3">
-                                <button type="button" @click="prefsOpen = false" class="min-h-9 rounded-md px-3 font-medium text-ink-muted hover:text-ink cursor-pointer">Cancel</button>
-                                <button type="submit" class="min-h-9 rounded-md bg-forest px-4 font-semibold text-white hover:bg-forest-hover cursor-pointer">Save</button>
+                                <button type="button" @click="prefsOpen = false" class="min-h-9 rounded-md px-3 font-medium text-ink-muted hover:text-ink cursor-pointer">{{ __('lakbay.prefs.cancel') }}</button>
+                                <button type="submit" class="min-h-9 rounded-md bg-forest px-4 font-semibold text-white hover:bg-forest-hover cursor-pointer">{{ __('lakbay.prefs.save') }}</button>
                             </div>
                         </form>
                     </div>
                 </div>
 
                 @auth
-                    <a href="{{ route('saved.index') }}" aria-label="Saved places" class="inline-flex min-h-9 min-w-9 sm:min-h-10 sm:min-w-10 items-center justify-center rounded-md border border-border-subtle bg-surface px-2 text-ink hover:border-border-strong">
+                    <a href="{{ route('saved.index') }}" aria-label="{{ __('lakbay.nav.saved') }}" class="inline-flex min-h-9 min-w-9 sm:min-h-10 sm:min-w-10 items-center justify-center rounded-md border border-border-subtle bg-surface px-2 text-ink hover:border-border-strong">
                         <i class="ph ph-bookmark-simple text-base" aria-hidden="true"></i>
                     </a>
-                    <a href="{{ route('account') }}" aria-label="Account settings" class="inline-flex min-h-9 min-w-9 sm:min-h-10 sm:min-w-10 items-center justify-center gap-1.5 rounded-md border border-border-subtle bg-surface px-2 sm:px-3 text-sm font-medium text-ink hover:border-border-strong whitespace-nowrap">
+                    <a href="{{ route('account') }}" aria-label="{{ __('lakbay.nav.account') }}" class="inline-flex min-h-9 min-w-9 sm:min-h-10 sm:min-w-10 items-center justify-center gap-1.5 rounded-md border border-border-subtle bg-surface px-2 sm:px-3 text-sm font-medium text-ink hover:border-border-strong whitespace-nowrap">
                         <i class="ph ph-user text-base" aria-hidden="true"></i>
                         <span class="hidden sm:inline">{{ \Illuminate\Support\Str::before(auth()->user()->name, ' ') }}</span>
                     </a>
@@ -143,13 +173,13 @@
     <footer class="relative mt-16 overflow-hidden bg-evergreen py-9 text-xs text-canvas/85">
         <x-cartographic-bg variant="footer" />
         <div class="lakbay-container relative z-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div class="space-y-1">
+            <div class="space-y-1.5">
                 <x-brand-logo variant="light" />
-                <p class="text-canvas/75">Davao City &amp; Island Garden City of Samal · Preference-based tourism discovery</p>
+                <p class="text-canvas/75">{{ __('lakbay.disclosure.footer_tagline') }}</p>
             </div>
             <div class="space-y-1 sm:text-right">
                 <p>{{ __('lakbay.disclosure.footer_sample') }}</p>
-                <p class="text-canvas/65">Interface: English · Search: EN / Filipino / Bisaya</p>
+                <p class="text-canvas/65">{{ __('lakbay.disclosure.footer_langs', ['lang' => __('lakbay.prefs.languages.' . $activeLocale)]) }}</p>
             </div>
         </div>
     </footer>

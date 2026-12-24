@@ -41,7 +41,7 @@
         <!-- Default Search Mode -->
         <div x-show="mode === 'search'" class="grid gap-5 md:grid-cols-[1.2fr_1fr]">
             <div>
-                <p class="mb-2 text-xs font-semibold text-ink-muted">Try searching naturally</p>
+                <p class="mb-2 text-xs font-semibold text-ink-muted">{{ __('lakbay.home.try_naturally') }}</p>
                 <div class="grid gap-1.5">
                     @foreach ([
                         ['q' => 'Quiet café in Davao with Wi-Fi under ₱500', 'tag' => 'Café'],
@@ -64,14 +64,14 @@
             <div class="flex flex-col justify-between rounded-md border border-border-subtle bg-canvas p-4">
                 <div>
                     <p class="text-sm font-semibold text-ink">{{ __('lakbay.home.help_me_find') }}</p>
-                    <p class="mt-1 text-xs text-ink-muted">Answer up to three quick choices — one at a time, and skip any step.</p>
+                    <p class="mt-1 text-xs text-ink-muted">{{ __('lakbay.home.guide_desc') }}</p>
                 </div>
                 <button
                     type="button"
                     @click="startGuide()"
                     class="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md border border-forest bg-surface px-4 text-sm font-semibold text-forest hover:bg-forest-soft cursor-pointer"
                 >
-                    <span>Start quick guide</span>
+                    <span>{{ __('lakbay.home.guide_start') }}</span>
                     <i class="ph ph-arrow-right text-base" aria-hidden="true"></i>
                 </button>
             </div>
