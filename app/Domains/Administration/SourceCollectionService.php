@@ -312,12 +312,22 @@ class SourceCollectionService
         }
 
         if ($name !== '') {
-            $records[] = [
-                'name' => $name,
-                'summary' => $summary,
-                'url' => $fallbackUrl,
-                'type' => 'TouristAttraction',
-            ];
+            $lowerName = strtolower($name);
+            $isGenericPortal = false;
+            foreach (['official website', 'tourism website', 'tourism office', 'home page', 'welcome to', 'government portal', 'official portal'] as $noise) {
+                if (str_contains($lowerName, $noise)) {
+                    $isGenericPortal = true;
+                    break;
+                }
+            }
+            if (! $isGenericPortal) {
+                $records[] = [
+                    'name' => $name,
+                    'summary' => $summary,
+                    'url' => $fallbackUrl,
+                    'type' => 'TouristAttraction',
+                ];
+            }
         }
 
         return $records;
