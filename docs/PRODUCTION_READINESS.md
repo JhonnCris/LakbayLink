@@ -1,11 +1,11 @@
 # LakbayLink — Production Readiness & Deployment Guide
 
-> **Status:** Ready for Local Staging & Owner Review — **Public deployment NOT authorized yet.**
+> **Status:** Neon DB Initialized & Verified · Ready for Restricted Render Staging — **Public activation NOT authorized yet.**
 
 ## 1. Zero-Cost / Low-Cost Hosting Considerations
-- **Target Architecture:** Laravel 13 + PostgreSQL 18 + Vite static assets.
-- **Free/Low-Cost Caveat:** Many free-tier PHP hosts lack persistent queue workers and minute-level cron. Because `SourceCollectionService` runs synchronously per-source and `routes/console.php` uses weekly/daily commands with `withoutOverlapping()`, an external free scheduler (e.g., GitHub Actions cron or Cron-job.org hitting a protected hook) can run maintenance without paid workers.
-- **Mandatory Operating Cost Target:** **₱0/month** during initial MVP using local/free-tier resources (paid SMTP, managed PostgreSQL, or custom domain only if owner approves later).
+- **Target Architecture:** Laravel 13 + Neon PostgreSQL 18.7 (AWS Singapore) + Render Docker Web Service (Singapore, Free Tier) + Mailjet Free Tier + Vite static assets.
+- **Free/Low-Cost Caveat:** Render's free tier has ephemeral filesystem storage, sleeps after 15 min idle, and lacks persistent queue workers/cron. Use `QUEUE_CONNECTION=sync`, `SESSION_DRIVER=database`, `CACHE_STORE=database`, and avoid storing permanent destination images on container disk. Because Neon suspends compute after 5 min idle (100 CU-hr/mo cap), do **not** run artificial keep-alive pings.
+- **Mandatory Operating Cost Target:** **₱0/month** during initial MVP (Render Free + Neon Free + Mailjet Free + GitHub).
 
 ## 2. Clean Production Initialization Steps
 1. Set `.env` with `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://...`, `SESSION_SECURE_COOKIE=true`, and PostgreSQL 18 credentials (`DB_CONNECTION=pgsql`).

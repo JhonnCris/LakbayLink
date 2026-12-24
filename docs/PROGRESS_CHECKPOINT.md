@@ -25,8 +25,10 @@
 
 - [x] **Switched Hosted DB Target to Neon PostgreSQL:** Retired MonsterASP from active configs (`render.yaml`, `.env.production.example`, `ResourceMonitoringService`); updated monitoring to Neon Free Plan (`1 GB` storage, `100 CU-hrs/mo`, `5 GB/mo` egress, scale-to-zero after 5 min idle; project `gentle-scene-12341909`, org `org-noisy-scene-05412837`). Created fail-closed TLS init script `scripts/init-neon.ps1`. Kept `scripts/init-monsterasp.ps1` and `scripts/diagnose-monsterasp.ps1` solely as historical diagnostics.
 
+- [x] **Neon Hosted PostgreSQL Initialized (`neondb`, AWS Singapore):** Verified PostgreSQL `18.7`, TLS 1.3 (`verify-full`, `TLS_AES_256_GCM_SHA384`), 13/13 migrations, **53** tables, **52** FKs, **23** unique constraints, **67** real `draft` candidates, **0** demo data, **0** users, `10.38 MB` size, 2 active connections, and 8 monitoring metrics recorded. Local `.env` unchanged.
+- [x] **Render & Proxy Readiness:** Added `.dockerignore` (excludes `.env`, SQLite, tests, `.git`), `trustProxies(at: '*')` in `bootstrap/app.php`, and updated `render.yaml` (`region: singapore`, `DB_SSLMODE=verify-full`, `autoDeploy: false`). Verified `php artisan config:cache`, `route:cache`, and `view:cache` locally. (Docker CLI `29.10.1` present, but Docker Desktop daemon not running locally.)
+
 ## Pending Owner Actions (External / System-Level)
-1. Run `.\scripts\init-neon.ps1` with your Neon **direct** connection URI (`sslmode=require`) to verify TLS, apply 13 migrations, seed production taxonomy (0 demo data), and transfer all 67 real `draft` candidates.
-2. Connect Render Web Service (`render.yaml`, `autoDeploy: false`) with Neon `DB_URL`, fresh `APP_KEY`, and Mailjet SMTP credentials (**₱0/mo** target).
-3. Provision admin account (`php artisan lakbay:create-admin <email>`), enroll TOTP MFA at `/admin/security`, review staged **67** `draft` candidates in `/admin/queue`, attach authorized photography, and confirm legal contact details.
-4. Complete manual screen-reader / physical-device accessibility verification before public production activation.
+1. Create the Render Web Service from `render.yaml` (`https://github.com/JhonnCris/LakbayLink`) with Neon `DB_URL`, fresh `APP_KEY`, and Mailjet SMTP credentials (**₱0/mo** target).
+2. Run `php artisan lakbay:create-admin <email>` in Render Shell, enroll TOTP MFA at `/admin/security`, review staged **67** `draft` candidates in `/admin/queue`, attach authorized photography, and confirm legal contact details.
+3. Run hosted staging smoke checks and manual screen-reader / physical-device accessibility verification before authorizing public activation.

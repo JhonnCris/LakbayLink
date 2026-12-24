@@ -1,34 +1,32 @@
-# LakbayLink — Deployment Guide (Render + MonsterASP PostgreSQL 18 + Mailjet + GitHub)
+# LakbayLink — Deployment Guide (Render + Neon PostgreSQL + Mailjet + GitHub)
 
 > **Target Cost:** **₱0/month** during initial MVP using verified free tiers.
 > **Repository:** `https://github.com/JhonnCris/LakbayLink.git`
+> **Neon Project:** `gentle-scene-12341909` (`org-noisy-scene-05412837`, AWS Singapore)
 
 ## 1. Hosting Compatibility Matrix (Verified Dec 2026)
 
 | Service | Free-Tier Limits | Operational Impact on LakbayLink |
 |---|---|---|
-| **Render** (Laravel Web) | 750 instance hrs/mo, 512 MB RAM, sleeps after 15 min idle (~30–60s cold start), ephemeral disk, **no free background workers or cron** | Use `QUEUE_CONNECTION=sync`, `SESSION_DRIVER=database`, `CACHE_STORE=database`. Do **not** store uploads or SQLite on local disk. |
-| **MonsterASP** (PostgreSQL 18) | 1 free **PostgreSQL 18** DB, **1 GB storage** (strict), EU datacenter, archives after 6 mo inactivity | Independent DB from IskoLink. Connect via `DB_CONNECTION=pgsql`, `DB_SSLMODE=require`. Monitor size well under 1 GB. |
-| **Mailjet** (Transactional Email) | **6,000 emails/mo**, strict **200/day cap**, SMTP Relay & API | Separate LakbayLink sender identity. Configure SPF & DKIM DNS records once custom domain is added. |
-| **GitHub Actions** (CI / Cron) | Free CI minutes on public/standard repos | Runs `.github/workflows/ci.yml` on push/PR (`php vendor/bin/phpunit`). Can optionally trigger scheduled maintenance outside Render. |
+| **Render** (Docker Web Service) | 750 instance hrs/mo, 512 MB RAM, sleeps after 15 min idle (~30–60s cold start), ephemeral disk, **no free background workers or cron** | Region: `singapore`, `autoDeploy: false`, `QUEUE_CONNECTION=sync`, `SESSION_DRIVER=database`, `CACHE_STORE=database`. Trusted proxies (`*`) enabled in `bootstrap/app.php`. Never store permanent uploads on container disk. |
+| **Neon** (PostgreSQL 18.7) | **1 GB storage**, **100 CU-hrs/mo**, **5 GB/mo public egress**, scale-to-zero after 5 min idle | **Initialized & verified:** TLS 1.3 (`verify-full`, `TLS_AES_256_GCM_SHA384`), 13/13 migrations, 53 tables, 52 FKs, 23 uniques, **67** real `draft` candidates, **0** demo data, `10.38 MB` used. Use **DIRECT** endpoint for migrations (`scripts/init-neon.ps1`); no artificial keep-alive traffic. |
+| **Mailjet** (Transactional Email) | **6,000 emails/mo**, strict **200/day cap**, SMTP Relay (`in-v3.mailjet.com:587`) | Separate LakbayLink sender identity (independent of IskoLink). Configure SPF & DKIM DNS records once domain/sender is verified. |
+| **GitHub Actions** (CI / Cron) | Free CI minutes on public/standard repos | Runs `.github/workflows/ci.yml` on push/PR (`php vendor/bin/phpunit`). |
 
 ## 2. Local Environment Cutover (PostgreSQL 18)
-1. Open `C:\xampp\php\php.ini` and uncomment:
-   - Line 934: `extension=intl`
-   - Line 947: `extension=pdo_pgsql`
-   - Line 949: `extension=pgsql`
-2. Start the local PostgreSQL 18 service (`psql (PostgreSQL) 18.6` is already installed) and create an isolated database `lakbaylink_dev`.
-3. Update `.env` (`DB_CONNECTION=pgsql`, `DB_DATABASE=lakbaylink_dev`, host/port/user/password).
-4. Run `php artisan migrate && php artisan db:seed`.
+- `C:\xampp\php\php.ini` already has `curl`, `intl`, `pdo_pgsql`, `pgsql`, `curl.cainfo`, and `openssl.cafile` configured (backup at `C:\xampp\php\php.ini.bak.lakbaylink`).
+- Local development (`lakbaylink_dev`) and isolated testing (`lakbaylink_test`) run via `lakbaylink_role`.
 
-## 3. Clean Production Deployment Steps (When Owner Authorizes)
-1. Push repository to `https://github.com/JhonnCris/LakbayLink.git` (verify `.env` is ignored by `.gitignore` — never commit secrets).
-2. Create an independent **MonsterASP PostgreSQL 18** database (do **not** reuse IskoLink credentials).
-3. Create a **Render** Web Service connected to GitHub with `.env.production.example` values and a fresh `APP_KEY` (`php artisan key:generate --show`).
-4. Build & start commands:
-   - Build: `composer install --no-dev --optimize-autoloader && npm ci && npm run build`
-   - Migrate & base seed (skips demo data automatically in `production`): `php artisan migrate --force && php artisan db:seed --force`
-5. Provision the owner admin account securely:
-   `php artisan lakbay:create-admin owner@yourdomain.com "Owner Name"`
-6. Log in, visit `/admin/security`, enroll **TOTP MFA**, and store the 8 recovery codes offline.
-7. Register permitted official sources in `/admin/sources`, run collection, review candidates in `/admin/queue`, and publish verified listings.
+## 3. Render Staging & Deployment Steps
+1. Open [Render Dashboard](https://dashboard.render.com) → **New +** → **Blueprint** (or **Web Service**), connect `https://github.com/JhonnCris/LakbayLink`, select `render.yaml` (`region: singapore`, `plan: free`, `runtime: docker`, `autoDeploy: false`, health check `/up`).
+2. Enter the secret environment variables in Render Dashboard (never commit to Git):
+   - `APP_KEY`: output of `php artisan key:generate --show` (fresh key, distinct from local/IskoLink)
+   - `APP_URL`: your Render staging URL (`https://lakbaylink.onrender.com` or assigned URL)
+   - `DB_URL`: your Neon connection URI (`?sslmode=verify-full&channel_binding=require`)
+   - `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`: dedicated Mailjet SMTP credentials & sender identity
+3. Provision the owner admin account securely inside Render Shell (never hardcode passwords):
+   ```sh
+   php artisan lakbay:create-admin owner@yourdomain.com "LakbayLink Owner"
+   ```
+4. Sign in, open `/admin/security`, enroll **TOTP MFA**, and store the 8 recovery codes offline.
+5. Review the **67** staged `draft` Davao/Samal candidates in `/admin/queue`, attach authorized photography, and publish verified listings only when ready.

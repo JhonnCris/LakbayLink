@@ -5,6 +5,7 @@ services:
     name: lakbaylink
     runtime: docker
     plan: free
+    region: singapore
     autoDeploy: false
     healthCheckPath: /up
     envVars:
@@ -27,7 +28,7 @@ services:
       - key: DB_URL
         sync: false
       - key: DB_SSLMODE
-        value: require
+        value: verify-full
       - key: SESSION_DRIVER
         value: database
       - key: SESSION_LIFETIME

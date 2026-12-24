@@ -14,14 +14,16 @@
 | **Admin Portal, SSRF-Safe Collection & TOTP MFA** | **Passed** | RBAC, `EnsureAdminRole` MFA challenge gate, recovery-code replay prevention, `SourceCollectionService` fail-closed `CURLOPT_RESOLVE` pinning, `/admin/updates`, audit logs |
 | **Visitor Analytics & Free-Tier Resource Monitoring** | **Passed** | Privacy-first analytics (`Asia/Manila`, no raw IPs, sensitive auth/share URL exclusions, PII redaction, CSV export, 90-day prune) + resource monitoring (`70/85/95/100%` thresholds, editable quotas, honest `unavailable` provider metrics); `php vendor/bin/phpunit --colors=never` → **Exit 0 · 58/58 passed · 338 assertions · 5.68s**; Playwright `verify-monitoring.mjs` → **27/27 viewports (0 overflow), 3/3 A11y audits (0 issues)** |
 | **Responsive & Automated Accessibility** | **Passed (Automated)** | Playwright `320`–`1920` px (`0` overflow), `7/7` A11y route audits (`0` issues); manual screen-reader check pending |
-| **Hosting & Free-Tier Sustainability** | **Evaluated** | Render (750 hrs/mo, 15m sleep, no free workers) + MonsterASP (PostgreSQL 18, 1 GB) + Mailjet (6k/mo, 200/day) = **₱0/mo** |
-| **PostgreSQL 18 Local Integration** | **Passed** | `PostgreSQL 18.6` (`lakbaylink_dev` & `lakbaylink_test`, `lakbaylink_role`); 13/13 migrations applied (`53` tables); **67/67** real `draft` candidates transferred (`0` duplicates); `pg_database_size()` = `10.83 MB` verified in `ResourceMonitoringService` |
-| **Dual-Engine Automated Testing** | **Passed** | SQLite: `58/58 passed · 338 assertions · 5.71s` · PostgreSQL 18: `58/58 passed · 338 assertions · 13.83s` |
-| **Real External Catalog & Live SMTP** | **Pending Owner Action** | Collection pipeline tested with fixtures; register authorized sources in `/admin/sources` & add Mailjet SMTP keys |
+| **Hosting & Free-Tier Sustainability** | **Evaluated** | Render (750 hrs/mo, 15m sleep, Singapore, no free workers) + Neon (PostgreSQL 18.7, 1 GB, 100 CU-hrs/mo, 5 GB egress) + Mailjet (6k/mo, 200/day) = **₱0/mo** |
+| **PostgreSQL 18 Local Integration** | **Passed** | `PostgreSQL 18.6` (`lakbaylink_dev` & `lakbaylink_test`, `lakbaylink_role`); 13/13 migrations applied (`53` tables); **67/67** real `draft` candidates transferred (`0` duplicates); `pg_database_size()` = `10.83 MB` |
+| **Neon Hosted PostgreSQL Integration** | **Passed** | `PostgreSQL 18.7` (AWS Singapore, `neondb`), TLS 1.3 (`verify-full`, `TLS_AES_256_GCM_SHA384`), 13/13 migrations, **53** tables, **52** FKs, **23** uniques, **67/67** real `draft` candidates, **0** demo data, **0** users, `10.38 MB` used (`1024 MB` cap), 8 monitoring metrics recorded |
+| **Render & Docker Preparation** | **Prepared (Build Unverified Locally)** | `Dockerfile`, `.dockerignore`, `render.yaml` (`singapore`, `free`, `autoDeploy: false`, `DB_SSLMODE=verify-full`), `trustProxies('*')`, `config/route/view:cache` passed locally; Docker Desktop daemon not running locally (`docker build` pending) |
+| **Dual-Engine Automated Testing** | **Passed** | SQLite: `58/58 passed · 338 assertions · 4.43s` · Local PostgreSQL 18.6: `58/58 passed · 338 assertions` |
+| **Real External Catalog & Live SMTP** | **Pending Owner Action** | Live fetch verified against `tourism.davaocity.gov.ph`; 67 real candidates staged as `draft`; register Mailjet SMTP keys & review `/admin/queue` |
 
 ## 2. Final Owner Decisions Required Before Going Live
-1. Provision MonsterASP PostgreSQL 18 (1 GB cap), Render Web Service (750 hrs/mo), and Mailjet sender identity (6,000/mo, 200/day) using `.env.production.example` (separate from IskoLink).
-2. Provision the owner admin account via `php artisan lakbay:create-admin`, enroll TOTP MFA at `/admin/security`, and store the 8 recovery codes offline.
+1. Deploy **Render** Blueprint (`render.yaml`, Singapore, Free plan, `autoDeploy: false`) using your Neon `DB_URL`, a fresh `APP_KEY` (`php artisan key:generate --show`), and **Mailjet** SMTP credentials (`in-v3.mailjet.com:587`).
+2. Provision the owner admin account in Render Shell via `php artisan lakbay:create-admin`, enroll TOTP MFA at `/admin/security`, and store the 8 recovery codes offline.
 3. Review the **67** staged `draft` Davao/Samal candidates in `/admin/queue`, register additional permitted sources in `/admin/sources`, and attach authorized establishment photography.
 4. Confirm legal identity, operator contact email, and final review of `docs/LEGAL_AND_PRIVACY.md`.
-5. Complete manual screen-reader / physical-device accessibility testing before authorizing public activation.
+5. Complete hosted staging smoke checks and manual screen-reader / physical-device accessibility testing before authorizing public activation.
