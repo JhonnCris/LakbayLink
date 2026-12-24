@@ -11,9 +11,9 @@
 
 ## 2. DNS-Rebinding & External Request Hardening (Completed)
 - `SafeUrlValidator::resolveAndValidate()` resolves all IPv4/IPv6 DNS records prior to connection and blocks loopback (`127.0.0.0/8`, `::1`), RFC1918 private networks, CGNAT (`100.64.0.0/10`), `0.0.0.0/8`, link-local/cloud metadata (`169.254.0.0/16`, `fe80::/10`), IPv4-mapped IPv6 private addresses (`::ffff:127.0.0.1`), and `.localhost`/`.local`/`.internal` suffixes.
-- `SourceCollectionService` pins the validated IP via `\CURLOPT_RESOLVE` when `ext-curl` is loaded, disables redirects, enforces `5s` connect / `10s` request timeouts, and caps responses at `1.5 MB` (verified with live fetch from `https://tourism.davaocity.gov.ph` and `SafeUrlValidatorTest` regression tests).
+- `SourceCollectionService` **fails closed** if `ext-curl` / `CURLOPT_RESOLVE` is unavailable (no silent unpinned fallback), pins the validated IP via `\CURLOPT_RESOLVE`, disables redirects, enforces `5s` connect / `10s` request timeouts, validates TLS certificates (`verify => true` using local CA bundle `C:\xampp\apache\bin\curl-ca-bundle.crt`), and aborts responses exceeding `1.5 MB` during transfer via Guzzle's `progress` callback. Verified live against `https://tourism.davaocity.gov.ph` (`http_code: 200`, `ssl_verify_result: 0`, `job_id: 6` completed).
+- `SourceCollectionService::extractRecords()` filters out generic website Schema.org types (`WebSite`, `WebPage`, `CollectionPage`, `Organization`, `BreadcrumbList`, `SearchAction`, `ImageObject`, `Person`, `ItemList`) so portal metadata never becomes destination records.
 - `SecurityHeadersMiddleware` emits `Strict-Transport-Security` only when HTTPS or `production` environment is active, keeping local HTTP development functional.
 
 ## 3. Remaining Operational Hardening Before Public Launch
-- Enable `ext-curl` in production container (or local `php.ini`) so connection-time `CURLOPT_RESOLVE` IP pinning is active alongside DNS pre-validation.
 - Set `APP_URL=https://...` and `SESSION_SECURE_COOKIE=true` in Render environment variables.

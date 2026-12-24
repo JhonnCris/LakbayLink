@@ -182,4 +182,25 @@ HTML;
         $seederContent = file_get_contents(database_path('seeders/DatabaseSeeder.php'));
         $this->assertStringContainsString("environment('production')", (string) $seederContent);
     }
+
+    public function test_extractor_ignores_generic_website_schema_types(): void
+    {
+        $html = <<<'HTML'
+<!DOCTYPE html>
+<html><head>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+  {"@type":"WebSite","name":"Davao Tourism Portal","url":"https://tourism.davaocity.gov.ph/"},
+  {"@type":"CollectionPage","name":"Tourism Home","url":"https://tourism.davaocity.gov.ph/"},
+  {"@type":"Organization","name":"City Tourism Office"},
+  {"@type":"Restaurant","name":"Sample Verified Bistro","address":{"addressLocality":"Davao City"}}
+]}
+</script>
+</head><body></body></html>
+HTML;
+
+        $records = app(SourceCollectionService::class)->extractRecords($html, 'text/html', 'https://tourism.davaocity.gov.ph/');
+        $this->assertCount(1, $records);
+        $this->assertSame('Sample Verified Bistro', $records[0]['name']);
+    }
 }

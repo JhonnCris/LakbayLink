@@ -57,20 +57,26 @@ class SourceCollectionService
                     throw new \RuntimeException('Blocked unsafe source URL or resolved private IP (SSRF/DNS-rebinding policy).');
                 }
 
-                $pinIp = str_contains($resolved['ip'], ':') ? "[{$resolved['ip']}]" : $resolved['ip'];
-                $client = Http::connectTimeout(5)
-                    ->timeout(10)
-                    ->withoutRedirecting();
+                if (! defined('CURLOPT_RESOLVE') || ! extension_loaded('curl')) {
+                    throw new \RuntimeException('Outbound collection requires ext-curl with CURLOPT_RESOLVE IP pinning (fail-closed SSRF policy).');
+                }
 
-                if (defined('CURLOPT_RESOLVE')) {
-                    $client = $client->withOptions([
+                $pinIp = str_contains($resolved['ip'], ':') ? "[{$resolved['ip']}]" : $resolved['ip'];
+                $maxBytes = 1_500_000;
+                $response = Http::connectTimeout(5)
+                    ->timeout(10)
+                    ->withoutRedirecting()
+                    ->withOptions([
+                        'verify' => true,
+                        'progress' => static function ($dlTotal, $dlNow) use ($maxBytes): void {
+                            if ($dlNow > $maxBytes || $dlTotal > $maxBytes) {
+                                throw new \RuntimeException('Source response exceeds 1.5 MB size limit during transfer.');
+                            }
+                        },
                         'curl' => [
                             \CURLOPT_RESOLVE => ["{$resolved['host']}:{$resolved['port']}:{$pinIp}"],
                         ],
-                    ]);
-                }
-
-                $response = $client
+                    ])
                     ->withHeaders([
                         'User-Agent' => 'LakbayLink-Bot/1.0 (+authorized tourism verification)',
                         'Accept' => 'application/ld+json, application/json, text/html;q=0.9',
@@ -86,11 +92,11 @@ class SourceCollectionService
                 }
 
                 $declaredLength = (int) $response->header('Content-Length', 0);
-                if ($declaredLength > 1_500_000) {
+                if ($declaredLength > $maxBytes) {
                     throw new \RuntimeException('Source response exceeds 1.5 MB size limit.');
                 }
 
-                $body = substr($response->body(), 0, 1_500_000); // cap at 1.5 MB
+                $body = substr($response->body(), 0, $maxBytes); // cap at 1.5 MB
                 $contentType = (string) $response->header('Content-Type', 'text/html');
             } else {
                 $body = substr($fixtureBody, 0, 1_500_000);
@@ -279,9 +285,14 @@ class SourceCollectionService
                     : (isset($decoded[0]) ? $decoded : [$decoded]);
 
                 foreach ($nodes as $node) {
-                    if (is_array($node) && ! empty($node['name'])) {
-                        $records[] = $this->normalizeSchemaItem($node, $fallbackUrl);
+                    if (! is_array($node) || empty($node['name'])) {
+                        continue;
                     }
+                    $schemaType = strtolower((string) (is_array($node['@type'] ?? null) ? implode(',', $node['@type']) : ($node['@type'] ?? '')));
+                    if (in_array($schemaType, ['website', 'webpage', 'organization', 'breadcrumblist', 'searchaction', 'imageobject', 'person', 'collectionpage', 'itemlist'], true)) {
+                        continue;
+                    }
+                    $records[] = $this->normalizeSchemaItem($node, $fallbackUrl);
                 }
             }
         }
