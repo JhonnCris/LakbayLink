@@ -1,3 +1,7 @@
+# Required first steps for every coding agent
+
+**Before implementation or setup, read [PROGRESS_CHECKPOINT.md](PROGRESS_CHECKPOINT.md) and [docs/AGENT_HANDOFF.md](docs/AGENT_HANDOFF.md).** Follow the latest owner decision there. Implementation and external configuration are paused. Preserve local work and update the checkpoint after every significant implementation batch.
+
 <laravel-boost-guidelines>
 # Laravel Application
 

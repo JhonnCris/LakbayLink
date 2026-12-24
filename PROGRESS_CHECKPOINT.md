@@ -1,7 +1,17 @@
 # LakbayLink — Progress Checkpoint
 
-> **Last Updated:** 2026-12-24
-> **Current Stage:** Final Product Preparation & Production Readiness **COMPLETE** (Awaiting Owner Cutover & Launch Authorization)
+**Paused by owner. Email and deployment readiness are incomplete.** Read [the agent handoff](docs/AGENT_HANDOFF.md) before resuming. This summary supersedes older completion, SMTP and testing statements below and in prior reports.
+
+## Latest verified baseline
+
+- Branch `main`. Last email implementation pushed at `1d467b0a09b101d54d1e38757d38ab142588de45`. Laravel 13, visitor analytics and resource monitoring are implemented.
+- Local SQLite tests use in-memory SQLite (`phpunit.xml`). Local PostgreSQL uses `lakbaylink_dev` and isolated `lakbaylink_test` (`phpunit.pgsql.xml`). Preserve local settings.
+- Prior Neon production database acceptance in `docs/FINAL_ACCEPTANCE_REPORT.md` and `docs/DEPLOYMENT_GUIDE.md` recorded 13 applied migrations, 53 tables, 67 real tourism drafts, zero published real destinations and no demo data. The repository contains 13 migrations. No live database recheck during this checkpoint.
+- Last regression runs after the email changes passed **61 tests with 368 assertions on each engine**. These supersede the earlier 58/338 results. Mailjet API responses were simulated. No tests were rerun for this documentation update.
+- Mailjet HTTPS transport implemented for Render Free. Local SMTP STARTTLS handshake passed without authentication. Live sending, credentials and sender authentication remain pending.
+- Owner reports a partially filled, unsubmitted Render Blueprint. Mandatory monthly cost remains **₱0**. FreeDNS work is suspended. Evaluate alternatives first.
+
+## Historical milestones
 
 ---
 
@@ -29,6 +39,6 @@
 - [x] **Render & Proxy Readiness:** Added `.dockerignore` (excludes `.env`, SQLite, tests, `.git`), `trustProxies(at: '*')` in `bootstrap/app.php`, and updated `render.yaml` (`region: singapore`, `DB_SSLMODE=verify-full`, `autoDeploy: false`). Verified `php artisan config:cache`, `route:cache`, and `view:cache` locally. (Docker CLI `29.10.1` present, but Docker Desktop daemon not running locally.)
 
 ## Pending Owner Actions (External / System-Level)
-1. Create the Render Web Service from `render.yaml` (`https://github.com/JhonnCris/LakbayLink`) with Neon `DB_URL`, fresh `APP_KEY`, and Mailjet SMTP credentials (**₱0/mo** target).
+1. Keep the Render Blueprint unsubmitted until the email blockers and pre-deployment checks in the handoff are resolved and the owner explicitly authorizes deployment. Steps 2 and 3 apply only after authorized deployment.
 2. Run `php artisan lakbay:create-admin <email>` in Render Shell, enroll TOTP MFA at `/admin/security`, review staged **67** `draft` candidates in `/admin/queue`, attach authorized photography, and confirm legal contact details.
 3. Run hosted staging smoke checks and manual screen-reader / physical-device accessibility verification before authorizing public activation.
