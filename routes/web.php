@@ -28,6 +28,61 @@ Route::middleware('throttle:60,1')->group(function () {
 
 Route::get('/destinations/{slug}', [DiscoveryController::class, 'show'])->name('destinations.show');
 
+// Informational & transparency pages
+Route::view('/about', 'info.page', [
+    'kicker' => 'LakbayLink',
+    'title' => 'About LakbayLink',
+    'paragraphs' => [
+        'LakbayLink is a preference-based tourism discovery and travel planning platform initially focused on Davao City and the Island Garden City of Samal.',
+        'Instead of requiring lengthy questionnaires, LakbayLink interprets natural-language searches in English, Filipino, and Bisaya and helps travelers organize itineraries with transparent PHP budget tracking.',
+    ],
+])->name('info.about');
+
+Route::view('/how-recommendations-work', 'info.page', [
+    'kicker' => 'Transparency',
+    'title' => 'How recommendations work',
+    'paragraphs' => [
+        'LakbayLink uses a deterministic, preference-adaptive weighted scoring engine. Explicit requirements such as a maximum budget, required location, or confirmed amenities are enforced before ranking.',
+        'Destinations with unconfirmed mandatory attributes are never presented as confirmed matches and are separated into a clearly disclosed section. Rankings are never sold or altered by paid placements.',
+    ],
+])->name('info.recommendations');
+
+Route::view('/information-verification', 'info.page', [
+    'kicker' => 'Data Integrity',
+    'title' => 'Information verification',
+    'paragraphs' => [
+        'Every destination record retains source attribution and verification timestamps. Unconfirmed prices, operating hours, or accessibility details remain explicitly marked as unconfirmed rather than guessed.',
+        'Prices, operating hours, and availability may change. Travelers should confirm important details directly with the establishment before visiting.',
+    ],
+])->name('info.verification');
+
+Route::view('/privacy', 'info.page', [
+    'kicker' => 'Privacy',
+    'title' => 'Privacy policy',
+    'paragraphs' => [
+        'Browsing, searching, and viewing destination recommendations require zero registration. When you create an account, only your name, email address, hashed password, saved places, and private trip itineraries are stored.',
+        'First-party aggregate analytics use an HMAC-hashed session cookie without storing raw IP addresses, passwords, or private trip notes. You may permanently delete your account and private trips at any time from Account settings.',
+    ],
+])->name('info.privacy');
+
+Route::view('/terms', 'info.page', [
+    'kicker' => 'Terms',
+    'title' => 'Terms of use',
+    'paragraphs' => [
+        'LakbayLink is an informational discovery and trip-planning tool. It does not process bookings, payments, or transport reservations.',
+        'Displayed prices are informational estimates with explicit pricing units and do not constitute confirmed booking quotes.',
+    ],
+])->name('info.terms');
+
+Route::view('/report-issue', 'info.page', [
+    'kicker' => 'Accuracy',
+    'title' => 'Report incorrect information',
+    'paragraphs' => [
+        'If you notice outdated prices, changed operating hours, or closed establishments in Davao City or Samal Island, administrators review proposed updates and source evidence through LakbayLink’s verification queue.',
+        'Official establishment owners can publish updated Schema.org metadata or contact information on their official website for automated verification.',
+    ],
+])->name('info.report');
+
 // Optional read-only shared itinerary (unindexed, unguessable token)
 Route::get('/shared/{token}', [TripController::class, 'viewShared'])
     ->middleware('throttle:60,1')

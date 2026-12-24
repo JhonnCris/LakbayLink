@@ -32,7 +32,7 @@ class UiRefinementAndPreferencesTest extends TestCase
             ->assertStatus(200)
             ->assertSee('lang="fil"', false)
             ->assertSee('USD $ · FIL')
-            ->assertSee('Hanapin ang biyaheng bagay sa’yo.');
+            ->assertSee('Tuklasin ang mga lugar na bagay sa’yo.');
 
         // Switch to Bisaya (ceb) while keeping USD currency
         $this->from('/explore')
@@ -111,7 +111,7 @@ class UiRefinementAndPreferencesTest extends TestCase
     {
         $this->get('/my-trips')
             ->assertStatus(200)
-            ->assertSee('Organize your Davao &amp; Samal itinerary', false)
+            ->assertSee('Make the most of your next trip.')
             ->assertSee('Sign in to My Trips');
 
         // Protected workspace still blocks unauthenticated direct access
@@ -140,5 +140,16 @@ class UiRefinementAndPreferencesTest extends TestCase
         $this->app['env'] = 'production';
         $exitCode = Artisan::call('lakbay:create-local-traveler');
         $this->assertSame(1, $exitCode);
+    }
+
+    public function test_footer_informational_pages_render_and_footer_is_production_ready(): void
+    {
+        foreach (['/about', '/how-recommendations-work', '/information-verification', '/privacy', '/terms', '/report-issue'] as $route) {
+            $this->get($route)->assertStatus(200);
+        }
+
+        $homeHtml = (string) $this->get('/')->assertStatus(200)->getContent();
+        $this->assertStringNotContainsString('Sample Prototype Data', $homeHtml);
+        $this->assertStringContainsString('Confirm important details directly with the establishment before your visit.', $homeHtml);
     }
 }

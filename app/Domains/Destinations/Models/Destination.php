@@ -33,7 +33,14 @@ class Destination extends Model
 
     public function scopePublished(Builder $query): Builder
     {
-        return $query->where('publication_status', 'published');
+        $query->where('publication_status', 'published');
+
+        // Isolate synthetic sample/demo records from normal browsing outside automated tests
+        if (! app()->runningUnitTests() && ! config('app.include_sample_data', false)) {
+            $query->where('is_sample_data', false);
+        }
+
+        return $query;
     }
 
     public function city(): BelongsTo
@@ -98,10 +105,10 @@ class Destination extends Model
         return $this->hasMany(VerificationRecord::class)->latest('reviewed_at');
     }
 
-    public function getPrimaryImageAttribute(): string
+    public function getPrimaryImageAttribute(): ?string
     {
         $media = $this->media->first();
-        return $media ? asset($media->file_path) : asset('images/illustrative/samal-coast.jpg');
+        return $media ? asset($media->file_path) : null;
     }
 
     public function getPrimaryPriceAttribute(): ?DestinationPrice

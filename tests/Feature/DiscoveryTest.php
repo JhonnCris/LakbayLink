@@ -68,7 +68,7 @@ class DiscoveryTest extends TestCase
         $response->assertSee('per person');
         $response->assertSee('Available');
         $response->assertSee('Unconfirmed');
-        $response->assertSee('Demonstration sample record');
+        $response->assertSee('Destination descriptions are preserved in their original verified source language.');
     }
 
     public function test_quick_preview_api_returns_structured_json(): void

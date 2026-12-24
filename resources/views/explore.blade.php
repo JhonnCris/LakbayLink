@@ -321,7 +321,7 @@
                     <button type="button" @click="showMap = false" class="text-xs font-medium text-ink-muted hover:text-ink cursor-pointer">Hide</button>
                 </div>
                 <div id="lakbay-map" class="h-[380px] w-full rounded-md bg-surface-warm"></div>
-                <p class="mt-2 px-1 text-[11px] text-ink-muted">Map tiles © OpenStreetMap contributors. Marker coordinates are sample locations.</p>
+                <p class="mt-2 px-1 text-[11px] text-ink-muted">{{ __('lakbay.explore.map_attribution') }}</p>
             </aside>
         </div>
     </div>

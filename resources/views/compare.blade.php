@@ -48,7 +48,13 @@
                                     </a>
                                 </div>
                                 <a href="{{ route('destinations.show', $dest->slug) }}" class="group block">
-                                    <img src="{{ $dest->primary_image }}" alt="{{ $dest->official_name }}" class="mb-2.5 h-32 w-full rounded-lg object-cover">
+                                    @if ($dest->primary_image)
+                                        <img src="{{ $dest->primary_image }}" alt="{{ $dest->official_name }}" class="mb-2.5 h-32 w-full rounded-lg object-cover">
+                                    @else
+                                        <div class="mb-2.5 flex h-32 w-full items-center justify-center rounded-lg bg-surface-warm text-ink-muted">
+                                            <i class="ph ph-image text-xl text-sage" aria-hidden="true"></i>
+                                        </div>
+                                    @endif
                                     <span class="font-serif text-lg font-medium text-ink group-hover:text-forest">{{ $dest->official_name }}</span>
                                 </a>
                             </th>

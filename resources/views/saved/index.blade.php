@@ -22,9 +22,16 @@
     @else
         <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             @foreach ($destinations as $dest)
-                <article class="flex flex-col overflow-hidden rounded-lg border border-border-subtle bg-surface">
+                <article class="group flex flex-col overflow-hidden rounded-xl border border-border-subtle bg-surface shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-sage hover:shadow-md">
                     <a href="{{ route('destinations.show', $dest->slug) }}" class="block h-44 overflow-hidden bg-surface-warm">
-                        <img src="{{ $dest->primary_image }}" alt="{{ $dest->official_name }}" class="h-full w-full object-cover">
+                        @if ($dest->primary_image)
+                            <img src="{{ $dest->primary_image }}" alt="{{ $dest->official_name }}" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]">
+                        @else
+                            <div class="flex h-full w-full flex-col items-center justify-center gap-1 text-ink-muted">
+                                <i class="ph ph-image text-2xl text-sage" aria-hidden="true"></i>
+                                <span class="text-[11px] font-medium">{{ __('lakbay.detail.photo_unavailable') }}</span>
+                            </div>
+                        @endif
                     </a>
                     <div class="flex flex-1 flex-col justify-between gap-3 p-4">
                         <div>

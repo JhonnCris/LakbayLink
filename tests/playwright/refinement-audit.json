@@ -5,7 +5,7 @@
     "filipinoLangAttr": "fil",
     "bisayaLangAttr": "ceb",
     "quickPreviewRemoved": true,
-    "paginationHasNumbers": true,
+    "paginationHasNumbers": false,
     "autoSearchUpdatedHeading": "Places in Samal Island"
   },
   "a11yResults": [

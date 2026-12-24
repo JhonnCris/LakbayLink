@@ -1,5 +1,5 @@
 @props([
-    'images' => [], // [['src' => string, 'alt' => string, 'attribution' => ?string]]
+    'images' => [], // [['src' => ?string, 'alt' => string, 'attribution' => ?string]]
     'eager' => false,
     'aspectClass' => 'h-48',
     'roundedClass' => 'rounded-lg',
@@ -10,12 +10,15 @@
         ->filter(fn ($item) => ! empty($item['src']))
         ->values()
         ->all();
-    if ($normalized === []) {
-        $normalized = [['src' => asset('images/illustrative/samal-coast.jpg'), 'alt' => 'Illustrative Davao & Samal scenery', 'attribution' => null]];
-    }
     $count = count($normalized);
 @endphp
 
+@if ($count === 0)
+    <div class="relative flex flex-col items-center justify-center gap-1.5 overflow-hidden bg-surface-warm/80 text-ink-muted {{ $aspectClass }} {{ $roundedClass }}">
+        <i class="ph ph-image text-2xl text-sage" aria-hidden="true"></i>
+        <span class="px-3 text-center text-[11px] font-medium">{{ __('lakbay.detail.photo_unavailable') }}</span>
+    </div>
+@else
 <div
     x-data="{
         images: @js($normalized),
@@ -114,3 +117,4 @@
         </div>
     @endif
 </div>
+@endif

@@ -16,7 +16,7 @@ class FoundationTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('LakbayLink');
-        $response->assertSee('Find your kind of escape.');
+        $response->assertSee('Discover places that feel right for you.');
         $response->assertHeader('X-Content-Type-Options', 'nosniff');
         $response->assertHeader('X-Frame-Options', 'SAMEORIGIN');
         $response->assertHeader('Referrer-Policy', 'strict-origin-when-cross-origin');

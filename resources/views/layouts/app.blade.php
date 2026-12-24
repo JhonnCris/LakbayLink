@@ -170,16 +170,52 @@
         @yield('content')
     </main>
 
-    <footer class="relative mt-16 overflow-hidden bg-evergreen py-9 text-xs text-canvas/85">
+    <footer class="relative mt-16 overflow-hidden bg-evergreen py-12 text-xs text-canvas/85">
         <x-cartographic-bg variant="footer" />
-        <div class="lakbay-container relative z-10 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div class="space-y-1.5">
-                <x-brand-logo variant="light" />
-                <p class="text-canvas/75">{{ __('lakbay.disclosure.footer_tagline') }}</p>
+        <div class="lakbay-container relative z-10 space-y-8">
+            <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                <div class="space-y-3">
+                    <x-brand-logo variant="light" />
+                    <p class="max-w-xs leading-relaxed text-canvas/80">{{ __('lakbay.footer.tagline') }}</p>
+                </div>
+
+                <div>
+                    <h2 class="mb-3 font-semibold uppercase tracking-wider text-[11px] text-canvas/70">{{ __('lakbay.footer.discover_heading') }}</h2>
+                    <ul class="space-y-2 text-canvas/90">
+                        <li><a href="{{ route('explore') }}" class="hover:text-white hover:underline">{{ __('lakbay.categories.all') }}</a></li>
+                        <li><a href="{{ route('explore', ['cat' => 'dining']) }}" class="hover:text-white hover:underline">{{ __('lakbay.categories.dining') }}</a></li>
+                        <li><a href="{{ route('explore', ['cat' => 'cafes']) }}" class="hover:text-white hover:underline">{{ __('lakbay.categories.cafes') }}</a></li>
+                        <li><a href="{{ route('explore', ['cat' => 'beaches']) }}" class="hover:text-white hover:underline">{{ __('lakbay.categories.beaches') }}</a></li>
+                        <li><a href="{{ route('explore', ['cat' => 'hotels']) }}" class="hover:text-white hover:underline">{{ __('lakbay.categories.hotels') }}</a></li>
+                        <li><a href="{{ route('explore', ['cat' => 'nature']) }}" class="hover:text-white hover:underline">{{ __('lakbay.categories.nature') }}</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="mb-3 font-semibold uppercase tracking-wider text-[11px] text-canvas/70">{{ __('lakbay.footer.plan_heading') }}</h2>
+                    <ul class="space-y-2 text-canvas/90">
+                        <li><a href="{{ auth()->check() ? route('trips.index') : route('trips.guest') }}" class="hover:text-white hover:underline">{{ __('lakbay.nav.trips') }}</a></li>
+                        <li><a href="{{ auth()->check() ? route('saved.index') : route('login') }}" class="hover:text-white hover:underline">{{ __('lakbay.nav.saved') }}</a></li>
+                        <li><a href="{{ route('compare') }}" class="hover:text-white hover:underline">{{ __('lakbay.compare.title') }}</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2 class="mb-3 font-semibold uppercase tracking-wider text-[11px] text-canvas/70">{{ __('lakbay.footer.info_heading') }}</h2>
+                    <ul class="space-y-2 text-canvas/90">
+                        <li><a href="{{ route('info.about') }}" class="hover:text-white hover:underline">{{ __('lakbay.footer.about') }}</a></li>
+                        <li><a href="{{ route('info.recommendations') }}" class="hover:text-white hover:underline">{{ __('lakbay.footer.how_recommendations') }}</a></li>
+                        <li><a href="{{ route('info.verification') }}" class="hover:text-white hover:underline">{{ __('lakbay.footer.verification') }}</a></li>
+                        <li><a href="{{ route('info.privacy') }}" class="hover:text-white hover:underline">{{ __('lakbay.footer.privacy') }}</a></li>
+                        <li><a href="{{ route('info.terms') }}" class="hover:text-white hover:underline">{{ __('lakbay.footer.terms') }}</a></li>
+                        <li><a href="{{ route('info.report') }}" class="hover:text-white hover:underline">{{ __('lakbay.footer.report') }}</a></li>
+                    </ul>
+                </div>
             </div>
-            <div class="space-y-1 sm:text-right">
-                <p>{{ __('lakbay.disclosure.footer_sample') }}</p>
-                <p class="text-canvas/65">{{ __('lakbay.disclosure.footer_langs', ['lang' => __('lakbay.prefs.languages.' . $activeLocale)]) }}</p>
+
+            <div class="flex flex-col gap-2 border-t border-white/15 pt-5 text-[11px] text-canvas/75 sm:flex-row sm:items-center sm:justify-between">
+                <p>{{ __('lakbay.footer.notice') }}</p>
+                <p class="shrink-0 text-canvas/65">{{ __('lakbay.footer.langs', ['lang' => __('lakbay.prefs.languages.' . $activeLocale)]) }}</p>
             </div>
         </div>
     </footer>

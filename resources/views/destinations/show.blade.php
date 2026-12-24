@@ -107,10 +107,10 @@
             @endif
 
             <section>
-                <h2 class="font-serif text-xl font-medium text-ink">Source &amp; record status</h2>
+                <h2 class="font-serif text-xl font-medium text-ink">{{ __('lakbay.detail.source_evidence') }}</h2>
                 <p class="mt-2 text-sm text-ink-muted">
                     @if ($destination->is_sample_data)
-                        Demonstration sample record created for development and layout review. Illustrative travel photography does not depict this specific establishment.
+                        {{ __('lakbay.detail.description_note') }}
                     @else
                         Verification status: {{ ucfirst($destination->verification_status) }}.
                     @endif
@@ -170,7 +170,13 @@
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($related as $item)
                     <a href="{{ route('destinations.show', $item->slug) }}" class="flex min-w-0 items-center gap-3 rounded-lg border border-border-subtle bg-surface p-2.5 hover:border-border-strong">
-                        <img src="{{ $item->primary_image }}" alt="{{ $item->official_name }}" loading="lazy" class="h-16 w-20 shrink-0 rounded-md object-cover">
+                        @if ($item->primary_image)
+                            <img src="{{ $item->primary_image }}" alt="{{ $item->official_name }}" loading="lazy" class="h-16 w-20 shrink-0 rounded-md object-cover">
+                        @else
+                            <div class="flex h-16 w-20 shrink-0 items-center justify-center rounded-md bg-surface-warm text-sage">
+                                <i class="ph ph-image text-lg" aria-hidden="true"></i>
+                            </div>
+                        @endif
                         <div class="min-w-0 flex-1">
                             <p class="truncate text-sm font-semibold text-ink">{{ $item->official_name }}</p>
                             <p class="truncate text-xs text-ink-muted">{{ $item->city?->name }} · {{ $item->formatted_price }}</p>
