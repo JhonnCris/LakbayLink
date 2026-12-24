@@ -36,11 +36,17 @@ class AnalyticsAndResourceMonitoringTest extends TestCase
         $botReq = Request::create('/explore', 'GET', [], [], [], ['HTTP_USER_AGENT' => 'Mozilla/5.0 HeadlessChrome/120.0']);
         $adminReq = Request::create('/admin/analytics', 'GET', [], [], [], ['HTTP_USER_AGENT' => 'Mozilla/5.0 Chrome/120.0']);
         $healthReq = Request::create('/up', 'GET', [], [], [], ['HTTP_USER_AGENT' => 'Mozilla/5.0 Chrome/120.0']);
+        $resetReq = Request::create('/reset-password/secret-token-123', 'GET', [], [], [], ['HTTP_USER_AGENT' => 'Mozilla/5.0 Chrome/120.0']);
+        $verifyReq = Request::create('/email/verify/1/abcdef', 'GET', [], [], [], ['HTTP_USER_AGENT' => 'Mozilla/5.0 Chrome/120.0']);
+        $sharedReq = Request::create('/shared/private-share-token', 'GET', [], [], [], ['HTTP_USER_AGENT' => 'Mozilla/5.0 Chrome/120.0']);
         $realReq = Request::create('/explore', 'GET', [], [], [], ['HTTP_USER_AGENT' => 'Mozilla/5.0 (Windows NT 10.0) Chrome/120.0']);
 
         $this->assertTrue($service->isExcludedRequest($botReq));
         $this->assertTrue($service->isExcludedRequest($adminReq));
         $this->assertTrue($service->isExcludedRequest($healthReq));
+        $this->assertTrue($service->isExcludedRequest($resetReq));
+        $this->assertTrue($service->isExcludedRequest($verifyReq));
+        $this->assertTrue($service->isExcludedRequest($sharedReq));
         $this->assertFalse($service->isExcludedRequest($realReq));
     }
 

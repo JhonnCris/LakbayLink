@@ -105,7 +105,7 @@
                         @if ($cfg->official_url)
                             <a href="{{ $cfg->official_url }}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-forest hover:underline">Open provider dashboard</a>
                         @endif
-                        <input name="plan_name" value="{{ $cfg->plan_name }}" required class="mt-1 min-h-9 w-full rounded border border-border-strong bg-canvas px-2 text-xs">
+                        <input name="plan_name" value="{{ $cfg->plan_name }}" aria-label="{{ $cfg->service_name }} plan name" required class="mt-1 min-h-9 w-full rounded border border-border-strong bg-canvas px-2 text-xs">
                     </div>
                     <label>
                         <span class="block text-[10px] text-ink-muted">Monthly ({{ $cfg->measurement_unit }})</span>

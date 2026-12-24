@@ -28,7 +28,23 @@ class VisitorAnalyticsService
         }
 
         $path = '/' . ltrim($request->path(), '/');
-        foreach (['/admin', '/up', '/api/', '/build/', '/images/', '/favicon', '/robots.txt'] as $prefix) {
+        foreach ([
+            '/admin',
+            '/up',
+            '/api/',
+            '/build/',
+            '/images/',
+            '/favicon',
+            '/robots.txt',
+            '/login',
+            '/register',
+            '/logout',
+            '/forgot-password',
+            '/reset-password',
+            '/email/verify',
+            '/account',
+            '/shared/',
+        ] as $prefix) {
             if (str_starts_with($path, $prefix)) {
                 return true;
             }

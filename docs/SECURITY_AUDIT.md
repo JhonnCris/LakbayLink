@@ -7,7 +7,8 @@
 - **Data Exposure & Privacy:** Trips default to `private`; shared links use 48-char random tokens + `X-Robots-Tag: noindex, nofollow` + instant revocation; `draft` destinations return `404` publicly.
 - **HTTP Security Headers:** `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`.
 - **CSRF & Rate Limiting:** Laravel CSRF active on all state-changing routes; login (`10/min`), reset (`5/min`), and discovery API (`60/min`) throttled.
-- **Audit Logging:** All admin source, collection, update, duplicate, publication, and MFA events logged immutably in `audit_logs`.
+- **Audit Logging:** All admin source, collection, update, duplicate, publication, MFA, analytics CSV export, and resource quota config events logged immutably in `audit_logs`.
+- **Analytics Privacy Exclusions:** `VisitorAnalyticsService::isExcludedRequest()` excludes `/admin`, `/up`, `/api/`, `/build/`, `/images/`, `/login`, `/register`, `/logout`, `/forgot-password`, `/reset-password`, `/email/verify`, `/account`, and `/shared/` so tokens, verification links, and private share URLs never enter `analytics_events`.
 
 ## 2. DNS-Rebinding & External Request Hardening (Completed)
 - `SafeUrlValidator::resolveAndValidate()` resolves all IPv4/IPv6 DNS records prior to connection and blocks loopback (`127.0.0.0/8`, `::1`), RFC1918 private networks, CGNAT (`100.64.0.0/10`), `0.0.0.0/8`, link-local/cloud metadata (`169.254.0.0/16`, `fe80::/10`), IPv4-mapped IPv6 private addresses (`::ffff:127.0.0.1`), and `.localhost`/`.local`/`.internal` suffixes.
