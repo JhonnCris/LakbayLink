@@ -58,14 +58,19 @@ class SourceCollectionService
                 }
 
                 $pinIp = str_contains($resolved['ip'], ':') ? "[{$resolved['ip']}]" : $resolved['ip'];
-                $response = Http::connectTimeout(5)
+                $client = Http::connectTimeout(5)
                     ->timeout(10)
-                    ->withoutRedirecting()
-                    ->withOptions([
+                    ->withoutRedirecting();
+
+                if (defined('CURLOPT_RESOLVE')) {
+                    $client = $client->withOptions([
                         'curl' => [
-                            CURLOPT_RESOLVE => ["{$resolved['host']}:{$resolved['port']}:{$pinIp}"],
+                            \CURLOPT_RESOLVE => ["{$resolved['host']}:{$resolved['port']}:{$pinIp}"],
                         ],
-                    ])
+                    ]);
+                }
+
+                $response = $client
                     ->withHeaders([
                         'User-Agent' => 'LakbayLink-Bot/1.0 (+authorized tourism verification)',
                         'Accept' => 'application/ld+json, application/json, text/html;q=0.9',

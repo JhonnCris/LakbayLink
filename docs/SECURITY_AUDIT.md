@@ -9,6 +9,11 @@
 - **CSRF & Rate Limiting:** Laravel CSRF active on all state-changing routes; login (`10/min`), reset (`5/min`), and discovery API (`60/min`) throttled.
 - **Audit Logging:** All admin source, collection, update, duplicate, publication, and MFA events logged immutably in `audit_logs`.
 
-## 2. Remaining Hardening Before Public Launch
-- Resolve DNS before outbound HTTP fetch in `SourceCollectionService` to prevent DNS-rebinding edge cases on shared hosting.
-- Configure HTTPS (`APP_URL=https://...`, `SESSION_SECURE_COOKIE=true`, HSTS header).
+## 2. DNS-Rebinding & External Request Hardening (Completed)
+- `SafeUrlValidator::resolveAndValidate()` resolves all IPv4/IPv6 DNS records prior to connection and blocks loopback (`127.0.0.0/8`, `::1`), RFC1918 private networks, CGNAT (`100.64.0.0/10`), `0.0.0.0/8`, link-local/cloud metadata (`169.254.0.0/16`, `fe80::/10`), IPv4-mapped IPv6 private addresses (`::ffff:127.0.0.1`), and `.localhost`/`.local`/`.internal` suffixes.
+- `SourceCollectionService` pins the validated IP via `\CURLOPT_RESOLVE` when `ext-curl` is loaded, disables redirects, enforces `5s` connect / `10s` request timeouts, and caps responses at `1.5 MB` (verified with live fetch from `https://tourism.davaocity.gov.ph` and `SafeUrlValidatorTest` regression tests).
+- `SecurityHeadersMiddleware` emits `Strict-Transport-Security` only when HTTPS or `production` environment is active, keeping local HTTP development functional.
+
+## 3. Remaining Operational Hardening Before Public Launch
+- Enable `ext-curl` in production container (or local `php.ini`) so connection-time `CURLOPT_RESOLVE` IP pinning is active alongside DNS pre-validation.
+- Set `APP_URL=https://...` and `SESSION_SECURE_COOKIE=true` in Render environment variables.

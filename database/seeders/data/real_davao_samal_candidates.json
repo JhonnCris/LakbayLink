@@ -1,0 +1,244 @@
+[
+  {
+    "name": "National Museum of the Philippines – Davao & Museo Dabawenyo",
+    "type": "Museum",
+    "description": "Six-story museum showcasing regional natural history, archaeological finds, Mindanao indigenous arts, and Davao cultural heritage.",
+    "address": {
+      "streetAddress": "People's Park Compound, J. Palma Gil Street, Barangay 4-A, Poblacion District",
+      "addressLocality": "Davao City",
+      "addressRegion": "Davao Region"
+    },
+    "url": "https://www.nationalmuseum.gov.ph"
+  },
+  {
+    "name": "People's Park Davao",
+    "type": "Park",
+    "description": "Four-hectare urban socio-cultural park featuring a mini-forest, waterfalls, fountains, tropical flora, and sculptures by Kublai Millan.",
+    "address": {
+      "streetAddress": "J. Palma Gil St., Poblacion District",
+      "addressLocality": "Davao City",
+      "addressRegion": "Davao Region"
+    },
+    "url": "https://tourism.davaocity.gov.ph"
+  },
+  {
+    "name": "Eden Nature Park & Resort",
+    "type": "Nature",
+    "description": "Mountain eco-resort on the slopes of Mount Talomo offering pine forests, cool climate, hiking trails, guided tours, and adventure rides.",
+    "address": {
+      "streetAddress": "Barangay Eden, Toril",
+      "addressLocality": "Davao City",
+      "addressRegion": "Davao Region"
+    },
+    "url": "https://www.edennaturepark.com.ph"
+  },
+  {
+    "name": "Philippine Eagle Center",
+    "type": "Nature",
+    "description": "Eight-hectare forested conservation breeding facility and sanctuary operated by the Philippine Eagle Foundation.",
+    "address": {
+      "streetAddress": "Purok 5, Malagos, Baguio District",
+      "addressLocality": "Davao City",
+      "addressRegion": "Davao Region"
+    },
+    "url": "https://www.philippineeaglefoundation.org"
+  },
+  {
+    "name": "Malagos Garden Resort & Chocolate Museum",
+    "type": "Nature",
+    "description": "Nature-themed leisure park with bird-feeding dome, butterfly sanctuary, petting zoo, and tree-to-bar chocolate museum.",
+    "address": {
+      "streetAddress": "Malagos, Baguio District",
+      "addressLocality": "Davao City",
+      "addressRegion": "Davao Region"
+    },
+    "url": "https://tourism.davaocity.gov.ph"
+  },
+  {
+    "name": "Davao Crocodile Park & Zoo",
+    "type": "TouristAttraction",
+    "description": "Crocodile farming and zoological exhibition park housing captive-bred crocodiles, birds, reptiles, and mammals.",
+    "address": {
+      "streetAddress": "Riverfront, Diversion Road, Ma-a",
+      "addressLocality": "Davao City",
+      "addressRegion": "Davao Region"
+    },
+    "url": "https://tourism.davaocity.gov.ph"
+  },
+  {
+    "name": "Monfort Bat Cave Sanctuary",
+    "type": "Nature",
+    "description": "Conservation sanctuary noted for a large colony of Rousette fruit bats on Samal Island.",
+    "address": {
+      "streetAddress": "Brgy. Tambo, Babak District",
+      "addressLocality": "Island Garden City of Samal",
+      "addressRegion": "Davao Region"
+    },
+    "url": "https://turismo.samalcity.gov.ph"
+  },
+  {
+    "name": "Hagimit Falls",
+    "type": "Nature",
+    "description": "Multi-tiered cascading waterfalls surrounded by tropical trees and natural rock formations for swimming and relaxation.",
+    "address": {
+      "streetAddress": "Brgy. Cawag, Peñaplata District",
+      "addressLocality": "Island Garden City of Samal",
+      "addressRegion": "Davao Region"
+    },
+    "url": "https://turismo.samalcity.gov.ph"
+  },
+  {
+    "name": "Mount Puting Bato",
+    "type": "Nature",
+    "description": "Highest peak on Samal Island, a hiking destination offering panoramic views of the Davao Gulf and Davao City skyline.",
+    "address": {
+      "streetAddress": "Brgy. Guilon, Samal District",
+      "addressLocality": "Island Garden City of Samal",
+      "addressRegion": "Davao Region"
+    },
+    "url": "https://turismo.samalcity.gov.ph"
+  },
+  {
+    "name": "Sanipaan Shoal (Vanishing Island)",
+    "type": "Beach",
+    "description": "Coastal sandbar off Brgy. Tambo that submerges at high tide and emerges at low tide.",
+    "address": {
+      "streetAddress": "Off Brgy. Tambo",
+      "addressLocality": "Island Garden City of Samal",
+      "addressRegion": "Davao Region"
+    },
+    "url": "https://turismo.samalcity.gov.ph"
+  },
+  {
+    "name": "Kaputian Beach Park",
+    "type": "Beach",
+    "description": "Government-run public beach park with white sand and clear waters in Kaputian District.",
+    "address": {
+      "streetAddress": "Kaputian District",
+      "addressLocality": "Island Garden City of Samal",
+      "addressRegion": "Davao Region"
+    },
+    "url": "https://turismo.samalcity.gov.ph"
+  },
+  {
+    "name": "Pearl Farm Beach Resort",
+    "type": "Resort",
+    "description": "Upscale Samal beach resort known for overwater bungalows modeled after traditional Mandaya dwellings.",
+    "address": {
+      "streetAddress": "Brgy. Adecor, Kaputian District",
+      "addressLocality": "Island Garden City of Samal",
+      "addressRegion": "Davao Region"
+    },
+    "url": "https://turismo.samalcity.gov.ph"
+  },
+  {
+    "name": "Discovery Samal",
+    "type": "Resort",
+    "description": "Upscale beachfront resort featuring hotel rooms, pools, beachfront access, and private-pool villas.",
+    "address": {
+      "streetAddress": "Brgy. Limao, Babak District",
+      "addressLocality": "Island Garden City of Samal",
+      "addressRegion": "Davao Region"
+    },
+    "url": "https://discoverysamal.com"
+  },
+  {
+    "name": "Chema's by the Sea",
+    "type": "Resort",
+    "description": "Mid-range beachfront resort known for its quiet setting, Bali-inspired aesthetic, and stone cottages.",
+    "address": {
+      "streetAddress": "Brgy. Limao, Babak District",
+      "addressLocality": "Island Garden City of Samal",
+      "addressRegion": "Davao Region"
+    },
+    "url": "https://turismo.samalcity.gov.ph"
+  },
+  {
+    "name": "Cavanico Il Mare Resort",
+    "type": "Resort",
+    "description": "Beach resort in Brgy. Camudmud catering to families, group gatherings, and functions.",
+    "address": {
+      "streetAddress": "Brgy. Camudmud",
+      "addressLocality": "Island Garden City of Samal",
+      "addressRegion": "Davao Region"
+    },
+    "url": "https://turismo.samalcity.gov.ph"
+  },
+  {
+    "name": "Paradise Island Park & Beach Resort",
+    "type": "Resort",
+    "description": "Day-tour and overnight beach resort known for its wide white-sand shoreline and restaurant facilities.",
+    "address": {
+      "streetAddress": "Babak side",
+      "addressLocality": "Island Garden City of Samal",
+      "addressRegion": "Davao Region"
+    },
+    "url": "https://turismo.samalcity.gov.ph"
+  },
+  {
+    "name": "Isla Reta Beach Resort",
+    "type": "Beach",
+    "description": "Rustic white-sand beach resort on Talikud Island popular for day trips and camping.",
+    "address": {
+      "streetAddress": "Talikud Island",
+      "addressLocality": "Island Garden City of Samal",
+      "addressRegion": "Davao Region"
+    },
+    "url": "https://turismo.samalcity.gov.ph"
+  },
+  {
+    "name": "Bondi & Bourke Davao",
+    "type": "Restaurant",
+    "description": "Modern Australian dining restaurant serving steaks, gourmet meat pies, and comfort dishes.",
+    "address": {
+      "streetAddress": "115 P. Pelayo Street, Poblacion District",
+      "addressLocality": "Davao City",
+      "addressRegion": "Davao Region"
+    },
+    "url": "http://bondiandbourke.com/"
+  },
+  {
+    "name": "Rekado Filipino Comfort Cuisine",
+    "type": "Restaurant",
+    "description": "Local restaurant serving Dabawenyo and Filipino comfort classics.",
+    "address": {
+      "streetAddress": "1050 Emilio Jacinto Extension, Poblacion District",
+      "addressLocality": "Davao City",
+      "addressRegion": "Davao Region"
+    },
+    "url": "https://rekadodavao.com"
+  },
+  {
+    "name": "Blue Posts Boiling Crabs & Shrimps",
+    "type": "Restaurant",
+    "description": "Casual hands-on seafood dining known for signature seafood boils.",
+    "address": {
+      "streetAddress": "J.P. Laurel Avenue, Bajada",
+      "addressLocality": "Davao City",
+      "addressRegion": "Davao Region"
+    },
+    "url": "https://tourism.davaocity.gov.ph"
+  },
+  {
+    "name": "New Davao Famous Restaurant",
+    "type": "Restaurant",
+    "description": "Long-standing Chinese-Filipino restaurant serving noodles, stir-fries, and local favorites.",
+    "address": {
+      "streetAddress": "401 Ramon Magsaysay Avenue",
+      "addressLocality": "Davao City",
+      "addressRegion": "Davao Region"
+    },
+    "url": "https://www.davaofamous.com/"
+  },
+  {
+    "name": "The Fat Cow",
+    "type": "Restaurant",
+    "description": "Contemporary upscale casual dining serving steaks, artisanal small plates, and fusion dishes.",
+    "address": {
+      "streetAddress": "V. Mapa Street, Poblacion District",
+      "addressLocality": "Davao City",
+      "addressRegion": "Davao Region"
+    },
+    "url": "https://tourism.davaocity.gov.ph"
+  }
+]
