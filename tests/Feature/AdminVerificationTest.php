@@ -243,4 +243,57 @@ class AdminVerificationTest extends TestCase
         $this->get('/explore?q=Club+Samal')->assertOk()->assertSee('Club Samal Resorts');
         $this->get('/destinations/cavanico-il-mare-resort-test')->assertStatus(404);
     }
+
+    public function test_import_research_batch02_handles_branches_relocation_and_withholds_secondary_sources(): void
+    {
+        $davaoId = \Illuminate\Support\Facades\DB::table('cities')->where('slug', 'davao-city')->value('id');
+        $samalId = \Illuminate\Support\Facades\DB::table('cities')->where('slug', 'samal-island')->value('id');
+        $cafeCatId = \Illuminate\Support\Facades\DB::table('destination_categories')->where('slug', 'cafes')->value('id');
+        $diningCatId = \Illuminate\Support\Facades\DB::table('destination_categories')->where('slug', 'dining')->value('id');
+        $hotelCatId = \Illuminate\Support\Facades\DB::table('destination_categories')->where('slug', 'hotels')->value('id');
+        $beachCatId = \Illuminate\Support\Facades\DB::table('destination_categories')->where('slug', 'beaches')->value('id');
+
+        foreach ([
+            ['Paramount Coffee (Mabini)', $davaoId, $cafeCatId, 'Block 6, Lot 14 Mabini St.'],
+            ['FROG Kaffee & Roastery', $davaoId, $cafeCatId, 'Prime Square Compound, F. Torres Street'],
+            ['Yellow Fin Seafood Restaurant (Ecoland)', $davaoId, $diningCatId, 'Sandawa Plaza, Ecoland'],
+            ["Dencia's Restaurant", $davaoId, $diningCatId, 'General Luna Street'],
+            ['Grand Regal Hotel Davao', $davaoId, $hotelCatId, 'Km. 7, J.P. Laurel Avenue, Lanang'],
+            ['New Davao Famous Restaurant', $davaoId, $diningCatId, '401 Ramon Magsaysay Avenue'],
+            ['Dolores Seaside Samal', $samalId, $beachCatId, 'Barangay San Remigio, Kaputian'],
+        ] as [$name, $cityId, $catId, $addr]) {
+            Destination::create([
+                'city_id' => $cityId,
+                'primary_category_id' => $catId,
+                'official_name' => $name,
+                'slug' => \Illuminate\Support\Str::slug($name).'-b2',
+                'address_line' => $addr,
+                'publication_status' => 'draft',
+                'verification_status' => 'unverified',
+                'is_sample_data' => false,
+            ]);
+        }
+
+        $this->artisan('lakbay:import-research', ['file' => 'research/lakbaylink_research_batch02.json'])->assertExitCode(0);
+        $this->artisan('lakbay:import-research', ['file' => 'research/lakbaylink_research_batch02.json'])->assertExitCode(0);
+
+        // 7 existing + 4 new Paramount branches = 11 (zero duplicates)
+        $this->assertSame(11, Destination::where('is_sample_data', false)->count());
+
+        // All 5 Paramount branches published with array phone handled cleanly
+        $this->assertSame(5, Destination::where('is_sample_data', false)->where('official_name', 'like', 'Paramount Coffee%')->where('publication_status', 'published')->count());
+        $mabini = Destination::where('official_name', 'Paramount Coffee (Mabini)')->firstOrFail();
+        $this->assertSame('+639338649710', $mabini->contact_phone);
+        $this->assertSame(0, $mabini->operatingHours()->count());
+
+        // FROG relocated to Ma-a and withheld in draft pending visitor-access/category review
+        $frog = Destination::where('official_name', 'FROG Kaffee & Roastery')->firstOrFail();
+        $this->assertSame('Block 8 Laquista Compound, Jail Road, Ma-a, Davao City, Philippines', $frog->address_line);
+        $this->assertSame('draft', $frog->publication_status);
+
+        // Secondary/directory/unconfirmed records remain draft
+        foreach (['Yellow Fin Seafood Restaurant (Ecoland)', "Dencia's Restaurant", 'Grand Regal Hotel Davao', 'New Davao Famous Restaurant', 'Dolores Seaside Samal'] as $draftName) {
+            $this->assertSame('draft', Destination::where('official_name', $draftName)->firstOrFail()->publication_status);
+        }
+    }
 }

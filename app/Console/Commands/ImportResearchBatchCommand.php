@@ -123,11 +123,29 @@ class ImportResearchBatchCommand extends Command
 
                 $evidenceLevel = mb_strtolower(trim((string) ($record['evidence_level'] ?? '')));
                 $operatingStatusInput = mb_strtolower(trim((string) ($record['operating_status'] ?? '')));
+                $reviewText = trim((string) ($record['review'] ?? ($record['notes'] ?? '')));
+                $reviewLower = mb_strtolower($reviewText);
                 $sources = array_values(array_filter(array_map('strval', $record['sources'] ?? [])));
                 $primarySourceUrl = $sources[0] ?? null;
+
+                $requiresCategoryReview = str_contains($reviewLower, 'not a conventional walk-in')
+                    || str_contains($reviewLower, 'confirm category eligibility')
+                    || str_contains($reviewLower, 'hold pending');
+
                 $isEligibleToPublish = $operatingStatusInput !== 'unconfirmed'
+                    && ! $requiresCategoryReview
                     && in_array($evidenceLevel, ['operator website', 'official website', 'direct verification'], true)
                     && ! empty($sources);
+
+                $rawPhone = $record['contact']['phone'] ?? null;
+                $phoneList = is_array($rawPhone)
+                    ? array_values(array_filter(array_map('trim', array_map('strval', $rawPhone))))
+                    : (trim((string) $rawPhone) !== '' ? [trim((string) $rawPhone)] : []);
+                $primaryPhone = $phoneList[0] ?? null;
+                $extraPhones = count($phoneList) > 1 ? array_slice($phoneList, 1) : [];
+
+                $forceAddressUpdate = str_contains($reviewLower, 'replace old')
+                    || str_contains($reviewLower, 'relocated');
 
                 if ($isNew) {
                     if (! $categoryId || ! $cityId) {
@@ -145,7 +163,7 @@ class ImportResearchBatchCommand extends Command
                         'summary' => isset($record['description']) ? trim((string) $record['description']) : null,
                         'description' => isset($record['description']) ? trim((string) $record['description']) : null,
                         'address_line' => isset($record['address']) ? trim((string) $record['address']) : null,
-                        'contact_phone' => isset($record['contact']['phone']) ? trim((string) $record['contact']['phone']) : null,
+                        'contact_phone' => $primaryPhone,
                         'contact_email' => isset($record['contact']['email']) ? trim((string) $record['contact']['email']) : null,
                         'official_website_url' => $primarySourceUrl,
                         'operating_status' => $isEligibleToPublish ? 'open' : 'unconfirmed',
@@ -171,22 +189,27 @@ class ImportResearchBatchCommand extends Command
                     $fromStatus = $existing->publication_status;
                     $updates = [];
 
-                    // Preserve fuller existing verified fields unless currently empty
+                    // Preserve fuller existing verified fields unless explicitly superseded by relocation evidence
                     $incomingAddress = trim((string) ($record['address'] ?? ''));
-                    if ($incomingAddress !== '' && (empty($existing->address_line) || mb_strlen($incomingAddress) > mb_strlen((string) $existing->address_line))) {
-                        $updates['address_line'] = $incomingAddress;
+                    if ($incomingAddress !== '' && ($forceAddressUpdate || empty($existing->address_line) || mb_strlen($incomingAddress) > mb_strlen((string) $existing->address_line))) {
+                        if ($existing->address_line !== $incomingAddress) {
+                            $updates['address_line'] = $incomingAddress;
+                        }
                     }
                     $incomingDesc = trim((string) ($record['description'] ?? ''));
-                    if ($incomingDesc !== '' && empty($existing->description)) {
-                        $updates['description'] = $incomingDesc;
+                    if ($incomingDesc !== '' && ($forceAddressUpdate || empty($existing->description))) {
+                        if ($existing->description !== $incomingDesc) {
+                            $updates['description'] = $incomingDesc;
+                        }
                     }
-                    if ($incomingDesc !== '' && empty($existing->summary)) {
-                        $updates['summary'] = $incomingDesc;
+                    if ($incomingDesc !== '' && ($forceAddressUpdate || empty($existing->summary))) {
+                        if ($existing->summary !== $incomingDesc) {
+                            $updates['summary'] = $incomingDesc;
+                        }
                     }
 
-                    $phone = trim((string) ($record['contact']['phone'] ?? ''));
-                    if ($phone !== '' && empty($existing->contact_phone)) {
-                        $updates['contact_phone'] = $phone;
+                    if ($primaryPhone !== null && empty($existing->contact_phone)) {
+                        $updates['contact_phone'] = $primaryPhone;
                     }
                     $email = trim((string) ($record['contact']['email'] ?? ''));
                     if ($email !== '' && empty($existing->contact_email)) {
@@ -321,14 +344,22 @@ class ImportResearchBatchCommand extends Command
 
                 // Record verification finding idempotently
                 $noteParts = ["Research batch {$researchDate} ({$record['evidence_level']})."];
-                if (! empty($record['notes'])) {
-                    $noteParts[] = trim((string) $record['notes']);
+                if ($reviewText !== '') {
+                    $noteParts[] = $reviewText;
+                }
+                if (! empty($extraPhones)) {
+                    $noteParts[] = 'Additional contact phone(s): '.implode(', ', $extraPhones).'.';
+                }
+                if (! empty($record['hours']['advertised'])) {
+                    $noteParts[] = 'Advertised hours (unconfirmed): '.$record['hours']['advertised'].'.';
                 }
                 if (! empty($unmappedAmenities)) {
                     $noteParts[] = 'Additional reported facilities: '.implode(', ', $unmappedAmenities).'.';
                 }
                 if (! $isEligibleToPublish) {
-                    $noteParts[] = 'Withheld in draft pending operating-status confirmation.';
+                    $noteParts[] = $requiresCategoryReview
+                        ? 'Withheld in draft pending visitor-access / category review.'
+                        : 'Withheld in draft pending operating-status confirmation.';
                 }
                 $evidenceNotes = implode(' ', $noteParts);
                 $verStatus = $isEligibleToPublish ? 'verified' : 'needs_update';

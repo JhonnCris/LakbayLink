@@ -1,0 +1,220 @@
+{
+  "research_date": "2026-12-25",
+  "scope": "local integration only",
+  "unknown_fields_policy": "Missing values are unknown, not deletion instructions. No photo licenses or current prices verified. Review source conflicts before publication.",
+  "records": [
+    {
+      "name": "Paramount Coffee (Mabini)",
+      "category": "cafes",
+      "address": "Star Hotel, Mabini corner Voyager Street, Brgy 9-A, Davao City, Philippines",
+      "description": "Specialty coffee cafe and roastery.",
+      "sources": [
+        "https://www.paramountcoffeeph.com/cafe"
+      ],
+      "evidence_level": "operator website",
+      "hours": {
+        "advertised": "07:00-20:00"
+      },
+      "contact": {
+        "phone": [
+          "+639338649710",
+          "+639778045610"
+        ]
+      },
+      "review": "Operator page has inconsistent summary hours; branch detail preferred; confirm before marking hours verified.",
+      "prices": [],
+      "media": [],
+      "coordinates": null
+    },
+    {
+      "name": "FROG Kaffee & Roastery",
+      "category": "cafes",
+      "address": "Block 8 Laquista Compound, Jail Road, Ma-a, Davao City, Philippines",
+      "description": "Working coffee roastery and training space; contact before visiting.",
+      "sources": [
+        "https://frogkaffee.com/"
+      ],
+      "evidence_level": "operator website",
+      "contact": {
+        "phone": "+639976689506",
+        "email": "frogkaffeeph@gmail.com"
+      },
+      "review": "Replace old Torres address; not a conventional walk-in cafe. Confirm category eligibility.",
+      "prices": [],
+      "media": [],
+      "coordinates": null
+    },
+    {
+      "name": "Yellow Fin Seafood Restaurant (Ecoland)",
+      "category": "dining",
+      "address": "Sandawa Plaza, Quimpo Boulevard, Ecoland, Davao City, Philippines",
+      "description": "Filipino seafood restaurant.",
+      "sources": [
+        "https://www.restaurants10.org/PH/Davao-City/61411040817/Yellow-Fin-Seafood-Restaurant",
+        "https://www.spot.ph/eatdrink/the-latest-eat-drink/10-must-try-restaurants-in-davao-city-a7989-20250919-dyn"
+      ],
+      "evidence_level": "secondary and operator-post mirror",
+      "contact": {
+        "phone": "+63822978777"
+      },
+      "review": "Advertised 10:30-21:00 conflicts with business listing 10:30-20:30; hours unconfirmed.",
+      "prices": [],
+      "media": [],
+      "coordinates": null
+    },
+    {
+      "name": "Dencia's Restaurant",
+      "category": "dining",
+      "address": "General Luna corner Ilustre Street, Brgy 4-A, Davao City, Philippines",
+      "description": "Filipino-Chinese restaurant.",
+      "sources": [
+        "https://www.foodyas.com/PH/Davao-City/127933623910470/Davao-Dencia%27s-Restaurant"
+      ],
+      "evidence_level": "operator-post mirror",
+      "contact": {
+        "phone": "+639992272502"
+      },
+      "review": "May 2026 post advertises 07:00-21:00; business listing closes 20:30. Hours unconfirmed.",
+      "prices": [],
+      "media": [],
+      "coordinates": null
+    },
+    {
+      "name": "Grand Regal Hotel Davao",
+      "category": "hotels",
+      "address": "Km 7, JP Laurel Avenue, Lanang, Davao City, Philippines",
+      "description": "City hotel with dining and event facilities.",
+      "sources": [
+        "https://www.glotels.com/PH/Davao-City/274368139291872/Grand-Regal-Hotel",
+        "https://www.qantas.com/hotels/properties/77527-grand-regal-hotel-davao"
+      ],
+      "evidence_level": "operator-post mirror and booking partner",
+      "amenities": [
+        "restaurant",
+        "pool",
+        "fitness facilities"
+      ],
+      "contact": {
+        "phone": "+639661740888"
+      },
+      "review": "No verified room rates; facilities reported by booking partner.",
+      "prices": [],
+      "media": [],
+      "coordinates": null
+    },
+    {
+      "name": "New Davao Famous Restaurant",
+      "category": "dining",
+      "address": "401 Ramon Magsaysay Avenue, Davao City, Philippines",
+      "description": "Chinese-Filipino dining, Magsaysay branch.",
+      "sources": [
+        "https://www.davaofamous.com/"
+      ],
+      "evidence_level": "business listing; operator URL not verified",
+      "operating_status": "unconfirmed",
+      "review": "Hold pending direct operator evidence; do not confuse with Matina or Obrero branches.",
+      "prices": [],
+      "media": [],
+      "coordinates": null
+    },
+    {
+      "name": "Dolores Seaside Samal",
+      "category": "beaches",
+      "address": "San Remigio, Kaputian, Samal, Philippines",
+      "description": "Beach resort.",
+      "sources": [
+        "https://www.samalresorts.ph/list-view.php"
+      ],
+      "evidence_level": "directory",
+      "operating_status": "unconfirmed",
+      "review": "Hold pending current operating evidence.",
+      "prices": [],
+      "media": [],
+      "coordinates": null
+    },
+    {
+      "name": "Paramount Coffee - Twin Palms",
+      "category": "cafes",
+      "address": "Twin Palms Residences, Datu Loho, Ma-a, Davao City, Philippines",
+      "description": "Branch of Paramount Coffee.",
+      "sources": [
+        "https://www.paramountcoffeeph.com/cafe"
+      ],
+      "evidence_level": "operator website",
+      "new_candidate": true,
+      "hours": {
+        "advertised": "10:00-23:00"
+      },
+      "contact": {
+        "phone": "+63917861067"
+      },
+      "review": "Match branch-specific address; check current hours, especially inconsistent operator summary for Riverfront.",
+      "prices": [],
+      "media": [],
+      "coordinates": null
+    },
+    {
+      "name": "Paramount Coffee - Lanang",
+      "category": "cafes",
+      "address": "Goldens Dynasty Motors, JP Laurel Avenue, Lanang, Davao City, Philippines",
+      "description": "Branch of Paramount Coffee.",
+      "sources": [
+        "https://www.paramountcoffeeph.com/cafe"
+      ],
+      "evidence_level": "operator website",
+      "new_candidate": true,
+      "hours": {
+        "advertised": "10:00-24:00"
+      },
+      "contact": {
+        "phone": "+639543723750"
+      },
+      "review": "Match branch-specific address; check current hours, especially inconsistent operator summary for Riverfront.",
+      "prices": [],
+      "media": [],
+      "coordinates": null
+    },
+    {
+      "name": "Paramount Coffee - SM Ecoland",
+      "category": "cafes",
+      "address": "Level 1, SM Ecoland Annex, Davao City, Philippines",
+      "description": "Branch of Paramount Coffee.",
+      "sources": [
+        "https://www.paramountcoffeeph.com/cafe"
+      ],
+      "evidence_level": "operator website",
+      "new_candidate": true,
+      "hours": {
+        "advertised": "Sun-Thu 10:00-21:00; Fri-Sat 10:00-22:00"
+      },
+      "contact": {
+        "phone": "+639386858856"
+      },
+      "review": "Match branch-specific address; check current hours, especially inconsistent operator summary for Riverfront.",
+      "prices": [],
+      "media": [],
+      "coordinates": null
+    },
+    {
+      "name": "Paramount Coffee - Riverfront",
+      "category": "cafes",
+      "address": "Paramount Garden Complex, Riverfront Corporate Center, Diversion Road, Davao City, Philippines",
+      "description": "Branch of Paramount Coffee.",
+      "sources": [
+        "https://www.paramountcoffeeph.com/cafe"
+      ],
+      "evidence_level": "operator website",
+      "new_candidate": true,
+      "hours": {
+        "advertised": "07:00-23:00"
+      },
+      "contact": {
+        "phone": "+639338650516"
+      },
+      "review": "Match branch-specific address; check current hours, especially inconsistent operator summary for Riverfront.",
+      "prices": [],
+      "media": [],
+      "coordinates": null
+    }
+  ]
+}
