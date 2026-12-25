@@ -174,4 +174,73 @@ class AdminVerificationTest extends TestCase
         $this->get('/my-trips')->assertOk()->assertSee('philippine-eagle-center-c55334', false);
         $this->get('/destinations/marco-polo-davao-7d5a82')->assertStatus(404);
     }
+
+    public function test_import_research_batch_command_is_idempotent_and_respects_evidence_rules(): void
+    {
+        $davaoId = \Illuminate\Support\Facades\DB::table('cities')->where('slug', 'davao-city')->value('id');
+        $samalId = \Illuminate\Support\Facades\DB::table('cities')->where('slug', 'samal-island')->value('id');
+        $hotelCatId = \Illuminate\Support\Facades\DB::table('destination_categories')->where('slug', 'hotels')->value('id');
+        $beachCatId = \Illuminate\Support\Facades\DB::table('destination_categories')->where('slug', 'beaches')->value('id');
+        $natureCatId = \Illuminate\Support\Facades\DB::table('destination_categories')->where('slug', 'nature')->value('id');
+        $cultureCatId = \Illuminate\Support\Facades\DB::table('destination_categories')->where('slug', 'culture')->value('id');
+
+        foreach ([
+            ["Chema's by the Sea", $samalId, $beachCatId, 'Brgy. Limao, Samal'],
+            ['Club Samal Resorts', $samalId, $beachCatId, 'Caliclic, Babak, Samal'],
+            ['Cavanico Il Mare Resort', $samalId, $beachCatId, 'Brgy. Camudmud, Samal'],
+            ['Acacia Hotel Davao', $davaoId, $hotelCatId, 'J.P. Laurel Ave., Lanang, Davao City'],
+            ['Microtel by Wyndham Davao', $davaoId, $hotelCatId, 'Damosa Gateway, Lanang, Davao City'],
+            ['The Apo View Hotel', $davaoId, $hotelCatId, '150 J. Camus Street, Poblacion District, Davao City'],
+            ['Gap Farming Resort', $davaoId, $natureCatId, 'Diversion Road, Ma-a, Davao City'],
+            ['Japanese Tunnel Davao', $davaoId, $cultureCatId, 'Matina Crossing, Davao City'],
+        ] as [$name, $cityId, $catId, $addr]) {
+            Destination::create([
+                'city_id' => $cityId,
+                'primary_category_id' => $catId,
+                'official_name' => $name,
+                'slug' => \Illuminate\Support\Str::slug($name).'-test',
+                'address_line' => $addr,
+                'publication_status' => 'draft',
+                'verification_status' => 'unverified',
+                'is_sample_data' => false,
+            ]);
+        }
+
+        $this->artisan('lakbay:import-research', ['file' => 'research/lakbaylink_research_batch01.json'])
+            ->assertExitCode(0);
+
+        // Run a second time to verify idempotency (no duplicates)
+        $this->artisan('lakbay:import-research', ['file' => 'research/lakbaylink_research_batch01.json'])
+            ->assertExitCode(0);
+
+        $this->assertSame(8, Destination::where('is_sample_data', false)->count());
+
+        $clubSamal = Destination::where('official_name', 'Club Samal Resorts')->firstOrFail();
+        $this->assertSame('published', $clubSamal->publication_status);
+        $this->assertSame('info@clubsamalresorts.com', $clubSamal->contact_email);
+        $this->assertSame(1, $clubSamal->prices()->count());
+
+        // Preserves fuller existing address & does not assert pool or unlabelled prices for Apo View
+        $apoView = Destination::where('official_name', 'The Apo View Hotel')->firstOrFail();
+        $this->assertSame('published', $apoView->publication_status);
+        $this->assertSame('150 J. Camus Street, Poblacion District, Davao City', $apoView->address_line);
+        $this->assertSame(0, $apoView->prices()->count());
+        $this->assertFalse($apoView->amenities()->where('slug', 'pool')->exists());
+
+        // Directory-only / unconfirmed records remain draft
+        foreach (['Cavanico Il Mare Resort', 'Gap Farming Resort', 'Japanese Tunnel Davao'] as $draftName) {
+            $draft = Destination::where('official_name', $draftName)->firstOrFail();
+            $this->assertSame('draft', $draft->publication_status);
+            $this->assertSame('unverified', $draft->verification_status);
+        }
+
+        // Gap Farming Resort still received its published hours & phone
+        $gap = Destination::where('official_name', 'Gap Farming Resort')->firstOrFail();
+        $this->assertSame('+63823053650', $gap->contact_phone);
+        $this->assertSame(7, $gap->operatingHours()->count());
+
+        // Public Explore & detail visibility check
+        $this->get('/explore?q=Club+Samal')->assertOk()->assertSee('Club Samal Resorts');
+        $this->get('/destinations/cavanico-il-mare-resort-test')->assertStatus(404);
+    }
 }
