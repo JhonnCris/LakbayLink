@@ -7,6 +7,7 @@ use App\Domains\Shared\Security\SafeUrlValidator;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\View\View;
@@ -45,6 +46,32 @@ class AdminController extends Controller
             'todayMetrics' => $todayReport['metrics'],
             'resourceSummary' => $resourceSummary,
         ]);
+    }
+
+    public function research(ResearchCompletenessService $completeness): View
+    {
+        $staleDays = max(1, (int) config('lakbay.stale_evidence_days', 90));
+
+        return view('admin.research', $completeness->buildDashboard($staleDays));
+    }
+
+    public function exportResearchBacklog(Request $request): RedirectResponse
+    {
+        $exitCode = Artisan::call('lakbay:export-research-backlog');
+
+        $this->audit->log(
+            'research.backlog_exported',
+            Destination::class,
+            0,
+            ['exit_code' => $exitCode],
+            $request
+        );
+
+        if ($exitCode !== 0) {
+            return back()->withErrors(['export' => 'Unable to export research coordination files.']);
+        }
+
+        return back()->with('status', 'Updated catalog_snapshot.json, research_backlog.json, and coverage_gaps.json in research/exports/.');
     }
 
     public function queue(): View

@@ -1,0 +1,38 @@
+[
+    {
+        "file": "images/collections/davao-city-skyline.jpg",
+        "target_collection": "Davao City",
+        "author": "Kadayawan",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Davao_City_Skyline.jpg",
+        "modification_notice": "Resized derivative served via Wikimedia Commons thumbnail API when original exceeded 1600px width.",
+        "width": 1600,
+        "height": 388,
+        "bytes": 140611
+    },
+    {
+        "file": "images/collections/downtown-davao-city.jpg",
+        "target_collection": "Davao City",
+        "author": "Herbertkikoy",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Davao_City.jpg",
+        "modification_notice": "Resized derivative served via Wikimedia Commons thumbnail API when original exceeded 1600px width.",
+        "width": 1920,
+        "height": 1280,
+        "bytes": 872266
+    },
+    {
+        "file": "images/collections/samal-island-coast.jpg",
+        "target_collection": "Samal",
+        "author": "Ismael Cacharro",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "source_url": "https://commons.wikimedia.org/wiki/File:Samal_Island_in_Davao.jpg",
+        "modification_notice": "Resized derivative served via Wikimedia Commons thumbnail API when original exceeded 1600px width.",
+        "width": 1920,
+        "height": 1280,
+        "bytes": 1038898
+    }
+]

@@ -36,6 +36,7 @@
 
                 <p class="hidden px-3 pb-1 pt-3 text-[10px] font-semibold uppercase tracking-wider text-ink-muted md:block">Tourism Management</p>
                 @foreach ([
+                    ['route' => 'admin.research', 'label' => 'Research & Data', 'icon' => 'ph-clipboard-text'],
                     ['route' => 'admin.catalog', 'label' => 'Destination Catalog', 'icon' => 'ph-database'],
                     ['route' => 'admin.queue', 'label' => 'Review Queue', 'icon' => 'ph-check-square-offset'],
                     ['route' => 'admin.updates', 'label' => 'Proposed Updates', 'icon' => 'ph-git-diff'],

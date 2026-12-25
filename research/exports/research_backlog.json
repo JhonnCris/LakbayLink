@@ -1,7 +1,7 @@
 {
     "export_type": "research_backlog",
     "schema_version": "2.0",
-    "generated_at": "2026-12-25T06:23:18+00:00",
+    "generated_at": "2026-12-25T06:40:34+00:00",
     "total_active_backlog_items": 90,
     "completeness_summary": {
         "total_real": 92,
@@ -18,7 +18,7 @@
         "accessibility_notes": 0,
         "visitor_policies": 3,
         "transportation_guidance": 0,
-        "authorized_photos": 8,
+        "authorized_photos": 9,
         "disputed_or_conflicting": 1,
         "stale_evidence": 0
     },
@@ -527,7 +527,7 @@
                 "accessibility_notes": false,
                 "visitor_policies": false,
                 "transportation_guidance": false,
-                "authorized_photo_count": 0
+                "authorized_photo_count": 1
             },
             "existing_source_urls": [
                 "https://turismo.samalcity.gov.ph",
@@ -535,14 +535,15 @@
                 "https://www.pearlfarm-resorts.com/restaurants",
                 "https://www.discoverysamal.com/"
             ],
-            "photo_licenses": [],
+            "photo_licenses": [
+                "cc-by-sa-4.0"
+            ],
             "missing_applicable_fields": [
                 "contact_phone",
                 "contact_email",
                 "accessibility_notes",
                 "visitor_policies",
-                "transportation_guidance",
-                "licensed_photography"
+                "transportation_guidance"
             ],
             "conflicting": true,
             "stale": false,

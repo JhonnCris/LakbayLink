@@ -143,6 +143,8 @@ Route::prefix('admin')
         Route::post('/resources/snapshot', [AnalyticsAndResourcesController::class, 'captureSnapshot'])->name('resources.snapshot');
         Route::post('/resources/{serviceKey}/config', [AnalyticsAndResourcesController::class, 'updateQuotaConfig'])->name('resources.config');
         Route::get('/queue', [AdminController::class, 'queue'])->name('queue');
+        Route::get('/research', [AdminController::class, 'research'])->name('research');
+        Route::post('/research/export', [AdminController::class, 'exportResearchBacklog'])->name('research.export');
         Route::get('/catalog', [AdminController::class, 'catalog'])->name('catalog');
         Route::post('/destinations/{destination}/publication', [AdminController::class, 'transitionPublication'])->name('destinations.publication');
         Route::get('/sources', [AdminController::class, 'sources'])->name('sources');

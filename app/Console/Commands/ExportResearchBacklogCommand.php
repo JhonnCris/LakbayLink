@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
 class ExportResearchBacklogCommand extends Command
@@ -161,7 +162,7 @@ class ExportResearchBacklogCommand extends Command
             $hasTransport = ! empty($d->transportation_guidance);
             $hasAuthorizedPhoto = $destMedia->isNotEmpty();
             $isDisputed = $destVerifications->contains('status', 'disputed') || $d->verification_status === 'disputed';
-            $isStale = $d->last_verified_at !== null && now()->diffInDays($d->last_verified_at) > 90;
+            $isStale = $d->last_verified_at !== null && Carbon::parse($d->last_verified_at)->lt(now()->subDays(90));
 
             if ($d->publication_status === 'published') {
                 $completeness['published']++;

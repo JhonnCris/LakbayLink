@@ -1,7 +1,7 @@
 {
     "export_type": "coverage_gaps",
     "schema_version": "2.0",
-    "generated_at": "2026-12-25T06:23:18+00:00",
+    "generated_at": "2026-12-25T06:40:34+00:00",
     "completeness_summary": {
         "total_real": 92,
         "published": 62,
@@ -17,7 +17,7 @@
         "accessibility_notes": 0,
         "visitor_policies": 3,
         "transportation_guidance": 0,
-        "authorized_photos": 8,
+        "authorized_photos": 9,
         "disputed_or_conflicting": 1,
         "stale_evidence": 0
     },
