@@ -69,6 +69,9 @@ class DestinationDiscoveryService
 
         /** @var \Illuminate\Support\Collection<int, Destination> $confirmed */
         $confirmed = $ranked['confirmed'];
+        if ($rawQuery !== '' && $ranked['is_curated_fallback'] && empty($intent['explicit']) && empty($intent['soft'])) {
+            $confirmed = $confirmed->filter(fn (Destination $place): bool => mb_stripos($place->official_name, $rawQuery) !== false);
+        }
 
         // Merge interpreted defaults for UI filter state reflection
         if ($catSlug === '') {
@@ -122,6 +125,7 @@ class DestinationDiscoveryService
 
         return [
             'destinations' => $paginator,
+            'has_published_catalog' => $candidates->isNotEmpty(),
             'needs_confirmation' => $ranked['needs_confirmation'],
             'intent' => $intent,
             'active_filters' => [

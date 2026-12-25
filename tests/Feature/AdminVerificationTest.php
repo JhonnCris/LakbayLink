@@ -79,6 +79,11 @@ class AdminVerificationTest extends TestCase
         // Initially hidden
         $this->get('/destinations/unpublished-draft-cafe')->assertStatus(404);
 
+        $this->actingAs($admin)->get('/admin/queue')->assertOk()
+            ->assertSee($draft->official_name)
+            ->assertSee('Review evidence')
+            ->assertSee('Approve & publish');
+
         // Admin approves & publishes
         $this->actingAs($admin)->post("/admin/destinations/{$draft->id}/publication", [
             'to_status' => 'published',

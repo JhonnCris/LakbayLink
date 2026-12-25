@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Domains\Destinations\Models\Destination;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -111,8 +112,9 @@ class UiRefinementAndPreferencesTest extends TestCase
     {
         $this->get('/my-trips')
             ->assertStatus(200)
-            ->assertSee('Make the most of your next trip.')
-            ->assertSee('Sign in to My Trips');
+            ->assertSee('Your next adventure starts here.')
+            ->assertSee('Start planning')
+            ->assertSee('Sign in to access your saved trips');
 
         // Protected workspace still blocks unauthenticated direct access
         $this->get('/trips')->assertRedirect('/login');
@@ -151,5 +153,39 @@ class UiRefinementAndPreferencesTest extends TestCase
         $homeHtml = (string) $this->get('/')->assertStatus(200)->getContent();
         $this->assertStringNotContainsString('Sample Prototype Data', $homeHtml);
         $this->assertStringContainsString('Confirm important details directly with the establishment before your visit.', $homeHtml);
+    }
+
+    public function test_explore_distinguishes_empty_published_catalog_from_filter_mismatch(): void
+    {
+        // Filter mismatch when published catalog has destinations
+        $filtered = $this->get('/explore?q=zzzznonexistentplace999')->assertOk();
+        $filtered->assertSee('No places match your current preferences. Try adjusting your filters or exploring all destinations.');
+        $filtered->assertSee('Show all places');
+
+        // Empty published catalog (all destinations drafted/archived)
+        Destination::query()->update(['publication_status' => 'draft']);
+
+        $emptyCatalog = $this->get('/explore')->assertOk();
+        $emptyCatalog->assertSee("We're preparing more places for you to explore.");
+        $emptyCatalog->assertDontSee('Show all places');
+    }
+
+    public function test_guest_my_trips_renders_editorial_planning_and_translations(): void
+    {
+        $this->get('/my-trips')
+            ->assertOk()
+            ->assertSee('Your next adventure starts here.')
+            ->assertSee('Start planning')
+            ->assertSee('Sign in to access your saved trips');
+
+        $this->withCookie('lakbay_locale', 'fil')
+            ->get('/my-trips')
+            ->assertOk()
+            ->assertSee('Dito nagsisimula ang susunod mong lakbay.');
+
+        $this->withCookie('lakbay_locale', 'ceb')
+            ->get('/my-trips')
+            ->assertOk()
+            ->assertSee('Dinhi magsugod ang imong sunod nga biyahe.');
     }
 }

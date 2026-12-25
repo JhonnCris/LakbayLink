@@ -7,6 +7,7 @@ use App\Domains\TripPlanning\Models\Itinerary;
 use App\Domains\TripPlanning\Models\ItineraryActivity;
 use App\Domains\TripPlanning\Models\ItineraryDay;
 use App\Http\Controllers\Controller;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -19,6 +20,130 @@ class TripController extends Controller
         private readonly TripBudgetCalculator $budget,
     ) {}
 
+    public function guest(): View|RedirectResponse
+    {
+        if (auth()->check()) {
+            return redirect()->route('trips.index');
+        }
+
+        $catalogDestinations = Destination::query()
+            ->published()
+            ->with(['city', 'primaryCategory', 'prices.unit'])
+            ->orderBy('official_name')
+            ->get()
+            ->map(function (Destination $destination) {
+                $price = $destination->primary_price;
+
+                return [
+                    'slug' => $destination->slug,
+                    'name' => $destination->official_name,
+                    'city' => $destination->city?->name ?? 'Davao Region',
+                    'category' => $destination->primaryCategory?->name ?? 'Place',
+                    'price_php' => $price ? (float) ($price->amount_min ?? $price->amount_max ?? 0) : null,
+                    'price_unit' => $price?->unit?->label ?? '',
+                    'url' => route('destinations.show', $destination->slug),
+                ];
+            })
+            ->values();
+
+        return view('trips.guest', [
+            'catalogDestinations' => $catalogDestinations,
+        ]);
+    }
+
+    public function mergeGuest(Request $request): JsonResponse
+    {
+        $validated = $request->validate([
+            'trips' => ['required', 'array', 'list', 'max:15'],
+            'trips.*.title' => ['required', 'string', 'max:160'],
+            'trips.*.travelers_count' => ['nullable', 'integer', 'min:1', 'max:50'],
+            'trips.*.start_date' => ['nullable', 'date_format:Y-m-d'],
+            'trips.*.end_date' => ['nullable', 'date_format:Y-m-d'],
+            'trips.*.days' => ['nullable', 'array', 'list', 'max:30'],
+            'trips.*.days.*.day_number' => ['required', 'integer', 'min:1', 'max:30'],
+            'trips.*.days.*.title' => ['nullable', 'string', 'max:120'],
+            'trips.*.days.*.items' => ['nullable', 'array', 'list', 'max:30'],
+            'trips.*.days.*.items.*.slug' => ['nullable', 'string', 'max:160'],
+            'trips.*.days.*.items.*.title' => ['nullable', 'string', 'max:160'],
+            'trips.*.days.*.items.*.estimated_cost_php' => ['nullable', 'numeric', 'min:0', 'max:10000000'],
+        ]);
+
+        $userId = $request->user()->id;
+        $existingTitles = Itinerary::query()
+            ->where('user_id', $userId)
+            ->pluck('title')
+            ->map(fn (string $title) => mb_strtolower(trim($title)))
+            ->all();
+
+        $mergedIndexes = [];
+
+        DB::transaction(function () use ($validated, $userId, &$existingTitles, &$mergedIndexes) {
+            foreach ($validated['trips'] as $index => $draft) {
+                $normalizedTitle = mb_strtolower(trim($draft['title']));
+                if ($normalizedTitle === '' || in_array($normalizedTitle, $existingTitles, true)) {
+                    continue;
+                }
+
+                $startDate = $draft['start_date'] ?? null;
+                $endDate = $draft['end_date'] ?? null;
+                if ($startDate && $endDate && $endDate < $startDate) {
+                    continue;
+                }
+
+                $trip = Itinerary::create([
+                    'user_id' => $userId,
+                    'title' => trim($draft['title']),
+                    'travelers_count' => $draft['travelers_count'] ?? 1,
+                    'start_date' => $startDate,
+                    'end_date' => $endDate,
+                    'visibility' => 'private',
+                ]);
+
+                $days = $draft['days'] ?? [['day_number' => 1, 'title' => 'Day 1', 'items' => []]];
+                if (empty($days)) {
+                    $days = [['day_number' => 1, 'title' => 'Day 1', 'items' => []]];
+                }
+
+                foreach ($days as $dayIndex => $dayData) {
+                    $day = ItineraryDay::create([
+                        'itinerary_id' => $trip->id,
+                        'day_number' => $dayIndex + 1,
+                        'title' => $dayData['title'] ?? ('Day '.($dayIndex + 1)),
+                    ]);
+
+                    foreach (($dayData['items'] ?? []) as $itemIndex => $item) {
+                        $destination = ! empty($item['slug'])
+                            ? Destination::query()->published()->where('slug', $item['slug'])->first()
+                            : null;
+
+                        $itemTitle = $destination?->official_name ?? trim((string) ($item['title'] ?? ''));
+                        if ($itemTitle === '') {
+                            continue;
+                        }
+
+                        $costPhp = isset($item['estimated_cost_php']) && $item['estimated_cost_php'] !== ''
+                            ? (float) $item['estimated_cost_php']
+                            : ($destination?->primary_price?->amount_min ?? $destination?->primary_price?->amount_max ?? null);
+
+                        ItineraryActivity::create([
+                            'itinerary_day_id' => $day->id,
+                            'destination_id' => $destination?->id,
+                            'title' => $itemTitle,
+                            'estimated_cost_php' => $costPhp,
+                            'is_custom' => $destination === null,
+                            'sort_order' => $itemIndex + 1,
+                        ]);
+                    }
+                }
+
+                $existingTitles[] = $normalizedTitle;
+                $mergedIndexes[] = $index;
+            }
+        });
+
+        return response()->json(['merged' => count($mergedIndexes), 'merged_indexes' => $mergedIndexes]);
+    }
+
     public function index(Request $request): View
     {
         $trips = Itinerary::query()
@@ -29,6 +154,7 @@ class TripController extends Controller
             ->get()
             ->map(function (Itinerary $trip) {
                 $trip->setAttribute('budget_summary', $this->budget->calculate($trip));
+
                 return $trip;
             });
 
@@ -299,6 +425,7 @@ class TripController extends Controller
                     'itinerary_day_id' => $targetDay->id,
                     'sort_order' => $maxOrder,
                 ]);
+
                 return;
             }
 
@@ -367,6 +494,7 @@ class TripController extends Controller
         $action = (string) $request->input('action', 'enable');
         if ($action === 'revoke') {
             $trip->revokeShare();
+
             return back()->with('status', 'Share link revoked. Your trip is now private.');
         }
 

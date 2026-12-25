@@ -15,14 +15,13 @@ use Illuminate\Support\Facades\Route;
 // Public discovery (zero registration required)
 Route::get('/', [DiscoveryController::class, 'home'])->name('home');
 Route::post('/preferences', [PreferencesController::class, 'update'])->name('preferences.update');
-Route::get('/my-trips', fn () => auth()->check() ? redirect()->route('trips.index') : view('trips.guest'))->name('trips.guest');
+Route::get('/my-trips', [TripController::class, 'guest'])->name('trips.guest');
 
 Route::middleware('throttle:60,1')->group(function () {
     Route::get('/explore', [DiscoveryController::class, 'explore'])->name('explore');
     Route::get('/compare', [DiscoveryController::class, 'compare'])->name('compare');
     Route::get('/api/destinations/{slug}/preview', [DiscoveryController::class, 'preview'])->name('api.destinations.preview');
-    Route::get('/api/interpret', fn (Request $request, PreferenceInterpreter $interpreter) =>
-        response()->json($interpreter->interpret((string) $request->query('q', '')))
+    Route::get('/api/interpret', fn (Request $request, PreferenceInterpreter $interpreter) => response()->json($interpreter->interpret((string) $request->query('q', '')))
     )->name('api.interpret');
 });
 
@@ -115,6 +114,7 @@ Route::middleware('auth')->group(function () {
 
     // My Trips & Itinerary Timeline
     Route::get('/trips', [TripController::class, 'index'])->name('trips.index');
+    Route::post('/api/trips/merge-guest', [TripController::class, 'mergeGuest'])->name('trips.merge');
     Route::post('/trips', [TripController::class, 'store'])->name('trips.store');
     Route::get('/trips/{trip}', [TripController::class, 'show'])->name('trips.show');
     Route::put('/trips/{trip}', [TripController::class, 'update'])->name('trips.update');

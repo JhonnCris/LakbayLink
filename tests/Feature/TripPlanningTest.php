@@ -123,4 +123,102 @@ class TripPlanningTest extends TestCase
             ->assertSee('Kapeweños Roastery (Sample)')
             ->assertSee('Pearl Farm Beach Resort (Sample)');
     }
+
+    public function test_guest_trip_drafts_merge_into_account_without_duplicates(): void
+    {
+        $user = User::factory()->create(['email_verified_at' => now()]);
+
+        $payload = [
+            'trips' => [
+                [
+                    'title' => 'Samal Coastal Weekend',
+                    'travelers_count' => 2,
+                    'start_date' => '2026-07-10',
+                    'end_date' => '2026-07-12',
+                    'days' => [
+                        [
+                            'day_number' => 1,
+                            'title' => 'Day 1',
+                            'items' => [
+                                ['slug' => 'pearl-farm-cove-demo', 'estimated_cost_php' => 4500],
+                                ['title' => 'Ferry terminal transfer', 'estimated_cost_php' => 150],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ];
+
+        $this->actingAs($user)
+            ->postJson('/api/trips/merge-guest', $payload)
+            ->assertOk()
+            ->assertJson(['merged' => 1, 'merged_indexes' => [0]]);
+
+        // Re-submitting the same guest trip must not create a duplicate
+        $this->actingAs($user)
+            ->postJson('/api/trips/merge-guest', $payload)
+            ->assertOk()
+            ->assertJson(['merged' => 0]);
+
+        $this->assertSame(1, Itinerary::where('user_id', $user->id)->where('title', 'Samal Coastal Weekend')->count());
+        $trip = Itinerary::where('user_id', $user->id)->where('title', 'Samal Coastal Weekend')->firstOrFail();
+        $this->assertSame(2, $trip->days()->firstOrFail()->activities()->count());
+        $this->assertSame('private', $trip->visibility);
+        $this->assertDatabaseHas('itinerary_activities', [
+            'itinerary_day_id' => $trip->days()->firstOrFail()->id,
+            'title' => 'Pearl Farm Beach Resort (Sample)',
+            'is_custom' => false,
+        ]);
+    }
+
+    public function test_guest_trip_merge_preserves_skipped_and_invalid_drafts_and_handles_unpublished_destinations(): void
+    {
+        $user = User::factory()->create(['email_verified_at' => now()]);
+        Itinerary::create(['user_id' => $user->id, 'title' => 'Existing Trip']);
+
+        $payload = [
+            'trips' => [
+                [
+                    'title' => 'Existing Trip', // Duplicate title -> skipped, index 0 preserved
+                    'days' => [['day_number' => 1, 'items' => []]],
+                ],
+                [
+                    'title' => 'Invalid Dates Trip', // end_date < start_date -> skipped, index 1 preserved
+                    'start_date' => '2026-08-10',
+                    'end_date' => '2026-08-05',
+                    'days' => [['day_number' => 1, 'items' => []]],
+                ],
+                [
+                    'title' => 'Davao Heritage Walk', // Valid -> merged, index 2
+                    'travelers_count' => 3,
+                    'days' => [
+                        [
+                            'day_number' => 1,
+                            'title' => 'Day 1',
+                            'items' => [
+                                ['slug' => 'unpublished-draft-cafe', 'title' => 'Unpublished Stop', 'estimated_cost_php' => 250],
+                                ['slug' => 'kapewenos-roastery-demo', 'estimated_cost_php' => 300],
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+        ];
+
+        $this->actingAs($user)
+            ->postJson('/api/trips/merge-guest', $payload)
+            ->assertOk()
+            ->assertJson([
+                'merged' => 1,
+                'merged_indexes' => [2],
+            ]);
+
+        $mergedTrip = Itinerary::where('user_id', $user->id)->where('title', 'Davao Heritage Walk')->firstOrFail();
+        $activities = $mergedTrip->days()->firstOrFail()->activities()->orderBy('sort_order')->get();
+        $this->assertCount(2, $activities);
+        $this->assertNull($activities[0]->destination_id);
+        $this->assertTrue($activities[0]->is_custom);
+        $this->assertNotNull($activities[1]->destination_id);
+        $this->assertFalse($activities[1]->is_custom);
+    }
 }

@@ -3,7 +3,14 @@
 @section('title', 'My trips — LakbayLink')
 
 @section('content')
-<div class="lakbay-container py-8" x-data="{ createOpen: false }">
+<div class="lakbay-container py-8" x-data="{ createOpen: false, mergeNotice: sessionStorage.getItem('lakbay_merge_notice') || '' }">
+    <div x-show="mergeNotice" x-cloak class="mb-5 flex items-center justify-between gap-3 rounded-lg border border-forest/30 bg-surface px-4 py-3 text-sm text-forest">
+        <div class="flex items-center gap-2">
+            <i class="ph ph-check-circle text-base shrink-0" aria-hidden="true"></i>
+            <span x-text="mergeNotice"></span>
+        </div>
+        <button type="button" @click="mergeNotice = ''; sessionStorage.removeItem('lakbay_merge_notice')" class="text-xs font-medium text-ink-muted hover:text-ink cursor-pointer" aria-label="Dismiss">&times;</button>
+    </div>
     <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
             <h1 class="font-serif text-3xl font-medium text-ink">{{ __('lakbay.trips.workspace_title') }}</h1>
@@ -82,4 +89,52 @@
         </div>
     @endif
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    const key = 'lakbay_guest_trips_v1';
+    const raw = localStorage.getItem(key);
+    if (!raw) return;
+
+    let drafts = [];
+    try {
+        drafts = JSON.parse(raw);
+    } catch (e) {
+        return;
+    }
+
+    if (!Array.isArray(drafts) || drafts.length === 0) return;
+    const validDrafts = drafts.filter((d) => (d.title || '').trim() !== '');
+    if (validDrafts.length === 0) return;
+
+    try {
+        const res = await fetch('{{ route('trips.merge') }}', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || '',
+            },
+            body: JSON.stringify({ trips: validDrafts }),
+        });
+        if (res.ok) {
+            const data = await res.json();
+            if (data.merged > 0 && localStorage.getItem(key) === raw) {
+                const imported = new Set(data.merged_indexes.map(index => validDrafts[index]));
+                const remaining = drafts.filter(draft => !imported.has(draft));
+                if (remaining.length) {
+                    localStorage.setItem(key, JSON.stringify(remaining));
+                } else {
+                    localStorage.removeItem(key);
+                }
+                const label = data.merged === 1 ? '1 guest trip draft saved to your account.' : `${data.merged} guest trip drafts saved to your account.`;
+                sessionStorage.setItem('lakbay_merge_notice', label);
+                window.location.reload();
+            }
+        }
+    } catch (e) {
+        // Keep local draft intact if network fails
+    }
+});
+</script>
 @endsection

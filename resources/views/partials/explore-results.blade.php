@@ -8,13 +8,20 @@
 @if ($destinations->isEmpty())
     <div class="rounded-xl border border-border-subtle bg-surface p-8 text-center">
         <i class="ph ph-compass text-3xl text-ink-muted" aria-hidden="true"></i>
-        <h2 class="mt-2 font-serif text-xl font-medium text-ink">{{ __('lakbay.explore.no_matches_title') }}</h2>
-        <p class="mx-auto mt-1 max-w-md text-sm text-ink-muted">
-            {{ __('lakbay.explore.no_matches_body') }}
-        </p>
-        <a href="{{ route('explore') }}" class="mt-4 inline-flex min-h-11 items-center rounded-md bg-forest px-5 text-sm font-semibold text-white hover:bg-forest-hover">
-            {{ __('lakbay.explore.show_all') }}
-        </a>
+        @if (! ($hasPublishedCatalog ?? true))
+            <h2 class="mt-2 font-serif text-xl font-medium text-ink">{{ __('lakbay.explore.empty_catalog_title') }}</h2>
+            <p class="mx-auto mt-1 max-w-md text-sm text-ink-muted">
+                {{ __('lakbay.explore.empty_catalog_body') }}
+            </p>
+        @else
+            <h2 class="mt-2 font-serif text-xl font-medium text-ink">{{ __('lakbay.explore.no_matches_title') }}</h2>
+            <p class="mx-auto mt-1 max-w-md text-sm text-ink-muted">
+                {{ __('lakbay.explore.no_matches_body') }}
+            </p>
+            <a href="{{ route('explore') }}" class="mt-4 inline-flex min-h-11 items-center rounded-md bg-forest px-5 text-sm font-semibold text-white hover:bg-forest-hover">
+                {{ __('lakbay.explore.show_all') }}
+            </a>
+        @endif
     </div>
 @else
     <div class="grid gap-6" :class="showMap ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3'">

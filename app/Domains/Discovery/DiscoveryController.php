@@ -6,6 +6,7 @@ use App\Domains\Destinations\Models\Amenity;
 use App\Domains\Destinations\Models\AtmosphereAttribute;
 use App\Domains\Destinations\Models\City;
 use App\Domains\Destinations\Models\CuratedCollection;
+use App\Domains\Destinations\Models\Destination;
 use App\Domains\Destinations\Models\DestinationCategory;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
@@ -62,6 +63,7 @@ class DiscoveryController extends Controller
 
         $viewData = [
             'destinations' => $result['destinations'],
+            'hasPublishedCatalog' => $result['has_published_catalog'],
             'needsConfirmation' => $result['needs_confirmation'],
             'intent' => $result['intent'],
             'activeFilters' => $result['active_filters'],
@@ -90,7 +92,7 @@ class DiscoveryController extends Controller
 
             return response()->json([
                 'heading' => __('lakbay.explore.places_in', ['area' => $headingLocation]),
-                'total_label' => $totalCount . ' ' . ($totalCount === 1 ? __('lakbay.explore.destination_singular') : __('lakbay.explore.destination_plural')),
+                'total_label' => $totalCount.' '.($totalCount === 1 ? __('lakbay.explore.destination_singular') : __('lakbay.explore.destination_plural')),
                 'intent_html' => view('partials.explore-intent', $viewData)->render(),
                 'results_html' => view('partials.explore-results', $viewData)->render(),
                 'markers' => $result['map_markers'],

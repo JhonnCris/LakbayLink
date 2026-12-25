@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\View\View;
 
 class AdminController extends Controller
@@ -49,12 +50,24 @@ class AdminController extends Controller
     public function queue(): View
     {
         $items = Destination::query()
-            ->with(['city', 'primaryCategory', 'prices.unit', 'amenities'])
+            ->with(['city', 'primaryCategory', 'prices.unit', 'amenities', 'media', 'verificationRecords'])
             ->whereIn('publication_status', ['draft', 'pending_review'])
+            ->orderBy('is_sample_data')
             ->orderByDesc('updated_at')
             ->get();
 
-        return view('admin.queue', ['items' => $items]);
+        $observationsByDestination = $items->isEmpty()
+            ? collect()
+            : DB::table('source_observations')
+                ->whereIn('destination_id', $items->pluck('id'))
+                ->orderByDesc('retrieved_at')
+                ->get()
+                ->groupBy('destination_id');
+
+        return view('admin.queue', [
+            'items' => $items,
+            'observationsByDestination' => $observationsByDestination,
+        ]);
     }
 
     public function catalog(Request $request): View
@@ -180,6 +193,7 @@ class AdminController extends Controller
             ->map(function ($row) {
                 $row->a = Destination::find($row->destination_a_id);
                 $row->b = Destination::find($row->destination_b_id);
+
                 return $row;
             });
 
@@ -248,6 +262,7 @@ class AdminController extends Controller
             ->get()
             ->map(function ($row) {
                 $row->destination = Destination::find($row->destination_id);
+
                 return $row;
             });
 
@@ -377,7 +392,7 @@ class AdminController extends Controller
         // 2. Check one-time recovery code (with replay prevention)
         $hashedCodes = is_array($user->mfa_recovery_codes) ? $user->mfa_recovery_codes : [];
         foreach ($hashedCodes as $idx => $hash) {
-            if (\Illuminate\Support\Facades\Hash::check($raw, $hash)) {
+            if (Hash::check($raw, $hash)) {
                 unset($hashedCodes[$idx]);
                 $user->forceFill(['mfa_recovery_codes' => array_values($hashedCodes)])->save();
                 $request->session()->put('admin_mfa_verified', true);
