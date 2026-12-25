@@ -1,0 +1,49 @@
+{
+    "dataset_file": "lakbaylink_research_batch05.json",
+    "schema_version": "legacy-1",
+    "dataset_id": "lakbaylink_research_batch05",
+    "campaign_id": "unspecified",
+    "dry_run": false,
+    "executed_at": "2026-12-25T06:22:37+00:00",
+    "processed": 7,
+    "matched_existing": 2,
+    "inserted": 5,
+    "updated": 1,
+    "published": 3,
+    "withheld_draft": 4,
+    "enriched_only": 0,
+    "duplicates_prevented": 0,
+    "discovery_leads_skipped": 0,
+    "invalid_records": 0,
+    "conflicts_flagged": 0,
+    "observations_added": 10,
+    "prices_upserted": 1,
+    "hours_upserted": 0,
+    "amenities_upserted": 5,
+    "media_manifest_items": 0,
+    "withheld_details": [
+        {
+            "name": "Isla Reta Beach Resort",
+            "status": "draft",
+            "reason": "2026 mirrored operator advisories corroborate phone; direct operator confirmation pending. Official page identified as https://www.facebook.com/IslaReta.Beach;..."
+        },
+        {
+            "name": "Samal Ysla Beach Resort",
+            "status": "draft",
+            "reason": "Business search identifies resort in Kaputian; government directory does not establish this listing. Do not treat directory URL as positive evidence of identity..."
+        },
+        {
+            "name": "Bali-Bali Beach Resort",
+            "status": "draft",
+            "reason": "Operating status or source verification pending."
+        },
+        {
+            "name": "Villa Amparo Garden Beach Resort",
+            "status": "draft",
+            "reason": "Operating status or source verification pending."
+        }
+    ],
+    "skipped_leads": [],
+    "media_manifest_review": [],
+    "errors": []
+}

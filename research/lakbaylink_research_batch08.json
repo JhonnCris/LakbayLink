@@ -1,0 +1,79 @@
+{
+  "research_date": "2026-12-25",
+  "scope": "local integration only",
+  "batch": 8,
+  "records": [
+    {
+      "name": "Kadayawan Cultural Village",
+      "category": "culture",
+      "address": "Magsaysay Park, Davao City, Philippines",
+      "sources": [
+        "https://www.tourism.gov.ph/destination/davao-region/davao-city/"
+      ],
+      "evidence_level": "government tourism profile",
+      "operating_status": "unconfirmed",
+      "publication_recommendation": "hold",
+      "notes": "Confirm current visitor access, exact address, fees and operation before publication."
+    },
+    {
+      "name": "Imin Philippine-Japan Historical Museum",
+      "category": "culture",
+      "address": "Davao City, Philippines",
+      "sources": [
+        "https://www.tourism.gov.ph/destination/davao-region/davao-city/"
+      ],
+      "evidence_level": "government tourism profile",
+      "operating_status": "unconfirmed",
+      "publication_recommendation": "hold",
+      "notes": "Confirm current visitor access, exact address, fees and operation before publication."
+    },
+    {
+      "name": "Apo Golf and Country Club",
+      "category": "recreation",
+      "address": "Davao City, Philippines",
+      "sources": [
+        "https://www.tourism.gov.ph/destination/davao-region/davao-city/"
+      ],
+      "evidence_level": "government tourism profile",
+      "operating_status": "unconfirmed",
+      "publication_recommendation": "hold",
+      "notes": "Confirm current visitor access, exact address, fees and operation before publication."
+    },
+    {
+      "name": "Rancho Palos Verdes",
+      "category": "recreation",
+      "address": "Davao City, Philippines",
+      "sources": [
+        "https://www.tourism.gov.ph/destination/davao-region/davao-city/"
+      ],
+      "evidence_level": "government tourism profile",
+      "operating_status": "unconfirmed",
+      "publication_recommendation": "hold",
+      "notes": "Confirm current visitor access, exact address, fees and operation before publication."
+    },
+    {
+      "name": "South Pacific Golf and Leisure Estates",
+      "category": "recreation",
+      "address": "Davao City, Philippines",
+      "sources": [
+        "https://www.tourism.gov.ph/destination/davao-region/davao-city/"
+      ],
+      "evidence_level": "government tourism profile",
+      "operating_status": "unconfirmed",
+      "publication_recommendation": "hold",
+      "notes": "Confirm current visitor access, exact address, fees and operation before publication."
+    },
+    {
+      "name": "Deca Wakeboard Park",
+      "category": "recreation",
+      "address": "Mintal, Davao City, Philippines",
+      "sources": [
+        "https://www.tourism.gov.ph/destination/davao-region/davao-city/"
+      ],
+      "evidence_level": "government tourism profile",
+      "operating_status": "unconfirmed",
+      "publication_recommendation": "hold",
+      "notes": "Confirm current visitor access, exact address, fees and operation before publication."
+    }
+  ]
+}

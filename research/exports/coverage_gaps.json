@@ -1,0 +1,112 @@
+{
+    "export_type": "coverage_gaps",
+    "schema_version": "2.0",
+    "generated_at": "2026-12-25T06:23:18+00:00",
+    "completeness_summary": {
+        "total_real": 92,
+        "published": 62,
+        "draft": 28,
+        "archived": 2,
+        "verified_coordinates": 20,
+        "confirmed_pricing": 26,
+        "confirmed_hours": 25,
+        "official_website": 78,
+        "contact_phone": 29,
+        "contact_email": 13,
+        "amenities_mapped": 19,
+        "accessibility_notes": 0,
+        "visitor_policies": 3,
+        "transportation_guidance": 0,
+        "authorized_photos": 8,
+        "disputed_or_conflicting": 1,
+        "stale_evidence": 0
+    },
+    "category_gaps": [
+        {
+            "category": "dining",
+            "campaign_id": "R01",
+            "planning_target": 25,
+            "published": 9,
+            "draft": 7,
+            "archived": 0,
+            "gap_to_target": 16
+        },
+        {
+            "category": "cafes",
+            "campaign_id": "R02",
+            "planning_target": 20,
+            "published": 12,
+            "draft": 4,
+            "archived": 0,
+            "gap_to_target": 8
+        },
+        {
+            "category": "beaches",
+            "campaign_id": "R03",
+            "planning_target": 20,
+            "published": 8,
+            "draft": 7,
+            "archived": 1,
+            "gap_to_target": 12
+        },
+        {
+            "category": "hotels",
+            "campaign_id": "R04",
+            "planning_target": 20,
+            "published": 8,
+            "draft": 1,
+            "archived": 1,
+            "gap_to_target": 12
+        },
+        {
+            "category": "stays",
+            "campaign_id": "R05",
+            "planning_target": 10,
+            "published": 3,
+            "draft": 0,
+            "archived": 0,
+            "gap_to_target": 7
+        },
+        {
+            "category": "nature",
+            "campaign_id": "R06",
+            "planning_target": 10,
+            "published": 9,
+            "draft": 1,
+            "archived": 0,
+            "gap_to_target": 1
+        },
+        {
+            "category": "culture",
+            "campaign_id": "R07",
+            "planning_target": 10,
+            "published": 6,
+            "draft": 3,
+            "archived": 0,
+            "gap_to_target": 4
+        },
+        {
+            "category": "recreation",
+            "campaign_id": "R08",
+            "planning_target": 10,
+            "published": 7,
+            "draft": 5,
+            "archived": 0,
+            "gap_to_target": 3
+        }
+    ],
+    "geographic_distribution": [
+        {
+            "city": "davao-city",
+            "published": 45,
+            "draft": 19
+        },
+        {
+            "city": "samal-island",
+            "published": 17,
+            "draft": 9
+        }
+    ],
+    "total_published": 62,
+    "total_planning_target": 125
+}

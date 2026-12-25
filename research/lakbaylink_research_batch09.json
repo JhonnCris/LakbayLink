@@ -1,0 +1,43 @@
+{
+  "research_date": "2026-12-25",
+  "scope": "local integration only",
+  "batch": 9,
+  "records": [
+    {
+      "target": "Pearl Farm",
+      "scope": "destination",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Pearl_Farm_at_Samal_Island,_Davao.jpg",
+      "author": "Wikityrey",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "notes": "Verify depicted subject and file license again before downloading; retain attribution and modification notice."
+    },
+    {
+      "target": "Davao City",
+      "scope": "collection",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Davao_City_Skyline.jpg",
+      "author": "Kadayawan",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "notes": "Verify depicted subject and file license again before downloading; retain attribution and modification notice."
+    },
+    {
+      "target": "Davao City",
+      "scope": "collection",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Downtown_Davao_City.jpg",
+      "author": "Herbertkikoy",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "notes": "Verify depicted subject and file license again before downloading; retain attribution and modification notice."
+    },
+    {
+      "target": "Samal",
+      "scope": "collection",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Samal_Island_in_Davao.jpg",
+      "author": "Ismael Cacharro",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "notes": "Verify depicted subject and file license again before downloading; retain attribution and modification notice."
+    }
+  ]
+}

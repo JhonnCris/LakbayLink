@@ -1,0 +1,267 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lakbaylink.local/schemas/lakbaylink-research.schema.json",
+  "title": "LakbayLink Standardized Research Dataset Schema",
+  "description": "Versioned, API-independent research dataset format consumed by `php artisan lakbay:import-research` for progressive destination discovery, enrichment, verification, and photography manifest review.",
+  "type": "object",
+  "required": ["schema_version", "research_date", "records"],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "2.0",
+      "description": "Schema version. Use \"2.0\" for all new research datasets."
+    },
+    "dataset_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Unique identifier for this dataset, e.g. \"R01-dining-davao-2026-12-25\"."
+    },
+    "campaign_id": {
+      "type": "string",
+      "enum": ["R-initial", "R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08", "R09", "R10", "R11", "R12"],
+      "description": "Research campaign identifier."
+    },
+    "research_date": {
+      "type": "string",
+      "format": "date",
+      "description": "ISO-8601 date (YYYY-MM-DD) when the sources were researched."
+    },
+    "geographic_scope": {
+      "type": "string",
+      "description": "Cities, municipalities, districts, or islands covered by this dataset."
+    },
+    "scope": {
+      "type": "string",
+      "description": "Operational scope, e.g. \"local integration only\"."
+    },
+    "unknown_fields_policy": {
+      "type": "string",
+      "description": "Explicit policy confirming missing fields remain unknown and are not deletion instructions."
+    },
+    "sources_registry": {
+      "type": "array",
+      "description": "Optional deduplicated registry of sources referenced in this dataset.",
+      "items": {
+        "type": "object",
+        "required": ["url", "title", "source_type"],
+        "properties": {
+          "id": { "type": "string" },
+          "url": { "type": "string", "format": "uri" },
+          "title": { "type": "string" },
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "official_website",
+              "government_tourism",
+              "lgu_directory",
+              "official_menu_or_rates",
+              "institutional_publication",
+              "local_reporting",
+              "open_data",
+              "booking_partner",
+              "secondary_directory"
+            ]
+          },
+          "published_date": { "type": ["string", "null"], "format": "date" },
+          "accessed_date": { "type": ["string", "null"], "format": "date" }
+        }
+      }
+    },
+    "records": {
+      "type": "array",
+      "description": "Destination discovery, enrichment, or reconciliation records.",
+      "items": {
+        "$ref": "#/$defs/destinationRecord"
+      }
+    },
+    "media_manifest": {
+      "type": "array",
+      "description": "Separate list of authorized photography candidates. Never imported as ordinary destination rows.",
+      "items": {
+        "$ref": "#/$defs/mediaManifestItem"
+      }
+    }
+  },
+  "$defs": {
+    "destinationRecord": {
+      "type": "object",
+      "required": ["name", "category", "sources", "publication_recommendation"],
+      "properties": {
+        "existing_destination_id": {
+          "type": ["integer", "null"],
+          "description": "Exact ID from catalog_snapshot.json when matching an existing destination."
+        },
+        "existing_slug": {
+          "type": ["string", "null"],
+          "description": "Exact slug from catalog_snapshot.json when matching an existing destination."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 180,
+          "description": "Official establishment or destination name."
+        },
+        "aliases": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Alternative names, former names, or commonly used branch names."
+        },
+        "branch_name": { "type": ["string", "null"] },
+        "parent_establishment": { "type": ["string", "null"] },
+        "category": {
+          "type": "string",
+          "enum": ["dining", "cafes", "beaches", "hotels", "stays", "nature", "culture", "recreation"],
+          "description": "Primary destination category slug supported by LakbayLink."
+        },
+        "address": {
+          "type": ["string", "null"],
+          "description": "Complete verified street/barangay/district/city address. Must contain city name (e.g. Davao City or Samal) for new records."
+        },
+        "barangay": { "type": ["string", "null"] },
+        "district": { "type": ["string", "null"] },
+        "city": {
+          "type": ["string", "null"],
+          "enum": ["davao-city", "samal-island", null]
+        },
+        "coordinates": {
+          "type": ["object", "null"],
+          "required": ["lat", "lng"],
+          "properties": {
+            "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+            "lng": { "type": "number", "minimum": -180, "maximum": 180 },
+            "precision": { "type": "string", "enum": ["rooftop", "entrance", "street", "approximate"] }
+          }
+        },
+        "description": {
+          "type": ["string", "null"],
+          "description": "Original concise factual description. Never copy proprietary marketing prose."
+        },
+        "contact": {
+          "type": "object",
+          "properties": {
+            "phone": {
+              "oneOf": [
+                { "type": "string" },
+                { "type": "array", "items": { "type": "string" } },
+                { "type": "null" }
+              ]
+            },
+            "email": { "type": ["string", "null"] },
+            "booking_url": { "type": ["string", "null"], "format": "uri" }
+          }
+        },
+        "operating_status": {
+          "type": "string",
+          "enum": ["open", "unconfirmed", "temporarily_closed", "permanently_closed", "relocated", "seasonal", "restricted"],
+          "description": "Current verified operating status. Missing or broken websites do not establish permanent closure."
+        },
+        "hours": {
+          "type": ["object", "null"],
+          "properties": {
+            "days": { "type": "string", "example": "Monday-Sunday" },
+            "opens": { "type": "string", "pattern": "^\\d{2}:\\d{2}(:\\d{2})?$" },
+            "closes": { "type": "string", "pattern": "^\\d{2}:\\d{2}(:\\d{2})?$" },
+            "advertised": { "type": "string" },
+            "qualification": { "type": "string" }
+          }
+        },
+        "opening_hours": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "object", "additionalProperties": { "type": "string" } },
+            { "type": "null" }
+          ]
+        },
+        "prices": {
+          "type": "array",
+          "description": "Structured pricing components in PHP. Unknown prices must be omitted; never use 0 unless admission is explicitly free.",
+          "items": {
+            "type": "object",
+            "required": ["min", "currency", "unit"],
+            "properties": {
+              "min": { "type": "number", "minimum": 0 },
+              "max": { "type": ["number", "null"], "minimum": 0 },
+              "currency": { "type": "string", "const": "PHP" },
+              "unit": {
+                "type": "string",
+                "enum": ["per_person", "per_night", "entrance_fee", "admission", "day_tour", "per_cottage", "per_activity", "per_group", "per person", "room per night", "per night", "entrance fee", "day tour", "per cottage", "per activity", "per group"]
+              },
+              "occupancy": { "type": ["integer", "null"], "minimum": 1 },
+              "qualification": { "type": "string" }
+            }
+          }
+        },
+        "pricing_observations": {
+          "type": "array",
+          "description": "Individual menu item prices or non-budget observations. Stored in evidence notes, NOT converted into a per-person budget range.",
+          "items": {
+            "type": "object",
+            "required": ["item", "amount_php", "unit"],
+            "properties": {
+              "item": { "type": "string" },
+              "amount_php": { "type": "number", "minimum": 0 },
+              "unit": { "type": "string" },
+              "status": { "type": "string" }
+            }
+          }
+        },
+        "amenities": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Evidence-backed amenities only. Supported mapped slugs: wifi, outlets, pool, parking, cottages, beachfront, aircon, accessible."
+        },
+        "accessibility": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "visitor_policies": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "transportation": {
+          "type": ["string", "null"]
+        },
+        "sources": {
+          "type": "array",
+          "items": { "type": "string", "format": "uri" },
+          "description": "Verifiable http/https source URLs. Records with empty sources[] are skipped as discovery leads only."
+        },
+        "evidence_level": {
+          "type": "string",
+          "description": "e.g. operator website, government tourism profile, official museum and dated local reporting."
+        },
+        "publication_recommendation": {
+          "type": "string",
+          "enum": ["eligible", "eligible_with_access_caveat", "update_existing", "enrich_only", "hold"],
+          "description": "Hold overrides publication eligibility. Enrich-only preserves existing publication status and operating hours."
+        },
+        "review": {
+          "type": ["string", "null"],
+          "description": "Important verification caveats, conflicts, relocation notes, or lookalike domain warnings."
+        },
+        "notes": {
+          "type": ["string", "null"]
+        },
+        "unresolved_fields": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "mediaManifestItem": {
+      "type": "object",
+      "required": ["target", "scope", "source_url", "author", "license", "license_url"],
+      "properties": {
+        "target": { "type": "string", "description": "Destination official name or collection name (e.g. Davao City, Samal)." },
+        "existing_destination_id": { "type": ["integer", "null"] },
+        "scope": { "type": "string", "enum": ["destination", "collection"] },
+        "source_url": { "type": "string", "format": "uri" },
+        "file_url": { "type": ["string", "null"], "format": "uri" },
+        "author": { "type": "string" },
+        "license": { "type": "string", "description": "e.g. CC0 1.0, CC BY-SA 4.0, CC BY 4.0, Public Domain." },
+        "license_url": { "type": "string", "format": "uri" },
+        "notes": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

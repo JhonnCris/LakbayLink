@@ -1,0 +1,43 @@
+{
+    "dataset_file": "lakbaylink_research_batch06.json",
+    "schema_version": "legacy-1",
+    "dataset_id": "lakbaylink_research_batch06",
+    "campaign_id": "unspecified",
+    "dry_run": false,
+    "executed_at": "2026-12-25T06:22:37+00:00",
+    "processed": 6,
+    "matched_existing": 3,
+    "inserted": 1,
+    "updated": 3,
+    "published": 3,
+    "withheld_draft": 1,
+    "enriched_only": 0,
+    "duplicates_prevented": 3,
+    "discovery_leads_skipped": 2,
+    "invalid_records": 0,
+    "conflicts_flagged": 0,
+    "observations_added": 7,
+    "prices_upserted": 0,
+    "hours_upserted": 0,
+    "amenities_upserted": 0,
+    "media_manifest_items": 0,
+    "withheld_details": [
+        {
+            "name": "Dover Bowling Lanes",
+            "status": "draft",
+            "reason": "Operating status or source verification pending."
+        }
+    ],
+    "skipped_leads": [
+        {
+            "name": "Fair Lanes Bowling Centre",
+            "reason": "No verifiable http/https source URL provided (discovery lead only)."
+        },
+        {
+            "name": "Rancho Palos Verdes Sports and Country Club",
+            "reason": "No verifiable http/https source URL provided (discovery lead only)."
+        }
+    ],
+    "media_manifest_review": [],
+    "errors": []
+}

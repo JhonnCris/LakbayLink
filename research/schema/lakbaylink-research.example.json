@@ -1,0 +1,73 @@
+{
+  "schema_version": "2.0",
+  "dataset_id": "example-R01-dining-2026-12-25",
+  "campaign_id": "R01",
+  "research_date": "2026-12-25",
+  "geographic_scope": "Davao City and Island Garden City of Samal",
+  "scope": "local integration only",
+  "unknown_fields_policy": "Missing values remain explicitly unknown and never erase existing verified data. Free admission is encoded as min: 0, max: 0 with explicit qualification.",
+  "sources_registry": [
+    {
+      "url": "https://example.com/official-restaurant",
+      "title": "Official Establishment Website",
+      "source_type": "official_website",
+      "published_date": null,
+      "accessed_date": "2026-12-25"
+    }
+  ],
+  "records": [
+    {
+      "existing_destination_id": null,
+      "existing_slug": null,
+      "name": "Example Davao Eatery",
+      "aliases": ["Example Eatery"],
+      "category": "dining",
+      "address": "Example Street, Poblacion District, Davao City, Philippines",
+      "city": "davao-city",
+      "coordinates": null,
+      "description": "Concise original factual summary supported by the operator website.",
+      "contact": {
+        "phone": "+639171234567",
+        "email": null,
+        "booking_url": null
+      },
+      "operating_status": "open",
+      "hours": {
+        "days": "Monday-Sunday",
+        "opens": "10:00",
+        "closes": "21:00",
+        "qualification": "Advertised regular hours; holiday exceptions unconfirmed."
+      },
+      "prices": [],
+      "pricing_observations": [
+        {
+          "item": "Signature meal",
+          "amount_php": 280,
+          "unit": "per menu item",
+          "status": "source-reported"
+        }
+      ],
+      "amenities": ["aircon", "wifi"],
+      "accessibility": [],
+      "visitor_policies": [],
+      "transportation": null,
+      "sources": ["https://example.com/official-restaurant"],
+      "evidence_level": "operator website",
+      "publication_recommendation": "eligible",
+      "review": "Example record illustrating schema v2.0 structure. Do not import this example file into production.",
+      "unresolved_fields": ["coordinates", "licensed photography", "accessibility", "visitor policies"]
+    }
+  ],
+  "media_manifest": [
+    {
+      "target": "Example Davao Eatery",
+      "existing_destination_id": null,
+      "scope": "destination",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Example.jpg",
+      "author": "Example Photographer",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "notes": "Verify depicted subject and license before downloading locally."
+    }
+  ]
+}

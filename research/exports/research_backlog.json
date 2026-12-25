@@ -1,0 +1,4125 @@
+{
+    "export_type": "research_backlog",
+    "schema_version": "2.0",
+    "generated_at": "2026-12-25T06:23:18+00:00",
+    "total_active_backlog_items": 90,
+    "completeness_summary": {
+        "total_real": 92,
+        "published": 62,
+        "draft": 28,
+        "archived": 2,
+        "verified_coordinates": 20,
+        "confirmed_pricing": 26,
+        "confirmed_hours": 25,
+        "official_website": 78,
+        "contact_phone": 29,
+        "contact_email": 13,
+        "amenities_mapped": 19,
+        "accessibility_notes": 0,
+        "visitor_policies": 3,
+        "transportation_guidance": 0,
+        "authorized_photos": 8,
+        "disputed_or_conflicting": 1,
+        "stale_evidence": 0
+    },
+    "items": [
+        {
+            "id": 13,
+            "slug": "national-museum-of-the-philippines-davao-museo-dabawenyo-db8e8e",
+            "official_name": "National Museum of the Philippines – Davao & Museo Dabawenyo",
+            "category": "culture",
+            "city": "davao-city",
+            "address": "People's Park Compound, J. Palma Gil Street, Barangay 4-A, Poblacion District, Davao City, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": true,
+                "official_website": true,
+                "contact_phone": true,
+                "contact_email": true,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": true,
+                "transportation_guidance": false,
+                "authorized_photo_count": 2
+            },
+            "existing_source_urls": [
+                "https://www.nationalmuseum.gov.ph",
+                "https://www.nationalmuseum.gov.ph/nmp-davao/",
+                "https://www.sunstar.com.ph/davao/davao-museum-bares-operating-hours-extension-for-araw-ng-dabaw"
+            ],
+            "photo_licenses": [
+                "cc-by-sa-4.0"
+            ],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "amenities",
+                "accessibility_notes",
+                "transportation_guidance"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R10",
+            "latest_verification_note": "Research batch 2026-12-25 (official museum and dated local reporting). Existing published record correction; March 2026 report identifies floors 1–4 as NMP and fifth as Museo Dabawenyo. Do not duplicate or imply identical institutional management. Regular NMP hours reported 09:00–17:00 daily and free admission; holiday exceptions unknown. Advertised hours (unconfirmed): 09:00–17:00 daily."
+        },
+        {
+            "id": 14,
+            "slug": "peoples-park-davao-9c4409",
+            "official_name": "People's Park Davao",
+            "category": "nature",
+            "city": "davao-city",
+            "address": "J. Palma Gil St., Poblacion District, Davao City, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": true,
+                "prices": true,
+                "operating_hours": true,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph",
+                "https://tourism.davaocity.gov.ph/explore-the-city/attractions/man-made-nature-parks/peoples-park/"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-25 (government tourism profile). Source reports daily 13:00–22:00; confirm current schedule before overwriting existing verified hours. Additional reported facilities: playground, gardens, picnic facilities. Enrichment only; existing publication status and hours preserved."
+        },
+        {
+            "id": 15,
+            "slug": "eden-nature-park-resort-8f7a7d",
+            "official_name": "Eden Nature Park & Resort",
+            "category": "nature",
+            "city": "davao-city",
+            "address": "Barangay Eden, Toril, Davao City, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": true,
+                "operating_hours": true,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 1
+            },
+            "existing_source_urls": [
+                "https://www.edennaturepark.com.ph"
+            ],
+            "photo_licenses": [
+                "cc0-1.0"
+            ],
+            "missing_applicable_fields": [
+                "coordinates",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R10",
+            "latest_verification_note": "Verified via edennaturepark.com.ph: open daily 9:00 AM–5:00 PM; day tour packages bundled with snacks/buffet (₱300–₱680)."
+        },
+        {
+            "id": 16,
+            "slug": "philippine-eagle-center-c55334",
+            "official_name": "Philippine Eagle Center",
+            "category": "nature",
+            "city": "davao-city",
+            "address": "Purok 5, Malagos, Baguio District, Davao City, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": true,
+                "prices": true,
+                "operating_hours": true,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 3
+            },
+            "existing_source_urls": [
+                "https://www.philippineeaglefoundation.org"
+            ],
+            "photo_licenses": [
+                "cc-by-sa-4.0"
+            ],
+            "missing_applicable_fields": [
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "low",
+            "recommended_campaign": "R10",
+            "latest_verification_note": "Verified via philippineeaglefoundation.org & Wikipedia coordinates (7.1849, 125.4153); open daily 8:00 AM–5:00 PM; admission ₱150–₱300."
+        },
+        {
+            "id": 17,
+            "slug": "malagos-garden-resort-chocolate-museum-104568",
+            "official_name": "Malagos Garden Resort & Chocolate Museum",
+            "category": "nature",
+            "city": "davao-city",
+            "address": "Malagos, Baguio District, Davao City, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": true,
+                "prices": true,
+                "operating_hours": true,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Verified via malagos.com: open daily 8:00 AM–5:00 PM; day tour packages include Chocolate Museum & Butterfly Sanctuary."
+        },
+        {
+            "id": 18,
+            "slug": "davao-crocodile-park-zoo-077ae9",
+            "official_name": "Davao Crocodile Park & Zoo",
+            "category": "recreation",
+            "city": "davao-city",
+            "address": "Riverfront, Diversion Road, Ma-a, Davao City, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": true,
+                "prices": true,
+                "operating_hours": true,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Verified via davaocrocodilepark.com: coordinates (7.09706, 125.59925), open daily 8:00 AM–5:00 PM, regular admission ~₱450."
+        },
+        {
+            "id": 19,
+            "slug": "monfort-bat-cave-sanctuary-827f46",
+            "official_name": "Monfort Bat Cave Sanctuary",
+            "category": "nature",
+            "city": "samal-island",
+            "address": "Brgy. Tambo, Babak District, Island Garden City of Samal, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": true,
+                "prices": true,
+                "operating_hours": true,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 2
+            },
+            "existing_source_urls": [
+                "https://turismo.samalcity.gov.ph"
+            ],
+            "photo_licenses": [
+                "cc-by-sa-4.0"
+            ],
+            "missing_applicable_fields": [
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "low",
+            "recommended_campaign": "R10",
+            "latest_verification_note": "Verified via Samal tourism & travel guides: coordinates (7.1648, 125.6922), open daily 8:00 AM–5:00 PM, adult entrance ₱100–₱120."
+        },
+        {
+            "id": 20,
+            "slug": "hagimit-falls-17dc88",
+            "official_name": "Hagimit Falls",
+            "category": "nature",
+            "city": "samal-island",
+            "address": "Brgy. Cawag, Peñaplata District, Island Garden City of Samal, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": true,
+                "prices": true,
+                "operating_hours": true,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 2
+            },
+            "existing_source_urls": [
+                "https://turismo.samalcity.gov.ph"
+            ],
+            "photo_licenses": [
+                "cc-by-sa-4.0"
+            ],
+            "missing_applicable_fields": [
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "low",
+            "recommended_campaign": "R10",
+            "latest_verification_note": "Verified via Samal tourism guides: coordinates (7.0694, 125.6883), open 8:00 AM–5:00 PM (last entry 4:30 PM), main gate ~₱150."
+        },
+        {
+            "id": 21,
+            "slug": "mount-puting-bato-ce553c",
+            "official_name": "Mount Puting Bato",
+            "category": "nature",
+            "city": "samal-island",
+            "address": "Brgy. Guilon, Samal District, Island Garden City of Samal, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://turismo.samalcity.gov.ph",
+                "https://www.discoverysamal.com/discover/blog/ultimate-samal-bucket-list-top-10-things-to-do-in-samal",
+                "https://samalcity.gov.ph/images/pdf/IGACOS_CC_2025.pdf"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-25 (operator tourism guide and LGU profile). Eligible identity; current trail access, fees, elevation and guide requirements unconfirmed."
+        },
+        {
+            "id": 22,
+            "slug": "sanipaan-shoal-vanishing-island-bd1a3e",
+            "official_name": "Sanipaan Shoal (Vanishing Island)",
+            "category": "beaches",
+            "city": "samal-island",
+            "address": "Off Brgy. Tambo, Island Garden City of Samal, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://turismo.samalcity.gov.ph",
+                "https://www.tourism.gov.ph/destination/davao-region/davao-del-norte/",
+                "https://www.discoverysamal.com/discover/the-destination"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-25 (DOT and operator tourism guide). Tide-dependent access; no fixed opening hours or boat fare verified."
+        },
+        {
+            "id": 23,
+            "slug": "kaputian-beach-park-c9edfa",
+            "official_name": "Kaputian Beach Park",
+            "category": "beaches",
+            "city": "samal-island",
+            "address": "Kaputian District, Island Garden City of Samal, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": true,
+                "prices": true,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": true,
+                "transportation_guidance": false,
+                "authorized_photo_count": 2
+            },
+            "existing_source_urls": [
+                "https://turismo.samalcity.gov.ph"
+            ],
+            "photo_licenses": [
+                "cc-by-sa-4.0"
+            ],
+            "missing_applicable_fields": [
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "transportation_guidance"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "low",
+            "recommended_campaign": "R10",
+            "latest_verification_note": "Verified via samalcity.gov.ph & map coordinates (6.96468, 125.72311); LGU entrance ₱20–₱50, cottages from ₱350."
+        },
+        {
+            "id": 24,
+            "slug": "pearl-farm-beach-resort-a4c1d3",
+            "official_name": "Pearl Farm Beach Resort",
+            "category": "beaches",
+            "city": "samal-island",
+            "address": "Brgy. Adecor, Kaputian District, Island Garden City of Samal, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": true,
+                "prices": true,
+                "operating_hours": true,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [
+                    "pool",
+                    "beachfront"
+                ],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://turismo.samalcity.gov.ph",
+                "https://www.pearlfarm-resort.com/",
+                "https://www.pearlfarm-resorts.com/restaurants",
+                "https://www.discoverysamal.com/"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "contact_phone",
+                "contact_email",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": true,
+            "stale": false,
+            "publication_blockers": [
+                "conflicting_or_disputed_evidence"
+            ],
+            "priority": "high",
+            "recommended_campaign": "R10",
+            "latest_verification_note": "Research batch 2026-12-25 (source-reported). First two domains repeat Discovery Samal content; do not import their booking links, contacts or operational claims until operator identity established. Hold proposed updates, not existing publication automatically. Unresolved fields: coordinates, licensed photography, accessibility, visitor policies, transport fares. Source identity audit hold: lookalike domains flagged; existing published listing preserved."
+        },
+        {
+            "id": 25,
+            "slug": "discovery-samal-135340",
+            "official_name": "Discovery Samal",
+            "category": "beaches",
+            "city": "samal-island",
+            "address": "Brgy. Limao, Babak District, Island Garden City of Samal, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": true,
+                "contact_email": true,
+                "amenities": [
+                    "beachfront",
+                    "aircon",
+                    "pool"
+                ],
+                "accessibility_notes": false,
+                "visitor_policies": true,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://discoverysamal.com",
+                "https://www.discoverysamal.com/",
+                "https://www.discoverysamal.com/discover/the-resort"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "accessibility_notes",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-25 (source-reported). Phone reproduced as displayed; validate normalization. Operator reports five-minute boat ride from Davao Welcome Center; schedule and fare unknown. Additional reported facilities: spa, fitness center, kids club, watersports. Unresolved fields: coordinates, licensed photography, accessibility, visitor policies, transport fares."
+        },
+        {
+            "id": 26,
+            "slug": "chemas-by-the-sea-a4b4fe",
+            "official_name": "Chema's by the Sea",
+            "category": "beaches",
+            "city": "samal-island",
+            "address": "Brgy. Limao, Babak District, Island Garden City of Samal, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": true,
+                "contact_email": true,
+                "amenities": [
+                    "beachfront",
+                    "cottages"
+                ],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://turismo.samalcity.gov.ph",
+                "https://www.chemasbythesea.com.ph/",
+                "https://www.chemasbythesea.com.ph/contact.html"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-25 (operator website). Additional reported facilities: cabanas."
+        },
+        {
+            "id": 27,
+            "slug": "cavanico-il-mare-resort-f39877",
+            "official_name": "Cavanico Il Mare Resort",
+            "category": "beaches",
+            "city": "samal-island",
+            "address": "Brgy. Camudmud, Island Garden City of Samal, Davao Region",
+            "publication_status": "draft",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": true,
+                "contact_email": true,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://turismo.samalcity.gov.ph",
+                "https://turismo.samalcity.gov.ph/beach_resorts"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [
+                "pending_verification"
+            ],
+            "priority": "high",
+            "recommended_campaign": "R03",
+            "latest_verification_note": "Research batch 2026-12-25 (government directory). Withheld in draft pending operating-status confirmation."
+        },
+        {
+            "id": 28,
+            "slug": "paradise-island-park-beach-resort-336c34",
+            "official_name": "Paradise Island Park & Beach Resort",
+            "category": "beaches",
+            "city": "samal-island",
+            "address": "Babak side, Island Garden City of Samal, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": true,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [
+                    "beachfront"
+                ],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://turismo.samalcity.gov.ph"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Verified via Samal tourism & travel guides: day tour ₱250–₱350/person, accessible via Sasa Wharf boat."
+        },
+        {
+            "id": 29,
+            "slug": "isla-reta-beach-resort-b373e5",
+            "official_name": "Isla Reta Beach Resort",
+            "category": "beaches",
+            "city": "samal-island",
+            "address": "Talikud Island, Island Garden City of Samal, Davao Region",
+            "publication_status": "draft",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": true,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://turismo.samalcity.gov.ph",
+                "https://turismo.samalcity.gov.ph/beach_resorts",
+                "https://www.glotels.com/PH/Samal/423653274359208/Isla-Reta-Beach-Resort-%28Official%29"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [
+                "pending_verification"
+            ],
+            "priority": "high",
+            "recommended_campaign": "R03",
+            "latest_verification_note": "Research batch 2026-12-25 (government directory and mirrored operator posts). 2026 mirrored operator advisories corroborate phone; direct operator confirmation pending. Official page identified as https://www.facebook.com/IslaReta.Beach; beware impersonators. Withheld in draft pending operating-status / source verification."
+        },
+        {
+            "id": 30,
+            "slug": "bondi-bourke-davao-853909",
+            "official_name": "Bondi & Bourke Davao",
+            "category": "dining",
+            "city": "davao-city",
+            "address": "115 P. Pelayo Street, Poblacion District, Davao City, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": true,
+                "prices": true,
+                "operating_hours": true,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "http://bondiandbourke.com/"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Verified address 115 P. Pelayo St., Poblacion, lunch/dinner service 11:00 AM–2:30 PM & 5:00 PM–9:30 PM, ₱500–₱2,000+/person."
+        },
+        {
+            "id": 31,
+            "slug": "rekado-filipino-comfort-cuisine-04fe44",
+            "official_name": "Rekado Filipino Comfort Cuisine",
+            "category": "dining",
+            "city": "davao-city",
+            "address": "1050 Emilio Jacinto Extension, Poblacion District, Davao City, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": true,
+                "operating_hours": true,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://rekadodavao.com"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Verified via rekadodavao.com: 1050 Emilio Jacinto Ext., daily 7:00 AM–10:00 PM, mains ₱200–₱800."
+        },
+        {
+            "id": 32,
+            "slug": "blue-posts-boiling-crabs-shrimps-751005",
+            "official_name": "Blue Posts Boiling Crabs & Shrimps",
+            "category": "dining",
+            "city": "davao-city",
+            "address": "J.P. Laurel Avenue, Bajada, Davao City, Davao Region",
+            "publication_status": "draft",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [
+                "pending_verification"
+            ],
+            "priority": "high",
+            "recommended_campaign": "R01",
+            "latest_verification_note": null
+        },
+        {
+            "id": 33,
+            "slug": "new-davao-famous-restaurant-e40e94",
+            "official_name": "New Davao Famous Restaurant",
+            "category": "dining",
+            "city": "davao-city",
+            "address": "401 Ramon Magsaysay Avenue, Davao City, Davao Region",
+            "publication_status": "draft",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://www.davaofamous.com/"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [
+                "pending_verification"
+            ],
+            "priority": "high",
+            "recommended_campaign": "R01",
+            "latest_verification_note": "Research batch 2026-12-25 (business listing; operator URL not verified). Hold pending direct operator evidence; do not confuse with Matina or Obrero branches. Withheld in draft pending visitor-access / category review."
+        },
+        {
+            "id": 34,
+            "slug": "the-fat-cow-622904",
+            "official_name": "The Fat Cow",
+            "category": "dining",
+            "city": "davao-city",
+            "address": "Don Pepito Building, V. Mapa corner Mabini Extension, Davao City, Philippines",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": true,
+                "official_website": true,
+                "contact_phone": true,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph",
+                "https://thefatcowgroup.com/"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-25 (operator website). Prefer operator address over older LGU listing. Advertised regular hours: 11:00-22:00 daily."
+        },
+        {
+            "id": 35,
+            "slug": "kapewenoz-782c35",
+            "official_name": "Kapeweñoz V. Mapa",
+            "category": "cafes",
+            "city": "davao-city",
+            "address": "86 V. Mapa Street, opposite Pavilion Building gate, Davao City, Philippines",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph",
+                "https://linktr.ee/kapewenozcoffee",
+                "https://cafeguideph.com/coffee-shops/kapewen-oz-v-mapa/"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-25 (operator links and directory). Existing generic Kapeweñoz record needs branch matching; hours conflict."
+        },
+        {
+            "id": 36,
+            "slug": "purge-coffee-roaster-640ba2",
+            "official_name": "Purge Coffee Roaster",
+            "category": "cafes",
+            "city": "davao-city",
+            "address": "Tulip Drive, Matina, Davao City, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": true,
+                "operating_hours": true,
+                "official_website": false,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Verified address Unit 3, GM Bldg., Tulip Drive, Matina; daily 8:00 AM–10:30 PM; drinks ₱88–₱210."
+        },
+        {
+            "id": 37,
+            "slug": "paramount-coffee-mabini-ec6501",
+            "official_name": "Paramount Coffee (Mabini)",
+            "category": "cafes",
+            "city": "davao-city",
+            "address": "Star Hotel, Mabini corner Voyager Street, Brgy 9-A, Davao City, Philippines",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": true,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph",
+                "https://www.paramountcoffeeph.com/cafe"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-25 (operator website). Operator page has inconsistent summary hours; branch detail preferred; confirm before marking hours verified. Additional contact phone(s): +639778045610. Advertised hours (unconfirmed): 07:00-20:00."
+        },
+        {
+            "id": 38,
+            "slug": "glasshouse-coffee-5a77f3",
+            "official_name": "Glasshouse Coffee",
+            "category": "cafes",
+            "city": "davao-city",
+            "address": "Garden of Oboza Heritage House, 143 Rizal St., Poblacion District, Davao City, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": true,
+                "operating_hours": true,
+                "official_website": false,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Verified at Oboza Heritage House garden, 143 Rizal St.; Sun–Mon 9:00 AM–7:00 PM, Tue–Sat 9:00 AM–9:00 PM; no public Wi-Fi/outlets."
+        },
+        {
+            "id": 39,
+            "slug": "stash-coffee-co-1e05f5",
+            "official_name": "Stash Coffee Co.",
+            "category": "cafes",
+            "city": "davao-city",
+            "address": "2nd Floor, Corner Iñigo and Porras St., Davao City, Davao Region",
+            "publication_status": "draft",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": false,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [
+                "pending_verification"
+            ],
+            "priority": "high",
+            "recommended_campaign": "R02",
+            "latest_verification_note": null
+        },
+        {
+            "id": 40,
+            "slug": "balay-davao-0344aa",
+            "official_name": "Balay Davao",
+            "category": "cafes",
+            "city": "davao-city",
+            "address": "20E Teodoro Palma Gil St., Poblacion District, Davao City, Davao Region",
+            "publication_status": "draft",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": false,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [
+                "pending_verification"
+            ],
+            "priority": "high",
+            "recommended_campaign": "R02",
+            "latest_verification_note": null
+        },
+        {
+            "id": 41,
+            "slug": "espresso-lab-davao-7d2031",
+            "official_name": "Espresso Lab Davao",
+            "category": "cafes",
+            "city": "davao-city",
+            "address": "Ground Floor, Lanang Suites Hotel, J.P. Laurel Ave., Davao City, Davao Region",
+            "publication_status": "draft",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": false,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [
+                "pending_verification"
+            ],
+            "priority": "high",
+            "recommended_campaign": "R02",
+            "latest_verification_note": null
+        },
+        {
+            "id": 42,
+            "slug": "green-coffee-marfori-3c22f3",
+            "official_name": "Green Coffee (Marfori)",
+            "category": "cafes",
+            "city": "davao-city",
+            "address": "Ruby Street corner Turquoise Street, Marfori Heights, Davao City, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": true,
+                "operating_hours": true,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://thegreencoffee.com"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Verified via thegreencoffee.com: Ruby cor. Turquoise St., Marfori Heights, daily 7:00 AM–2:00 AM, ₱100–₱300+."
+        },
+        {
+            "id": 43,
+            "slug": "frog-kaffee-roastery-122d58",
+            "official_name": "FROG Kaffee & Roastery",
+            "category": "cafes",
+            "city": "davao-city",
+            "address": "Block 8 Laquista Compound, Jail Road, Ma-a, Davao City, Philippines",
+            "publication_status": "draft",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": true,
+                "contact_email": true,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph",
+                "https://frogkaffee.com/"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [
+                "pending_verification"
+            ],
+            "priority": "high",
+            "recommended_campaign": "R02",
+            "latest_verification_note": "Research batch 2026-12-25 (operator website). Replace old Torres address; not a conventional walk-in cafe. Confirm category eligibility. Withheld in draft pending visitor-access / category review."
+        },
+        {
+            "id": 44,
+            "slug": "barrio-bistro-obrero-d0e222",
+            "official_name": "Barrio Bistro (Obrero)",
+            "category": "dining",
+            "city": "davao-city",
+            "address": "Lacson Street, Barrio Obrero, Davao City, Philippines",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": true,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph",
+                "https://tourism.davaocity.gov.ph/explore-the-city/restaurants/restaurants/barrio-bistro-2/",
+                "https://www.restaurants10.com/PH/Davao-City/177148715679644/Barrio-Bistro"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-25 (LGU and mirrored operator posts). Street number 45 versus 47 and hours conflict; retain street only."
+        },
+        {
+            "id": 46,
+            "slug": "seda-abreeza-davao-121cab",
+            "official_name": "Seda Abreeza Davao",
+            "category": "hotels",
+            "city": "davao-city",
+            "address": "J.P. Laurel Avenue, Bajada, Davao City, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": true,
+                "prices": true,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [
+                    "wifi",
+                    "pool",
+                    "aircon"
+                ],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://www.sedahotels.com"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Verified via sedahotels.com & Mapcarta (7.08955, 125.61055); standard rates ₱4,300–₱8,500/night."
+        },
+        {
+            "id": 47,
+            "slug": "dusit-thani-residence-davao-26d72b",
+            "official_name": "Dusit Thani Residence Davao",
+            "category": "hotels",
+            "city": "davao-city",
+            "address": "Stella Hizon Reyes Drive, Bo. Pampanga, Buhangin, Davao City, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": true,
+                "prices": true,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [
+                    "wifi",
+                    "pool",
+                    "aircon"
+                ],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://www.dusit.com/dusitthani-residencedavao"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Verified via dusit.com (7.109293, 125.650726); studios & suites ₱6,000–₱12,000+/night."
+        },
+        {
+            "id": 48,
+            "slug": "acacia-hotel-davao-a6382f",
+            "official_name": "Acacia Hotel Davao",
+            "category": "hotels",
+            "city": "davao-city",
+            "address": "J.P. Laurel Ave., Lanang, Davao City, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": true,
+                "contact_email": true,
+                "amenities": [
+                    "pool"
+                ],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://www.acaciahotelsdavao.com",
+                "https://acaciahotelsdavao.com/"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-25 (operator website). Additional reported facilities: fitness facilities, restaurant."
+        },
+        {
+            "id": 49,
+            "slug": "waterfront-insular-hotel-davao-60b425",
+            "official_name": "Waterfront Insular Hotel Davao",
+            "category": "hotels",
+            "city": "davao-city",
+            "address": "Km. 7, Lanang, Davao City, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": true,
+                "prices": true,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [
+                    "wifi",
+                    "pool",
+                    "beachfront",
+                    "parking"
+                ],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Verified via Davao tourism & hotel listings (7.116, 125.645); rates ₱4,000–₱6,000+/night."
+        },
+        {
+            "id": 50,
+            "slug": "park-inn-by-radisson-davao-33bab5",
+            "official_name": "Park Inn by Radisson Davao",
+            "category": "hotels",
+            "city": "davao-city",
+            "address": "SM Lanang Premier Complex, J.P. Laurel Avenue, Lanang, Davao City, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": true,
+                "prices": true,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [
+                    "wifi",
+                    "pool",
+                    "parking",
+                    "aircon"
+                ],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Verified via radissonhotels.com & booking guides (7.1085, 125.6387); rates ₱4,700–₱8,500/night."
+        },
+        {
+            "id": 51,
+            "slug": "d-bone-collector-museum-307c4e",
+            "official_name": "D' Bone Collector Museum",
+            "category": "culture",
+            "city": "davao-city",
+            "address": "76-A San Pedro St., Poblacion District, Davao City, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": true,
+                "prices": true,
+                "operating_hours": true,
+                "official_website": false,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Verified at 76-A San Pedro St. (7.0617, 125.6108); Mon–Sat 10:00 AM–5:00 PM, Sun closed; ₱150–₱250/person."
+        },
+        {
+            "id": 52,
+            "slug": "san-pedro-cathedral-5b2ff2",
+            "official_name": "San Pedro Cathedral",
+            "category": "culture",
+            "city": "davao-city",
+            "address": "San Pedro St., Barangay 2-A, Poblacion District, Davao City, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": true,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": false,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 2
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph"
+            ],
+            "photo_licenses": [
+                "cc-by-sa-4.0"
+            ],
+            "missing_applicable_fields": [
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "low",
+            "recommended_campaign": "R10",
+            "latest_verification_note": "Verified via Mapcarta (7.06472, 125.60948) & parish schedules; open daily for prayer and scheduled Masses."
+        },
+        {
+            "id": 53,
+            "slug": "lon-wa-buddhist-temple-dfeca1",
+            "official_name": "Lon Wa Buddhist Temple",
+            "category": "culture",
+            "city": "davao-city",
+            "address": "J.P. Cabaguio Avenue, Agdao District, Davao City, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": true,
+                "prices": false,
+                "operating_hours": true,
+                "official_website": false,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "prices",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Verified via Wikipedia coordinates (7.09547, 125.62070); open daily ~7:30 AM–4:00 PM, free admission."
+        },
+        {
+            "id": 54,
+            "slug": "jacks-ridge-resort-and-restaurant-01785e",
+            "official_name": "Jack's Ridge Resort and Restaurant",
+            "category": "recreation",
+            "city": "davao-city",
+            "address": "117 Shrine Hills Road, Matina Crossing, Talomo, Davao City, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": true,
+                "prices": false,
+                "operating_hours": true,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "prices",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Verified via jacksridgedavao.com (7.0664, 125.5824); Mon–Thu 9:00 AM–10:00 PM, Fri–Sun 9:00 AM–11:00 PM; free walk-in admission."
+        },
+        {
+            "id": 55,
+            "slug": "roxas-night-market-5a4a24",
+            "official_name": "Roxas Night Market",
+            "category": "recreation",
+            "city": "davao-city",
+            "address": "Roxas Avenue, Poblacion District, Davao City, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": true,
+                "prices": true,
+                "operating_hours": true,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 2
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph"
+            ],
+            "photo_licenses": [
+                "cc-by-sa-4.0"
+            ],
+            "missing_applicable_fields": [
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "low",
+            "recommended_campaign": "R10",
+            "latest_verification_note": "Verified along Roxas Avenue (7.0714, 125.6121); open nightly ~5:00 PM–11:30 PM; skewers ₱10–₱30, tuna/meals ₱150–₱350."
+        },
+        {
+            "id": 56,
+            "slug": "club-samal-resorts-030142",
+            "official_name": "Club Samal Resorts",
+            "category": "beaches",
+            "city": "samal-island",
+            "address": "Purok 7, Barangay Caliclic, Babak District, Island Garden City of Samal, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": true,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": true,
+                "contact_email": true,
+                "amenities": [
+                    "pool"
+                ],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph",
+                "https://clubsamalresorts.com/",
+                "https://clubsamalresorts.com/about-us/"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "operating_hours",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-25 (operator website). Additional reported facilities: restaurant."
+        },
+        {
+            "id": 58,
+            "slug": "the-island-buenavista-resort-61b205",
+            "official_name": "The Island Buenavista Resort",
+            "category": "stays",
+            "city": "samal-island",
+            "address": "Small Ligid Island, offshore of Babak District, Island Garden City of Samal, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": true,
+                "prices": true,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [
+                    "pool",
+                    "beachfront",
+                    "aircon"
+                ],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Verified via buenavistaislandresort.com & map coordinates (7.1920, 125.7731): exclusive island buyout starting ₱137,000–₱149,000/night."
+        },
+        {
+            "id": 59,
+            "slug": "dolores-seaside-samal-f15d3b",
+            "official_name": "Dolores Seaside Samal",
+            "category": "beaches",
+            "city": "samal-island",
+            "address": "Barangay San Remigio, Kaputian District, Island Garden City of Samal, Davao Region",
+            "publication_status": "draft",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph",
+                "https://www.samalresorts.ph/list-view.php"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [
+                "pending_verification"
+            ],
+            "priority": "high",
+            "recommended_campaign": "R03",
+            "latest_verification_note": "Research batch 2026-12-25 (directory). Hold pending current operating evidence. Withheld in draft pending visitor-access / category review."
+        },
+        {
+            "id": 60,
+            "slug": "villa-estancia-samal-6e84f6",
+            "official_name": "Villa Estancia Samal",
+            "category": "stays",
+            "city": "samal-island",
+            "address": "Poblacion, Kaputian District, Island Garden City of Samal, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": false,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Verified Bali-inspired private villa staycation resort in Poblacion, Kaputian District, Samal; rates and hours unconfirmed."
+        },
+        {
+            "id": 61,
+            "slug": "samal-ysla-beach-resort-d1b3e6",
+            "official_name": "Samal Ysla Beach Resort",
+            "category": "beaches",
+            "city": "samal-island",
+            "address": "Barangay Libertad, Kaputian District, Island Garden City of Samal, Davao Region",
+            "publication_status": "draft",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": false,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph",
+                "https://turismo.samalcity.gov.ph/beach_resorts"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [
+                "pending_verification"
+            ],
+            "priority": "high",
+            "recommended_campaign": "R03",
+            "latest_verification_note": "Research batch 2026-12-25 (insufficient primary evidence). Business search identifies resort in Kaputian; government directory does not establish this listing. Do not treat directory URL as positive evidence of identity. Withheld in draft pending operating-status / source verification."
+        },
+        {
+            "id": 62,
+            "slug": "maxima-aqua-fun-635dc1",
+            "official_name": "Maxima Aqua Fun",
+            "category": "beaches",
+            "city": "samal-island",
+            "address": "Barangay San Jose, Peñaplata District, Island Garden City of Samal, Davao Region",
+            "publication_status": "draft",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph",
+                "https://www.philippinebeaches.org/8-tourist-spots-for-your-samal-island-itinerary/",
+                "https://etourism.e.gov.ph/places/samal-island"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [
+                "pending_verification"
+            ],
+            "priority": "high",
+            "recommended_campaign": "R03",
+            "latest_verification_note": "Research batch 2026-12-25 (conflicting secondary and government tourism sources). September 2023 closure report conflicts with September 2026 general tourism mention. Do not publish or archive permanently without direct confirmation; address also disputed. Withheld in draft pending operating-status confirmation."
+        },
+        {
+            "id": 63,
+            "slug": "penongs-barbecue-seafood-grill-quirino-ac92d5",
+            "official_name": "Penong's Barbecue Seafood & Grill (Quirino)",
+            "category": "dining",
+            "city": "davao-city",
+            "address": "Gaisano Commercial Complex, E. Quirino Ave. corner Mabini St., Davao City, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://penongsofficial.ph"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Verified via penongsofficial.ph: active Davao casual grill branch at Gaisano Commercial Complex, E. Quirino Ave."
+        },
+        {
+            "id": 64,
+            "slug": "yellow-fin-seafood-restaurant-ecoland-30bf8c",
+            "official_name": "Yellow Fin Seafood Restaurant (Ecoland)",
+            "category": "dining",
+            "city": "davao-city",
+            "address": "Sandawa Plaza, Quimpo Boulevard, Ecoland, Davao City, Davao Region",
+            "publication_status": "draft",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": true,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph",
+                "https://www.restaurants10.org/PH/Davao-City/61411040817/Yellow-Fin-Seafood-Restaurant",
+                "https://www.spot.ph/eatdrink/the-latest-eat-drink/10-must-try-restaurants-in-davao-city-a7989-20250919-dyn"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [
+                "pending_verification"
+            ],
+            "priority": "high",
+            "recommended_campaign": "R01",
+            "latest_verification_note": "Research batch 2026-12-25 (secondary and operator-post mirror). Advertised 10:30-21:00 conflicts with business listing 10:30-20:30; hours unconfirmed. Withheld in draft pending operating-status confirmation."
+        },
+        {
+            "id": 65,
+            "slug": "dencias-restaurant-d0eb0d",
+            "official_name": "Dencia's Restaurant",
+            "category": "dining",
+            "city": "davao-city",
+            "address": "General Luna corner Ilustre Street, Brgy 4-A, Davao City, Philippines",
+            "publication_status": "draft",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": true,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph",
+                "https://www.foodyas.com/PH/Davao-City/127933623910470/Davao-Dencia%27s-Restaurant"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [
+                "pending_verification"
+            ],
+            "priority": "high",
+            "recommended_campaign": "R01",
+            "latest_verification_note": "Research batch 2026-12-25 (operator-post mirror). May 2026 post advertises 07:00-21:00; business listing closes 20:30. Hours unconfirmed. Withheld in draft pending operating-status confirmation."
+        },
+        {
+            "id": 66,
+            "slug": "ahfat-seafood-plaza-dgt-55a001",
+            "official_name": "Ahfat Seafood Plaza (DGT)",
+            "category": "dining",
+            "city": "davao-city",
+            "address": "Davao Global Township (DGT) City Center, Matina, Davao City, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph",
+                "https://www.sunstar.com.ph/davao/feature/food-and-leisure-meet-at-new-dgt-retail-pads-and-pavilion",
+                "https://www.restaurants10.com/PH/Davao-City/236615393136104/Ahfat-Seafoods-Plaza"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-25 (local reporting and mirrored operator posts). DGT branch distinct from old Victoria Plaza location; avoid importing old contact details."
+        },
+        {
+            "id": 67,
+            "slug": "lachis-sans-rival-atbp-cbcf1b",
+            "official_name": "Lachi's Sans Rival, Atbp.",
+            "category": "cafes",
+            "city": "davao-city",
+            "address": "Ruby Street, Marfori Heights, Poblacion District, Davao City, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": true,
+                "operating_hours": true,
+                "official_website": false,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Verified at Ruby St., Marfori Heights; Mon–Sat 10:00 AM–6:00 PM, Sun closed; meals ₱200–₱500/person."
+        },
+        {
+            "id": 68,
+            "slug": "go-hotels-lanang-davao-845be3",
+            "official_name": "Go Hotels Lanang - Davao",
+            "category": "hotels",
+            "city": "davao-city",
+            "address": "Km. 7, J.P. Laurel Avenue, Lanang, Davao City, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": true,
+                "contact_email": false,
+                "amenities": [
+                    "wifi",
+                    "aircon"
+                ],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://gohotels.ph",
+                "https://gohotels.ph/branch/lanang-davao",
+                "https://tourism.davaocity.gov.ph/explore-the-city/nightlife/spa/go-hotel/"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_email",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-25 (operator website). 183 rooms; maximum two guests per room; check-in 14:00, check-out 12:00; rates unknown. Additional reported facilities: private bathroom, function rooms."
+        },
+        {
+            "id": 69,
+            "slug": "microtel-by-wyndham-davao-eb744c",
+            "official_name": "Microtel by Wyndham Davao",
+            "category": "hotels",
+            "city": "davao-city",
+            "address": "Damosa Gateway Complex, Angliongto Road (Mamay Road), Lanang, Davao City, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": true,
+                "contact_email": true,
+                "amenities": [
+                    "parking",
+                    "accessible"
+                ],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://microtel-davao.com",
+                "https://www.microtel-davao.com/",
+                "https://www.wyndhamhotels.com/microtel/davao-philippines/microtel-by-wyndham-davao"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-25 (operator website). Additional reported facilities: meeting rooms."
+        },
+        {
+            "id": 70,
+            "slug": "the-apo-view-hotel-33aa97",
+            "official_name": "The Apo View Hotel",
+            "category": "hotels",
+            "city": "davao-city",
+            "address": "150 J. Camus Street, Poblacion District, Davao City, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [
+                    "wifi"
+                ],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://apoviewhotel.com",
+                "https://apoviewhotel.com/",
+                "https://apoviewhotel.com/about"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-25 (operator website). Do not assert pool availability; official room listings conflict. Unlabelled price figures not imported. Additional reported facilities: restaurant, function rooms."
+        },
+        {
+            "id": 71,
+            "slug": "grand-regal-hotel-davao-614e3d",
+            "official_name": "Grand Regal Hotel Davao",
+            "category": "hotels",
+            "city": "davao-city",
+            "address": "Km. 7, J.P. Laurel Avenue, Lanang, Davao City, Davao Region",
+            "publication_status": "draft",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": true,
+                "contact_email": false,
+                "amenities": [
+                    "pool"
+                ],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://thegrandregalhotel.com",
+                "https://www.glotels.com/PH/Davao-City/274368139291872/Grand-Regal-Hotel",
+                "https://www.qantas.com/hotels/properties/77527-grand-regal-hotel-davao"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_email",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [
+                "pending_verification"
+            ],
+            "priority": "high",
+            "recommended_campaign": "R04",
+            "latest_verification_note": "Research batch 2026-12-25 (operator-post mirror and booking partner). No verified room rates; facilities reported by booking partner. Additional reported facilities: restaurant, fitness facilities. Withheld in draft pending operating-status confirmation."
+        },
+        {
+            "id": 72,
+            "slug": "japanese-tunnel-davao-6b341c",
+            "official_name": "Japanese Tunnel Davao",
+            "category": "culture",
+            "city": "davao-city",
+            "address": "Hillcrest Subdivision, Balusong Extension, Matina Crossing, Talomo District, Davao City, Davao Region",
+            "publication_status": "draft",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph",
+                "https://tourism.davaocity.gov.ph/explore-the-city/nightlife/resorts/d-japanese-tunnel-family-resort-and-restaurant/"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [
+                "pending_verification"
+            ],
+            "priority": "high",
+            "recommended_campaign": "R07",
+            "latest_verification_note": "Research batch 2026-12-25 (government directory). Directory identifies D' Japanese Tunnel Family Resort and Restaurant; confirm attraction access before claiming it is open. Withheld in draft pending operating-status confirmation."
+        },
+        {
+            "id": 73,
+            "slug": "davao-museum-of-history-and-ethnography-976b47",
+            "official_name": "Davao Museum of History and Ethnography",
+            "category": "culture",
+            "city": "davao-city",
+            "address": "Ateneo de Davao University Jacinto campus, Davao City, Philippines",
+            "publication_status": "draft",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph",
+                "https://pia.gov.ph/news/davao-museum-gets-new-home-at-ateneo-de-davao/",
+                "https://international.addu.edu.ph/?p=12536"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [
+                "pending_verification"
+            ],
+            "priority": "high",
+            "recommended_campaign": "R07",
+            "latest_verification_note": "Research batch 2026-12-25 (government news and university). 2025 agreement establishes relocation, not completed reopening. Old Insular Village address is outdated for visitor planning. Keep hidden pending public opening confirmation. Withheld in draft pending operating-status confirmation."
+        },
+        {
+            "id": 74,
+            "slug": "poblacion-market-central-eb60fe",
+            "official_name": "Poblacion Market Central",
+            "category": "culture",
+            "city": "davao-city",
+            "address": "C. Bangoy Street, Poblacion District, Davao City, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": true,
+                "prices": false,
+                "operating_hours": true,
+                "official_website": false,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "prices",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Verified at C. Bangoy St. (7.0747, 125.6111); open daily 9:00 AM–8:00 PM."
+        },
+        {
+            "id": 75,
+            "slug": "sm-lanang-sm-bowling-b34111",
+            "official_name": "SM Lanang (SM Bowling)",
+            "category": "recreation",
+            "city": "davao-city",
+            "address": "J.P. Laurel Avenue, Brgy. San Antonio, Agdao District, Davao City, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph",
+                "https://www.sunstar.com.ph/amp/story/davao/lifestyle/max-out-your-year-start-fun-with-sm-lanang",
+                "https://www.klook.com/en-CA/activity/232245-bowling-at-sm-lanang-premier/"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-25 (operator publicity and booking partner). Hours differ across sources. Do not import voucher prices as walk-in rates. Shoe rental is separate from the cited voucher."
+        },
+        {
+            "id": 76,
+            "slug": "abreeza-ayala-malls-93798b",
+            "official_name": "Abreeza Ayala Malls",
+            "category": "recreation",
+            "city": "davao-city",
+            "address": "J.P. Laurel Avenue, Poblacion District, Davao City, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": true,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph",
+                "https://tourism.davaocity.gov.ph/explore-the-city/shopping/malls/abreeza-ayala-mall/",
+                "https://www.ayalamalls.com/explore/ayala-abreeza/store/AYALA-ABREEZA-1124290"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-25 (operator website and government tourism profile). Conflicting hours; retain as unconfirmed."
+        },
+        {
+            "id": 77,
+            "slug": "sm-city-davao-b7c760",
+            "official_name": "SM City Davao",
+            "category": "recreation",
+            "city": "davao-city",
+            "address": "Quimpo Boulevard, Ecoland, Matina, Davao City, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph",
+                "https://tourism.davaocity.gov.ph/explore-the-city/shopping/malls/",
+                "https://www.sunstar.com.ph/davao/lifestyle/run-this-city-start-your-fitness-erawith-sm-active-hubs-in-davao"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-25 (government tourism directory and operator publicity). Do not create separate destinations for mall expansion wings. Event schedules are not permanent amenities."
+        },
+        {
+            "id": 78,
+            "slug": "outland-adventure-1088fa",
+            "official_name": "Outland Adventure",
+            "category": "nature",
+            "city": "davao-city",
+            "address": "Diversion Road, Barangay Ma-a, Davao City, Davao Region",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": true,
+                "operating_hours": true,
+                "official_website": false,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Verified via davaocity.gov.ph & travel guides: Mon–Sat 8:00 AM–5:00 PM, Sun 1:00 PM–5:00 PM; Xcelerator Zipline from ₱500."
+        },
+        {
+            "id": 79,
+            "slug": "gap-farming-resort-b71398",
+            "official_name": "Gap Farming Resort",
+            "category": "nature",
+            "city": "davao-city",
+            "address": "Carlos P. Garcia National Highway (Diversion Road), Ma-a, Talomo District, Davao City, Davao Region",
+            "publication_status": "draft",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": true,
+                "official_website": true,
+                "contact_phone": true,
+                "contact_email": false,
+                "amenities": [
+                    "pool"
+                ],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph",
+                "https://tourism.davaocity.gov.ph/explore-the-city/attractions/man-made-nature-parks/gap-farm-resort/"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "contact_email",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [
+                "pending_verification"
+            ],
+            "priority": "high",
+            "recommended_campaign": "R06",
+            "latest_verification_note": "Research batch 2026-12-25 (government tourism profile). Additional reported facilities: picnic area, campsite. Withheld in draft pending operating-status confirmation."
+        },
+        {
+            "id": 80,
+            "slug": "paramount-coffee-twin-palms-7ebe9f",
+            "official_name": "Paramount Coffee - Twin Palms",
+            "category": "cafes",
+            "city": "davao-city",
+            "address": "Twin Palms Residences, Datu Loho, Ma-a, Davao City, Philippines",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": true,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://www.paramountcoffeeph.com/cafe"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-25 (operator website). Match branch-specific address; check current hours, especially inconsistent operator summary for Riverfront. Advertised hours (unconfirmed): 10:00-23:00."
+        },
+        {
+            "id": 81,
+            "slug": "paramount-coffee-lanang-d98a84",
+            "official_name": "Paramount Coffee - Lanang",
+            "category": "cafes",
+            "city": "davao-city",
+            "address": "Goldens Dynasty Motors, JP Laurel Avenue, Lanang, Davao City, Philippines",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": true,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://www.paramountcoffeeph.com/cafe"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-25 (operator website). Match branch-specific address; check current hours, especially inconsistent operator summary for Riverfront. Advertised hours (unconfirmed): 10:00-24:00."
+        },
+        {
+            "id": 82,
+            "slug": "paramount-coffee-sm-ecoland-5ee8ba",
+            "official_name": "Paramount Coffee - SM Ecoland",
+            "category": "cafes",
+            "city": "davao-city",
+            "address": "Level 1, SM Ecoland Annex, Davao City, Philippines",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": true,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://www.paramountcoffeeph.com/cafe"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-25 (operator website). Match branch-specific address; check current hours, especially inconsistent operator summary for Riverfront. Advertised hours (unconfirmed): Sun-Thu 10:00-21:00; Fri-Sat 10:00-22:00."
+        },
+        {
+            "id": 83,
+            "slug": "paramount-coffee-riverfront-332844",
+            "official_name": "Paramount Coffee - Riverfront",
+            "category": "cafes",
+            "city": "davao-city",
+            "address": "Paramount Garden Complex, Riverfront Corporate Center, Diversion Road, Davao City, Philippines",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": true,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://www.paramountcoffeeph.com/cafe"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-25 (operator website). Match branch-specific address; check current hours, especially inconsistent operator summary for Riverfront. Advertised hours (unconfirmed): 07:00-23:00."
+        },
+        {
+            "id": 84,
+            "slug": "giant-clam-sanctuary-b04e43",
+            "official_name": "Giant Clam Sanctuary",
+            "category": "nature",
+            "city": "samal-island",
+            "address": "Barangay Adecor, Samal, Davao del Norte, Philippines",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://www.tourism.gov.ph/destination/davao-region/davao-del-norte/",
+                "https://www.discoverysamal.com/discover/blog/ultimate-samal-bucket-list-top-10-things-to-do-in-samal"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-25 (DOT and operator tourism guide). New candidate; match Taklobo Tours aliases. Current tour prices and schedules unconfirmed."
+        },
+        {
+            "id": 85,
+            "slug": "asian-cow-07102a",
+            "official_name": "Asian Cow",
+            "category": "dining",
+            "city": "davao-city",
+            "address": "1020 Mabini Place, Quirino corner Mabini Street, Davao City, Philippines",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": true,
+                "official_website": true,
+                "contact_phone": true,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://thefatcowgroup.com/"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-25 (operator website). New candidate; check aliases. Advertised regular hours: 11:00-22:00 daily."
+        },
+        {
+            "id": 86,
+            "slug": "ta-cow-74633c",
+            "official_name": "Ta-Cow",
+            "category": "dining",
+            "city": "davao-city",
+            "address": "Lapu-Lapu corner Porras Street, Davao City, Philippines",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": true,
+                "official_website": true,
+                "contact_phone": true,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://thefatcowgroup.com/"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-25 (operator website). New candidate; preserve split hours. Advertised regular hours: 06:00-10:30 breakfast; 11:00-22:00 lunch/dinner daily."
+        },
+        {
+            "id": 87,
+            "slug": "kapewenoz-dacudao-e535d4",
+            "official_name": "Kapeweñoz Dacudao",
+            "category": "cafes",
+            "city": "davao-city",
+            "address": "Balai Belen Travellers Lodge, Block 8 Lot 5 Garnet Street, RGA Village, Dacudao Avenue, Davao City, Philippines",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://linktr.ee/kapewenozcoffee",
+                "https://www.waze.com/live-map/directions/ph/davao-region/davao-city/kapewenoz-dacudao?to=place.ChIJBaLFCxZt-TIRUg_an6pxNbU"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-25 (operator links and directory). Distinct branch; hours conflict with other directories."
+        },
+        {
+            "id": 88,
+            "slug": "hof-gorei-beach-resort-6b2e63",
+            "official_name": "Hof Gorei Beach Resort",
+            "category": "beaches",
+            "city": "samal-island",
+            "address": "Adecor, Kaputian, Samal, Davao del Norte, Philippines",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": true,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": true,
+                "contact_email": true,
+                "amenities": [
+                    "beachfront",
+                    "pool"
+                ],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://hofgoreiresortdavao.com/",
+                "https://hofgoreiresortdavao.com/rooms/gorei-bungalows/",
+                "https://turismo.samalcity.gov.ph/beach_resorts"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "operating_hours",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-25 (operator website)."
+        },
+        {
+            "id": 89,
+            "slug": "costa-azalea-crusoe-cabins-23164f",
+            "official_name": "Costa Azalea - Crusoe Cabins",
+            "category": "stays",
+            "city": "samal-island",
+            "address": "Barangay Limao, Samal, Davao del Norte, Philippines",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": true,
+                "contact_email": true,
+                "amenities": [
+                    "beachfront",
+                    "pool"
+                ],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://www.landcolifestyleventures.com/destination/costa-azalea/"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-25 (operator website). Match Costa Azalea and Crusoe Cabins aliases before inserting. Speedboat transfers require advance booking and may cost extra. Additional reported facilities: restaurant."
+        },
+        {
+            "id": 90,
+            "slug": "aqua-water-park-c1c7f7",
+            "official_name": "Aqua Water Park",
+            "category": "recreation",
+            "city": "samal-island",
+            "address": "Costa Azalea, Barangay Limao, Samal, Davao del Norte, Philippines",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": true,
+                "amenities": [
+                    "pool"
+                ],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://www.landcolifestyleventures.com/destination/costa-azalea/"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-25 (operator website). Distinct day-tour attraction within same estate; do not double count shared facilities or assume admission included with accommodation. Additional reported facilities: water slides."
+        },
+        {
+            "id": 91,
+            "slug": "bali-bali-beach-resort-619558",
+            "official_name": "Bali-Bali Beach Resort",
+            "category": "beaches",
+            "city": "samal-island",
+            "address": "Barangay Catagman, Samal, Philippines",
+            "publication_status": "draft",
+            "operating_status": "unconfirmed",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": true,
+                "contact_email": true,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://turismo.samalcity.gov.ph/beach_resorts"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [
+                "operating_status_unconfirmed"
+            ],
+            "priority": "high",
+            "recommended_campaign": "R03",
+            "latest_verification_note": "Research batch 2026-12-25 (government directory). Withheld in draft pending operating-status / source verification."
+        },
+        {
+            "id": 92,
+            "slug": "villa-amparo-garden-beach-resort-b28c50",
+            "official_name": "Villa Amparo Garden Beach Resort",
+            "category": "beaches",
+            "city": "samal-island",
+            "address": "Barangay Camudmud, Samal, Philippines",
+            "publication_status": "draft",
+            "operating_status": "unconfirmed",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": true,
+                "contact_email": true,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://turismo.samalcity.gov.ph/beach_resorts"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [
+                "operating_status_unconfirmed"
+            ],
+            "priority": "high",
+            "recommended_campaign": "R03",
+            "latest_verification_note": "Research batch 2026-12-25 (government directory). Withheld in draft pending operating-status / source verification."
+        },
+        {
+            "id": 93,
+            "slug": "dover-bowling-lanes-99c399",
+            "official_name": "Dover Bowling Lanes",
+            "category": "recreation",
+            "city": "davao-city",
+            "address": "Poblacion District, Davao City, Philippines",
+            "publication_status": "draft",
+            "operating_status": "unconfirmed",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": true,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://www.bscbowling.com/en/bowling-alley/davao"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [
+                "operating_status_unconfirmed"
+            ],
+            "priority": "high",
+            "recommended_campaign": "R08",
+            "latest_verification_note": "Research batch 2026-12-25 (secondary directory). Withheld in draft pending operating-status / source verification."
+        },
+        {
+            "id": 94,
+            "slug": "kadayawan-cultural-village-dfeac2",
+            "official_name": "Kadayawan Cultural Village",
+            "category": "culture",
+            "city": "davao-city",
+            "address": "Magsaysay Park, Davao City, Philippines",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://www.tourism.gov.ph/destination/davao-region/davao-city/",
+                "https://davaocity.gov.ph/tourism/kadayawan-village-remains-open-to-public-says-ctoo/"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-25 (source-reported). Reconcile batch 08 hold; exact current hours and fees unconfirmed. Unresolved fields: coordinates, licensed photography, accessibility, visitor policies, transport fares."
+        },
+        {
+            "id": 95,
+            "slug": "imin-philippine-japan-historical-museum-a13842",
+            "official_name": "Imin Philippine-Japan Historical Museum",
+            "category": "culture",
+            "city": "davao-city",
+            "address": "Davao City, Philippines",
+            "publication_status": "draft",
+            "operating_status": "unconfirmed",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://www.tourism.gov.ph/destination/davao-region/davao-city/"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [
+                "operating_status_unconfirmed"
+            ],
+            "priority": "high",
+            "recommended_campaign": "R07",
+            "latest_verification_note": "Research batch 2026-12-25 (government tourism profile). Confirm current visitor access, exact address, fees and operation before publication. Withheld in draft pending operating-status / source verification."
+        },
+        {
+            "id": 96,
+            "slug": "apo-golf-and-country-club-03d5f8",
+            "official_name": "Apo Golf and Country Club",
+            "category": "recreation",
+            "city": "davao-city",
+            "address": "Davao City, Philippines",
+            "publication_status": "draft",
+            "operating_status": "unconfirmed",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://www.tourism.gov.ph/destination/davao-region/davao-city/"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [
+                "operating_status_unconfirmed"
+            ],
+            "priority": "high",
+            "recommended_campaign": "R08",
+            "latest_verification_note": "Research batch 2026-12-25 (government tourism profile). Confirm current visitor access, exact address, fees and operation before publication. Withheld in draft pending operating-status / source verification."
+        },
+        {
+            "id": 97,
+            "slug": "rancho-palos-verdes-39c396",
+            "official_name": "Rancho Palos Verdes",
+            "category": "recreation",
+            "city": "davao-city",
+            "address": "Davao City, Philippines",
+            "publication_status": "draft",
+            "operating_status": "unconfirmed",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://www.tourism.gov.ph/destination/davao-region/davao-city/"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [
+                "operating_status_unconfirmed"
+            ],
+            "priority": "high",
+            "recommended_campaign": "R08",
+            "latest_verification_note": "Research batch 2026-12-25 (government tourism profile). Confirm current visitor access, exact address, fees and operation before publication. Withheld in draft pending operating-status / source verification."
+        },
+        {
+            "id": 98,
+            "slug": "south-pacific-golf-and-leisure-estates-9a3bfa",
+            "official_name": "South Pacific Golf and Leisure Estates",
+            "category": "recreation",
+            "city": "davao-city",
+            "address": "Davao City, Philippines",
+            "publication_status": "draft",
+            "operating_status": "unconfirmed",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://www.tourism.gov.ph/destination/davao-region/davao-city/"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [
+                "operating_status_unconfirmed"
+            ],
+            "priority": "high",
+            "recommended_campaign": "R08",
+            "latest_verification_note": "Research batch 2026-12-25 (government tourism profile). Confirm current visitor access, exact address, fees and operation before publication. Withheld in draft pending operating-status / source verification."
+        },
+        {
+            "id": 99,
+            "slug": "deca-wakeboard-park-253dbf",
+            "official_name": "Deca Wakeboard Park",
+            "category": "recreation",
+            "city": "davao-city",
+            "address": "Mintal, Davao City, Philippines",
+            "publication_status": "draft",
+            "operating_status": "unconfirmed",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://www.tourism.gov.ph/destination/davao-region/davao-city/"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [
+                "operating_status_unconfirmed"
+            ],
+            "priority": "high",
+            "recommended_campaign": "R08",
+            "latest_verification_note": "Research batch 2026-12-25 (government tourism profile). Confirm current visitor access, exact address, fees and operation before publication. Withheld in draft pending operating-status / source verification."
+        },
+        {
+            "id": 100,
+            "slug": "winter-inn-cafe-c32562",
+            "official_name": "Winter Inn & Cafe",
+            "category": "cafes",
+            "city": "samal-island",
+            "address": "Penaplata, Island Garden City of Samal, Davao del Norte, Philippines",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://www.winterinnsamal.com/dining"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-25 (source-reported). Menu effective date unspecified; not a per-person budget range. Verify branch address before publication. Reported menu items (effective date unspecified, not a per-person budget range): Hot Americano: PHP 85, Hot latte: PHP 110, Iced Americano: PHP 100, Beef tapa breakfast: PHP 150, Chicken wings combo: PHP 195, Ribeye steak: PHP 750. Unresolved fields: coordinates, licensed photography, accessibility, visitor policies, transport fares."
+        },
+        {
+            "id": 101,
+            "slug": "skyview-restaurant-at-blue-lotus-hotel-53776c",
+            "official_name": "SkyView Restaurant at Blue Lotus Hotel",
+            "category": "dining",
+            "city": "davao-city",
+            "address": "7th floor, Blue Lotus Hotel, Davao City, Philippines",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://www.bluelotushotel.com/dining/"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-25 (source-reported). Operator states seating capacity 200; day-specific exceptions and street address not established. Reported operating schedule (day exceptions unconfirmed): buffet_breakfast: 06:00-10:00; a_la_carte: 10:00-23:00. Unresolved fields: coordinates, licensed photography, accessibility, visitor policies, transport fares."
+        },
+        {
+            "id": 102,
+            "slug": "the-bistro-at-discovery-samal-b5839b",
+            "official_name": "The Bistro at Discovery Samal",
+            "category": "dining",
+            "city": "samal-island",
+            "address": "Discovery Samal, Samal, Philippines",
+            "publication_status": "draft",
+            "operating_status": "unconfirmed",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://www.discoverysamal.com/dining"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [
+                "operating_status_unconfirmed"
+            ],
+            "priority": "high",
+            "recommended_campaign": "R01",
+            "latest_verification_note": "Research batch 2026-12-25 (source-reported). Confirm nonresident access and rates; may be parent amenity rather than separate destination. Unresolved fields: coordinates, licensed photography, accessibility, visitor policies, transport fares. Withheld in draft pending operating-status / source verification."
+        },
+        {
+            "id": 103,
+            "slug": "morning-catch-at-discovery-samal-b02a8b",
+            "official_name": "Morning Catch at Discovery Samal",
+            "category": "dining",
+            "city": "samal-island",
+            "address": "Discovery Samal, Samal, Philippines",
+            "publication_status": "draft",
+            "operating_status": "unconfirmed",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://www.discoverysamal.com/dining"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [
+                "operating_status_unconfirmed"
+            ],
+            "priority": "high",
+            "recommended_campaign": "R01",
+            "latest_verification_note": "Research batch 2026-12-25 (source-reported). Confirm nonresident access; avoid duplicate parent listing. Unresolved fields: coordinates, licensed photography, accessibility, visitor policies, transport fares. Withheld in draft pending operating-status / source verification."
+        },
+        {
+            "id": 104,
+            "slug": "madayaw-cafe-6a6fdd",
+            "official_name": "Madayaw Cafe",
+            "category": "dining",
+            "city": "davao-city",
+            "address": "Dusit Thani Residence Davao, Stella Hizon Reyes Drive, Bo Pampanga, Davao City, Philippines",
+            "publication_status": "draft",
+            "operating_status": "unconfirmed",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
+                "official_website": true,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 0
+            },
+            "existing_source_urls": [
+                "https://www.dusit.com/dusitthani-residencedavao/dining/"
+            ],
+            "photo_licenses": [],
+            "missing_applicable_fields": [
+                "coordinates",
+                "prices",
+                "operating_hours",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance",
+                "licensed_photography"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [
+                "operating_status_unconfirmed"
+            ],
+            "priority": "high",
+            "recommended_campaign": "R01",
+            "latest_verification_note": "Research batch 2026-12-25 (source-reported). Confirm independent visitor access, hours and prices. Unresolved fields: coordinates, licensed photography, accessibility, visitor policies, transport fares. Withheld in draft pending operating-status / source verification."
+        }
+    ]
+}

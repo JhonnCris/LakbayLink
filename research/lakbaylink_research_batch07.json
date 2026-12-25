@@ -1,0 +1,28 @@
+{
+  "research_date": "2026-12-25",
+  "scope": "local integration only",
+  "batch": 7,
+  "records": [
+    {
+      "name": "Go Hotels Lanang - Davao",
+      "category": "hotels",
+      "address": "Km 7 J.P. Laurel Avenue, Lanang, Davao City, Philippines",
+      "contact": {
+        "phone": "+639988404022"
+      },
+      "amenities": [
+        "Wi-Fi",
+        "air conditioning",
+        "private bathroom",
+        "function rooms"
+      ],
+      "notes": "183 rooms; maximum two guests per room; check-in 14:00, check-out 12:00; rates unknown.",
+      "sources": [
+        "https://gohotels.ph/branch/lanang-davao",
+        "https://tourism.davaocity.gov.ph/explore-the-city/nightlife/spa/go-hotel/"
+      ],
+      "evidence_level": "operator website",
+      "publication_recommendation": "eligible"
+    }
+  ]
+}

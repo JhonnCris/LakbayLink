@@ -1,0 +1,276 @@
+<?php
+
+namespace Tests\Feature;
+
+use Database\Seeders\DatabaseSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Tests\TestCase;
+
+class ResearchImportAndExportTest extends TestCase
+{
+    use RefreshDatabase;
+
+    private string $tempDir;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(DatabaseSeeder::class);
+        $this->tempDir = sys_get_temp_dir().DIRECTORY_SEPARATOR.'lakbay_research_test_'.uniqid();
+        mkdir($this->tempDir, 0775, true);
+    }
+
+    protected function tearDown(): void
+    {
+        if (is_dir($this->tempDir)) {
+            $files = glob($this->tempDir.DIRECTORY_SEPARATOR.'*') ?: [];
+            foreach ($files as $file) {
+                @unlink($file);
+            }
+            @rmdir($this->tempDir);
+        }
+        parent::tearDown();
+    }
+
+    public function test_dry_run_validates_without_persisting_records(): void
+    {
+        $file = $this->writeJson('dry-run.json', [
+            'schema_version' => '2.0',
+            'research_date' => '2026-12-25',
+            'records' => [
+                [
+                    'name' => 'Test Dry Run Cafe',
+                    'category' => 'cafes',
+                    'address' => 'Poblacion, Davao City, Philippines',
+                    'sources' => ['https://example.com/dry-run-cafe'],
+                    'evidence_level' => 'operator website',
+                    'publication_recommendation' => 'eligible',
+                ],
+            ],
+        ]);
+
+        $initialCount = DB::table('destinations')->where('is_sample_data', false)->count();
+
+        $this->artisan('lakbay:import-research', [
+            'file' => $file,
+            '--dry-run' => true,
+        ])->assertExitCode(0);
+
+        $this->assertSame($initialCount, DB::table('destinations')->where('is_sample_data', false)->count());
+    }
+
+    public function test_import_handles_idempotency_discovery_leads_media_manifest_and_enrich_only(): void
+    {
+        $catId = DB::table('destination_categories')->where('slug', 'nature')->value('id');
+        $cityId = DB::table('cities')->where('slug', 'davao-city')->value('id');
+
+        $parkId = DB::table('destinations')->insertGetId([
+            'city_id' => $cityId,
+            'primary_category_id' => $catId,
+            'official_name' => 'Test People Park',
+            'slug' => 'test-people-park',
+            'address_line' => 'Davao City',
+            'publication_status' => 'published',
+            'verification_status' => 'verified',
+            'operating_status' => 'open',
+            'is_sample_data' => false,
+            'published_at' => now(),
+            'last_verified_at' => now(),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        DB::table('operating_hours')->insert([
+            'destination_id' => $parkId,
+            'day_of_week' => 1,
+            'opens_at' => '05:00:00',
+            'closes_at' => '21:00:00',
+            'is_closed' => false,
+            'is_24_hours' => false,
+        ]);
+
+        $reportPath = $this->tempDir.DIRECTORY_SEPARATOR.'report.json';
+        $file = $this->writeJson('batch-v2.json', [
+            'schema_version' => '2.0',
+            'campaign_id' => 'R01',
+            'research_date' => '2026-12-25',
+            'records' => [
+                [
+                    'name' => 'Unsourced Lead Place',
+                    'category' => 'recreation',
+                    'address' => 'Davao City, Philippines',
+                    'sources' => [],
+                    'publication_recommendation' => 'hold',
+                ],
+                [
+                    'existing_destination_id' => $parkId,
+                    'name' => 'Test People Park',
+                    'category' => 'nature',
+                    'sources' => ['https://tourism.davaocity.gov.ph/test-park'],
+                    'evidence_level' => 'government tourism profile',
+                    'prices' => [
+                        ['min' => 0, 'max' => 0, 'currency' => 'PHP', 'unit' => 'admission', 'qualification' => 'Free entrance'],
+                    ],
+                    'hours' => ['days' => 'daily', 'opens' => '13:00', 'closes' => '22:00'],
+                    'publication_recommendation' => 'enrich_only',
+                ],
+                [
+                    'name' => 'Menu Observation Cafe',
+                    'category' => 'cafes',
+                    'address' => 'Penaplata, Samal, Philippines',
+                    'sources' => ['https://example.com/menu-cafe'],
+                    'evidence_level' => 'operator website',
+                    'pricing_observations' => [
+                        ['item' => 'Americano', 'amount_php' => 95, 'unit' => 'per menu item'],
+                    ],
+                    'opening_hours' => ['morning' => '07:00-11:00', 'evening' => '16:00-22:00'],
+                    'amenities' => ['air conditioning', 'Wi-Fi'],
+                    'publication_recommendation' => 'eligible',
+                ],
+            ],
+            'media_manifest' => [
+                [
+                    'target' => 'Test People Park',
+                    'scope' => 'destination',
+                    'source_url' => 'https://commons.wikimedia.org/wiki/File:Test.jpg',
+                    'author' => 'Tester',
+                    'license' => 'CC BY-SA 4.0',
+                    'license_url' => 'https://creativecommons.org/licenses/by-sa/4.0/',
+                ],
+            ],
+        ]);
+
+        $this->artisan('lakbay:import-research', [
+            'file' => $file,
+            '--report' => $reportPath,
+        ])->assertExitCode(0);
+
+        $report = json_decode((string) file_get_contents($reportPath), true);
+        $this->assertSame(1, $report['discovery_leads_skipped']);
+        $this->assertSame(1, $report['inserted']);
+        $this->assertSame(1, $report['enriched_only']);
+        $this->assertSame(1, $report['media_manifest_items']);
+
+        $this->assertDatabaseMissing('destinations', ['official_name' => 'Unsourced Lead Place']);
+
+        $hour = DB::table('operating_hours')->where('destination_id', $parkId)->where('day_of_week', 1)->first();
+        $this->assertSame('05:00:00', $hour->opens_at);
+
+        $freePrice = DB::table('destination_prices')->where('destination_id', $parkId)->first();
+        $this->assertNotNull($freePrice);
+        $this->assertSame('0.00', number_format((float) $freePrice->amount_min_php, 2, '.', ''));
+        $this->assertFalse((bool) $freePrice->is_estimated);
+
+        $cafeId = DB::table('destinations')->where('official_name', 'Menu Observation Cafe')->value('id');
+        $this->assertNotNull($cafeId);
+        $this->assertSame(0, DB::table('destination_prices')->where('destination_id', $cafeId)->count());
+        $this->assertSame(2, DB::table('destination_amenities')->where('destination_id', $cafeId)->count());
+
+        // Second run must be idempotent
+        $this->artisan('lakbay:import-research', [
+            'file' => $file,
+            '--report' => $reportPath,
+        ])->assertExitCode(0);
+
+        $secondReport = json_decode((string) file_get_contents($reportPath), true);
+        $this->assertSame(0, $secondReport['inserted']);
+        $this->assertSame(0, $secondReport['published']);
+        $this->assertSame(0, $secondReport['observations_added']);
+    }
+
+    public function test_lookalike_domain_hold_preserves_existing_published_destination(): void
+    {
+        $catId = DB::table('destination_categories')->where('slug', 'beaches')->value('id');
+        $cityId = DB::table('cities')->where('slug', 'samal-island')->value('id');
+
+        $resortId = DB::table('destinations')->insertGetId([
+            'city_id' => $cityId,
+            'primary_category_id' => $catId,
+            'official_name' => 'Pearl Farm Beach Resort',
+            'slug' => 'pearl-farm-beach-resort-test',
+            'official_website_url' => 'https://official.example.com/',
+            'publication_status' => 'published',
+            'verification_status' => 'verified',
+            'operating_status' => 'open',
+            'is_sample_data' => false,
+            'published_at' => now(),
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $file = $this->writeJson('lookalike.json', [
+            'schema_version' => 'consolidated-1',
+            'research_date' => '2026-12-25',
+            'new_research' => [
+                'campaign_id' => 'R-initial',
+                'records' => [
+                    [
+                        'name' => 'Pearl Farm Beach Resort',
+                        'category' => 'beaches',
+                        'address' => 'Samal, Philippines',
+                        'sources' => ['https://www.lookalike-resort.example/'],
+                        'publication_recommendation' => 'hold',
+                        'notes' => 'First domain repeats Discovery Samal content; do not import their booking links or contacts until operator identity established.',
+                    ],
+                ],
+            ],
+        ]);
+
+        $this->artisan('lakbay:import-research', ['file' => $file])->assertExitCode(0);
+
+        $resort = DB::table('destinations')->where('id', $resortId)->first();
+        $this->assertSame('published', $resort->publication_status);
+        $this->assertSame('https://official.example.com/', $resort->official_website_url);
+        $this->assertTrue(
+            DB::table('verification_records')->where('destination_id', $resortId)->where('status', 'disputed')->exists()
+        );
+    }
+
+    public function test_export_research_backlog_excludes_sample_and_user_data(): void
+    {
+        $catId = DB::table('destination_categories')->where('slug', 'dining')->value('id');
+        $cityId = DB::table('cities')->where('slug', 'davao-city')->value('id');
+
+        DB::table('destinations')->insert([
+            'city_id' => $cityId,
+            'primary_category_id' => $catId,
+            'official_name' => 'Real Exportable Bistro',
+            'slug' => 'real-exportable-bistro',
+            'address_line' => 'Davao City',
+            'publication_status' => 'published',
+            'verification_status' => 'verified',
+            'operating_status' => 'open',
+            'is_sample_data' => false,
+            'created_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $this->artisan('lakbay:export-research-backlog', [
+            '--output-dir' => $this->tempDir,
+        ])->assertExitCode(0);
+
+        $snapshot = json_decode((string) file_get_contents($this->tempDir.DIRECTORY_SEPARATOR.'catalog_snapshot.json'), true);
+        $backlog = json_decode((string) file_get_contents($this->tempDir.DIRECTORY_SEPARATOR.'research_backlog.json'), true);
+        $gaps = json_decode((string) file_get_contents($this->tempDir.DIRECTORY_SEPARATOR.'coverage_gaps.json'), true);
+
+        $this->assertTrue($snapshot['excludes_sample_data']);
+        $this->assertTrue($snapshot['excludes_private_user_data']);
+        $this->assertSame(1, $snapshot['total_real_destinations']);
+        $this->assertSame('Real Exportable Bistro', $snapshot['destinations'][0]['official_name']);
+        $this->assertSame(1, $backlog['total_active_backlog_items']);
+        $this->assertSame(125, $gaps['total_planning_target']);
+        $this->assertSame(1, $gaps['total_published']);
+    }
+
+    /**
+     * @param  array<string, mixed>  $payload
+     */
+    private function writeJson(string $name, array $payload): string
+    {
+        $path = $this->tempDir.DIRECTORY_SEPARATOR.$name;
+        file_put_contents($path, json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+
+        return $path;
+    }
+}
