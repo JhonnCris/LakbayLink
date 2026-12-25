@@ -122,4 +122,56 @@ class AdminVerificationTest extends TestCase
         ]);
         $this->assertDatabaseHas('audit_logs', ['action' => 'duplicates.scanned']);
     }
+
+    public function test_verified_real_catalog_seeder_publishes_eligible_destinations_and_archives_closed_ones(): void
+    {
+        $cityId = \Illuminate\Support\Facades\DB::table('cities')->where('slug', 'davao-city')->value('id');
+        $catId = \Illuminate\Support\Facades\DB::table('destination_categories')->where('slug', 'nature')->value('id');
+        $hotelCatId = \Illuminate\Support\Facades\DB::table('destination_categories')->where('slug', 'hotels')->value('id');
+
+        $realOpen = Destination::create([
+            'city_id' => $cityId,
+            'primary_category_id' => $catId,
+            'official_name' => 'Philippine Eagle Center',
+            'slug' => 'philippine-eagle-center-c55334',
+            'summary' => 'Forested conservation breeding facility.',
+            'publication_status' => 'draft',
+            'verification_status' => 'unverified',
+            'is_sample_data' => false,
+        ]);
+
+        $realClosed = Destination::create([
+            'city_id' => $cityId,
+            'primary_category_id' => $hotelCatId,
+            'official_name' => 'Marco Polo Davao',
+            'slug' => 'marco-polo-davao-7d5a82',
+            'summary' => 'Former city hotel.',
+            'publication_status' => 'draft',
+            'verification_status' => 'unverified',
+            'is_sample_data' => false,
+        ]);
+
+        $this->seed(\Database\Seeders\VerifiedRealCatalogSeeder::class);
+
+        $realOpen->refresh();
+        $realClosed->refresh();
+
+        $this->assertSame('published', $realOpen->publication_status);
+        $this->assertSame('verified', $realOpen->verification_status);
+        $this->assertSame('open', $realOpen->operating_status);
+        $this->assertNotNull($realOpen->latitude);
+        $this->assertTrue($realOpen->prices()->exists());
+        $this->assertTrue($realOpen->operatingHours()->exists());
+        $this->assertTrue($realOpen->verificationRecords()->exists());
+
+        $this->assertSame('archived', $realClosed->publication_status);
+        $this->assertSame('permanently_closed', $realClosed->operating_status);
+
+        // Visible across public discovery, detail, compare, and guest trip planner; closed remains 404
+        $this->get('/explore?q=Philippine+Eagle')->assertOk()->assertSee('Philippine Eagle Center');
+        $this->get('/destinations/philippine-eagle-center-c55334')->assertOk()->assertSee('Philippine Eagle Center');
+        $this->get('/compare?items=philippine-eagle-center-c55334')->assertOk()->assertSee('Philippine Eagle Center');
+        $this->get('/my-trips')->assertOk()->assertSee('philippine-eagle-center-c55334', false);
+        $this->get('/destinations/marco-polo-davao-7d5a82')->assertStatus(404);
+    }
 }
