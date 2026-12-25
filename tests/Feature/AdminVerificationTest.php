@@ -296,4 +296,95 @@ class AdminVerificationTest extends TestCase
             $this->assertSame('draft', Destination::where('official_name', $draftName)->firstOrFail()->publication_status);
         }
     }
+
+    public function test_import_research_batch03_handles_caveats_holds_relocation_and_national_museum_enrichment(): void
+    {
+        $davaoId = \Illuminate\Support\Facades\DB::table('cities')->where('slug', 'davao-city')->value('id');
+        $samalId = \Illuminate\Support\Facades\DB::table('cities')->where('slug', 'samal-island')->value('id');
+        $natureCatId = \Illuminate\Support\Facades\DB::table('destination_categories')->where('slug', 'nature')->value('id');
+        $beachCatId = \Illuminate\Support\Facades\DB::table('destination_categories')->where('slug', 'beaches')->value('id');
+        $cultureCatId = \Illuminate\Support\Facades\DB::table('destination_categories')->where('slug', 'culture')->value('id');
+
+        Destination::create([
+            'city_id' => $samalId,
+            'primary_category_id' => $natureCatId,
+            'official_name' => 'Mount Puting Bato',
+            'slug' => 'mount-puting-bato-b3',
+            'address_line' => 'Guilon, Samal',
+            'publication_status' => 'draft',
+            'verification_status' => 'unverified',
+            'is_sample_data' => false,
+        ]);
+        Destination::create([
+            'city_id' => $samalId,
+            'primary_category_id' => $beachCatId,
+            'official_name' => 'Sanipaan Shoal (Vanishing Island)',
+            'slug' => 'sanipaan-shoal-b3',
+            'address_line' => 'Off Brgy. Tambo, Samal',
+            'publication_status' => 'draft',
+            'verification_status' => 'unverified',
+            'is_sample_data' => false,
+        ]);
+        Destination::create([
+            'city_id' => $samalId,
+            'primary_category_id' => $beachCatId,
+            'official_name' => 'Maxima Aqua Fun',
+            'slug' => 'maxima-aqua-fun-b3',
+            'address_line' => 'Peñaplata, Samal',
+            'publication_status' => 'draft',
+            'verification_status' => 'unverified',
+            'is_sample_data' => false,
+        ]);
+        Destination::create([
+            'city_id' => $davaoId,
+            'primary_category_id' => $cultureCatId,
+            'official_name' => 'Davao Museum of History and Ethnography',
+            'slug' => 'davao-museum-history-b3',
+            'address_line' => 'Insular Village 1, Lanang, Davao City',
+            'publication_status' => 'draft',
+            'verification_status' => 'unverified',
+            'is_sample_data' => false,
+        ]);
+        Destination::create([
+            'city_id' => $davaoId,
+            'primary_category_id' => $cultureCatId,
+            'official_name' => 'National Museum of the Philippines – Davao & Museo Dabawenyo',
+            'slug' => 'national-museum-davao-b3',
+            'address_line' => "People's Park Compound, J. Palma Gil Street, Davao City",
+            'publication_status' => 'published',
+            'verification_status' => 'verified',
+            'is_sample_data' => false,
+        ]);
+
+        $this->artisan('lakbay:import-research', ['file' => 'research/lakbaylink_research_batch03.json'])->assertExitCode(0);
+        $this->artisan('lakbay:import-research', ['file' => 'research/lakbaylink_research_batch03.json'])->assertExitCode(0);
+
+        // 5 existing + 1 new Giant Clam Sanctuary = 6 (zero duplicates)
+        $this->assertSame(6, Destination::where('is_sample_data', false)->count());
+
+        $this->assertSame('published', Destination::where('official_name', 'Mount Puting Bato')->firstOrFail()->publication_status);
+        $this->assertSame('published', Destination::where('official_name', 'Sanipaan Shoal (Vanishing Island)')->firstOrFail()->publication_status);
+        $this->assertSame('published', Destination::where('official_name', 'Giant Clam Sanctuary')->firstOrFail()->publication_status);
+
+        // Maxima Aqua Fun held in draft (not permanently archived)
+        $maxima = Destination::where('official_name', 'Maxima Aqua Fun')->firstOrFail();
+        $this->assertSame('draft', $maxima->publication_status);
+        $this->assertNotSame('archived', $maxima->publication_status);
+
+        // Davao Museum relocated to AdDU Jacinto campus and kept in draft
+        $museum = Destination::where('official_name', 'Davao Museum of History and Ethnography')->firstOrFail();
+        $this->assertSame('draft', $museum->publication_status);
+        $this->assertStringContainsString('Ateneo de Davao University', (string) $museum->address_line);
+
+        // National Museum enriched with contact details & remains published
+        $nmp = Destination::where('official_name', 'National Museum of the Philippines – Davao & Museo Dabawenyo')->firstOrFail();
+        $this->assertSame('published', $nmp->publication_status);
+        $this->assertSame('+639985579370', $nmp->contact_phone);
+        $this->assertSame('davao@nationalmuseum.gov.ph', $nmp->contact_email);
+
+        // Public Explore shows newly published Giant Clam Sanctuary & hides held drafts
+        $this->get('/explore?q=Giant+Clam')->assertOk()->assertSee('Giant Clam Sanctuary');
+        $this->get('/destinations/maxima-aqua-fun-b3')->assertStatus(404);
+        $this->get('/destinations/davao-museum-history-b3')->assertStatus(404);
+    }
 }

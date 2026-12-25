@@ -1,0 +1,112 @@
+{
+  "research_date": "2026-12-25",
+  "scope": "local integration only",
+  "unknown_fields_policy": "Missing values are unknown, not deletion instructions. No photo licenses or current prices verified. Publication recommendations are evidence assessments, not automatic approval.",
+  "records": [
+    {
+      "name": "Mount Puting Bato",
+      "category": "nature",
+      "address": "Guilon, Samal, Davao del Norte, Philippines",
+      "description": "Mountain hiking destination with Tayapoc and Guilon trail options.",
+      "sources": [
+        "https://www.discoverysamal.com/discover/blog/ultimate-samal-bucket-list-top-10-things-to-do-in-samal",
+        "https://samalcity.gov.ph/images/pdf/IGACOS_CC_2025.pdf"
+      ],
+      "evidence_level": "operator tourism guide and LGU profile",
+      "review": "Eligible identity; current trail access, fees, elevation and guide requirements unconfirmed.",
+      "prices": [],
+      "media": [],
+      "coordinates": null,
+      "publication_recommendation": "eligible_with_access_caveat"
+    },
+    {
+      "name": "Sanipaan Shoal (Vanishing Island)",
+      "category": "beaches",
+      "address": "Off Barangay Tambo, Samal, Davao del Norte, Philippines",
+      "description": "Tidal sandbar visited on island-hopping trips; submerged at high tide.",
+      "sources": [
+        "https://www.tourism.gov.ph/destination/davao-region/davao-del-norte/",
+        "https://www.discoverysamal.com/discover/the-destination"
+      ],
+      "evidence_level": "DOT and operator tourism guide",
+      "review": "Tide-dependent access; no fixed opening hours or boat fare verified.",
+      "prices": [],
+      "media": [],
+      "coordinates": null,
+      "publication_recommendation": "eligible_with_access_caveat"
+    },
+    {
+      "name": "Maxima Aqua Fun",
+      "category": "recreation",
+      "address": "Samal, Davao del Norte, Philippines",
+      "description": "Historical seaside adventure attraction. Current operations disputed.",
+      "sources": [
+        "https://www.philippinebeaches.org/8-tourist-spots-for-your-samal-island-itinerary/",
+        "https://etourism.e.gov.ph/places/samal-island"
+      ],
+      "evidence_level": "conflicting secondary and government tourism sources",
+      "review": "September 2023 closure report conflicts with September 2026 general tourism mention. Do not publish or archive permanently without direct confirmation; address also disputed.",
+      "prices": [],
+      "media": [],
+      "coordinates": null,
+      "publication_recommendation": "hold"
+    },
+    {
+      "name": "Davao Museum of History and Ethnography",
+      "category": "culture",
+      "address": "Ateneo de Davao University Jacinto campus, Davao City, Philippines",
+      "description": "Ethnographic collection transferred to university stewardship.",
+      "sources": [
+        "https://pia.gov.ph/news/davao-museum-gets-new-home-at-ateneo-de-davao/",
+        "https://international.addu.edu.ph/?p=12536"
+      ],
+      "evidence_level": "government news and university",
+      "review": "2025 agreement establishes relocation, not completed reopening. Old Insular Village address is outdated for visitor planning. Keep hidden pending public opening confirmation.",
+      "prices": [],
+      "media": [],
+      "coordinates": null,
+      "publication_recommendation": "hold"
+    },
+    {
+      "name": "Giant Clam Sanctuary",
+      "category": "nature",
+      "address": "Barangay Adecor, Samal, Davao del Norte, Philippines",
+      "description": "Marine conservation destination offering guided giant clam viewing and snorkeling.",
+      "sources": [
+        "https://www.tourism.gov.ph/destination/davao-region/davao-del-norte/",
+        "https://www.discoverysamal.com/discover/blog/ultimate-samal-bucket-list-top-10-things-to-do-in-samal"
+      ],
+      "evidence_level": "DOT and operator tourism guide",
+      "review": "New candidate; match Taklobo Tours aliases. Current tour prices and schedules unconfirmed.",
+      "prices": [],
+      "media": [],
+      "coordinates": null,
+      "publication_recommendation": "eligible_with_access_caveat"
+    },
+    {
+      "name": "National Museum of the Philippines – Davao & Museo Dabawenyo",
+      "category": "culture",
+      "address": "People's Park Compound, J. Palma Gil Street, Barangay 4-A, Davao City, Philippines",
+      "description": "National museum exhibits and city museum exhibits housed in the same building.",
+      "sources": [
+        "https://www.nationalmuseum.gov.ph/nmp-davao/",
+        "https://www.sunstar.com.ph/davao/davao-museum-bares-operating-hours-extension-for-araw-ng-dabaw"
+      ],
+      "evidence_level": "official museum and dated local reporting",
+      "review": "Existing published record correction; March 2026 report identifies floors 1–4 as NMP and fifth as Museo Dabawenyo. Do not duplicate or imply identical institutional management. Regular NMP hours reported 09:00–17:00 daily and free admission; holiday exceptions unknown.",
+      "prices": [],
+      "media": [],
+      "coordinates": null,
+      "publication_recommendation": "update_existing",
+      "contact": {
+        "phone": "+639985579370",
+        "email": "davao@nationalmuseum.gov.ph"
+      },
+      "hours": {
+        "advertised": "09:00–17:00 daily",
+        "scope": "NMP only",
+        "source_date": "2026-03-10"
+      }
+    }
+  ]
+}

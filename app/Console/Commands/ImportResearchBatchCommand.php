@@ -123,6 +123,7 @@ class ImportResearchBatchCommand extends Command
 
                 $evidenceLevel = mb_strtolower(trim((string) ($record['evidence_level'] ?? '')));
                 $operatingStatusInput = mb_strtolower(trim((string) ($record['operating_status'] ?? '')));
+                $pubRecommendation = mb_strtolower(trim((string) ($record['publication_recommendation'] ?? '')));
                 $reviewText = trim((string) ($record['review'] ?? ($record['notes'] ?? '')));
                 $reviewLower = mb_strtolower($reviewText);
                 $sources = array_values(array_filter(array_map('strval', $record['sources'] ?? [])));
@@ -132,10 +133,16 @@ class ImportResearchBatchCommand extends Command
                     || str_contains($reviewLower, 'confirm category eligibility')
                     || str_contains($reviewLower, 'hold pending');
 
-                $isEligibleToPublish = $operatingStatusInput !== 'unconfirmed'
-                    && ! $requiresCategoryReview
-                    && in_array($evidenceLevel, ['operator website', 'official website', 'direct verification'], true)
-                    && ! empty($sources);
+                if ($pubRecommendation === 'hold') {
+                    $isEligibleToPublish = false;
+                } elseif (in_array($pubRecommendation, ['eligible_with_access_caveat', 'update_existing'], true) && ! empty($sources)) {
+                    $isEligibleToPublish = true;
+                } else {
+                    $isEligibleToPublish = $operatingStatusInput !== 'unconfirmed'
+                        && ! $requiresCategoryReview
+                        && in_array($evidenceLevel, ['operator website', 'official website', 'direct verification'], true)
+                        && ! empty($sources);
+                }
 
                 $rawPhone = $record['contact']['phone'] ?? null;
                 $phoneList = is_array($rawPhone)
@@ -145,7 +152,8 @@ class ImportResearchBatchCommand extends Command
                 $extraPhones = count($phoneList) > 1 ? array_slice($phoneList, 1) : [];
 
                 $forceAddressUpdate = str_contains($reviewLower, 'replace old')
-                    || str_contains($reviewLower, 'relocated');
+                    || str_contains($reviewLower, 'relocated')
+                    || str_contains($reviewLower, 'relocation');
 
                 if ($isNew) {
                     if (! $categoryId || ! $cityId) {
@@ -425,11 +433,20 @@ class ImportResearchBatchCommand extends Command
     private function findMatchingDestination(string $name): ?Destination
     {
         $normalized = mb_strtolower(trim($name));
+        $aliasGroups = [
+            ['giant clam sanctuary', 'taklobo tours', 'giant clam sanctuary (taklobo tours)', 'taklobo tours giant clam sanctuary'],
+        ];
+        $candidates = [$normalized];
+        foreach ($aliasGroups as $group) {
+            if (in_array($normalized, $group, true)) {
+                $candidates = array_values(array_unique(array_merge($candidates, $group)));
+            }
+        }
 
         return Destination::query()
             ->where('is_sample_data', false)
             ->get()
-            ->first(fn (Destination $d): bool => mb_strtolower(trim($d->official_name)) === $normalized);
+            ->first(fn (Destination $d): bool => in_array(mb_strtolower(trim($d->official_name)), $candidates, true));
     }
 
     /**
