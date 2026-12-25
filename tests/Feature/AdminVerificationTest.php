@@ -387,4 +387,85 @@ class AdminVerificationTest extends TestCase
         $this->get('/destinations/maxima-aqua-fun-b3')->assertStatus(404);
         $this->get('/destinations/davao-museum-history-b3')->assertStatus(404);
     }
+
+    public function test_import_research_batch04_reconciles_branches_addresses_and_split_hours(): void
+    {
+        $davaoId = \Illuminate\Support\Facades\DB::table('cities')->where('slug', 'davao-city')->value('id');
+        $diningCatId = \Illuminate\Support\Facades\DB::table('destination_categories')->where('slug', 'dining')->value('id');
+        $cafeCatId = \Illuminate\Support\Facades\DB::table('destination_categories')->where('slug', 'cafes')->value('id');
+
+        Destination::create([
+            'city_id' => $davaoId,
+            'primary_category_id' => $diningCatId,
+            'official_name' => 'The Fat Cow',
+            'slug' => 'the-fat-cow-b4',
+            'address_line' => 'V. Mapa Street, Poblacion District, Davao City',
+            'publication_status' => 'draft',
+            'verification_status' => 'unverified',
+            'is_sample_data' => false,
+        ]);
+        Destination::create([
+            'city_id' => $davaoId,
+            'primary_category_id' => $cafeCatId,
+            'official_name' => 'Kapeweñoz',
+            'slug' => 'kapewenoz-b4',
+            'address_line' => '4th Street, Davao City',
+            'publication_status' => 'draft',
+            'verification_status' => 'unverified',
+            'is_sample_data' => false,
+        ]);
+        Destination::create([
+            'city_id' => $davaoId,
+            'primary_category_id' => $diningCatId,
+            'official_name' => 'Barrio Bistro (Obrero)',
+            'slug' => 'barrio-bistro-b4',
+            'address_line' => 'Kastilyo Obrero, 45 Lacson St., Poblacion District, Davao City',
+            'publication_status' => 'draft',
+            'verification_status' => 'unverified',
+            'is_sample_data' => false,
+        ]);
+        Destination::create([
+            'city_id' => $davaoId,
+            'primary_category_id' => $diningCatId,
+            'official_name' => 'Ahfat Seafood Plaza (DGT)',
+            'slug' => 'ahfat-dgt-b4',
+            'address_line' => 'Davao Global Township (DGT) City Center, Matina, Davao City',
+            'publication_status' => 'draft',
+            'verification_status' => 'unverified',
+            'is_sample_data' => false,
+        ]);
+
+        $this->artisan('lakbay:import-research', ['file' => 'research/lakbaylink_research_batch04.json'])->assertExitCode(0);
+        $this->artisan('lakbay:import-research', ['file' => 'research/lakbaylink_research_batch04.json'])->assertExitCode(0);
+
+        // 4 existing + 3 new (Asian Cow, Ta-Cow, Kapeweñoz Dacudao) = 7 (zero duplicates)
+        $this->assertSame(7, Destination::where('is_sample_data', false)->count());
+        $this->assertSame(7, Destination::where('is_sample_data', false)->where('publication_status', 'published')->count());
+
+        $fatCow = Destination::where('official_name', 'The Fat Cow')->firstOrFail();
+        $this->assertStringContainsString('Don Pepito Building', (string) $fatCow->address_line);
+        $this->assertSame('+63 917 888 8312', $fatCow->contact_phone);
+        $this->assertSame(7, $fatCow->operatingHours()->count());
+
+        $taCow = Destination::where('official_name', 'Ta-Cow')->firstOrFail();
+        $this->assertSame(7, $taCow->operatingHours()->count());
+        $this->assertStringContainsString('06:00-10:30 breakfast', (string) $taCow->operatingHours()->first()?->notes);
+
+        // Generic Kapeweñoz reconciled into Kapeweñoz V. Mapa; Dacudao distinct; hours kept unconfirmed
+        $this->assertNull(Destination::where('official_name', 'Kapeweñoz')->first());
+        $vMapa = Destination::where('official_name', 'Kapeweñoz V. Mapa')->firstOrFail();
+        $this->assertSame(0, $vMapa->operatingHours()->count());
+        $this->assertNotNull(Destination::where('official_name', 'Kapeweñoz Dacudao')->first());
+
+        // Barrio Bistro keeps street only without disputed number 45
+        $barrio = Destination::where('official_name', 'Barrio Bistro (Obrero)')->firstOrFail();
+        $this->assertSame('Lacson Street, Barrio Obrero, Davao City, Philippines', $barrio->address_line);
+        $this->assertSame(0, $barrio->operatingHours()->count());
+
+        // Ahfat DGT has no old phone imported
+        $ahfat = Destination::where('official_name', 'Ahfat Seafood Plaza (DGT)')->firstOrFail();
+        $this->assertNull($ahfat->contact_phone);
+
+        $this->get('/explore?q=Asian+Cow')->assertOk()->assertSee('Asian Cow');
+    }
 }

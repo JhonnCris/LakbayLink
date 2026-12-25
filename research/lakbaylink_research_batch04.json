@@ -1,0 +1,130 @@
+{
+  "research_date": "2026-12-25",
+  "scope": "local integration only",
+  "unknown_fields_policy": "Null and empty fields are not deletion instructions. Hours are advertised regular hours, not holiday guarantees. No current prices or photo licenses verified.",
+  "records": [
+    {
+      "name": "The Fat Cow",
+      "category": "dining",
+      "address": "Don Pepito Building, V. Mapa corner Mabini Extension, Davao City, Philippines",
+      "description": "Contemporary chef-led restaurant",
+      "sources": [
+        "https://thefatcowgroup.com/"
+      ],
+      "evidence_level": "operator website",
+      "publication_recommendation": "eligible",
+      "opening_hours": "11:00-22:00 daily",
+      "phone": "+63 917 888 8312",
+      "review": "Prefer operator address over older LGU listing.",
+      "prices": [],
+      "media": [],
+      "coordinates": null
+    },
+    {
+      "name": "Asian Cow",
+      "category": "dining",
+      "address": "1020 Mabini Place, Quirino corner Mabini Street, Davao City, Philippines",
+      "description": "Asian-inspired dining",
+      "sources": [
+        "https://thefatcowgroup.com/"
+      ],
+      "evidence_level": "operator website",
+      "publication_recommendation": "eligible",
+      "opening_hours": "11:00-22:00 daily",
+      "phone": "+63 917 133 2389",
+      "review": "New candidate; check aliases.",
+      "prices": [],
+      "media": [],
+      "coordinates": null
+    },
+    {
+      "name": "Ta-Cow",
+      "category": "dining",
+      "address": "Lapu-Lapu corner Porras Street, Davao City, Philippines",
+      "description": "Filipino restaurant",
+      "sources": [
+        "https://thefatcowgroup.com/"
+      ],
+      "evidence_level": "operator website",
+      "publication_recommendation": "eligible",
+      "opening_hours": "06:00-10:30 breakfast; 11:00-22:00 lunch/dinner daily",
+      "phone": "+63 999 888 0958",
+      "review": "New candidate; preserve split hours.",
+      "prices": [],
+      "media": [],
+      "coordinates": null
+    },
+    {
+      "name": "Kapeweñoz V. Mapa",
+      "category": "cafes",
+      "address": "86 V. Mapa Street, opposite Pavilion Building gate, Davao City, Philippines",
+      "description": "Specialty coffee shop",
+      "sources": [
+        "https://linktr.ee/kapewenozcoffee",
+        "https://cafeguideph.com/coffee-shops/kapewen-oz-v-mapa/"
+      ],
+      "evidence_level": "operator links and directory",
+      "publication_recommendation": "eligible",
+      "opening_hours": null,
+      "phone": null,
+      "review": "Existing generic Kapeweñoz record needs branch matching; hours conflict.",
+      "prices": [],
+      "media": [],
+      "coordinates": null
+    },
+    {
+      "name": "Kapeweñoz Dacudao",
+      "category": "cafes",
+      "address": "Balai Belen Travellers Lodge, Block 8 Lot 5 Garnet Street, RGA Village, Dacudao Avenue, Davao City, Philippines",
+      "description": "Specialty coffee shop",
+      "sources": [
+        "https://linktr.ee/kapewenozcoffee",
+        "https://www.waze.com/live-map/directions/ph/davao-region/davao-city/kapewenoz-dacudao?to=place.ChIJBaLFCxZt-TIRUg_an6pxNbU"
+      ],
+      "evidence_level": "operator links and directory",
+      "publication_recommendation": "eligible",
+      "opening_hours": null,
+      "phone": null,
+      "review": "Distinct branch; hours conflict with other directories.",
+      "prices": [],
+      "media": [],
+      "coordinates": null
+    },
+    {
+      "name": "Barrio Bistro (Obrero)",
+      "category": "dining",
+      "address": "Lacson Street, Barrio Obrero, Davao City, Philippines",
+      "description": "Casual Filipino dining and pizza",
+      "sources": [
+        "https://tourism.davaocity.gov.ph/explore-the-city/restaurants/restaurants/barrio-bistro-2/",
+        "https://www.restaurants10.com/PH/Davao-City/177148715679644/Barrio-Bistro"
+      ],
+      "evidence_level": "LGU and mirrored operator posts",
+      "publication_recommendation": "eligible",
+      "opening_hours": null,
+      "phone": "+63 82 222 3366",
+      "review": "Street number 45 versus 47 and hours conflict; retain street only.",
+      "prices": [],
+      "media": [],
+      "coordinates": null
+    },
+    {
+      "name": "Ahfat Seafood Plaza (DGT)",
+      "category": "dining",
+      "address": "Davao Global Township, Matina, Davao City, Philippines",
+      "description": "Chinese-Filipino seafood dining",
+      "sources": [
+        "https://www.sunstar.com.ph/davao/feature/food-and-leisure-meet-at-new-dgt-retail-pads-and-pavilion",
+        "https://www.restaurants10.com/PH/Davao-City/236615393136104/Ahfat-Seafoods-Plaza"
+      ],
+      "evidence_level": "local reporting and mirrored operator posts",
+      "publication_recommendation": "eligible",
+      "opening_hours": null,
+      "phone": null,
+      "review": "DGT branch distinct from old Victoria Plaza location; avoid importing old contact details.",
+      "prices": [],
+      "media": [],
+      "coordinates": null
+    }
+  ]
+}

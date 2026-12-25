@@ -135,7 +135,7 @@ class ImportResearchBatchCommand extends Command
 
                 if ($pubRecommendation === 'hold') {
                     $isEligibleToPublish = false;
-                } elseif (in_array($pubRecommendation, ['eligible_with_access_caveat', 'update_existing'], true) && ! empty($sources)) {
+                } elseif (in_array($pubRecommendation, ['eligible', 'eligible_with_access_caveat', 'update_existing'], true) && ! empty($sources)) {
                     $isEligibleToPublish = true;
                 } else {
                     $isEligibleToPublish = $operatingStatusInput !== 'unconfirmed'
@@ -144,7 +144,7 @@ class ImportResearchBatchCommand extends Command
                         && ! empty($sources);
                 }
 
-                $rawPhone = $record['contact']['phone'] ?? null;
+                $rawPhone = $record['contact']['phone'] ?? ($record['phone'] ?? null);
                 $phoneList = is_array($rawPhone)
                     ? array_values(array_filter(array_map('trim', array_map('strval', $rawPhone))))
                     : (trim((string) $rawPhone) !== '' ? [trim((string) $rawPhone)] : []);
@@ -153,7 +153,9 @@ class ImportResearchBatchCommand extends Command
 
                 $forceAddressUpdate = str_contains($reviewLower, 'replace old')
                     || str_contains($reviewLower, 'relocated')
-                    || str_contains($reviewLower, 'relocation');
+                    || str_contains($reviewLower, 'relocation')
+                    || str_contains($reviewLower, 'prefer operator address')
+                    || str_contains($reviewLower, 'retain street only');
 
                 if ($isNew) {
                     if (! $categoryId || ! $cityId) {
@@ -197,9 +199,12 @@ class ImportResearchBatchCommand extends Command
                     $fromStatus = $existing->publication_status;
                     $updates = [];
 
-                    // Preserve fuller existing verified fields unless explicitly superseded by relocation evidence
+                    // Preserve fuller existing verified fields unless explicitly superseded by relocation/operator evidence
+                    if (mb_strtolower(trim($existing->official_name)) !== mb_strtolower($name) && str_contains($reviewLower, 'branch matching')) {
+                        $updates['official_name'] = $name;
+                    }
                     $incomingAddress = trim((string) ($record['address'] ?? ''));
-                    if ($incomingAddress !== '' && ($forceAddressUpdate || empty($existing->address_line) || mb_strlen($incomingAddress) > mb_strlen((string) $existing->address_line))) {
+                    if ($incomingAddress !== '' && ($forceAddressUpdate || str_contains($reviewLower, 'branch matching') || empty($existing->address_line) || mb_strlen($incomingAddress) > mb_strlen((string) $existing->address_line))) {
                         if ($existing->address_line !== $incomingAddress) {
                             $updates['address_line'] = $incomingAddress;
                         }
@@ -305,7 +310,7 @@ class ImportResearchBatchCommand extends Command
                     $counts['prices_upserted']++;
                 }
 
-                // Upsert operating hours when provided
+                // Upsert operating hours when provided (supports structured `hours` or `opening_hours` string)
                 if (! empty($record['hours']['opens']) && ! empty($record['hours']['closes'])) {
                     $days = mb_strtolower((string) ($record['hours']['days'] ?? ''));
                     if (str_contains($days, 'monday-sunday') || str_contains($days, 'daily')) {
@@ -322,6 +327,39 @@ class ImportResearchBatchCommand extends Command
                                     'is_closed' => false,
                                     'is_24_hours' => false,
                                     'notes' => $notes,
+                                ]
+                            );
+                        }
+                        $counts['hours_upserted'] += 7;
+                    }
+                } elseif (! empty($record['opening_hours']) && is_string($record['opening_hours'])) {
+                    $hoursText = trim($record['opening_hours']);
+                    if (preg_match('/^(\d{2}:\d{2})-(\d{2}:\d{2})\s+daily$/i', $hoursText, $m)) {
+                        for ($day = 0; $day <= 6; $day++) {
+                            DB::table('operating_hours')->updateOrInsert(
+                                ['destination_id' => $destId, 'day_of_week' => $day],
+                                [
+                                    'opens_at' => $m[1].':00',
+                                    'closes_at' => $m[2].':00',
+                                    'is_closed' => false,
+                                    'is_24_hours' => false,
+                                    'notes' => 'Advertised regular hours; holiday exceptions unknown.',
+                                ]
+                            );
+                        }
+                        $counts['hours_upserted'] += 7;
+                    } elseif (preg_match_all('/(\d{2}:\d{2})-(\d{2}:\d{2})/', $hoursText, $ms) && str_contains(mb_strtolower($hoursText), 'daily')) {
+                        $firstOpen = $ms[1][0].':00';
+                        $lastClose = $ms[2][count($ms[2]) - 1].':00';
+                        for ($day = 0; $day <= 6; $day++) {
+                            DB::table('operating_hours')->updateOrInsert(
+                                ['destination_id' => $destId, 'day_of_week' => $day],
+                                [
+                                    'opens_at' => $firstOpen,
+                                    'closes_at' => $lastClose,
+                                    'is_closed' => false,
+                                    'is_24_hours' => false,
+                                    'notes' => Str::limit("Split schedule: {$hoursText}", 160, ''),
                                 ]
                             );
                         }
@@ -360,6 +398,8 @@ class ImportResearchBatchCommand extends Command
                 }
                 if (! empty($record['hours']['advertised'])) {
                     $noteParts[] = 'Advertised hours (unconfirmed): '.$record['hours']['advertised'].'.';
+                } elseif (! empty($record['opening_hours']) && is_string($record['opening_hours'])) {
+                    $noteParts[] = 'Advertised regular hours: '.$record['opening_hours'].'.';
                 }
                 if (! empty($unmappedAmenities)) {
                     $noteParts[] = 'Additional reported facilities: '.implode(', ', $unmappedAmenities).'.';
@@ -435,6 +475,7 @@ class ImportResearchBatchCommand extends Command
         $normalized = mb_strtolower(trim($name));
         $aliasGroups = [
             ['giant clam sanctuary', 'taklobo tours', 'giant clam sanctuary (taklobo tours)', 'taklobo tours giant clam sanctuary'],
+            ['kapeweñoz v. mapa', 'kapeweñoz'],
         ];
         $candidates = [$normalized];
         foreach ($aliasGroups as $group) {
