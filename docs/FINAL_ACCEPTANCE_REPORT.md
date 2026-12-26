@@ -1,6 +1,20 @@
 # LakbayLink — Final Acceptance Report
 
-Current local acceptance remains open. See the [checkpoint](../PROGRESS_CHECKPOINT.md) for test evidence and [acceptance requirements](finalization/04_ACCEPTANCE.md) for production gates. No live launch or current production verification is recorded.
+## Local acceptance for deployment preparation, 2026-12-26
+
+The C16 build passed the local regression gate. This permits local Batch 8 preparation. Public launch, external changes and live acceptance remain gated by [the owner requirements](finalization/04_ACCEPTANCE.md).
+
+| Area | Evidence and limits |
+| --- | --- |
+| Data | PostgreSQL 18 validated both range constraints and reported no pending migrations. The isolated test reversed and reapplied the migration. The [catalog report](REAL_DESTINATION_CATALOG_REPORT.md) records actual imports, 127 published listings across all eight categories, 27 drafts, two archived and the Pearl Farm dispute. Missing fields and unresolved sources remain research work. |
+| Tests | At fe205a3, PostgreSQL passed 120 tests with 909 assertions. SQLite passed 118 with 894 assertions, skipping PostgreSQL locks and constraints. Pint and the Vite build passed. Syntax checks are limited to parsing. No whole-program type analysis was performed. |
+| Product | [Traceability](REQUIREMENTS_TRACEABILITY_MATRIX.md) covers discovery, bookmarks, review and trips. Tests exercise category and budget constraints, multilingual interpretation, unknown prices, trip ownership, private printing, sharing and revocation. Chromium confirmed draft retention after interrupted requests before and after server commit. |
+| Browser | Isolated SQLite fixtures and blocked external requests. Tested 360, 768 and 1440 pixel layouts, map fallback, control names, keyboard actions and sampled opaque text contrast. Home, Explore and My Trips loaded in 98–104 ms in one 1440 pixel loopback run. These measurements exclude external requests and production latency. Screen readers, physical devices and image background contrast remain unverified. |
+| Security and operations | Local tests cover role and MFA enforcement, source filtering, publication controls and simulated mail outages. Four scheduled tasks are registered. No live email, hosted scheduler, remote backup, DNS or HTTPS results are claimed. |
+
+C17 added atomic source staging and nonzero exit status on collection failure. PostgreSQL passed 121 tests (917 assertions). SQLite passed 119 (902 assertions), with two PostgreSQL skips. After adjusting the audit role, all nine source and MFA tests passed again on each database (73 assertions each). See [production readiness](PRODUCTION_READINESS.md) for the offline image and restore results.
+
+Use the [checkpoint](../PROGRESS_CHECKPOINT.md) for later changes. Resolve any failed production prerequisite before activation.
 
 ## Historical assessment
 

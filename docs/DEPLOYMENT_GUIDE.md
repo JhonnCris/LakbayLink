@@ -1,42 +1,47 @@
-# LakbayLink — Deployment Guide (Render + Neon PostgreSQL + Mailjet + GitHub)
+# LakbayLink deployment and recovery
 
-> **Target Cost:** **₱0/month** during initial MVP using verified free tiers.
-> **Repository:** `https://github.com/JhonnCris/LakbayLink.git`
-> **Neon Project:** `gentle-scene-12341909` (`org-noisy-scene-05412837`, AWS Singapore)
+## Release gate
 
-## 1. Hosting Compatibility Matrix (Verified Dec 2026)
+Local preparation only. Check [production readiness](PRODUCTION_READINESS.md) and obtain explicit authorization before changing hosted resources, DNS, mail or data. Keep the monthly mandatory cost at ₱0. Do not reuse IskoLink secrets, service hours, database roles or DNS records. Stop if account ownership, resource identity, spending limits or rollback access are unclear.
 
-| Service | Free-Tier Limits | Operational Impact on LakbayLink |
-|---|---|---|
-| **Render** (Docker Web Service) | 750 instance hrs/mo, 512 MB RAM, sleeps after 15 min idle (~30–60s cold start), ephemeral disk, **no free background workers or cron** | Region: `singapore`, `autoDeploy: false`, `QUEUE_CONNECTION=sync`, `SESSION_DRIVER=database`, `CACHE_STORE=database`. Trusted proxies (`*`) enabled in `bootstrap/app.php`. Never store permanent uploads on container disk. |
-| **Neon** (PostgreSQL 18.7) | **1 GB storage**, **100 CU-hrs/mo**, **5 GB/mo public egress**, scale-to-zero after 5 min idle | **Initialized & verified:** TLS 1.3 (`verify-full`, `TLS_AES_256_GCM_SHA384`), 13/13 migrations, 53 tables, 52 FKs, 23 uniques, **67** real `draft` candidates, **0** demo data, `10.38 MB` used. Use **DIRECT** endpoint for migrations (`scripts/init-neon.ps1`); no artificial keep-alive traffic. |
-| **Mailjet** (Transactional Email) | **6,000 emails/mo**, strict **200/day cap**, [Send API v3.1](https://dev.mailjet.com/docs/email-api/send-api-v31/send-basic-email) over HTTPS | Separate LakbayLink sender identity (independent of IskoLink). Configure SPF & DKIM DNS records once domain/sender is verified. |
-| **GitHub Actions** (CI / Cron) | Free CI minutes on public/standard repos | Runs `.github/workflows/ci.yml` on push/PR (`php vendor/bin/phpunit`). |
+The older staging record listed 67 Neon drafts, 13 migrations and 10.38 MB, with TLS 1.3. This is historical evidence only. Inventory the actual target before planning a transfer. Preserve any changes made there since the snapshot.
 
-## 2. Local Environment Cutover (PostgreSQL 18)
-- `C:\xampp\php\php.ini` already has `curl`, `intl`, `pdo_pgsql`, `pgsql`, `curl.cainfo`, and `openssl.cafile` configured (backup at `C:\xampp\php\php.ini.bak.lakbaylink`).
-- Local development (`lakbaylink_dev`) and isolated testing (`lakbaylink_test`) run via `lakbaylink_role`.
+## Image and environment
 
-## 3. Render Staging & Deployment Steps
-1. Open [Render Dashboard](https://dashboard.render.com) → **New +** → **Blueprint** (or **Web Service**), connect `https://github.com/JhonnCris/LakbayLink`, select `render.yaml` (`region: singapore`, `plan: free`, `runtime: docker`, `autoDeploy: false`, health check `/up`).
-2. Enter the secret environment variables in Render Dashboard (never commit to Git):
-   - `APP_KEY`: output of `php artisan key:generate --show` (fresh key, distinct from local/IskoLink)
-   - `APP_URL`: your Render staging URL (`https://lakbaylink.onrender.com` or assigned URL)
-   - `DB_URL`: your Neon connection URI (`?sslmode=verify-full&channel_binding=require`)
-   - `MAIL_USERNAME`, `MAIL_PASSWORD`, `MAIL_FROM_ADDRESS`: Mailjet API key, matching secret and verified sender address, respectively
-3. Provision the owner admin account securely inside Render Shell (never hardcode passwords):
-   ```sh
-   php artisan lakbay:create-admin owner@yourdomain.com "LakbayLink Owner"
-   ```
-4. Sign in, open `/admin/security`, enroll **TOTP MFA**, and store the 8 recovery codes offline.
-5. Review the **67** staged `draft` Davao/Samal candidates in `/admin/queue`, attach authorized photography, and publish verified listings only when ready.
+1. Use a reviewed release commit in a clean checkout. Compare its Composer lock, media manifest and catalog files with the approved versions. The current working copy has local changes. Never copy the development environment into the image.
+2. Run `docker build --pull -t lakbaylink:review .` in an isolated Docker engine. Confirm Apache configuration, PHP platform requirements, public assets, readable research manifests and writable storage. Inspect the image for accidental secrets before supplying any runtime values. Test with a disposable database, a generated test key and an array mailer, binding host access to loopback. Check `/up`, a database-backed page, session persistence, correct URLs, 404 handling and static assets.
+3. The [Blueprint](../render.yaml) uses Singapore, manual deployment and port 10000. Keep auto-deploy off. Use a dedicated HTTPS hostname, production mode, debug off, stderr logs, database sessions and cache, encrypted secure cookies, and synchronous jobs. Expose the app only behind a trusted ingress that replaces forwarded headers. Do not serve the repository root.
+4. Supply `APP_KEY`, `APP_URL`, `DB_URL`, `MAIL_USERNAME`, `MAIL_PASSWORD` and `MAIL_FROM_ADDRESS` through protected runtime settings. Keep the key stable across releases and escrow it separately from backups. Use the Neon DNS hostname, verify-full TLS and a valid CA bundle. Reject connection URL options that override validation. Use a restricted runtime role and separate direct migration credentials.
 
-## Transactional email checks
+## Authorized database release
 
-[Render Free blocks SMTP port 587](https://render.com/changelog/free-web-services-will-no-longer-allow-outbound-traffic-to-smtp-ports). Confirm the Blueprint reads MAIL_MAILER=mailjet and MAIL_FROM_NAME=LakbayLink before deployment. Keep the three manual values in Render secrets. Prefer the free secondary Mailjet key, validate the domain under that key and never reset a shared key.
+Run administrative commands from a controlled release environment with the same code, private environment injection and no local configuration cache. Render Free has no interactive shell. Never run the development setup script against a hosted database.
+
+1. Verify database, role, schema, encrypted connection and migration state. Compare destination slugs and IDs against the [local snapshot](../research/exports/catalog_snapshot.json). Resolve ID and slug collisions before writing. Take a pre-change backup and prove it restores separately.
+2. Check `php artisan migrate:status` and `php artisan migrate --pretend --force`. Review lock time, data compatibility and rollback for each pending migration. Apply `php artisan migrate --force` only on the approved target. Use `php artisan db:seed --class=DatabaseSeeder --force` only for missing base taxonomy after confirming production mode and reviewing existing roles.
+3. Rehearse on an isolated copy of the target. Reconcile historical drafts and aliases before using reviewed subsets 01–09. Never replay the full master or replace the database with a development dump. For each reconciled file follow [the importer instructions](../research/schema/README.md), keep preview and completed reports separate, and stop on unexpected matches, changes to published entries or invalid rows. Repeat previews to confirm idempotency. Retain the museum split and Pearl Farm dispute. Check publication counts and field-level evidence against [the catalog report](REAL_DESTINATION_CATALOG_REPORT.md). Check original media rights and variant paths. Require zero sample destinations. Do not transfer private accounts, sessions or logs from development.
+4. Provision the dedicated owner with `php artisan lakbay:create-admin <owner-email>` using the hidden password prompt. Verify the address belongs to the owner first. Enroll TOTP at `/admin/security`, save recovery codes offline and check that tourist accounts cannot enter administration.
+
+## DNS and email
+
+Confirm control over the chosen FreeDNS name. Use the exact verification and CNAME targets provided by the host, wait for DNS and certificate issuance, then verify HTTPS redirects, canonical URLs and secure cookies. Use a separately controlled mail domain or subdomain where DNS records would conflict with a CNAME. Keep old records and TTLs for rollback. Use a dedicated Mailjet key and verified sender. Keep `MAIL_MAILER=mailjet` for HTTPS delivery.
 
 Publish Mailjet’s ownership TXT and DKIM records exactly as issued. Use one SPF record (`v=spf1 include:spf.mailjet.com ~all` for Mailjet alone) and start with `v=DMARC1; p=none; adkim=s; aspf=s` at _dmarc. Confirm public DNS and Mailjet authentication before sending.
 
 For local SMTP only, use MAIL_MAILER=smtp, MAIL_SCHEME=smtp, MAIL_HOST=in-v3.mailjet.com and MAIL_PORT=587 with the same sender and credentials. Leave MAIL_URL unset. Symfony requires STARTTLS for this host.
 
 After deployment, use an isolated inbox to check registration, resend and recovery. Confirm the HTTPS host, signed links, sender, inbox placement and SPF, DKIM and DMARC results in received headers. Provider acceptance alone does not verify delivery.
+
+## Scheduling and alerts
+
+The four entries in `routes/console.php` require an authorized reliable runner. A sleeping web instance cannot guarantee execution. Use the same release, protected credentials and shared database cache. Check `php artisan schedule:list` and run `php artisan schedule:run` every minute only on an approved scheduler. No scheduler was provisioned. Avoid artificial traffic to keep services awake. Sync queues execute in the request and need no separate worker.
+
+Record the last successful stale check, analytics prune, resource snapshot and weekly source collection. Check job rows even when a scheduler invocation succeeds. Collection now exits nonzero on feed failure. Review source scope, format and limits before retrying. Only reviewed data may be published. Watch error rates, database storage, CU-hours, transfer, mail caps and gaps in run history. Keep logs free of request bodies, signed URLs and secrets. A passing `/up` alone does not prove database or mail health.
+
+## Backup and rollback
+
+Use PostgreSQL 18 clients and separate protected libpq service profiles for source and isolated restore. Keep passwords out of command arguments. Use encrypted storage outside the web container with owner-only access. Before releases and on a daily schedule, create a uniquely named archive with `pg_dump -Fc --no-owner --no-privileges --file=<archive> service=lakbaylink_source`. Check its digest and `pg_restore --list <archive>`. Keep an access-controlled record of role grants and release and media versions separately.
+
+Restore into an empty isolated database with `pg_restore --exit-on-error --single-transaction --no-owner --no-privileges --dbname=service=lakbaylink_restore <archive>`. Verify migrations, foreign keys, constraints, representative row digests, account access, catalog counts and media. Disable outbound mail and collection during tests. Test recovery after schema changes and periodically. The local synthetic rehearsal proves the mechanics only. Hosted execution, retention, storage capacity and recovery time remain unverified.
+
+On migration error, failed health checks, authorization regression or unexpected catalog changes, suspend writes and scheduling. Preserve failure evidence and back up new writes. Revert to the previous image if schema compatible. Otherwise rehearse a forward correction or restore separately and reconcile changes before an authorized cutover. Never reset or blindly roll back a populated database. Restore prior DNS records if needed. Run [Batch 9](finalization/04_ACCEPTANCE.md) again before reopening.

@@ -4,6 +4,8 @@ See the [architecture audit](ARCHITECTURE_AUDIT.md) for current findings. After 
 
 Resume from [the latest checkpoint](../PROGRESS_CHECKPOINT.md). Reviewed subsets 01–09, the museum photo correction and the [Pearl Farm dispute](REAL_DESTINATION_CATALOG_REPORT.md) are already in local PostgreSQL. Keep the master and verified import evidence separate. Follow [the production gates](finalization/04_ACCEPTANCE.md) for Batches 8 and 9.
 
+The [production review](PRODUCTION_READINESS.md) records the isolated restore rehearsal and current blockers. Keep the [deployment guide](DEPLOYMENT_GUIDE.md) separate from authorization to act.
+
 Research imports require independent source review. Follow [the schema rules](../research/schema/README.md) before using the master file. Its publication recommendations include unresolved operating status.
 
 Codex resumed local finalization. Start with [the checkpoint](../PROGRESS_CHECKPOINT.md) and the owner’s local finalization instructions. The earlier pause still applies to external accounts, email services and deployment. Historical resume notes follow.

@@ -1,24 +1,20 @@
-# LakbayLink — Production Readiness & Deployment Guide
+# Production readiness
 
-Production readiness remains unverified. The infrastructure notes below describe earlier work. Recheck provider availability, isolation, backup recovery and the ₱0 monthly limit under [Batches 8 and 9](finalization/04_ACCEPTANCE.md) before relying on these arrangements.
+## Batch 8 review, 2026-12-26
 
-## Historical assessment
+Local regression passed. Production is blocked. No hosted resource was created or changed. No paid plan, payment method or new external dependency was added. The ₱0 target is conditional on isolation and quota enforcement.
 
-> **Status:** Neon DB Initialized & Verified · Ready for Restricted Render Staging — **Public activation NOT authorized yet.**
+| Service | Published terms | Release decision |
+| --- | --- | --- |
+| [Render Free](https://render.com/docs/free) | 750 instance hours per workspace each month, idle sleep after 15 minutes, ephemeral disk, no shell or one-off jobs. SMTP ports 25, 465 and 587 are blocked. Bandwidth or build overages can incur charges with billing enabled. | Render advises against production on Free. Treat this Blueprint as a staging candidate only. Do not share IskoLink capacity or rely on paid overages. Confirm the target workspace and spending controls before any staging action. |
+| [Neon Free](https://neon.com/docs/introduction/plans) and [pricing](https://neon.com/pricing) | Per project, 100 CU-hours, 1 GB storage and 5 GB public transfer monthly. Instant restore history is limited to six hours or 1 GB of changes. | A continuous 0.25 CU load for 30 days consumes 180 CU-hours. Avoid keep-alives. Check actual plan, direct connection, backup capacity and remaining quotas before any write. |
+| [Mailjet Free](https://www.mailjet.com/pricing/) | 6,000 messages monthly, 200 daily and 1,000 contacts. API access included. | Use the existing HTTPS transport. Verify a distinct sender and [SPF and DKIM](https://documentation.mailjet.com/hc/en-us/articles/360049641733-Authenticating-Domains-with-SPF-and-DKIM-A-Complete-Guide). No live message was sent. |
+| [FreeDNS](https://freedns.afraid.org/signup/features/) and [Render custom domains](https://render.com/docs/custom-domains) | FreeDNS supports CNAME and TXT records and lists 20 free subdomains per owned domain. Render Hobby includes two custom domains with managed TLS. | Shared name availability and authority to publish all mail records remain unverified. An owned domain may have separate registration costs. Do not change any shared zone or pay for a domain. |
 
-## 1. Zero-Cost / Low-Cost Hosting Considerations
-- **Target Architecture:** Laravel 13 + Neon PostgreSQL 18.7 (AWS Singapore) + Render Docker Web Service (Singapore, Free Tier) + Mailjet Free Tier + Vite static assets.
-- **Free/Low-Cost Caveat:** Render's free tier has ephemeral filesystem storage, sleeps after 15 min idle, and lacks persistent queue workers/cron. Use `QUEUE_CONNECTION=sync`, `SESSION_DRIVER=database`, `CACHE_STORE=database`, and avoid storing permanent destination images on container disk. Because Neon suspends compute after 5 min idle (100 CU-hr/mo cap), do **not** run artificial keep-alive pings.
-- **Mandatory Operating Cost Target:** **₱0/month** during initial MVP (Render Free + Neon Free + Mailjet Free + GitHub).
+## Evidence and outstanding gates
 
-## 2. Clean Production Initialization Steps
-1. Set `.env` with `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://...`, `SESSION_SECURE_COOKIE=true`, and PostgreSQL 18 credentials (`DB_CONNECTION=pgsql`).
-2. Enable PHP extensions permanently in `php.ini`: `pdo_pgsql`, `pgsql`, `intl`.
-3. Install dependencies & build assets: `composer install --no-dev --optimize-autoloader && npm ci && npm run build`.
-4. Run migrations & base taxonomy seed (automatically skips `DemoCatalogSeeder` in `production`):
-   `php artisan migrate --force && php artisan db:seed --force`
-5. Provision the owner administrator securely (no hardcoded password):
-   `php artisan lakbay:create-admin owner@yourdomain.com "Owner Name"`
-6. Sign in, open `/admin/security`, enroll TOTP MFA, and store the 8 recovery codes offline.
-7. Register permitted official tourism sources under `/admin/sources`, run collection, review candidates in `/admin/queue`, and approve verified records.
-8. Configure external SMTP for tourist email verification and password reset emails (currently defaults to `log` driver locally).
+- The [local acceptance report](FINAL_ACCEPTANCE_REPORT.md) describes product QA. The [runbook](DEPLOYMENT_GUIDE.md) covers release, monitoring, backups and rollback.
+- The render.yaml syntax check passed. Docker Desktop started locally. The PHP 8.4 Apache image built from fe205a3 plus the C17 runtime changes and committed package locks. An internal Docker network isolated PostgreSQL 18 and Apache. Production migrations, base seed, configuration, route and view caching passed. Health, home, Explore and login returned 200. Admin redirected. Environment, Composer and research file probes returned 404. The image contained 34 WebP variants. The database contained zero destinations. The test used local non-TLS PostgreSQL and an array mailer. Hosted TLS, mail, cold start and memory use still need testing. No matching LakbayLink web service was confirmed from the available Render listing.
+- A fresh PostgreSQL 18.6 loopback cluster ran migrations and synthetic seeds, then a custom-format dump and single-transaction restore into a separate empty database. The destination digest, 14 migrations, 53 tables, 52 foreign keys, two checks, 12 synthetic listings and zero real listings matched. The temporary cluster was stopped. This was not a backup of user or production data.
+- The repository contains all nine reviewed subsets, 17 original photos from the audit and 34 WebP variants. The hosted catalog still needs reconciliation. Keep unrelated accounts and private records out of any transfer.
+- An approved host, scheduled execution and durable backup location within the cost limit remain unresolved. No external scheduler was enabled. Obtain explicit authorization for any infrastructure change and separately for public activation. Batch 9 remains unexecuted.

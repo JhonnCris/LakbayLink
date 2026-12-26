@@ -1,5 +1,13 @@
 # LakbayLink — Progress Checkpoint
 
+## Finalization C17 | Batch 8 local preparation | 2026-12-26
+
+[Local acceptance](docs/FINAL_ACCEPTANCE_REPORT.md) recorded. Atomic source staging now rolls back on failure, limits error disclosure and signals scheduler failure. PostgreSQL passed 121 tests (917 assertions). SQLite passed 119 (902 assertions), skipping two PostgreSQL cases. After the audit role change, nine focused tests passed on each engine. Pint, Vite and Blueprint YAML syntax passed.
+
+The Apache image built with committed dependency locks and passed the internal Docker smoke test with PostgreSQL 18. Synthetic dump and restore matched. See [readiness](docs/PRODUCTION_READINESS.md) and [runbook](docs/DEPLOYMENT_GUIDE.md). Docker Desktop was started locally. Temporary services were stopped. No live activation, mail, hosted database writes or DNS changes. No catalog imports. Owner work remains separate.
+
+Next resolve a sustainable ₱0 host, scheduling and backup location. Render Free is a staging candidate only. Confirm the isolated target and secure credentials before external changes. Reconcile the actual hosted catalog on an isolated copy before any transfer. Batch 9 requires separate approval.
+
 ## Finalization C16 | 2026-12-26
 
 The importer rejects malformed coordinate pairs and invalid PHP ranges before writes. Feed drafts omit invalid pins. Both PostgreSQL constraints were reversed and reapplied in lakbaylink_test, then applied and verified in lakbaylink_dev. No pending migrations. Counts unchanged at 127 published, 27 drafts and two archived. See the [ERD review](docs/DATABASE_ERD.md) for scope and limitations.

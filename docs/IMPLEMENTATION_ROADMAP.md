@@ -1,6 +1,6 @@
 # LakbayLink — Implementation Roadmap
 
-> Local finalization is underway. The database baseline and importer city checks are verified. Research reconciliation and the architecture audit remain open. See the [checkpoint](../PROGRESS_CHECKPOINT.md) for evidence and next steps.
+> Local regression passed at C16. Production preparation is underway. Research follow-up and operational verification remain open. See the [checkpoint](../PROGRESS_CHECKPOINT.md) for evidence and next steps.
 
 ## Finalization sequence
 
@@ -10,8 +10,8 @@
 4. [Architecture audit](ARCHITECTURE_AUDIT.md) covers domain dependencies and database keys. PostgreSQL now enforces coordinate and price ranges.
 5. Search, bookmark persistence, proposal review, guest import and mobile research layouts corrected. Continue remaining workflow checks.
 6. SQLite, PostgreSQL and isolated Chromium coverage expanded. Accessibility, operational security, evidence and performance checks remain open.
-7. Record local acceptance evidence and remaining limitations.
-8. **Production preparation** starts after local acceptance. Evaluate Render, Neon, Mailjet and FreeDNS at ₱0 mandatory monthly cost. Prepare migration, backup, restore, monitoring and rollback procedures under [the acceptance requirements](finalization/04_ACCEPTANCE.md). Obtain approval before external changes.
+7. [Local acceptance](FINAL_ACCEPTANCE_REPORT.md) recorded at C16 with outstanding research, device and operational limitations.
+8. **Production preparation** is in progress. See the [service review and blockers](PRODUCTION_READINESS.md). Evaluate Render, Neon, Mailjet and FreeDNS at ₱0 mandatory monthly cost. Prepare migration, backup, restore, monitoring and rollback procedures under [the acceptance requirements](finalization/04_ACCEPTANCE.md). Obtain approval before external changes.
 9. **Production activation and operational verification** require explicit owner authorization. Record live workflow checks and recovery evidence before declaring launch. Keep IskoLink isolated.
 
 ## Original implementation phases

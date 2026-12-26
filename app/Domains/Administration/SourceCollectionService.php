@@ -6,6 +6,8 @@ use App\Domains\Destinations\CatalogRanges;
 use App\Domains\Destinations\Models\Destination;
 use App\Domains\Destinations\ResearchCity;
 use App\Domains\Shared\Security\SafeUrlValidator;
+use Illuminate\Database\QueryException;
+use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
@@ -105,146 +107,18 @@ class SourceCollectionService
             }
 
             $records = $this->extractRecords($body, $contentType, (string) $source->base_url);
-            $discovered = count($records);
-            $extracted = 0;
-            $proposedCount = 0;
-            $cities = DB::table('cities')->pluck('id', 'slug');
 
-            foreach ($records as $record) {
-                $name = trim((string) ($record['name'] ?? ''));
-                if ($name === '') {
-                    continue;
-                }
-
-                $locality = trim((string) ($record['city'] ?? ''));
-                $address = trim((string) ($record['address'] ?? ''));
-                $citySlug = ResearchCity::fromAddress($locality ?: $address);
-                $addressCity = ResearchCity::fromAddress($address);
-                $cityId = $cities[$citySlug] ?? null;
-                if (($locality !== '' || $address !== '') && (! $cityId || ($addressCity && $citySlug !== $addressCity))) {
-                    continue;
-                }
-
-                $query = Destination::query()->whereRaw('LOWER(official_name) = ?', [mb_strtolower($name)]);
-                if ($cityId) {
-                    $query->where('city_id', $cityId);
-                }
-                $matches = $query->limit(2)->get();
-                if ($matches->count() > 1 || ($matches->isEmpty() && ! $cityId)) {
-                    continue;
-                }
-                $existing = $matches->first();
-
-                $obsId = DB::table('source_observations')->insertGetId([
-                    'information_source_id' => $source->id,
-                    'destination_id' => null,
-                    'source_url' => (string) ($record['url'] ?? $source->base_url),
-                    'extracted_payload' => json_encode($record),
-                    'review_status' => 'pending',
-                    'retrieved_at' => now(),
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ]);
-
-                if ($existing) {
-                    DB::table('source_observations')->where('id', $obsId)->update([
-                        'destination_id' => $existing->id,
-                        'updated_at' => now(),
-                    ]);
-
-                    // Create reviewable proposed updates instead of silently overwriting verified data
-                    foreach ([
-                        'summary' => 'summary',
-                        'address' => 'address_line',
-                        'telephone' => 'contact_phone',
-                        'url' => 'official_website_url',
-                    ] as $srcKey => $destCol) {
-                        $proposed = isset($record[$srcKey]) ? trim((string) $record[$srcKey]) : '';
-                        $current = trim((string) ($existing->{$destCol} ?? ''));
-                        if ($proposed !== '' && $proposed !== $current) {
-                            DB::table('proposed_updates')->insert([
-                                'destination_id' => $existing->id,
-                                'source_observation_id' => $obsId,
-                                'field_name' => $destCol,
-                                'current_value' => $current !== '' ? $current : null,
-                                'proposed_value' => $proposed,
-                                'status' => 'pending',
-                                'created_at' => now(),
-                                'updated_at' => now(),
-                            ]);
-                            $proposedCount++;
-                        }
-                    }
-                    $extracted++;
-
-                    continue;
-                }
-
-                $validPoint = CatalogRanges::validPoint($record['lat'] ?? null, $record['lng'] ?? null);
-                $categoryId = $this->resolveCategoryId((string) ($record['type'] ?? ''));
-                $slug = Str::slug($name).'-'.substr(md5($name.($record['url'] ?? '')), 0, 6);
-
-                // Ensure newly collected destinations ALWAYS enter as `draft` (never auto-published)
-                $dest = Destination::create([
-                    'city_id' => $cityId,
-                    'primary_category_id' => $categoryId,
-                    'official_name' => Str::limit($name, 180, ''),
-                    'slug' => $slug,
-                    'summary' => ! empty($record['summary']) ? Str::limit(strip_tags((string) $record['summary']), 300) : null,
-                    'address_line' => ! empty($record['address']) ? Str::limit(strip_tags((string) $record['address']), 255) : null,
-                    'latitude' => $validPoint ? (float) $record['lat'] : null,
-                    'longitude' => $validPoint ? (float) $record['lng'] : null,
-                    'contact_phone' => ! empty($record['telephone']) ? Str::limit(strip_tags((string) $record['telephone']), 64) : null,
-                    'official_website_url' => (! empty($record['url']) && $this->urlValidator->isAllowed((string) $record['url'])) ? (string) $record['url'] : null,
-                    'publication_status' => 'draft',
-                    'verification_status' => 'unverified',
-                    'operating_status' => 'unconfirmed',
-                    'is_sample_data' => false,
-                ]);
-
-                DB::table('destination_category_assignments')->insertOrIgnore([
-                    'destination_id' => $dest->id,
-                    'category_id' => $categoryId,
-                ]);
-
-                DB::table('source_observations')->where('id', $obsId)->update([
-                    'destination_id' => $dest->id,
-                    'updated_at' => now(),
-                ]);
-
-                $extracted++;
-            }
-
-            DB::table('source_collection_jobs')->where('id', $jobId)->update([
-                'status' => 'completed',
-                'items_discovered' => $discovered,
-                'items_extracted' => $extracted,
-                'finished_at' => now(),
-                'updated_at' => now(),
-            ]);
-
-            $this->audit->log(
-                'source.collected',
-                'information_source',
-                (int) $source->id,
-                ['job_id' => $jobId, 'discovered' => $discovered, 'extracted' => $extracted, 'proposed_updates' => $proposedCount],
-                null,
-                $actorId,
-                $actorId ? 'admin' : 'system'
-            );
-
-            return [
-                'job_id' => $jobId,
-                'status' => 'completed',
-                'discovered' => $discovered,
-                'extracted' => $extracted,
-                'proposed_updates' => $proposedCount,
-                'error' => null,
-            ];
+            return DB::transaction(fn () => $this->stageRecords($records, $source, $jobId, $actorId));
         } catch (\Throwable $e) {
+            $message = match (true) {
+                $e instanceof \JsonException => 'Invalid JSON response.',
+                $e instanceof QueryException => 'Database rejected the source batch.',
+                $e instanceof ConnectionException => 'Could not connect to source.',
+                default => 'Collection failed. Check feed permissions, format and response limits.',
+            };
             DB::table('source_collection_jobs')->where('id', $jobId)->update([
                 'status' => 'failed',
-                'error_message' => Str::limit($e->getMessage(), 500),
+                'error_message' => $message,
                 'finished_at' => now(),
                 'updated_at' => now(),
             ]);
@@ -253,10 +127,10 @@ class SourceCollectionService
                 'source.collection_failed',
                 'information_source',
                 (int) $source->id,
-                ['job_id' => $jobId, 'error' => Str::limit($e->getMessage(), 300)],
+                ['job_id' => $jobId, 'error' => $message],
                 null,
                 $actorId,
-                $actorId ? 'admin' : 'system'
+                $actorId ? request()->attributes->get('admin_role', 'admin') : 'system'
             );
 
             return [
@@ -265,9 +139,149 @@ class SourceCollectionService
                 'discovered' => 0,
                 'extracted' => 0,
                 'proposed_updates' => 0,
-                'error' => $e->getMessage(),
+                'error' => $message,
             ];
         }
+    }
+
+    private function stageRecords(array $records, object $source, int $jobId, ?int $actorId): array
+    {
+        $discovered = count($records);
+        $extracted = 0;
+        $proposedCount = 0;
+        $cities = DB::table('cities')->pluck('id', 'slug');
+
+        foreach ($records as $record) {
+            $name = trim((string) ($record['name'] ?? ''));
+            if ($name === '') {
+                continue;
+            }
+
+            $locality = trim((string) ($record['city'] ?? ''));
+            $address = trim((string) ($record['address'] ?? ''));
+            $citySlug = ResearchCity::fromAddress($locality ?: $address);
+            $addressCity = ResearchCity::fromAddress($address);
+            $cityId = $cities[$citySlug] ?? null;
+            if (($locality !== '' || $address !== '') && (! $cityId || ($addressCity && $citySlug !== $addressCity))) {
+                continue;
+            }
+
+            $query = Destination::query()->whereRaw('LOWER(official_name) = ?', [mb_strtolower($name)]);
+            if ($cityId) {
+                $query->where('city_id', $cityId);
+            }
+            $matches = $query->limit(2)->get();
+            if ($matches->count() > 1 || ($matches->isEmpty() && ! $cityId)) {
+                continue;
+            }
+            $existing = $matches->first();
+
+            $obsId = DB::table('source_observations')->insertGetId([
+                'information_source_id' => $source->id,
+                'destination_id' => null,
+                'source_url' => (string) ($record['url'] ?? $source->base_url),
+                'extracted_payload' => json_encode($record),
+                'review_status' => 'pending',
+                'retrieved_at' => now(),
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+            if ($existing) {
+                DB::table('source_observations')->where('id', $obsId)->update([
+                    'destination_id' => $existing->id,
+                    'updated_at' => now(),
+                ]);
+
+                // Create reviewable proposed updates instead of silently overwriting verified data
+                foreach ([
+                    'summary' => 'summary',
+                    'address' => 'address_line',
+                    'telephone' => 'contact_phone',
+                    'url' => 'official_website_url',
+                ] as $srcKey => $destCol) {
+                    $proposed = isset($record[$srcKey]) ? trim((string) $record[$srcKey]) : '';
+                    $current = trim((string) ($existing->{$destCol} ?? ''));
+                    if ($proposed !== '' && $proposed !== $current) {
+                        DB::table('proposed_updates')->insert([
+                            'destination_id' => $existing->id,
+                            'source_observation_id' => $obsId,
+                            'field_name' => $destCol,
+                            'current_value' => $current !== '' ? $current : null,
+                            'proposed_value' => $proposed,
+                            'status' => 'pending',
+                            'created_at' => now(),
+                            'updated_at' => now(),
+                        ]);
+                        $proposedCount++;
+                    }
+                }
+                $extracted++;
+
+                continue;
+            }
+
+            $validPoint = CatalogRanges::validPoint($record['lat'] ?? null, $record['lng'] ?? null);
+            $categoryId = $this->resolveCategoryId((string) ($record['type'] ?? ''));
+            $slug = Str::slug($name).'-'.substr(md5($name.($record['url'] ?? '')), 0, 6);
+
+            // Ensure newly collected destinations ALWAYS enter as `draft` (never auto-published)
+            $dest = Destination::create([
+                'city_id' => $cityId,
+                'primary_category_id' => $categoryId,
+                'official_name' => Str::limit($name, 180, ''),
+                'slug' => $slug,
+                'summary' => ! empty($record['summary']) ? Str::limit(strip_tags((string) $record['summary']), 300) : null,
+                'address_line' => ! empty($record['address']) ? Str::limit(strip_tags((string) $record['address']), 255) : null,
+                'latitude' => $validPoint ? (float) $record['lat'] : null,
+                'longitude' => $validPoint ? (float) $record['lng'] : null,
+                'contact_phone' => ! empty($record['telephone']) ? Str::limit(strip_tags((string) $record['telephone']), 64) : null,
+                'official_website_url' => (! empty($record['url']) && $this->urlValidator->isAllowed((string) $record['url'])) ? (string) $record['url'] : null,
+                'publication_status' => 'draft',
+                'verification_status' => 'unverified',
+                'operating_status' => 'unconfirmed',
+                'is_sample_data' => false,
+            ]);
+
+            DB::table('destination_category_assignments')->insertOrIgnore([
+                'destination_id' => $dest->id,
+                'category_id' => $categoryId,
+            ]);
+
+            DB::table('source_observations')->where('id', $obsId)->update([
+                'destination_id' => $dest->id,
+                'updated_at' => now(),
+            ]);
+
+            $extracted++;
+        }
+
+        DB::table('source_collection_jobs')->where('id', $jobId)->update([
+            'status' => 'completed',
+            'items_discovered' => $discovered,
+            'items_extracted' => $extracted,
+            'finished_at' => now(),
+            'updated_at' => now(),
+        ]);
+
+        $this->audit->log(
+            'source.collected',
+            'information_source',
+            (int) $source->id,
+            ['job_id' => $jobId, 'discovered' => $discovered, 'extracted' => $extracted, 'proposed_updates' => $proposedCount],
+            null,
+            $actorId,
+            $actorId ? request()->attributes->get('admin_role', 'admin') : 'system'
+        );
+
+        return [
+            'job_id' => $jobId,
+            'status' => 'completed',
+            'discovered' => $discovered,
+            'extracted' => $extracted,
+            'proposed_updates' => $proposedCount,
+            'error' => null,
+        ];
     }
 
     /**
@@ -280,7 +294,7 @@ class SourceCollectionService
         $records = [];
 
         if (str_contains(strtolower($contentType), 'application/json')) {
-            $decoded = json_decode($body, true);
+            $decoded = json_decode($body, true, 512, JSON_THROW_ON_ERROR);
             if (is_array($decoded)) {
                 $list = isset($decoded[0]) ? $decoded : ($decoded['items'] ?? $decoded['places'] ?? [$decoded]);
                 foreach ($list as $item) {

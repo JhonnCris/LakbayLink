@@ -22,16 +22,18 @@ Artisan::command('lakbay:collect-sources', function (SourceCollectionService $co
         return 0;
     }
 
+    $failed = false;
     foreach ($sources as $source) {
         $result = $collector->collect((int) $source->id);
-        $this->line("[{$result['status']}] {$source->name} — discovered: {$result['discovered']}, extracted: {$result['extracted']}, updates: {$result['proposed_updates']}");
+        $failed = $failed || $result['status'] !== 'completed';
+        $this->line("[{$result['status']}] source #{$source->id} — discovered: {$result['discovered']}, extracted: {$result['extracted']}, updates: {$result['proposed_updates']}");
     }
 
-    return 0;
+    return $failed ? 1 : 0;
 })->purpose('Collect and stage tourism information from registered public sources');
 
 Artisan::command('lakbay:check-stale', function () {
-    $cutoff = now()->subDays(90);
+    $cutoff = now()->subDays(max(1, (int) config('lakbay.stale_evidence_days', 90)));
     $staleCount = DB::table('destinations')
         ->where('publication_status', 'published')
         ->where('verification_status', 'verified')

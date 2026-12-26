@@ -21,6 +21,34 @@ class SourceCollectionAndMfaTest extends TestCase
         $this->seed(DatabaseSeeder::class);
     }
 
+    public function test_failed_feed_rolls_back_partial_records_and_signals_the_scheduler_without_leaking_errors(): void
+    {
+        DB::table('information_sources')->update(['is_active' => false]);
+        $id = DB::table('information_sources')->insertGetId([
+            'name' => 'Controlled failure', 'source_type' => 'official_website',
+            'base_url' => 'http://127.0.0.1/fixture', 'is_active' => true,
+        ]);
+        $this->artisan('lakbay:collect-sources')->assertFailed();
+        $collector = app(SourceCollectionService::class);
+        $this->assertSame('failed', $collector->collect($id, '{', 'application/json')['status']);
+        Destination::creating(function (Destination $place) {
+            if ($place->official_name === 'Second fixture') {
+                throw new \RuntimeException('private-test-marker');
+            }
+        });
+        $data = [['name' => 'First fixture', 'address' => 'Davao City'], ['name' => 'Second fixture', 'address' => 'Davao City']];
+        $result = $collector->collect($id, json_encode($data), 'application/json');
+        $this->assertSame('failed', $result['status']);
+        $this->assertDatabaseMissing('destinations', ['official_name' => 'First fixture']);
+        $this->assertDatabaseMissing('source_observations', ['information_source_id' => $id]);
+        $this->assertStringNotContainsString('private-test-marker', json_encode([
+            $result, DB::table('source_collection_jobs')->pluck('error_message'), DB::table('audit_logs')->pluck('changes'),
+        ]));
+        $retry = $collector->collect($id, json_encode([$data[0]]), 'application/json');
+        $this->assertSame(1, $retry['extracted']);
+        $this->assertDatabaseHas('destinations', ['official_name' => 'First fixture', 'publication_status' => 'draft']);
+    }
+
     private function makeAdmin(): User
     {
         $admin = User::factory()->create();
