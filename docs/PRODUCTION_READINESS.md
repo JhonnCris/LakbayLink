@@ -1,5 +1,11 @@
 # Production readiness
 
+## C21 staging follow-up after 49f398b
+
+Launch remains blocked. The staging sender is active but all three business samples landed in Spam. Domain authentication, hosted mail flows, security rollout, scheduling and final acceptance remain open.
+
+### Earlier status
+
 ## C21 restricted staging, partial acceptance
 
 The owner authorized Cris's workspace. The [restricted service](https://lakbaylink-staging-c21.onrender.com) runs Docker on Render Hobby in Singapore. The initial build used 7f43675. Before creation the dashboard showed 0/750 hours, 0/500 pipeline minutes and 0/5 GB bandwidth. The selected instance has 512 MB and 0.1 CPU at $0. No billing or paid resources were enabled. Post-deploy usage remains to be measured. This supersedes C20's shared workspace blocker. Production is still unauthorized.

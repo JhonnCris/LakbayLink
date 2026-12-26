@@ -1,5 +1,11 @@
 # LakbayLink development handoff
 
+## C21 staging follow-up after 49f398b
+
+Resume in the existing Render service. Keep the new Mailjet driver and remove the duplicate array driver in the unsaved draft. Verify the gate before and after rollout. The sender is active under LakbayLink staging. Avoid resending the three business samples. Test verification and recovery next.
+
+### Earlier status
+
 The C21 recovery commit is 043a0f6. Later authentication corrections require users to sign in after registration. Treat the [security checklist](SECURITY_AUDIT.md) as open. Confirm the sender under LakbayLink staging, not the primary account. No need to recreate secrets or infrastructure.
 
 ## C21 safe pause

@@ -27,11 +27,13 @@ class Itinerary extends Model
         'share_revoked_at' => 'datetime',
     ];
 
+    /** @return BelongsTo<User, $this> */
     public function owner(): BelongsTo
     {
         return $this->belongsTo(User::class, 'user_id');
     }
 
+    /** @return HasMany<ItineraryDay, $this> */
     public function days(): HasMany
     {
         return $this->hasMany(ItineraryDay::class)->orderBy('day_number');

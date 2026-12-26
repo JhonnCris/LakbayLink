@@ -44,16 +44,19 @@ class Destination extends Model
         return $query;
     }
 
+    /** @return BelongsTo<City, $this> */
     public function city(): BelongsTo
     {
         return $this->belongsTo(City::class);
     }
 
+    /** @return BelongsTo<DestinationCategory, $this> */
     public function primaryCategory(): BelongsTo
     {
         return $this->belongsTo(DestinationCategory::class, 'primary_category_id');
     }
 
+    /** @return BelongsToMany<DestinationCategory, $this> */
     public function categories(): BelongsToMany
     {
         return $this->belongsToMany(
@@ -64,18 +67,21 @@ class Destination extends Model
         );
     }
 
+    /** @return BelongsToMany<Amenity, $this> */
     public function amenities(): BelongsToMany
     {
         return $this->belongsToMany(Amenity::class, 'destination_amenities')
             ->withPivot(['confirmation_status', 'notes', 'last_verified_at']);
     }
 
+    /** @return BelongsToMany<Cuisine, $this> */
     public function cuisines(): BelongsToMany
     {
         return $this->belongsToMany(Cuisine::class, 'destination_cuisines')
             ->withPivot(['confirmation_status']);
     }
 
+    /** @return BelongsToMany<AtmosphereAttribute, $this> */
     public function atmospheres(): BelongsToMany
     {
         return $this->belongsToMany(
@@ -86,21 +92,25 @@ class Destination extends Model
         )->withPivot(['confirmation_status']);
     }
 
+    /** @return HasMany<DestinationPrice, $this> */
     public function prices(): HasMany
     {
         return $this->hasMany(DestinationPrice::class)->with('unit');
     }
 
+    /** @return HasMany<DestinationMedia, $this> */
     public function media(): HasMany
     {
         return $this->hasMany(DestinationMedia::class)->orderByDesc('is_primary')->orderBy('sort_order');
     }
 
+    /** @return HasMany<OperatingHour, $this> */
     public function operatingHours(): HasMany
     {
         return $this->hasMany(OperatingHour::class)->orderBy('day_of_week');
     }
 
+    /** @return HasMany<VerificationRecord, $this> */
     public function verificationRecords(): HasMany
     {
         return $this->hasMany(VerificationRecord::class)->latest('reviewed_at');

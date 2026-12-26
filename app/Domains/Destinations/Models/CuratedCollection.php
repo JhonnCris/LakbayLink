@@ -19,6 +19,7 @@ class CuratedCollection extends Model
         'is_published' => 'boolean',
     ];
 
+    /** @return BelongsToMany<Destination, $this> */
     public function destinations(): BelongsToMany
     {
         return $this->belongsToMany(Destination::class, 'curated_collection_destination')

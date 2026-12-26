@@ -1,5 +1,11 @@
 # LakbayLink — Security Audit Summary (Batch 6)
 
+## C21 staging follow-up after 49f398b
+
+Local changes clarify relationship types, guard missing business records and reject unsupported notification decisions. Isolated level 5 analysis still reports 57 findings. The last observed Render release was 7f43675. Verify deployment of the authentication fixes in 49f398b before closing any hosted controls.
+
+### Earlier status
+
 ## C21 recovery review
 
 The review targets [OWASP ASVS Level 2](https://owasp.org/www-project-application-security-verification-standard/) and [authentication guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html). Coverage is partial. A staging password grants network access only. Guest, traveler, owner and staff permissions remain separate. Protect accounts, the catalog, staff actions, private files, backups and provider credentials across the browser, Apache, Laravel, PostgreSQL, email and automation boundaries.

@@ -46,7 +46,7 @@ class ReviewController
     {
         abort_unless(in_array($type, ['proof', 'photo'], true), 404);
         $row = DB::table('business_requests')->whereIn('status', ['pending', 'disputed'])->where('created_at', '>', now()->subDays(30))->find($id);
-        abort_unless($row && $row->{$type} && $row->user_id !== $request->user()->id, 404);
+        abort_unless(is_object($row) && $row->{$type} && $row->user_id !== $request->user()->id, 404);
         $audit->log('business.viewed_'.$type, 'business_request', $id, null, $request);
         $bytes = base64_decode($type === 'proof' ? Crypt::decryptString($row->proof) : $row->photo, true);
 

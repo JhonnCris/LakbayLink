@@ -105,7 +105,7 @@ class ListingWorkflow
         $input = $request->validate(['decision' => ['required', 'in:approve,reject,revise,dispute'], 'feedback' => ['required', 'string', 'max:800'], 'confirmed' => ['accepted_if:decision,approve']]);
         $reviewer = $request->user()->id;
         $row = DB::table('business_requests')->find($id, ['user_id', 'destination_id']);
-        abort_unless($row && $row->user_id, 404);
+        abort_unless(is_object($row) && $row->user_id, 404);
         abort_if($row->user_id === $reviewer, 403);
         DB::transaction(function () use ($row, $reviewer, $id, $request, $input) {
             $approval = $input['decision'] === 'approve';
@@ -117,7 +117,7 @@ class ListingWorkflow
             }
             $place = $row->destination_id ? Destination::lockForUpdate()->findOrFail($row->destination_id) : null;
             $submission = DB::table('business_requests')->lockForUpdate()->find($id);
-            abort_unless($submission && $submission->user_id === $row->user_id && in_array($submission->status, ['pending', 'disputed'], true), 409);
+            abort_unless(is_object($submission) && $submission->user_id === $row->user_id && in_array($submission->status, ['pending', 'disputed'], true), 409);
             if ($approval && $submission->status === 'disputed' && $submission->kind !== 'claim') {
                 abort(409, 'Return the disputed information for revision before approval.');
             }

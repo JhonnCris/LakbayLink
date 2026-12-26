@@ -1,5 +1,11 @@
 # LakbayLink — Final Acceptance Report
 
+## C21 staging follow-up after 49f398b
+
+Local Laravel sent synthetic approval, rejection and revision messages via the staging Mailjet account. All three arrived in Gmail Spam. Hosted triggers, verification and recovery links remain pending. Targeted local regression recorded 25 passes, one skip and 318 assertions.
+
+### Earlier status
+
 ## C21 authentication follow-up
 
 After the sign-in changes PostgreSQL passed 133 tests and 1,140 assertions. SQLite passed 130 tests and 1,116 assertions with three PostgreSQL skips. Chromium and axe passed the revised owner flow. After normalizing the reset error, the four mail and recovery tests passed on both databases with 60 assertions each. Pint passed. These local results exclude external delivery. Hosted health recovered to 200, anonymous home returned 401 and authorized Explore returned 200 on the prior release.

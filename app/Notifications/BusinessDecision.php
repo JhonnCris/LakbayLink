@@ -21,6 +21,7 @@ class BusinessDecision extends Notification
             'approved' => 'Your business submission was approved.',
             'rejected' => 'Your business submission was declined.',
             'changes_requested' => 'Please revise your business submission.',
+            default => throw new \InvalidArgumentException('Unsupported business review decision.'),
         };
 
         return (new MailMessage)

@@ -27,11 +27,13 @@ class ItineraryActivity extends Model
         'price_snapshot_at' => 'datetime',
     ];
 
+    /** @return BelongsTo<ItineraryDay, $this> */
     public function day(): BelongsTo
     {
         return $this->belongsTo(ItineraryDay::class, 'itinerary_day_id');
     }
 
+    /** @return BelongsTo<Destination, $this> */
     public function destination(): BelongsTo
     {
         return $this->belongsTo(Destination::class);

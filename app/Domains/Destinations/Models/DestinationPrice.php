@@ -19,6 +19,7 @@ class DestinationPrice extends Model
         'last_verified_at' => 'datetime',
     ];
 
+    /** @return BelongsTo<PriceUnit, $this> */
     public function unit(): BelongsTo
     {
         return $this->belongsTo(PriceUnit::class, 'price_unit_id');

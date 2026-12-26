@@ -1,5 +1,11 @@
 # LakbayLink — Progress Checkpoint
 
+## C21 staging follow-up after 49f398b
+
+Mailjet confirms the staging sender is active. Three business decision emails reached Gmail Spam. Render still needs the draft mail settings saved and the security release deployed. Last confirmed live build 7f43675. Local level 5 analysis fell from 137 findings to 57. Scheduling and hosted acceptance remain open.
+
+### Earlier status
+
 ## C21 security follow-up
 
 Recovery checkpoint 043a0f6 is pushed. Registration now requires sign-in, intended redirects require a local path, and recovery errors are uniform. See [security review](docs/SECURITY_AUDIT.md) and [test results](docs/FINAL_ACCEPTANCE_REPORT.md). These changes are local to the repository until manual rollout. The last confirmed Render build was 7f43675. Health recovered to 200 and Explore returned 200 behind the gate. Dedicated sender remains inactive. Continue with secondary sender validation, security gates, scheduling and hosted verification. No public launch.
