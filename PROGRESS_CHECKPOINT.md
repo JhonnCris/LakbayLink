@@ -1,5 +1,9 @@
 # LakbayLink — Progress Checkpoint
 
+## C21 maintenance and release evidence
+
+CI passed for 1ebed0b. Four daily maintenance tasks ran against Neon with a separate limited role. GitHub dispatch 51930820424 confirmed all four replay skips. The daily 09:57 UTC timer still needs independent event evidence. All catalog digests still match. Render last confirmed 18b2794. No public launch.
+
 ## C21 restricted admin rollout
 
 GitHub CI passed for 18b2794. Applied only the nullable users.suspended_at migration to isolated Neon and verified its registration. Render confirmed 18b2794 live on the existing Free staging service. HTTPS health 200, anonymous root 401 and gated Explore 200. All 156 catalog row fingerprints matched by status before and after rollout.

@@ -1,5 +1,9 @@
 # LakbayLink — Security Audit Summary (Batch 6)
 
+## C21 maintenance and release evidence
+
+The staging scheduler uses TLS 1.3 with certificate and hostname verification. PostgreSQL confirmed no read permission for users or proof, no publication status updates and no shared application cache updates. Separate cache tables isolate locks and completion keys. Retention tasks require write permissions, so protect main and environment secrets. Lockfile audits returned no production Composer advisories and zero npm vulnerabilities. Docker Scout flagged 2 Critical and 33 High on Bookworm. The patched PHP 8.4 Apache Trixie build passed both Docker modes and reduced this to 2 Critical and 11 High with no listed fix. CVE-2026-151128 and CVE-2026-151129 affect Perl Module::Load. No direct application use found. A simulated Perl removal would also remove Apache. Keep the release gate closed.
+
 ## C21 admin and public access candidate
 
 Account controls exclude staff and self. Suspended accounts cannot sign in or receive listing approval. Tests cover staff exclusions, session invalidation and approval denial. Public indexing is limited to public page routes and discovery files. No hosted security sign-off.

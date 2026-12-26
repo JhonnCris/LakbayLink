@@ -12,7 +12,9 @@ Local .env.c21.render contains the generated runtime settings, .env.c21.local th
 
 The Windows user-protected backup under %LOCALAPPDATA%/LakbayLink/c21-20261226134225 contains catalog.dpapi and runtime.dpapi. Decrypt using ProtectedData.Unprotect with CurrentUser on the same Windows profile. Pipe the custom archive into pg_restore -e --no-owner --no-acl against a new isolated database only. Recreate runtime grants separately. Compare digests before switching. This local backup depends on the Windows profile. No off-device or automatic backup yet.
 
-### External maintenance (not activated)
+### External maintenance
+
+GitHub Actions runs maintenance.yml at 09:57 UTC daily on main. The staging-maintenance environment permits only that branch. Environment secrets MAINTENANCE_HOST and MAINTENANCE_PASSWORD are for lakbay_maintenance only. Never substitute the owner, application password or application key. Keep DB_SSLMODE=verify-full and the isolated scheduler cache tables. The GitHub job uses a temporary application key and no outbound mail. The repository variable LAKBAY_MAINTENANCE must equal enabled. Set it to disabled to pause. Check Actions and admin Operations for each task. Replay through Run workflow on main after failures. An already completed task is skipped. A dispatch does not prove cron timing.
 
 Run `php artisan lakbay:maintenance` once daily in UTC from a trusted CLI runner with a job timeout shorter than the 30-minute lock. Use this instead of running the native schedule alongside it. The four daily tasks check stale listings, prune analytics, snapshot resources and expire evidence. Use the same database for cache and application writes. Completion keys last 48 hours. Clearing cache removes replay protection. Retry failed jobs the same UTC day and review missed runs manually.
 

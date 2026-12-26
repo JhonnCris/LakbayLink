@@ -6,8 +6,8 @@ COPY resources ./resources
 COPY vite.config.js ./
 RUN npm run build
 
-FROM php:8.4-apache-bookworm
-RUN apt-get update && apt-get install -y --no-install-recommends \
+FROM php:8.4-apache-trixie
+RUN apt-get update && apt-get upgrade -y --no-install-recommends && apt-get install -y --no-install-recommends \
         ca-certificates libpq-dev libicu-dev libzip-dev unzip \
     && docker-php-ext-install -j2 pdo_pgsql pgsql intl zip opcache \
     && rm -rf /var/lib/apt/lists/* \

@@ -1,5 +1,9 @@
 # LakbayLink development handoff
 
+## C21 maintenance and release evidence
+
+Keep staging restricted. GitHub environment staging-maintenance accepts main only. Disable the daily job by setting the repository variable LAKBAY_MAINTENANCE to disabled. Do not rerun the native scheduler in parallel. The initial manual snapshot included runner log size, which must be excluded from Render reporting. 1ebed0b excludes that measurement. Weekly collection remains disabled. The single configured source homepage returned HTTP 200 with CollectionPage and site navigation metadata. No destination items were evident in the structured data. The maintenance role has no source write permissions. Do not repeat the synthetic approval against live catalog data.
+
 ## C21 restricted admin rollout
 
 18b2794 is live and restricted. Migration applied. Skip the candidate deployment steps below. Next resolve protected scheduler access, source eligibility and partial retry safety. Preserve the staging gate. Outstanding checks include hosted synthetic approval, email placement, security, performance and Android. Backup and recovery deferred.

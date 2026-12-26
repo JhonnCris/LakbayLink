@@ -1,5 +1,9 @@
 # LakbayLink — Final Acceptance Report
 
+## C21 maintenance and release evidence
+
+PostgreSQL passed 139 tests with 1,255 assertions. SQLite passed 136 with three skips and 1,229 assertions. Pint and isolated level 5 Larastan passed. The isolated vendor test preserved decision history across revision, resubmission, rejection and approval. Only the final decision published one fixture. Notification assertions used fakes. Mailjet independently reported an active staging sender and eight sent messages (two verification, one password, five business). Prior Gmail tests confirmed Spam placement. No claim of inbox placement or hosted approval delivery. Public Docker Chromium passed guest access, draft 404, protected redirects, noindex, canonicals, Open Graph titles, robots and sitemap. No ADB device was connected.
+
 ## C21 restricted admin rollout
 
 Hosted Playwright confirmed MFA challenge and successful access to Business Review. Filtered owner accounts, maintenance operations and admin overview returned headings without horizontal overflow at 390 and 1366 pixels. The first script timed out seeking logout on the dashboard. A separate session used the Account form and confirmed /admin redirected to /login after logout. Viewport checks do not establish physical accessibility.

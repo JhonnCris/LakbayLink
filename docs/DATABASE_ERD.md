@@ -1,5 +1,9 @@
 # LakbayLink — Database Architecture & ERD
 
+## C21 maintenance and release evidence
+
+The isolated staging runner uses lakbay_scheduler.cache and cache_locks with the Laravel cache schema. Neither contains application sessions. Neon measured 12 MB. Read-only EXPLAIN ANALYZE measured 0.179 ms for a 20-row Davao search, 0.067 ms for eight operation events, 0.120 ms for two account session counts and 0.032 ms for an empty review queue. These small samples do not justify new indexes or establish throughput.
+
 ## C21 admin and public access candidate
 
 users.suspended_at is nullable. Suspension, reactivation and session revocation lock the user, invalidate remembered access, remove database sessions and record an audit entry in one transaction. Existing role_user, sessions and audit_logs support account and operations views. Mailjet acceptance does not prove inbox delivery.

@@ -1,5 +1,9 @@
 # Production readiness
 
+## C21 maintenance and release evidence
+
+The daily runner is enabled on a standard public-repository GitHub runner with a 12-minute timeout. The daily 09:57 UTC timer still needs independent event evidence. Weekly collection still needs source eligibility and retry validation. Docker Scout flagged 2 Critical and 33 High on Bookworm. The patched PHP 8.4 Apache Trixie build passed both Docker modes and reduced this to 2 Critical and 11 High with no listed fix. CVE-2026-151128 and CVE-2026-151129 affect Perl Module::Load. No direct application use found. A simulated Perl removal would also remove Apache. Keep the release gate closed. No public launch. Gmail inbox placement, sender-domain control, physical Android and final hosted release verification remain open. Backup and recovery are owner-deferred.
+
 ## C21 restricted admin rollout
 
 Restricted staging runs 18b2794. The additive migration, CI, HTTP checks, catalog fingerprints (127 published, 27 draft, 2 archived) and admin browser checks passed. No public activation. Hosted scheduling remains inactive. Email placement and remaining security and operational gates still require evidence.
