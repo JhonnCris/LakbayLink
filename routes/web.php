@@ -118,7 +118,7 @@ Route::get('/shared/{token}', [TripController::class, 'viewShared'])
 // Minimal tourist authentication
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
+    Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1')->name('login.submit');
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
     Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:10,1');
     Route::get('/forgot-password', [AuthController::class, 'showForgotPassword'])->name('password.request');

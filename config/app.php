@@ -53,7 +53,8 @@ return [
     */
 
     'url' => env('APP_URL', 'http://localhost'),
-    'public_access' => env('LAKBAY_ACCESS', 'restricted') === 'public',
+    'public_access' => in_array(env('LAKBAY_ACCESS', 'restricted'), ['browse', 'public'], true),
+    'browse_only' => env('LAKBAY_ACCESS') === 'browse',
 
     /*
     |--------------------------------------------------------------------------

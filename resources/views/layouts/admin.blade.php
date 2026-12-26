@@ -82,6 +82,12 @@
         </aside>
 
         <main class="min-w-0 p-5 sm:p-8">
+            @if(config('app.browse_only'))
+                <form method="post" action="{{ route('logout') }}" class="mb-4 text-right">
+                    @csrf
+                    <button class="min-h-11 underline" type="submit">Sign out</button>
+                </form>
+            @endif
             @if (session('status'))
                 <div class="mb-5 rounded-md border border-forest/25 bg-forest-soft px-4 py-2.5 text-sm font-medium text-forest-soft-ink" role="status">
                     {{ session('status') }}

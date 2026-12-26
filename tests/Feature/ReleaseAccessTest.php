@@ -26,6 +26,30 @@ class ReleaseAccessTest extends TestCase
         return $user;
     }
 
+    public function test_browsing_release_keeps_only_staff_login_and_public_content_available(): void
+    {
+        config(['app.public_access' => true, 'app.browse_only' => true]);
+        $this->get('/')->assertOk()->assertSee('temporarily unavailable')->assertHeaderMissing('X-Robots-Tag');
+        $this->get('/explore')->assertOk()->assertHeaderMissing('WWW-Authenticate');
+        $this->get('/login')->assertOk()->assertSee('Staff sign-in only')->assertDontSee('/register');
+        foreach (['/register', '/forgot-password', '/reset-password/example', '/shared/example'] as $url) {
+            $this->get($url)->assertStatus(503)->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+        }
+        foreach (['/register', '/forgot-password', '/reset-password'] as $url) {
+            $this->post($url)->assertStatus(503);
+        }
+        $traveler = $this->member('traveler');
+        $this->post('/login', ['email' => $traveler->email, 'password' => 'password'])->assertSessionHasErrors('email');
+        $this->assertGuest();
+        $admin = $this->member('admin');
+        $admin->forceFill(['mfa_enabled' => true])->save();
+        $this->post('/login', ['email' => $admin->email, 'password' => 'password'])->assertRedirect(route('admin.overview'));
+        $this->get('/admin')->assertRedirect(route('admin.mfa.challenge'));
+        $this->post('/business/join')->assertStatus(503);
+        $this->post('/logout')->assertRedirect();
+        $this->assertGuest();
+    }
+
     public function test_indexing_is_explicit_and_private_routes_remain_protected(): void
     {
         config(['app.public_access' => false]);

@@ -38,7 +38,13 @@ class AuthController extends Controller
             'password' => ['required', 'string'],
         ]);
 
-        if (! Auth::attempt($credentials + ['suspended_at' => null], $request->boolean('remember'))) {
+        if (config('app.browse_only')) {
+            $credentials[] = static fn ($query) => $query->whereIn('users.id', DB::table('role_user')
+                ->join('roles', 'roles.id', '=', 'role_user.role_id')
+                ->whereIn('roles.name', ['admin', 'verifier'])->select('role_user.user_id'));
+        }
+
+        if (! Auth::attempt($credentials + ['suspended_at' => null], ! config('app.browse_only') && $request->boolean('remember'))) {
             return back()->withErrors([
                 'email' => 'The provided credentials do not match our records.',
             ])->onlyInput('email');
@@ -46,7 +52,7 @@ class AuthController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('trips.index'));
+        return config('app.browse_only') ? redirect()->route('admin.overview') : redirect()->intended(route('trips.index'));
     }
 
     public function showRegister(): View

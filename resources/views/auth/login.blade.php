@@ -9,7 +9,7 @@
         <div class="mx-auto max-w-md rounded-xl border border-border-subtle bg-surface p-6 sm:p-8 shadow-sm">
         <div class="mb-4"><x-brand-logo /></div>
         <h1 class="font-serif text-2xl font-medium text-ink">{{ __('lakbay.auth.sign_in_title') }}</h1>
-        <p class="mt-1 text-sm text-ink-muted">{{ __('lakbay.auth.sign_in_subtitle') }}</p>
+        <p class="mt-1 text-sm text-ink-muted">{{ config('app.browse_only') ? 'Staff sign-in only.' : __('lakbay.auth.sign_in_subtitle') }}</p>
 
         @if ($errors->any())
             <div class="mt-4 rounded-md border border-red-300 bg-red-50 p-3 text-xs text-red-800" role="alert">
@@ -32,10 +32,12 @@
             </button>
         </form>
 
+        @unless(config('app.browse_only'))
         <p class="mt-5 text-center text-xs text-ink-muted">
             <a href="{{ route('password.request') }}" class="font-medium text-ink-muted hover:text-ink hover:underline">{{ __('lakbay.auth.forgot_password') }}</a>
             · {{ __('lakbay.auth.new_here') }} <a href="{{ route('register') }}" class="font-semibold text-forest hover:underline">{{ __('lakbay.auth.create_account') }}</a>
         </p>
+        @endunless
         </div>
     </div>
 </div>

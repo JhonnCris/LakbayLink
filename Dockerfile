@@ -138,6 +138,12 @@ test "${APP_ENV:-}" = production
 test "${APP_DEBUG:-false}" = false
 test -n "${APP_KEY:-}"
 case "${LAKBAY_ACCESS:-restricted}" in
+browse)
+    case "${APP_URL:-}" in https://*) ;; *) exit 1 ;; esac
+    unset STAGING_PASSWORD
+    export SESSION_COOKIE=lakbay_browse_session SESSION_SECURE_COOKIE=true
+    exec httpd -DFOREGROUND -DLAKBAY_PUBLIC
+    ;;
 public)
     test -z "${STAGING_PASSWORD:-}"
     case "${APP_URL:-}" in https://*) ;; *) exit 1 ;; esac

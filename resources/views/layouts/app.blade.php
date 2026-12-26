@@ -158,6 +158,11 @@
                     </div>
                 </div>
 
+                @if(config('app.browse_only'))
+                    @auth
+                        <a href="{{ route('admin.overview') }}" class="text-sm underline">Administration</a>
+                    @endauth
+                @else
                 @auth
                     <a href="{{ route('saved.index') }}" aria-label="{{ __('lakbay.nav.saved') }}" class="inline-flex min-h-9 min-w-9 sm:min-h-10 sm:min-w-10 items-center justify-center rounded-md border border-border-subtle bg-surface px-2 text-ink hover:border-border-strong">
                         <i class="ph ph-bookmark-simple text-base" aria-hidden="true"></i>
@@ -173,9 +178,13 @@
                         <span class="hidden sm:inline">{{ __('lakbay.nav.sign_in') }}</span>
                     </a>
                 @endauth
+                @endif
             </div>
         </div>
     </header>
+    @if(config('app.browse_only'))
+        <p class="bg-forest-soft px-4 py-2 text-center text-sm text-forest-soft-ink">Browse destinations freely. Tourist accounts and business services are temporarily unavailable.</p>
+    @endif
 
     @if (session('status'))
         <div class="border-b border-forest/20 bg-forest-soft py-2.5 text-center text-sm font-medium text-forest-soft-ink" role="status">
@@ -212,7 +221,9 @@
                     <h2 class="mb-3 font-semibold uppercase tracking-wider text-[11px] text-canvas/70">{{ __('lakbay.footer.plan_heading') }}</h2>
                     <ul class="space-y-2 text-canvas/90">
                         <li><a href="{{ auth()->check() ? route('trips.index') : route('trips.guest') }}" class="hover:text-white hover:underline">{{ __('lakbay.nav.trips') }}</a></li>
-                        <li><a href="{{ auth()->check() ? route('saved.index') : route('login') }}" class="hover:text-white hover:underline">{{ __('lakbay.nav.saved') }}</a></li>
+                        @unless(config('app.browse_only'))
+                            <li><a href="{{ auth()->check() ? route('saved.index') : route('login') }}" class="hover:text-white hover:underline">{{ __('lakbay.nav.saved') }}</a></li>
+                        @endunless
                         <li><a href="{{ route('compare') }}" class="hover:text-white hover:underline">{{ __('lakbay.compare.title') }}</a></li>
                     </ul>
                 </div>

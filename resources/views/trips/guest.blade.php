@@ -41,7 +41,7 @@
                     </a>
                 </div>
 
-                {{-- Restrained editorial route preview / saved-on-device note --}}
+                @unless(config('app.browse_only'))
                 <div class="mt-8 border-t border-border-subtle pt-5">
                     <div class="flex items-start gap-3">
                         <i class="ph ph-sign-in mt-0.5 text-lg text-forest shrink-0" aria-hidden="true"></i>
@@ -60,6 +60,7 @@
                     </div>
                 </div>
 
+                @endunless
                 {{-- Local draft switcher when guest already has drafts --}}
                 <template x-if="drafts.length > 0">
                     <div class="mt-6 rounded-xl border border-border-subtle bg-surface/80 p-4">

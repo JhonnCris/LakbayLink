@@ -17,7 +17,15 @@ class SecurityHeadersMiddleware
 
             return redirect()->route('login')->header('X-Robots-Tag', 'noindex, nofollow');
         }
-        $response = $next($request);
+        if (config('app.browse_only') && (! $request->routeIs(
+            'home', 'explore', 'compare', 'destinations.show', 'business.photo',
+            'api.destinations.preview', 'api.interpret', 'info.*', 'preferences.update',
+            'trips.guest', 'robots', 'sitemap', 'login', 'login.submit', 'logout', 'admin.*'
+        ) || $request->routeIs('admin.business.decide'))) {
+            $response = response('Account services are temporarily unavailable. You can still browse LakbayLink.', 503);
+        } else {
+            $response = $next($request);
+        }
 
         if (! config('app.public_access') || ! $request->routeIs('home', 'explore', 'destinations.show', 'sitemap', 'robots') || ! $response->isSuccessful()) {
             $response->headers->set('X-Robots-Tag', 'noindex, nofollow');
