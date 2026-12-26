@@ -1,3 +1,5 @@
+import roadAsset from '../roads.bin?url';
+
 let leafletAssets;
 function leaflet() {
     if (!leafletAssets) {
@@ -35,13 +37,19 @@ const guestTripStorageName = 'lakbay_guest_trips_v1';
 
 export default function destinationMap() {
     let dialog, map, layer, userDot, returnFocus, catalogRequest, detailRequest, session, scroll, previousOverflow;
-    let tripSnapshot, drafts;
+    let tripSnapshot, drafts, worker, timer, line, observer, requestId = 0;
     const active = token => dialog.open && token === session;
 
     return {
         points: [], selected: '', category: '', place: null, photo: 0, imageFailed: false,
         loading: false, loadingMap: false, failed: false, failedMap: false, locating: false, locationError: false,
-        tripDays: [], tripDay: 0, tripStatus: '', routing: false, origin: '', mode: '', fallback: '',
+        tripDays: [], tripDay: 0, tripStatus: '', routing: false, origin: '', mode: 'driving', fallback: '',
+        roadAsset, start: null, gps: false, routeStatus: '', plan: null, picking: false, collapsed: false,
+        get areaUrl() {
+            const point = this.place?.point;
+            if (!point) return '';
+            return 'https://www.google.com/maps/@?api=1&map_action=map&center=' + point.lat + ',' + point.lng + '&zoom=16';
+        },
         get images() { return this.place?.photos || []; },
         get idx() { return this.photo; },
         get filtered() { return this.points.filter(p => !this.category || p.category === this.category); },
@@ -50,11 +58,14 @@ export default function destinationMap() {
             const href = this.place?.directions || this.fallback;
             if (!href) return '';
             const url = new URL(href);
-            if (this.origin.trim()) url.searchParams.set('origin', this.origin.trim());
+            url.searchParams.set('dir_action', 'navigate');
+            if (this.start) url.searchParams.set('origin', this.start.join(','));
+            else if (this.origin.trim()) url.searchParams.set('origin', this.origin.trim());
             if (this.mode) url.searchParams.set('travelmode', this.mode);
             return url.href;
         },
-        init() { dialog = this.$el; },
+        turns: {},
+        init() { dialog = this.$el; this.turns = JSON.parse(dialog.dataset.turns); },
         fromClick(event) {
             const link = event.target.closest('[data-map-place]');
             if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -78,7 +89,9 @@ export default function destinationMap() {
             this.place = null;
             this.failed = this.failedMap = this.locationError = this.locating = this.routing = false;
             this.fallback = fallback;
-            this.origin = this.mode = this.tripStatus = '';
+            this.origin = this.tripStatus = '';
+            this.mode = 'driving';
+            this.collapsed = false;
             this.loadingMap = true;
             this.loading = false;
             document.documentElement.style.overflow = 'hidden';
@@ -115,8 +128,21 @@ export default function destinationMap() {
                     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>',
                 }).on('loading', () => { loaded = false; })
                   .on('tileload', () => { loaded = true; })
-                  .on('load', () => { if (active(token)) this.failedMap = !loaded; }).addTo(map);
+                  .on('load', () => {
+                      if (!active(token)) return;
+                      this.failedMap = !loaded;
+                      if (!loaded) this.collapsed = false;
+                  }).addTo(map);
                 map.on('zoomend', () => this.draw());
+                map.on('click', ({latlng}) => {
+                    if (this.picking) this.useStart([latlng.lat,latlng.lng]);
+                });
+                observer = new ResizeObserver(() => {
+                    if (!active(token)) return;
+                    map.invalidateSize({animate:false});
+                    if (line) this.recenter();
+                });
+                observer.observe(this.$refs.canvas);
                 this.loadingMap = false;
             } catch {
                 if (active(token)) { this.failedMap = true; this.loadingMap = false; }
@@ -134,6 +160,10 @@ export default function destinationMap() {
             session = null;
             catalogRequest?.abort();
             detailRequest?.abort();
+            this.resetRoute(true);
+            observer?.disconnect();
+            worker?.terminate();
+            worker = observer = null;
             map?.remove();
             map = layer = userDot = null;
             this.origin = '';
@@ -145,6 +175,7 @@ export default function destinationMap() {
             window.scrollTo({top:scroll,behavior:'instant'});
         },
         filter(value) {
+            this.resetRoute(true);
             this.category = value;
             if (!this.filtered.some(p => p.slug === this.selected)) {
                 detailRequest?.abort();
@@ -157,6 +188,8 @@ export default function destinationMap() {
         async select(slug) {
             if (!slug || slug.includes('/') || slug.length > 255) return;
             if (this.selected && this.selected !== slug) this.fallback = '';
+            this.resetRoute(true);
+            this.collapsed = false;
             this.selected = slug;
             if (history.state?.lakbayMap) {
                 history.replaceState({ ...history.state, lakbayMap: { ...history.state.lakbayMap, slug } }, '');
@@ -208,6 +241,7 @@ export default function destinationMap() {
                 const marker = window.L.marker([p.lat,p.lng], {icon, title:places.map(i=>i.name).join(', ')}).addTo(layer);
                 marker.getElement().setAttribute('aria-label', marker.options.title);
                 const choose = () => {
+                    if (this.picking) return this.useStart([Number(p.lat), Number(p.lng)]);
                     if (cluster && map.getZoom() < 18) map.setView([p.lat,p.lng], Math.min(18,map.getZoom()+3), {animate:false});
                     else this.select(places[(places.indexOf(chosen)+1) % places.length].slug);
                 };
@@ -221,21 +255,108 @@ export default function destinationMap() {
                 });
             }
         },
+        resetRoute(clearStart = false) {
+            requestId++;
+            clearTimeout(timer);
+            line?.remove();
+            line = null;
+            this.plan = null;
+            this.routeStatus = '';
+            this.picking = this.locating = this.locationError = false;
+            if (clearStart) {
+                userDot?.remove();
+                userDot = null;
+                this.start = null;
+                this.origin = '';
+            }
+        },
         locate() {
-            this.locationError = false;
+            this.resetRoute(true);
+            this.collapsed = false;
+            this.routing = true;
             if (!navigator.geolocation || !map) { this.locationError = true; return; }
-            const token = session;
+            const ticket = requestId;
             this.locating = true;
             navigator.geolocation.getCurrentPosition(({coords}) => {
-                if (!active(token)) return;
-                this.locating = false;
-                const position = [coords.latitude, coords.longitude];
-                userDot?.remove();
-                userDot = window.L.circleMarker(position, {radius:8,color:'#fff',fillColor:'#2563eb',fillOpacity:1}).addTo(map);
-                map.setView(position, 14);
+                if (ticket !== requestId) return;
+                if (coords.accuracy > 140 || !Number.isFinite(coords.latitude) || !Number.isFinite(coords.longitude)) {
+                    this.locating = false;
+                    this.locationError = true;
+                    return;
+                }
+                this.useStart([coords.latitude, coords.longitude], true);
             }, () => {
-                if (active(token)) { this.locationError = true; this.locating = false; }
-            }, {timeout:10000});
+                if (ticket === requestId) { this.locationError = true; this.locating = false; }
+            }, {timeout:10000, enableHighAccuracy:true});
+        },
+        pick() {
+            this.resetRoute(true);
+            this.picking = true;
+            this.routing = true;
+        },
+        pickCenter() {
+            if (map) this.useStart([map.getCenter().lat, map.getCenter().lng]);
+        },
+        useStart(position, gps = false) {
+            this.resetRoute(true);
+            this.collapsed = false;
+            this.routing = true;
+            this.start = position;
+            this.gps = gps;
+            this.origin = '';
+            this.calculate();
+        },
+        recenter() {
+            if (!map) return;
+            if (!line || !this.place?.point) return this.draw(true);
+            const {lat,lng} = this.place.point;
+            map.fitBounds(line.getBounds().extend([lat,lng]).extend([...this.start]),
+                {padding:[32,32], maxZoom:17, animate:false});
+        },
+        distance(m) {
+            return m >= 1000 ? (m/1000).toFixed(1) + ' km' : Math.round(m) + ' m';
+        },
+        calculate() {
+            this.resetRoute();
+            if (!this.start || !this.place?.point || !map) return;
+            const id = requestId;
+            const {lat,lng} = this.place.point;
+            const origin = [...this.start];
+            userDot?.remove();
+            userDot = null;
+            if (origin[0] < 6.89 || origin[0] > 7.24 || origin[1] < 125.345 || origin[1] > 125.84) {
+                this.routeStatus = 'missing';
+                return;
+            }
+            userDot = window.L.circleMarker(origin, {radius:8,color:'#fff',fillColor:'#2563eb',fillOpacity:1}).addTo(map);
+            this.routeStatus = 'loading';
+            const fail = () => {
+                if (id !== requestId) return;
+                clearTimeout(timer);
+                worker?.terminate();
+                worker = null;
+                this.routeStatus = 'failed';
+            };
+            try {
+                worker ??= new Worker(new URL('./route-worker.js', import.meta.url), {type:'module'});
+                worker.onerror = fail;
+                worker.onmessage = ({data}) => {
+                    if (data.id !== requestId || id !== requestId) return;
+                    clearTimeout(timer);
+                    if (data.error) return fail();
+                    if (!data.result) { this.routeStatus = 'missing'; return; }
+                    const {path, ...plan} = data.result;
+                    line = window.L.polyline(path, {color:'#1d4ed8', weight:5, opacity:0.88,
+                        interactive:false, dashArray:this.mode === 'walking' ? '4 9' : null}).addTo(map);
+                    userDot.bringToFront();
+                    this.plan = plan;
+                    this.routeStatus = 'ready';
+                    this.recenter();
+                };
+                timer = setTimeout(fail, 20000);
+                worker.postMessage({id, origin, destination:[Number(lat),Number(lng)], mode:this.mode,
+                    asset:new URL(roadAsset, location.href).href});
+            } catch { fail(); }
         },
         step(delta) {
             const count = this.place.photos.length;

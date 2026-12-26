@@ -202,7 +202,7 @@ class Destination extends Model
     public function directionsUrl(): string
     {
         $point = $this->mapPoint();
-        $target = $point && $point['kind'] === 'point'
+        $target = $point && in_array($point['kind'], ['point', 'entrance'], true)
             ? $point['lat'].','.$point['lng'] : $this->mapSearchQuery();
 
         return 'https://www.google.com/maps/dir/?api=1&destination='.rawurlencode($target);

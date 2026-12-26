@@ -1,5 +1,6 @@
 <dialog x-data="destinationMap" x-ref="dialog" data-explore="{{ route('explore', [], false) }}"
         data-preview="{{ route('api.destinations.preview', ['slug' => '__slug__'], false) }}"
+        data-turns="{{ json_encode(['start' => __('lakbay.map.depart'), 'straight' => __('lakbay.map.straight'), 'left' => __('lakbay.map.left'), 'right' => __('lakbay.map.right'), 'reverse' => __('lakbay.map.reverse')]) }}"
         data-trip="{{ __('lakbay.trips.weekend') }}" data-day="{{ __('lakbay.trips.day_name') }}"
         @click.window="fromClick($event)" @open-map.window="open($event.detail)"
         @popstate.window="historyChanged($event)" @cancel.prevent="back()"
@@ -25,26 +26,26 @@
                 </template>
             </select>
         </div>
-        <div class="grid min-h-0 grow grid-rows-[minmax(10rem,40%)_1fr] overflow-y-auto lg:grid-cols-[1fr_23rem] lg:grid-rows-1">
+        <div class="grid min-h-0 grow overflow-y-auto" :class="collapsed ? 'grid-rows-1' : 'grid-rows-[minmax(9rem,40%)_1fr] lg:grid-cols-[1fr_25rem] lg:grid-rows-1'">
             <section class="relative isolate flex min-w-0 flex-col bg-forest-soft" aria-label="{{ __('lakbay.explore.map_view') }}">
                 <div class="relative min-h-0 grow">
-                    <div x-ref="canvas" role="region" class="absolute inset-0 z-0" :inert="failedMap" aria-label="{{ __('lakbay.explore.map_view') }}"></div>
+                    <div x-ref="canvas" :class="{ 'cursor-crosshair!': picking }" role="region" class="absolute inset-0 z-0" :inert="failedMap" aria-label="{{ __('lakbay.explore.map_view') }}"></div>
                     <p x-show="loadingMap || failedMap || !points.length" role="status"
                        class="absolute inset-0 flex items-center justify-center bg-forest-soft p-5 text-center text-sm text-forest"
                        x-text="loadingMap ? @js(__('lakbay.map.load')) : (failedMap ? @js(__('lakbay.map.failed')) : @js(__('lakbay.explore.map_empty')))"></p>
                 </div>
                 <div x-show="!loadingMap && !failedMap && points.length" class="flex flex-wrap gap-1 bg-surface p-1 text-xs">
-                    <button type="button" class="map-action grow" @click="draw(true)">
+                    <button type="button" class="map-action grow" @click="recenter()">
                         <i class="ph ph-crosshair" aria-hidden="true"></i>{{ __('lakbay.map.center') }}
                     </button>
-                    <button type="button" class="map-action grow" @click="locate()" :disabled="locating">
-                        <i class="ph ph-navigation-arrow" aria-hidden="true"></i>{{ __('lakbay.map.locate') }}
+                    <button type="button" class="map-action grow" @click="collapsed = !collapsed" :aria-expanded="(!collapsed).toString()" aria-controls="place-panel">
+                        <i class="ph" :class="collapsed ? 'ph-caret-up' : 'ph-caret-down'" aria-hidden="true"></i>
+                        <span x-text="collapsed ? @js(__('lakbay.map.show')) : @js(__('lakbay.map.hide'))"></span>
                     </button>
-                    <span role="status" x-show="locationError" class="w-full text-center">{{ __('lakbay.map.geo') }}</span>
                 </div>
             </section>
             <section class="min-h-0 overflow-y-auto overscroll-contain border-t border-border-subtle p-4 lg:border-t-0 lg:border-l"
-                     x-ref="panel" aria-label="{{ __('lakbay.map.places') }}" tabindex="0">
+                     id="place-panel" x-show="!collapsed" x-ref="panel" aria-label="{{ __('lakbay.map.places') }}" tabindex="0">
                 <div role="status" aria-live="polite">
                     <p x-show="loading">{{ __('lakbay.map.load') }}</p>
                     <p x-show="!selected && points.length">{{ __('lakbay.map.pin') }}</p>
@@ -59,8 +60,65 @@
                             <p class="text-xs font-semibold uppercase tracking-wide text-terracotta-ink" x-text="place.category"></p>
                             <h2 class="mt-1 font-serif text-2xl leading-tight text-evergreen" x-text="place.name"></h2>
                             <p class="mt-1 text-ink-muted" x-text="place.address || place.location"></p>
-                            <p class="mt-1 font-medium text-forest" x-show="!place.point || place.point.kind !== 'point'"
+                            <p class="mt-1 font-medium text-forest" x-show="!place.point || !['point','entrance'].includes(place.point.kind)"
                                x-text="!place.point ? @js(__('lakbay.map.unknown')) : (place.point.kind === 'venue' ? @js(__('lakbay.map.venue')) : @js(__('lakbay.map.area')))"></p>
+                            <p class="text-xs text-forest" x-show="place.point?.kind === 'entrance'">{{ __('lakbay.map.entrance') }}</p>
+                        </div>
+                        <div class="space-y-2" x-show="place.point && !failedMap && !loadingMap && points.length">
+                            <div class="flex flex-wrap gap-1.5">
+                                <button type="button" class="map-action grow" @click="routing = !routing" :aria-expanded="routing.toString()">
+                                    <i class="ph ph-path" aria-hidden="true"></i>{{ __('lakbay.detail.directions') }}
+                                </button>
+                                <button type="button" class="inline-flex min-h-11 grow items-center justify-center gap-1 rounded-lg bg-forest px-3 font-semibold text-white hover:bg-forest-hover"
+                                        @click="locate()" :disabled="locating" aria-describedby="location-privacy">
+                                    <i class="ph ph-navigation-arrow" aria-hidden="true"></i>{{ __('lakbay.map.locate') }}
+                                </button>
+                            </div>
+                            <p id="location-privacy" class="text-xs leading-relaxed text-ink-muted">{{ __('lakbay.map.privacy') }}</p>
+                            <div x-show="routing" class="space-y-2 rounded-lg bg-forest-soft p-3">
+                                <div class="flex flex-wrap gap-1">
+                                    <select :value="mode" @change="mode=$event.target.value; calculate()" :disabled="locating || picking"
+                                            class="map-action grow" aria-label="{{ __('lakbay.map.mode') }}">
+                                        @foreach(['driving', 'walking'] as $mode)
+                                            <option value="{{ $mode }}">{{ __('lakbay.map.'.$mode) }}</option>
+                                        @endforeach
+                                    </select>
+                                    <button type="button" class="map-action grow" @click="pick()" x-show="!picking"
+                                            x-text="start ? @js(__('lakbay.map.change')) : @js(__('lakbay.map.pick'))"></button>
+                                    <button type="button" class="map-action grow" @click="pickCenter()" x-show="picking">{{ __('lakbay.map.use_center') }}</button>
+                                </div>
+                                <div role="status" class="space-y-1">
+                                    <p x-show="locationError">{{ __('lakbay.map.geo') }}</p>
+                                    <p x-show="picking">{{ __('lakbay.map.tap') }}</p>
+                                    <p x-show="locating || routeStatus === 'loading'">{{ __('lakbay.map.load') }}</p>
+                                    <p x-show="routeStatus === 'missing'">{{ __('lakbay.map.missing') }}</p>
+                                    <p x-show="routeStatus === 'failed'">{{ __('lakbay.map.error_route') }}</p>
+                                    <p x-show="start" x-text="(gps ? @js(__('lakbay.map.gps')) : @js(__('lakbay.map.pin_start'))) + ' → ' + place.name"></p>
+                                    <p x-show="plan" class="text-lg font-semibold text-forest" x-text="plan && distance(plan.meters) + ' · ~' + Math.ceil(plan.seconds/60) + ' min'"></p>
+                                </div>
+                                <button type="button" x-show="routeStatus === 'failed'" @click="calculate()" class="map-action">{{ __('lakbay.map.retry') }}</button>
+                                <template x-if="plan">
+                                    <div class="space-y-2">
+                                        <p class="text-xs">{{ __('lakbay.map.gap') }} · <span x-text="distance(plan.startGap) + ' / ' + distance(plan.endGap)"></span></p>
+                                        <p class="text-xs">{{ __('lakbay.map.route') }}</p>
+                                        <details>
+                                            <summary class="cursor-pointer py-1 font-semibold text-forest">{{ __('lakbay.map.steps') }}</summary>
+                                            <ol class="list-decimal space-y-2 pl-5">
+                                                <template x-for="(item,index) in plan.steps" :key="index">
+                                                    <li>
+                                                        <strong x-text="turns[item.action]"></strong>
+                                                        <span x-text="item.stairs ? @js(__('lakbay.map.stairs')) : item.name || @js(__('lakbay.map.road'))"></span>
+                                                        · <span x-text="distance(item.meters)"></span>
+                                                    </li>
+                                                </template>
+                                            </ol>
+                                        </details>
+                                        <p class="text-xs">© <a class="underline" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors · ODbL</a>
+                                            <span x-text="plan.date"></span> · <a :href="roadAsset" download class="underline">{{ __('lakbay.map.data') }}</a>
+                                        </p>
+                                    </div>
+                                </template>
+                            </div>
                         </div>
                         <div class="relative flex items-center justify-center overflow-hidden rounded-lg bg-forest-soft text-forest">
                             <i x-show="!place.photos.length || imageFailed" class="ph-fill ph-map-pin py-4 text-4xl" aria-hidden="true"></i>
@@ -72,15 +130,16 @@
                         <a x-show="place.photos.length" class="block break-words text-xs text-ink-muted underline" :href="place.detail_url + '#credits'"
                            x-text="place.photos[photo]?.credit || @js(__('lakbay.detail.photo_credits'))"></a>
                         <p x-text="place.summary"></p>
+                        <details x-show="place.description && place.description !== place.summary">
+                            <summary class="cursor-pointer font-semibold text-forest">{{ __('lakbay.map.about_place') }}</summary>
+                            <p x-text="place.description"></p>
+                        </details>
                         <p class="font-semibold" x-text="place.price"></p>
                         <div class="flex flex-wrap gap-2">
                             <a class="map-action grow" :href="place.detail_url">{{ __('lakbay.map.details') }}</a>
                             @guest
                                 <button class="map-action grow" type="button" @click="chooseDay()">{{ __('lakbay.map.trip') }}</button>
                             @endguest
-                            <button class="map-action grow" type="button" @click="routing = !routing" :aria-expanded="routing.toString()">
-                                <i class="ph ph-path" aria-hidden="true"></i>{{ __('lakbay.detail.directions') }}
-                            </button>
                         </div>
                         <div x-show="tripStatus === 'choosing'" class="flex flex-wrap gap-1">
                             <select class="map-action min-w-0 flex-1" x-model.number="tripDay" aria-label="{{ __('lakbay.map.trip') }}">
@@ -93,18 +152,10 @@
                             <span x-show="tripStatus === 'duplicate'">{{ __('lakbay.map.duplicate') }}</span>
                             <span x-show="tripStatus === 'error'">{{ __('lakbay.trips.storage_error') }}</span>
                         </div>
-                        <div x-show="routing" class="space-y-2">
-                            <label class="block">{{ __('lakbay.map.origin') }}
-                                <input x-ref="origin" x-model="origin" type="text" maxlength="140" autocomplete="off" class="map-action w-full" placeholder="{{ __('lakbay.map.start') }}">
-                            </label>
-                            <select x-model="mode" class="map-action w-full" aria-label="{{ __('lakbay.map.mode') }}">
-                                <option value="">{{ __('lakbay.map.mode') }}</option>
-                                @foreach(['driving', 'walking', 'transit'] as $mode)
-                                    <option value="{{ $mode }}">{{ __('lakbay.map.'.$mode) }}</option>
-                                @endforeach
-                            </select>
-                            <p class="text-xs text-ink-muted">{{ __('lakbay.map.route') }}</p>
-                        </div>
+                        <label class="block" x-show="!start && (routing || !place.point || failedMap)">
+                            {{ __('lakbay.map.origin') }}
+                            <input x-model="origin" type="text" maxlength="140" autocomplete="off" class="map-action w-full" placeholder="{{ __('lakbay.map.start') }}">
+                        </label>
                     </div>
                 </template>
                 <a x-show="target" :href="target || null" target="_blank" rel="noopener noreferrer"
@@ -114,6 +165,8 @@
                 </a>
                 <template x-if="place">
                     <div class="space-y-2 text-sm text-ink-muted">
+                        <a x-show="areaUrl" class="block py-1 underline" :href="areaUrl || null" target="_blank" rel="noopener noreferrer">{{ __('lakbay.map.around') }} ↗</a>
+                        <a class="block py-1 underline" :href="place.google_place" target="_blank" rel="noopener noreferrer">{{ __('lakbay.map.reviews') }} ↗</a>
                         <template x-if="place.hours.length">
                             <details><summary class="cursor-pointer font-semibold">{{ __('business.hours') }}</summary>
                                 <template x-for="hours in place.hours"><p x-text="hours"></p></template>

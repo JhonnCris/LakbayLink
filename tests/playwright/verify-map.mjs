@@ -179,7 +179,7 @@ try {
     await page.goto('/explore');
     const toggle = page.getByRole('button', { name: 'Map view', exact: true });
     const dialog = page.locator('#destination-map');
-    const backToList = dialog.getByRole('button', { name: 'Back', exact: true });
+    const backToList = dialog.getByRole('button', { name: 'Back to LakbayLink', exact: true });
     await toggle.click();
     await page.getByText(/map could not load/i).waitFor();
     const attempts = leafletRequests;

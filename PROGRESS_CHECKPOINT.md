@@ -1,5 +1,13 @@
 # LakbayLink — Progress Checkpoint
 
+## On-device route guidance · 27 December 2026
+
+The route preview uses a local road graph and an on-demand browser worker. Driving and walking follow mapped roads between nearby access points. Travel times exclude live traffic, stops and ferries. Manual pins work without location permission. Google navigation, area exploration and photo or review searches open separately. No account, database or paid service changes.
+
+The 127 published places include 9 mapped entrances, 29 point features, 45 approximate areas, 15 surrounding venues and 29 without reliable pins. Map evidence comes from OpenStreetMap, not on-site inspection. The previous external-only route guidance is superseded.
+
+Local checks passed on PostgreSQL (152), SQLite (149 with 3 skips), Node routing (2), PHPStan, Pint, Vite, Playwright and axe. Browser checks used simulated origins at desktop and mobile widths, including denied or unavailable GPS, coarse readings, a failed download, slow retry, approximate pins and address-only fallback.
+
 ## Interactive map live · 27 December 2026
 
 Render Events confirmed [`2429ab8`](https://github.com/JhonnCris/LakbayLink/commit/2429ab8) after [CI 52011529139](https://github.com/JhonnCris/LakbayLink/actions/runs/52011529139). Guest access at https://lakbaylink.ddnsfree.com and `/_health` returned 200. The hosted database matched all 156 local IDs, slugs and statuses. All 93 public pins matched their reviewed coordinates.

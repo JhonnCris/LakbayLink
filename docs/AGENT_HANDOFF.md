@@ -1,5 +1,13 @@
 # LakbayLink development handoff
 
+## Route guidance
+
+Leaflet displays routes calculated locally by `resources/js/route-worker.js`. The compressed [road graph](../resources/roads.bin) and [location data](../resources/map-locations.json) are derived from © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Preserve attribution and download access. No routing server or keys are required.
+
+For a refresh, use the regional Overpass query in `scripts/build-road-network.py` once. Keep raw JSON outside Git, run `python scripts/build-road-network.py <snapshot.json>`, then `node --test tests/Unit/road-network.test.mjs` and rebuild with Vite. Recheck paths, access and turn rules before publishing. Do not fetch road data from Overpass per visitor.
+
+The snapshot covers part of Davao and Samal. It excludes ferries and cannot detect current closures. Distances follow the road network and exclude the displayed gaps to pins. Estimates use road-class speeds capped by numeric speed limits and walking speeds of 4.5 km/h or 2 km/h on stairs. No precise starting point is stored. Use the existing address lookup when a place lacks a reliable pin.
+
 ## Interactive map integration
 
 Render serves `2429ab8` on the existing public guest domain. Both earlier pre-map checkpoints below are historical. No migration or repeat deployment is needed. Check the acceptance report for live evidence. Test native Android Back, TalkBack and handoff to Maps when a device is available.

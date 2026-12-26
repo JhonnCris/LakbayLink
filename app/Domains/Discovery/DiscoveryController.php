@@ -225,6 +225,8 @@ class DiscoveryController extends Controller
         return response()->json([
             'point' => $destination->mapPoint(),
             'directions' => $destination->directionsUrl(),
+            'description' => $disputed ? null : $destination->visitorDescription(),
+            'google_place' => 'https://www.google.com/maps/search/?api=1&query='.rawurlencode($destination->mapSearchQuery()),
             'hours' => $disputed ? [] : $hours,
             'phone' => $disputed ? null : $destination->contact_phone,
             'email' => $disputed ? null : $destination->contact_email,
