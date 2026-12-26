@@ -1,5 +1,9 @@
 # Production readiness
 
+## C21 Explore release e22921c
+
+Hold public release. Runtime package versions and patched Expat match the local candidate but full image identity is unproven. Sender alignment, hosted inbox tests, autonomous maintenance, weekly collection and remaining physical checks are open. Explore still takes roughly four seconds on restricted staging. No new mandatory cost.
+
 ## C21 restricted runtime 24c3aba
 
 Hold launch. Gmail placed all five review messages in Spam. The inspected message passed SPF and DKIM (bnc3.mailjet.com) but failed DMARC. Use an existing DNS-controlled sender domain and mailbox, authenticate on the staging Mailjet subaccount, merge SPF into one record, configure DKIM and retest alignment and placement. Hosted revision and rejection were received. The approval message was from local testing. Automatic schedule, weekly collection, hosted image assurance, performance and remaining device checks are outstanding. No new paid services.

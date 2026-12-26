@@ -1,5 +1,9 @@
 # LakbayLink — Final Acceptance Report
 
+## C21 Explore release e22921c
+
+Discovery suite passed 32 tests and 224 assertions. Maintenance and research selection passed 36 with 2 skipped and 251 assertions. Discovery Larastan level 5 and Pint passed. Isolated production guest, draft denial, protected redirects, SEO endpoints and restricted asset checks passed. Same PostgreSQL fixture before/after gave 19 to 17 queries for Explore and 17 to 13 for partial results. Filtered category and text cases stayed at 17. Warm hosted Explore 4026 to 3879 ms, gated static 1528 ms, health 319 ms. Chromium TTFB 3866 ms versus prior 3694 ms, transfer 36 ms and another 3075 ms to DOMContentLoaded. Sample variation prevents claiming a sustained speedup. Admin and business redirected guests to login. Four maintenance completions remain recorded.
+
 ## C21 restricted runtime 24c3aba
 
 Fresh isolated production browser passed home, Explore, search, published detail, draft 404, protected redirects, robots and sitemap. Restricted image denied anonymous root and asset access. Hosted guest behind the gate reached login for admin and business. Warm Explore measured 4008 ms on 6399074 and 4026 ms on 24c3aba. Health 309 ms, gated static 1512 ms. Chromium TTFB 3694 ms, transfer 33 ms, DOMContentLoaded another 3485 ms with external assets filtered. Local kernel 144 ms including 54 ms across 28 queries. Local warm public/gated Explore 103/436 ms. Idle health previously took 23.6 s. No demonstrated speedup or basis for weakening authentication. TECNO KI5k Android 12 portrait passed touch search, detail, registration and login layout and simulated offline recovery on isolated data. Spoken TalkBack, landscape, camera, uploads, real interruption and device owner/admin flows remain pending. Hosted MFA reached Business review. Operations showed four completions with no horizontal overflow at 390 and 1366 px. Logout restored the login redirect.

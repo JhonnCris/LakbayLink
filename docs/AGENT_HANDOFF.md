@@ -1,5 +1,9 @@
 # LakbayLink development handoff
 
+## C21 Explore release e22921c
+
+Continue from e22921c. Obtain independent DNS control before changing Mailjet. The existing ClouDNS free zone is occupied and FreeDNS had no abrdns.com match. No separate allocation confirmed. Verify Gmail placement for verification, reset and isolated approval after alignment. Check for a real schedule event and correlate Operations. Only manual run 51930820424 observed despite active workflow and enabled variable. Weekly collection remains disabled pending a supported feed, scoped permissions and retry verification. Physical Android unavailable on recheck. Recovery deferred.
+
 ## C21 restricted runtime 24c3aba
 
 Keep 24c3aba restricted. Check for a schedule event after the 09:57 UTC timer and match Actions with Operations. Only manual dispatch 51930820424 observed, with four prior completions and duplicate skips. Weekly research remains required but disabled pending a supported feed, scoped writes and safe partial retries. Preserve administrative review and owner protections. Do not publish synthetic listings on the shared catalog. Hosted approval mail needs an isolated fixture. Backup and recovery deferred.

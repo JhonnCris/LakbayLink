@@ -1,5 +1,9 @@
 # LakbayLink — Security Audit Summary (Batch 6)
 
+## C21 Explore release e22921c
+
+Local Scout scan of 7e453b38faf8 covered 165 packages with zero Critical or High findings. Restricted Render startup on e22921c matched both local SHA-256 fingerprints (sorted apk package versions 1a64e0c62771 and libexpat af8841f93ddf, prefixes shown). No hosted manifest digest or downloadable image verified. Do not report an independent hosted scan.
+
 ## C21 restricted runtime 24c3aba
 
 Docker Scout reported zero Critical and High findings across 165 packages in local linux/amd64 image 3fe709ef294b (135 MB) with the worker home fix. Render rebuilt from 24c3aba. Its exact image digest was not independently scanned. No severity overrides. Recheck upstream Expat releases before removing backports. Staging denied anonymous root access and returned noindex. Neon had zero retained proofs on decided requests.

@@ -1,5 +1,9 @@
 # LakbayLink — Progress Checkpoint
 
+## C21 Explore release e22921c
+
+Restricted Render revision e22921c is live. GitHub CI 51937984765 passed. Anonymous root 401, health and gated Explore 200 with noindex. Neon digests matched all 127 published, 27 draft and 2 archived destinations. No public launch or changes to DNS, billing or IskoLink.
+
 ## C21 restricted runtime 24c3aba
 
 Render reports 24c3aba live on restricted Free staging. CI 51936142253 passed. The Apache worker home correction restored PostgreSQL TLS access after 27f4158 returned 500. No rollback. All three Neon row digests matched the baseline (127 published, 27 draft, 2 archived). Public activation remains blocked. Earlier entries are historical.
