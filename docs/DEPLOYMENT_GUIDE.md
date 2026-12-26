@@ -22,7 +22,7 @@ GitHub Actions runs maintenance.yml at 09:57 UTC daily on main. The staging-main
 
 Run `php artisan lakbay:maintenance` once daily in UTC from a trusted CLI runner with a job timeout shorter than the 30-minute lock. Use this instead of running the native schedule alongside it. The four daily tasks check stale listings, prune analytics, snapshot resources and expire evidence. Use the same database for cache and application writes. Completion keys last 48 hours. Clearing cache removes replay protection. Retry failed jobs the same UTC day and review missed runs manually.
 
-The optional `--include-collection` flag allows Sunday collection. Leave it off until source permissions and retries across multiple sources are verified. Successful source work can repeat after a partial failure. No web endpoint, external secrets or keep-alive job was added. Require isolated credentials, protected execution, failure alerts and live timing evidence before sign-off.
+The optional `--include-collection` flag allows Sunday collection. Leave it off until source permissions and retries across multiple sources are verified. Maintenance retries skip completed sources started the same UTC day unless the source configuration changed. Direct collection still performs a fresh check. No web endpoint, external secrets or keep-alive job was added. Require isolated credentials, protected execution, failure alerts and live timing evidence before sign-off.
 
 ## C20 restricted staging only
 

@@ -1,5 +1,9 @@
 # LakbayLink — Final Acceptance Report
 
+## C21 research retry checkpoint 24a39ba
+
+Reproduced two duplicate proposals on a retry and repeat work after partial source failure. Both regressions now pass. Focused maintenance and collection suite 11 passed, 101 assertions. Broader prior run 36 passed, 2 skipped. Changed files passed level 5 analysis and Pint. Six gated warm Explore requests on e22921c took 3675 to 3874 ms, median 3765.5 ms. No additional optimization based on these samples. Local 24a39ba image 52776edd8781 had 165 packages and zero Critical or High findings. Render matched package and Expat hashes but full image digest remains unconfirmed.
+
 ## C21 Explore release e22921c
 
 Discovery suite passed 32 tests and 224 assertions. Maintenance and research selection passed 36 with 2 skipped and 251 assertions. Discovery Larastan level 5 and Pint passed. Isolated production guest, draft denial, protected redirects, SEO endpoints and restricted asset checks passed. Same PostgreSQL fixture before/after gave 19 to 17 queries for Explore and 17 to 13 for partial results. Filtered category and text cases stayed at 17. Warm hosted Explore 4026 to 3879 ms, gated static 1528 ms, health 319 ms. Chromium TTFB 3866 ms versus prior 3694 ms, transfer 36 ms and another 3075 ms to DOMContentLoaded. Sample variation prevents claiming a sustained speedup. Admin and business redirected guests to login. Four maintenance completions remain recorded.

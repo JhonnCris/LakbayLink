@@ -1,5 +1,9 @@
 # Production readiness
 
+## C21 research retry checkpoint 24a39ba
+
+Keep release restricted. Dynu is a candidate pending hostname allocation and Mailjet verification. Gmail placement and hosted approval delivery remain open. Automatic scheduling has no observed schedule event. Maintenance role cannot insert collection jobs or insert or update destinations. No permission expansion. Full Render image equivalence and remaining physical Android checks are pending.
+
 ## C21 Explore release e22921c
 
 Hold public release. Runtime package versions and patched Expat match the local candidate but full image identity is unproven. Sender alignment, hosted inbox tests, autonomous maintenance, weekly collection and remaining physical checks are open. Explore still takes roughly four seconds on restricted staging. No new mandatory cost.

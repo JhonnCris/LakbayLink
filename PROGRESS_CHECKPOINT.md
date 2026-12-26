@@ -1,5 +1,9 @@
 # LakbayLink — Progress Checkpoint
 
+## C21 research retry checkpoint 24a39ba
+
+Render deployed 24a39ba to restricted staging. CI 51939381240 passed. Health 200, anonymous root 401, gated Explore 200 noindex. All three Neon destination digests unchanged (127 published, 27 draft, 2 archived). Four maintenance completions. Public launch blocked. No paid resources or IskoLink changes.
+
 ## C21 Explore release e22921c
 
 Restricted Render revision e22921c is live. GitHub CI 51937984765 passed. Anonymous root 401, health and gated Explore 200 with noindex. Neon digests matched all 127 published, 27 draft and 2 archived destinations. No public launch or changes to DNS, billing or IskoLink.

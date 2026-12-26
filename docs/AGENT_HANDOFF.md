@@ -1,5 +1,9 @@
 # LakbayLink development handoff
 
+## C21 research retry checkpoint 24a39ba
+
+Resume with Dynu Control Panel > DDNS Services. Owner supplied signed-in screenshot. Confirm visible browser profile, choose an isolated free hostname with no personal IP published, authenticate only the staging Mailjet sender and retest Gmail. No DNS or sender changes yet. Automatic schedule unverified (manual 51930820424 only). Keep weekly collection disabled until an eligible feed and constrained grants are verified. Discovery Samal repeats Hotel without address. Malagos Resort has Davao City evidence but the name differs from the existing combined resort and museum listing. Resolve identity before ingestion. Android unavailable. Recovery deferred.
+
 ## C21 Explore release e22921c
 
 Continue from e22921c. Obtain independent DNS control before changing Mailjet. The existing ClouDNS free zone is occupied and FreeDNS had no abrdns.com match. No separate allocation confirmed. Verify Gmail placement for verification, reset and isolated approval after alignment. Check for a real schedule event and correlate Operations. Only manual run 51930820424 observed despite active workflow and enabled variable. Weekly collection remains disabled pending a supported feed, scoped permissions and retry verification. Physical Android unavailable on recheck. Recovery deferred.
