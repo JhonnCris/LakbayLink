@@ -116,9 +116,12 @@
                     type="button"
                     @click.stop.prevent="idx = i"
                     :aria-label="`Show photo ${i + 1}`"
-                    class="h-1.5 rounded-full transition-all cursor-pointer"
-                    :class="idx === i ? 'w-4 bg-terracotta' : 'w-1.5 bg-white/75 hover:bg-white'"
-                ></button>
+                    :aria-pressed="idx === i"
+                    class="grid size-6 place-items-center cursor-pointer"
+                >
+                    <span class="h-1.5 rounded-full transition-all"
+                          :class="idx === i ? 'w-4 bg-terracotta' : 'w-1.5 bg-white/75 hover:bg-white'"></span>
+                </button>
             </template>
         </div>
     @endif

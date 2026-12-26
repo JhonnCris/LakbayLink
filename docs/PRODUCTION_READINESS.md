@@ -1,8 +1,14 @@
 # Production readiness
 
+## C20 staging decision
+
+The owner authorized restricted Render Free staging only with isolated capacity and no billing. Read-only inventory found seven web services in My Workspace, including five IskoLink services. [Render pools 750 hours per workspace](https://render.com/docs/free). A separate service would still share that allowance. No dedicated quota or independent spend boundary was demonstrated. No service, database, DNS record, secret or mail configuration changed. Hosted HTTPS, access restrictions, login, delivery, persistence, backup and scheduling remain unverified.
+
+Free instances sleep after 15 idle minutes and cannot attach persistent disks. Render Free Postgres expires after 30 days. [Render cron](https://render.com/docs/cronjobs) costs at least $1 per job per month. Keep approved media and encrypted evidence in PostgreSQL. Budget for backups and transfer separately. An isolated Neon Free project and Mailjet HTTPS API remain candidates under the limits below. Neither guarantees unattended scheduling. No new monthly cost was incurred. Production remains blocked.
+
 ## Business module release gate
 
-Hosted deployment remains paused by owner instruction. The local [business acceptance results](FINAL_ACCEPTANCE_REPORT.md) supersede the earlier container test for this module. No new subscription, billing account or paid service was introduced.
+The local [business acceptance results](FINAL_ACCEPTANCE_REPORT.md) supersede the earlier container test for this module. No new subscription, billing account or paid service was introduced.
 
 Before collecting real evidence, verify a stable protected application key, independent backups, expiry in backups, staff access and daily execution of the fifth scheduled task. Test large uploads with the actual hosting limits and monitor PostgreSQL storage and transfer. Base64 and encryption increase storage use. Confirm how compromised keys, disputed authority, privacy requests and suspended owners will be handled. Check production MFA, verified sender delivery, real DNS and TLS, physical-device image readability and assisted navigation. The existing hosting and scheduler constraints below remain unresolved.
 

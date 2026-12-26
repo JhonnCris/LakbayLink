@@ -36,8 +36,8 @@ try {
     const cdp = await page.context().newCDPSession(page);
     await cdp.send('Accessibility.enable');
     const contrast = new Set();
-    async function checkContrast(path) {
-        const findings = await page.evaluate(() => {
+    async function checkContrast(path, target = page) {
+        const findings = await target.evaluate(() => {
             const ctx = document.createElement('canvas').getContext('2d');
             const luminance = color => {
                 ctx.clearRect(0, 0, 1, 1);
@@ -72,7 +72,19 @@ try {
         });
         for (const finding of findings) contrast.add(path + ' ' + finding);
     }
+    async function checkAxe(target, path) {
+        if (!process.env.LAKBAY_AXE_PATH) return;
+        await target.addScriptTag({path:process.env.LAKBAY_AXE_PATH});
+        const issues = await target.evaluate(async () => {
+            const result = await window.axe.run(document, {
+                runOnly: ['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']
+            });
+            return result.violations.map(rule => [rule.id, rule.nodes.length, rule.nodes[0].target]);
+        });
+        if (issues.length) errors.push([path, target.viewportSize().width, issues]);
+    }
     async function checkViewport(path, width) {
+        if (width === 1440) await checkAxe(page, path);
         if (width === 360) await checkControlNames(path);
         if (width === 1440) {
             await checkContrast(path);
@@ -82,14 +94,15 @@ try {
             }));
         }
     }
-    async function checkControlNames(path) {
-        await checkContrast(path);
-        const { nodes } = await cdp.send('Accessibility.getFullAXTree');
+    async function checkControlNames(path, target = page, session = cdp) {
+        await checkAxe(target, path);
+        await checkContrast(path, target);
+        const { nodes } = await session.send('Accessibility.getFullAXTree');
         const missing = nodes.filter(n => !n.ignored && ['button', 'link', 'textbox', 'combobox', 'checkbox', 'radio', 'searchbox'].includes(n.role?.value) && !n.name?.value?.trim());
         if (missing.length) {
             const descriptions = [];
             for (const n of missing.slice(0, 4)) {
-                const { node } = await cdp.send('DOM.describeNode', { backendNodeId: n.backendDOMNodeId });
+                const { node } = await session.send('DOM.describeNode', { backendNodeId: n.backendDOMNodeId });
                 const attrs = node.attributes || [];
                 descriptions.push([n.role.value, node.nodeName, attrs.includes('name') ? attrs[attrs.indexOf('name') + 1] : '', attrs.includes('class') ? attrs[attrs.indexOf('class') + 1].slice(0, 45) : '']);
             }
@@ -320,6 +333,9 @@ try {
     ownerPage.setDefaultTimeout(7000);
     const ownerEmail = 'business-owner@example.test';
     await ownerPage.goto('/register');
+    const ownerSession = await ownerPage.context().newCDPSession(ownerPage);
+    await ownerSession.send('Accessibility.enable');
+    await checkControlNames('/register', ownerPage, ownerSession);
     for (const [key, value] of Object.entries({name: 'Browser Owner', email: ownerEmail, password: credential, password_confirmation: credential})) {
         await ownerPage.locator('input[name='+key+']').fill(value);
     }
@@ -337,6 +353,7 @@ try {
         await ownerPage.setViewportSize({width,height:900});
         for(const path of ['/business','/business/listing']){
             assert.equal((await ownerPage.goto(path)).status(),200);
+            await checkControlNames(path, ownerPage, ownerSession);
             assert.ok(await ownerPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path+' overflow');
             assert.equal(await ownerPage.locator('input:visible:not([type=hidden]),select:visible,textarea:visible').evaluateAll(els=>els.filter(e=>!e.labels.length&&!e.getAttribute('aria-label')).length),0);
         }
@@ -389,12 +406,43 @@ try {
     await ownerReview.getByRole('button',{name:'Record decision'}).click();
     await page.getByText('Review recorded.').waitFor();
     assert.equal(await page.evaluate(readProof, proofUrl), 404);
+    const visitor = await browser.newPage({ baseURL, viewport: {width:360,height:800}, serviceWorkers:'block' });
+    await visitor.route('**/*', route => new URL(route.request().url()).host === host ? route.continue() : route.abort());
+    visitor.setDefaultTimeout(7000);
+    await visitor.goto('/explore?q=Browser+owner+tours');
+    await visitor.locator('a[href*="/destinations/"]').filter({hasText:'Browser owner tours'}).first().click();
+    await visitor.getByText('Guided tours fixture', {exact:true}).first().waitFor();
+    await checkAxe(visitor, 'published business');
     await ownerPage.goto('/business');
     await ownerPage.getByRole('link',{name:'Propose changes'}).click();
     await ownerPage.locator('[name=description]').fill('Owner revision fixture');
     await ownerPage.getByLabel('I am authorized').check();
     await ownerPage.getByRole('button',{name:'Submit for review'}).click();
     await ownerPage.getByText('Submitted for administrative review.').waitFor();
+    async function decideRevision(decision) {
+        await page.goto('/admin/business');
+        const pending = page.locator('article').filter({has:page.locator('textarea[name=feedback]')}).filter({hasText:'Browser owner tours'});
+        await pending.getByLabel('Feedback for applicant').fill('Review fixture ' + decision);
+        await pending.getByRole('checkbox').check();
+        await pending.locator('select').selectOption(decision);
+        await pending.getByRole('button',{name:'Record decision'}).click();
+        await page.getByText('Review recorded.').waitFor();
+    }
+    await decideRevision('revise');
+    await visitor.reload();
+    assert.ok(!(await visitor.locator('body').innerText()).includes('Owner revision fixture'));
+    await ownerPage.goto('/business');
+    await ownerPage.getByText('Review fixture revise').waitFor();
+    await ownerPage.getByRole('link',{name:'Revise and resubmit'}).click();
+    assert.equal(await ownerPage.locator('[name=description]').inputValue(),'Owner revision fixture');
+    await ownerPage.locator('[name=description]').fill('Corrected tour description');
+    await ownerPage.getByLabel('I am authorized').check();
+    await ownerPage.getByRole('button',{name:'Submit for review'}).click();
+    await ownerPage.getByText('Submitted for administrative review.').waitFor();
+    await decideRevision('approve');
+    await visitor.reload();
+    await visitor.getByText('Corrected tour description',{exact:true}).first().waitFor();
+    await visitor.close();
     await ownerPage.close();
     assert.deepEqual(errors, []);
     assert.deepEqual([...contrast].slice(0, 12), [], 'Low contrast');

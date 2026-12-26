@@ -144,7 +144,7 @@
         <div class="border-b border-border-subtle px-5 py-3.5">
             <h2 class="text-sm font-semibold text-ink">Completed research imports from files</h2>
         </div>
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Completed research imports">
             <table class="w-full text-left text-xs">
                 <thead class="border-b border-border-subtle text-ink-muted">
                     <tr>

@@ -1,5 +1,11 @@
 # LakbayLink — Progress Checkpoint
 
+## C20 | Local acceptance after 1305acf
+
+Fixed four accessibility issues across five templates. Extended browser coverage through public discovery and revision approval. PostgreSQL passed 133 tests. SQLite passed 130 with three PostgreSQL skips. Chromium with axe, production build, Docker smoke and isolated restore passed. All 156 catalog records matched C19 by status digest. No schema or dependency changes.
+
+Restricted staging was authorized conditionally. The only available Render workspace shares quota with IskoLink. No hosted changes. Public launch remains unauthorized. Resume with the [Android checks](docs/FINAL_ACCEPTANCE_REPORT.md) and [isolated staging requirements](docs/DEPLOYMENT_GUIDE.md).
+
 ## C19 | Business upload recovery
 
 Fixed optional photo validation after a failed conversion. The isolated [Chromium regression](docs/FINAL_ACCEPTANCE_REPORT.md) reproduced the failure and passed after the fix. All three development catalog digests still match C18. Physical camera and assistive technology checks remain open. Hosted deployment stays paused.

@@ -54,7 +54,7 @@
                         @click="prefsOpen = !prefsOpen"
                         :aria-expanded="prefsOpen.toString()"
                         aria-controls="currency-language-popover"
-                        aria-label="{{ __('lakbay.prefs.button_aria') }}"
+                        aria-label="{{ $activeCurrency }} {{ $activeSymbol }} · {{ $activeLocaleBadge }} — {{ __('lakbay.prefs.button_aria') }}"
                         class="inline-flex min-h-9 sm:min-h-10 items-center gap-1 rounded-md border border-border-subtle bg-surface px-1.5 sm:px-3 text-xs font-medium text-ink hover:border-border-strong cursor-pointer whitespace-nowrap"
                     >
                         <i class="ph ph-globe text-sm text-forest shrink-0" aria-hidden="true"></i>
@@ -146,7 +146,8 @@
                     <a href="{{ route('saved.index') }}" aria-label="{{ __('lakbay.nav.saved') }}" class="inline-flex min-h-9 min-w-9 sm:min-h-10 sm:min-w-10 items-center justify-center rounded-md border border-border-subtle bg-surface px-2 text-ink hover:border-border-strong">
                         <i class="ph ph-bookmark-simple text-base" aria-hidden="true"></i>
                     </a>
-                    <a href="{{ route('account') }}" aria-label="{{ __('lakbay.nav.account') }}" class="inline-flex min-h-9 min-w-9 sm:min-h-10 sm:min-w-10 items-center justify-center gap-1.5 rounded-md border border-border-subtle bg-surface px-2 sm:px-3 text-sm font-medium text-ink hover:border-border-strong whitespace-nowrap">
+                    <a href="{{ route('account') }}" class="inline-flex min-h-9 min-w-9 sm:min-h-10 sm:min-w-10 items-center justify-center gap-1.5 rounded-md border border-border-subtle bg-surface px-2 sm:px-3 text-sm font-medium text-ink hover:border-border-strong whitespace-nowrap">
+                        <span class="sr-only">{{ __('lakbay.nav.account') }}</span>
                         <i class="ph ph-user text-base" aria-hidden="true"></i>
                         <span class="hidden sm:inline">{{ \Illuminate\Support\Str::before(auth()->user()->name, ' ') }}</span>
                     </a>

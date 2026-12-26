@@ -1,5 +1,29 @@
 # LakbayLink — Final Acceptance Report
 
+## C20 frozen scope
+
+After corrections, PostgreSQL 18 passed 133 tests with 1,124 assertions. SQLite passed 130 with 1,100 assertions and skipped three PostgreSQL cases. Both suites include the empty-module rollback and reapply check. Development destination digests matched C19 for 127 published, 27 draft and two archived rows. Vite, Pint dirty mode, Node syntax and whitespace checks passed. The PHP parser accepted 99 files in app, tests, migrations and routes. PHPStan and Psalm were unavailable. No full static type check was performed.
+
+Chromium registered an owner, used a verified fixture, submitted a business with synthetic proof, checked private access, approved it and opened it through guest search. The administrator requested a revision. The guest saw no pending change. The owner recovered the proposal, corrected it and resubmitted. After approval the guest saw the correction.
+
+HTTP tests separately exercised signed verification with fake notifications, traveler enrollment, multiple listings, competing claims, rejection, transfer, account and listing suspension, stale edits, duplicates, expiry, unauthorized requests and importer protection. Evidence access requires a non-applicant administrator and a pending or disputed submission under 30 days old. Terminal review clears proof. Scheduled deletion still requires a running scheduler.
+
+The first axe run found invalid expanded state on the discovery field, navigation names missing visible text, undersized gallery indicators and two keyboard-inaccessible admin scroll regions. Fixed all four issues. Chromium with axe-core 4.14.1 reported no violations on the sampled pages under WCAG A/AA tags through 2.2. Automated checks do not establish conformance.
+
+The production image used C19 plus the five corrected templates and the committed dependency lock. On the isolated restored database, health, home and Explore returned 200. Anonymous owner, admin and evidence requests redirected. A public proof path returned 404. Five tasks were listed and evidence expiry ran with zero submissions. No hosted tests ran. See [operational gates](PRODUCTION_READINESS.md).
+
+### Physical Android checklist — all pending
+
+Use synthetic data. Record device, browser, Android version, result and reproduction steps.
+
+- Rotate the screen and enlarge text. Check reflow, touch targets, scrolling and keyboard visibility.
+- Enable TalkBack. Check focus order, control names, validation errors and status announcements.
+- Register, follow verification, add a business and select, cancel and replace a camera photo.
+- Upload a synthetic document. Check rotation, fine print and zoom in staff review. Confirm anonymous denial and removal after approval.
+- Find the approved business through Explore. Open details, map and trip controls and navigate back.
+- Review claims, request changes and approve a resubmission on a narrow screen.
+- Interrupt upload and approval on a slow connection. Reconnect, verify status and retry without duplicate records.
+
 ## C19 upload regression
 
 The isolated Chromium test failed when a corrupt optional PNG left the empty photo input invalid. After the fix, the owner could omit the photo and submit a synthetic 3024 × 4032 JPEG as required evidence at 360 px. The applicant received 403 from the staff link. The administrator decoded a 1313 × 1750 PNG with a no-store response and received 404 after approval. The full browser script passed. This checks decoding and access control. Physical camera quality and document legibility still need manual review.

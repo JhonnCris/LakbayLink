@@ -1,5 +1,11 @@
 # LakbayLink — Database Architecture & ERD
 
+## C20 database review
+
+PostgreSQL 18 confirmed seven business indexes including the destination ownership primary key and unique pending key. One destination determines the current assignment. A request ID determines an independent proposal snapshot and decision. Multiple requests per account and destination are intentional. No new normalization issue warranted a migration.
+
+The pending queue ID probe used a backward index-only scan on business_requests_status_id_index (1.097 ms execution, zero rows). This measures the empty queue only. Submission and decision transactions lock the relevant records, compare listing versions and guard duplicate pending keys. The two-connection test checks lock contention for registrations and claims. The importer checks assignment history before writes. An isolated production-mode schema dump restored all 15 migrations into a separate database with zero requests. This did not exercise restoration of private documents.
+
 ## Business module relationships
 
 ```text

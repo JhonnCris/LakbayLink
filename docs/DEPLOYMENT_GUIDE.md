@@ -1,8 +1,15 @@
 # LakbayLink deployment and recovery
 
+## C20 restricted staging only
+
+1. Stop in the shared My Workspace. Confirm a separate authorized free workspace, quota, no billing and an isolated database before provisioning. Never use the current production Blueprint unchanged for staging.
+2. Require a fail-closed access gate before the first deployment, including static assets and private routes. Permit only a minimal health response. Disable automatic deploys. Test denial anonymously over HTTPS before adding fixtures. An obscure URL is insufficient.
+3. Use dedicated secret variables, a stable application key, verified database TLS and synthetic records. Test authentication and MFA, private upload access, approval, expiry, restart persistence, and mail to an authorized test inbox. Check logs for leaked links or document data.
+4. Verify all five tasks with an isolated free scheduler and missed-run alerts. Restore an encrypted backup into a separate empty database and check catalog digests and evidence expiry. If a gate fails, restrict access, stop the staging service and preserve its data for review. Public launch requires separate approval.
+
 ## Business module preflight
 
-Deployment remains paused. When separately authorized, verify the business migration on an isolated target copy. Check for preexisting business_owner roles or tourism-services categories before applying it. Compare all catalog status digests before and after. Verify five scheduled commands, including daily `php artisan lakbay:expire-business-evidence`. Check the last successful cleanup and alert on missed runs. Role seeding alone does not create ownership.
+Verify the business migration on an isolated target copy. Check for preexisting business_owner roles or tourism-services categories before applying it. Compare all catalog status digests before and after. Verify five scheduled commands, including daily `php artisan lakbay:expire-business-evidence`. Check the last successful cleanup and alert on missed runs. Role seeding alone does not create ownership.
 
 Keep the encryption key available to all instances and protected separately from PostgreSQL backups. Never export business_requests in public research files. Limit access to backup archives containing proof and enforce a documented retention schedule. Test a redacted fixture from upload to deletion, including transfer, pending changes and restored backups. Never submit real documents during a smoke test. Once owner records exist, roll forward with a compatible fix instead of dropping the module tables.
 

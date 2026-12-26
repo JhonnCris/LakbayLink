@@ -1,8 +1,12 @@
 # LakbayLink development handoff
 
+## C20 final acceptance
+
+Scope is frozen. The owner authorized restricted, isolated, no-billing Render Free staging. My Workspace shares capacity with IskoLink and does not qualify. No public launch. See the [deployment gate](DEPLOYMENT_GUIDE.md) and [Android checklist](FINAL_ACCEPTANCE_REPORT.md). Resume with device testing or a separately authorized isolated workspace. Set LAKBAY_AXE_PATH to a trusted local axe.min.js before running the browser script to include automated WCAG checks. Without that variable the script runs its built-in checks only.
+
 ## Business management checkpoint C18
 
-The owner paused hosted deployment after c549c3f. Implementation 4d89d6d adds business management to the core scope. Read [business access](administration.md), [database changes](DATABASE_ERD.md) and [verification](FINAL_ACCEPTANCE_REPORT.md). Migration 2026_12_26_043540 is already applied to lakbaylink_dev. Preserve its 156 real listings and the original eight category milestones. Never reimport the master to initialize business assignments. Use synthetic data for ownership testing. Hosted work requires new authorization.
+Implementation 4d89d6d adds business management to the core scope. Read [business access](administration.md), [database changes](DATABASE_ERD.md) and [verification](FINAL_ACCEPTANCE_REPORT.md). Migration 2026_12_26_043540 is already applied to lakbaylink_dev. Preserve its 156 real listings and the original eight category milestones. Never reimport the master to initialize business assignments. Use synthetic data for ownership testing.
 
 See the [architecture audit](ARCHITECTURE_AUDIT.md) for current findings. After building assets, run `node tests/playwright/verify-map.mjs` with configuration uncached and port 8797 free. It uses temporary SQLite data, blocks external browser requests and checks explicit guest import consent.
 

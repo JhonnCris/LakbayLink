@@ -14,7 +14,6 @@
             @click="openPanel()"
             autocomplete="off"
             aria-label="{{ __('lakbay.home.search_placeholder') }}"
-            :aria-expanded="open.toString()"
             aria-controls="lakbay-composer-panel"
             placeholder="{{ __('lakbay.home.search_placeholder') }}"
             class="min-w-0 flex-1 bg-transparent py-2 text-[0.96rem] text-ink placeholder:text-ink-muted/80 focus:outline-none"

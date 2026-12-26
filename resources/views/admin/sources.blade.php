@@ -42,7 +42,7 @@
         </div>
     </form>
 
-    <div class="overflow-x-auto rounded-lg border border-border-subtle bg-surface">
+    <div class="overflow-x-auto rounded-lg border border-border-subtle bg-surface" tabindex="0" role="region" aria-label="Research sources">
         <table class="w-full min-w-[600px] text-left text-xs">
             <thead class="border-b border-border-subtle text-ink-muted">
                 <tr>
