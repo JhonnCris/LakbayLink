@@ -2,13 +2,15 @@
 # Never store secrets in this file. Enter sensitive values in the Render Dashboard.
 services:
   - type: web
-    name: lakbaylink
+    name: lakbaylink-staging
     runtime: docker
     plan: free
     region: singapore
     autoDeploy: false
-    healthCheckPath: /up
+    healthCheckPath: /_health
     envVars:
+      - key: STAGING_PASSWORD
+        sync: false
       - key: APP_NAME
         value: LakbayLink
       - key: APP_ENV

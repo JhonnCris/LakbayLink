@@ -35,4 +35,40 @@ RUN mkdir -p storage/framework/cache/data storage/framework/sessions storage/fra
 
 ENV PORT=10000 PGSSLROOTCERT=/etc/ssl/certs/ca-certificates.crt
 EXPOSE 10000
-CMD ["apache2-foreground"]
+
+# Docker releases are restricted until a separate public launch review.
+RUN a2enmod headers && cat > /etc/apache2/conf-enabled/staging.conf <<'APACHE'
+<Location "/">
+    AuthType Basic
+    AuthName "LakbayLink staging"
+    AuthUserFile /run/lakbay-users
+    Require valid-user
+    Header always set X-Robots-Tag "noindex, nofollow"
+</Location>
+<Files "index.php">
+    RequestHeader unset Authorization
+</Files>
+<LocationMatch "^/_health$">
+    Require all granted
+</LocationMatch>
+APACHE
+RUN mkdir -p /var/www/health && printf 'ok\n' > /var/www/health/status \
+    && printf 'AliasMatch "^/_health$" "/var/www/health/status"\n' >> /etc/apache2/conf-enabled/staging.conf \
+    && apache2ctl configtest
+RUN cat > /usr/local/bin/lakbay-start <<'SH'
+#!/bin/sh
+set -eu
+test "${APP_ENV:-}" = production
+test "${APP_DEBUG:-false}" = false
+test -n "${APP_KEY:-}"
+test "${#STAGING_PASSWORD}" -ge 24
+umask 027
+php -r '$p = getenv("STAGING_PASSWORD"); if (strlen($p)>72 || preg_match("/[[:cntrl:]]/", $p)) exit(1); echo "review:", password_hash($p, PASSWORD_BCRYPT), PHP_EOL;' > /run/lakbay-users
+chown root:www-data /run/lakbay-users
+chmod 640 /run/lakbay-users
+unset STAGING_PASSWORD
+umask 022
+exec apache2-foreground
+SH
+RUN sed -i 's/\r$//' /usr/local/bin/lakbay-start
+CMD ["sh", "/usr/local/bin/lakbay-start"]
