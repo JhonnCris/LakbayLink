@@ -1,5 +1,9 @@
 # LakbayLink — Progress Checkpoint
 
+## Finalization C14 | 2026-12-26
+
+Saved, printed and shared plans distinguish unknown, partial and zero costs. Incomplete estimates no longer show an available balance. Tested removal, unsupported units and private print access. PostgreSQL passed 118 tests (889 assertions), SQLite passed 117 (879 assertions) with one lock test skipped. Pint and Chromium passed. Next correct coverage metrics. PostgreSQL shows 24 estimated and two non-estimated prices among 26 undisputed priced listings. Government directories also inflate website coverage.
+
 ## Finalization C13 | 2026-12-26
 
 Reused the CLI import logic for authenticated, session-bound draft previews. Confirmation skips existing listings and ignores publication fields. Dashboard reports exclude previews and unrelated JSON. Photography decisions record the reviewer role and a versioned manifest entry without publishing files. See [administration](docs/administration.md). No real imports, photography decisions or deployments in this batch.

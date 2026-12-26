@@ -16,8 +16,7 @@
         @if ($budget)
             <div class="rounded-lg border border-border-subtle bg-surface p-4 text-sm">
                 <span class="text-ink-muted">Estimated total:</span>
-                <strong class="ml-1 text-ink">{{ \App\Domains\TripPlanning\TripBudgetCalculator::formatRange($budget['total_min_centavos'], $budget['total_max_centavos']) }}</strong>
-                @if ($budget['is_partial']) <span class="text-xs text-ink-muted">(partial estimate)</span> @endif
+                <strong class="ml-1 text-ink">@include('trips.estimate', ['estimate' => $budget])</strong>
             </div>
         @endif
 

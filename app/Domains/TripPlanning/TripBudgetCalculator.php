@@ -20,6 +20,7 @@ class TripBudgetCalculator
     /**
      * @return array{
      *     planned_budget_centavos: int|null,
+     *     has_known_cost: bool,
      *     total_min_centavos: int,
      *     total_max_centavos: int,
      *     remaining_min_centavos: int|null,
@@ -56,6 +57,7 @@ class TripBudgetCalculator
                     if ($itemCalc['note']) {
                         $warnings[] = "{$act->title}: {$itemCalc['note']}";
                     }
+
                     continue;
                 }
 
@@ -81,10 +83,11 @@ class TripBudgetCalculator
             }
         }
 
-        $remainingMin = $plannedCentavos !== null ? ($plannedCentavos - $totalMax) : null;
-        $remainingMax = $plannedCentavos !== null ? ($plannedCentavos - $totalMin) : null;
+        $remainingMin = $plannedCentavos !== null && ! $unknownCount ? ($plannedCentavos - $totalMax) : null;
+        $remainingMax = $plannedCentavos !== null && ! $unknownCount ? ($plannedCentavos - $totalMin) : null;
 
         return [
+            'has_known_cost' => count($items) > $unknownCount,
             'planned_budget_centavos' => $plannedCentavos,
             'total_min_centavos' => $totalMin,
             'total_max_centavos' => $totalMax,
@@ -156,6 +159,7 @@ class TripBudgetCalculator
                     'note' => 'Set traveler count to calculate per-person cost.',
                 ];
             }
+
             return [
                 'activity_id' => $act->id,
                 'status' => 'ok',
@@ -179,6 +183,7 @@ class TripBudgetCalculator
                     'note' => 'Set rooms and nights to calculate accommodation cost.',
                 ];
             }
+
             return [
                 'activity_id' => $act->id,
                 'status' => 'ok',

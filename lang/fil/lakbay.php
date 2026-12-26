@@ -176,6 +176,7 @@ return [
         'cost_placeholder' => 'Tantyang PHP',
         'estimated_total' => 'Tantyang kabuuang gastos',
         'cost_unknown' => 'Wala pang presyo',
+        'balance_unknown' => 'Kulang pa ang mga halaga',
         'partial_cost' => 'Bahagi lang ng gastos',
         'saved_on_device' => 'Naka-save sa device na ito',
         'local_drafts' => 'Mga draft ng biyahe sa device na ito',

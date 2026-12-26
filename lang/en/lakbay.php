@@ -175,6 +175,7 @@ return [
         'cost_placeholder' => 'Est. PHP',
         'estimated_total' => 'Estimated trip total',
         'cost_unknown' => 'Cost unknown',
+        'balance_unknown' => 'Unknown until costs are complete',
         'partial_cost' => 'Partial estimate',
         'saved_on_device' => 'Saved on this device',
         'local_drafts' => 'Trip drafts on this device',

@@ -73,8 +73,7 @@
                             <a href="{{ route('trips.show', $trip) }}" class="hover:text-forest">{{ $trip->title }}</a>
                         </h2>
                         <p class="mt-2 text-sm text-ink-muted">
-                            Est. {{ \App\Domains\TripPlanning\TripBudgetCalculator::formatRange($sum['total_min_centavos'], $sum['total_max_centavos']) }}
-                            @if ($sum['is_partial']) <span class="text-xs">(partial)</span> @endif
+                            Est. @include('trips.estimate', ['estimate' => $sum])
                         </p>
                     </div>
 

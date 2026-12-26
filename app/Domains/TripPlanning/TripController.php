@@ -383,7 +383,7 @@ class TripController extends Controller
             'start_time' => ['nullable', 'date_format:H:i'],
             'expense_category' => ['nullable', 'string', 'max:48'],
             'custom_cost_php' => ['nullable', 'numeric', 'min:0', 'max:10000000'],
-            'price_unit' => ['nullable', 'string', 'max:48'],
+            'price_unit' => ['nullable', 'string', 'in:per_person,per_group'],
             'rooms_count' => ['nullable', 'integer', 'min:1', 'max:20'],
             'notes' => ['nullable', 'string', 'max:1000'],
         ]);

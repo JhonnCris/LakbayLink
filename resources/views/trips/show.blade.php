@@ -237,8 +237,7 @@
                 <div class="flex flex-wrap justify-between gap-2 py-2.5">
                     <dt class="text-ink-muted">Estimated total</dt>
                     <dd class="font-semibold text-ink">
-                        {{ \App\Domains\TripPlanning\TripBudgetCalculator::formatRange($budget['total_min_centavos'], $budget['total_max_centavos']) }}
-                        @if ($budget['is_partial']) <span class="block text-right text-[11px] font-normal text-amber-800">Partial estimate</span> @endif
+                        @include('trips.estimate', ['estimate' => $budget])
                     </dd>
                 </div>
                 @if ($budget['planned_budget_centavos'] !== null)
@@ -249,7 +248,7 @@
                     <div class="flex flex-wrap justify-between gap-2 py-2.5">
                         <dt class="text-ink-muted">Remaining</dt>
                         <dd class="font-semibold {{ $budget['remaining_min_centavos'] < 0 ? 'text-red-700' : 'text-forest' }}">
-                            {{ \App\Domains\TripPlanning\TripBudgetCalculator::formatRange($budget['remaining_min_centavos'], $budget['remaining_max_centavos']) }}
+                            {{ $budget['is_partial'] ? __('lakbay.trips.balance_unknown') : \App\Domains\TripPlanning\TripBudgetCalculator::formatRange($budget['remaining_min_centavos'], $budget['remaining_max_centavos']) }}
                         </dd>
                     </div>
                 @endif

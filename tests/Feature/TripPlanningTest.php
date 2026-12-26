@@ -66,6 +66,27 @@ class TripPlanningTest extends TestCase
             ->assertSee('₱900–₱1,400');
     }
 
+    public function test_unknown_prices_do_not_look_free_in_saved_shared_or_printed_trips(): void
+    {
+        $owner = User::factory()->create();
+        $trip = Itinerary::create(['user_id' => $owner->id, 'title' => 'Cost check', 'budget_limit_php' => 500]);
+        $day = $trip->days()->create(['day_number' => 1, 'title' => 'Day 1']);
+        $url = "/trips/{$trip->id}";
+        $this->actingAs($owner)->post("$url/activities", ['itinerary_day_id' => $day->id, 'title' => 'Transfer'])->assertRedirect();
+        $this->post("$url/activities", ['itinerary_day_id' => $day->id, 'title' => 'Transfer', 'price_unit' => 'unknown_unit'])->assertSessionHasErrors('price_unit');
+        $this->get('/trips')->assertSee('Cost unknown');
+        $this->get($url)->assertSee('Cost unknown')->assertSee('Unknown until costs are complete');
+        $this->get("$url/print")->assertSee('Cost unknown');
+        $this->post("$url/share", ['action' => 'enable', 'include_budget' => '1'])->assertRedirect();
+        $this->get('/shared/'.$trip->refresh()->share_token)->assertSee('Cost unknown');
+        $this->post("$url/activities", ['itinerary_day_id' => $day->id, 'title' => 'Walk', 'custom_cost_php' => 0])->assertRedirect();
+        $this->get("$url/print")->assertSee('₱0 · Partial estimate');
+        $transfer = $day->activities()->where('title', 'Transfer')->firstOrFail();
+        $this->delete("$url/activities/{$transfer->id}")->assertRedirect();
+        $this->get("$url/print")->assertSee('₱0')->assertDontSee('Partial estimate');
+        $this->actingAs(User::factory()->create())->get("$url/print")->assertForbidden();
+    }
+
     public function test_ownership_authorization_blocks_other_users(): void
     {
         $owner = User::factory()->create();

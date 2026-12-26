@@ -22,8 +22,7 @@
     <div class="meta">
         LakbayLink Itinerary
         @if ($trip->travelers_count) · {{ $trip->travelers_count }} travelers @endif
-        · Estimated total: {{ \App\Domains\TripPlanning\TripBudgetCalculator::formatRange($budget['total_min_centavos'], $budget['total_max_centavos']) }}
-        @if ($budget['is_partial']) (partial estimate) @endif
+        · Estimated total: @include('trips.estimate', ['estimate' => $budget])
     </div>
     @foreach ($trip->days as $day)
         <section class="day">
