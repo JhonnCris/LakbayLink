@@ -1,0 +1,84 @@
+{
+  "schema_version": "2.0",
+  "dataset_id": "reviewed-local-02",
+  "campaign_id": "R-initial",
+  "research_date": "2026-12-26",
+  "records": [
+    {
+      "name": "The Bourke Hotel",
+      "category": "hotels",
+      "city": "davao-city",
+      "address": "115 P. Pelayo Street, Poblacion District, Davao City",
+      "sources": [
+        "https://thebourke.com/contact"
+      ],
+      "description": "Hotel on P. Pelayo Street in downtown Davao. The property has a restaurant.",
+      "contact": {
+        "phone": "+639988406267"
+      },
+      "operating_status": "open",
+      "publication_recommendation": "eligible",
+      "evidence_level": "operator website",
+      "review": "Operator lists the Poblacion address, mobile number, room booking form and restaurant. The hotel is distinct from Bondi & Bourke restaurant."
+    },
+    {
+      "name": "Red Planet Davao",
+      "category": "hotels",
+      "city": "davao-city",
+      "address": "J.P. Laurel Avenue, Davao City",
+      "sources": [
+        "https://www.redplanethotels.com/hotels/red-planet-davao",
+        "https://bookingengine.redplanethotels.com/875/"
+      ],
+      "description": "Hotel on J.P. Laurel Avenue near SM Lanang Premier. Wi-Fi is available.",
+      "contact": {
+        "phone": "+63822240577",
+        "email": "frontdesk.davao@redplanethotels.com"
+      },
+      "amenities": [
+        "wifi"
+      ],
+      "operating_status": "open",
+      "publication_recommendation": "eligible",
+      "evidence_level": "operator website",
+      "review": "The hotel page and reservation system identify the same avenue and property. District labels differ between pages, so only the street and city are retained."
+    },
+    {
+      "name": "Costa Marina Beach Resort",
+      "category": "beaches",
+      "city": "samal-island",
+      "address": "Barangay Limao, Babak District, Samal Island, Davao del Norte",
+      "sources": [
+        "https://costamarinabeachresort.ph/",
+        "https://tourism.davaocity.gov.ph/explore-the-city/please-see-more/travel-tours/booking-office/costa-marina-beach-resort/"
+      ],
+      "description": "Beach resort in Limao on Samal Island. Book and pay in advance for a day visit or overnight stay. The boat terminal is at Km 9, Sasa, Davao City.",
+      "contact": {
+        "email": "costamarinabeachresort@yahoo.com"
+      },
+      "operating_status": "open",
+      "publication_recommendation": "eligible_with_access_caveat",
+      "evidence_level": "operator website",
+      "review": "Operator separates the Samal resort from the Davao booking office. Advance payment required. Confirm boat times and cancellation terms before travel."
+    },
+    {
+      "name": "Vikings Luxury Buffet - SM Lanang",
+      "category": "dining",
+      "city": "davao-city",
+      "address": "Upper Ground Level, SM Lanang Premier, J.P. Laurel Avenue, Davao City, Philippines",
+      "sources": [
+        "https://www.vikings.ph/vikingsph",
+        "https://www.klook.com/en-US/activity/163206-vikings-luxury-buffet-in-sm-lanang-premier/"
+      ],
+      "description": "Buffet restaurant in the Fountain Court at SM Lanang Premier. Lunch and dinner have separate service hours.",
+      "contact": {
+        "phone": "09178755888"
+      },
+      "opening_hours": "Lunch 11:00-14:30. Dinner Sun-Thu 17:30-21:00, Fri-Sat 17:30-22:00 (booking partner).",
+      "operating_status": "open",
+      "publication_recommendation": "eligible",
+      "evidence_level": "operator website",
+      "review": "Operator includes SM Lanang Premier in its branch list. Booking partner confirms the unit, reservation number and split service hours. Confirm holiday hours and rates."
+    }
+  ]
+}

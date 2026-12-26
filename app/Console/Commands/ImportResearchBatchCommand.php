@@ -556,7 +556,11 @@ class ImportResearchBatchCommand extends Command
                 }
             }
 
-            if ($isEligibleToPublish && ! $isEnrichOnly) {
+            if ($isEligibleToPublish && ($fromStatus !== 'published'
+                || $existing->operating_status !== 'open'
+                || $existing->verification_status !== 'verified'
+                || $existing->last_verified_at === null
+                || $existing->last_verified_at->toDateString() < $researchDate)) {
                 $updates['operating_status'] = 'open';
                 $updates['verification_status'] = 'verified';
                 $updates['last_verified_at'] = now();
@@ -729,27 +733,26 @@ class ImportResearchBatchCommand extends Command
 
         // Record source observations idempotently
         foreach ($sources as $url) {
-            if (! $dryRun && $destId !== null) {
-                $existsObs = DB::table('source_observations')
-                    ->where('destination_id', $destId)
-                    ->where('source_url', $url)
-                    ->exists();
-                if (! $existsObs) {
-                    DB::table('source_observations')->insert([
-                        'information_source_id' => $sourceId,
-                        'destination_id' => $destId,
-                        'source_url' => $url,
-                        'extracted_payload' => json_encode($record, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
-                        'review_status' => ($isEligibleToPublish && ! $hasUnverifiedLookalikeWarning) ? 'accepted' : 'pending',
-                        'retrieved_at' => now(),
-                        'created_at' => now(),
-                        'updated_at' => now(),
-                    ]);
-                    $report['observations_added']++;
-                }
-            } else {
-                $report['observations_added']++;
+            if ($destId !== null && DB::table('source_observations')
+                ->where('destination_id', $destId)
+                ->where('source_url', $url)
+                ->exists()) {
+                continue;
             }
+
+            if (! $dryRun && $destId !== null) {
+                DB::table('source_observations')->insert([
+                    'information_source_id' => $sourceId,
+                    'destination_id' => $destId,
+                    'source_url' => $url,
+                    'extracted_payload' => json_encode($record, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
+                    'review_status' => ($isEligibleToPublish && ! $hasUnverifiedLookalikeWarning) ? 'accepted' : 'pending',
+                    'retrieved_at' => now(),
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+            }
+            $report['observations_added']++;
         }
 
         // Record verification finding idempotently

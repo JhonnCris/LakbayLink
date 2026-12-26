@@ -2,7 +2,19 @@
 
 > Local finalization is underway. The database baseline and importer city checks are verified. Research reconciliation and the architecture audit remain open. See the [checkpoint](../PROGRESS_CHECKPOINT.md) for evidence and next steps.
 
----
+## Finalization sequence
+
+1. Verify the local baseline. Completed at fe85b20.
+2. Discovery and import safeguards tested. The first Wikidata pass covered 16 city/type combinations. Reconciliation continues alongside source review.
+3. Verify sources and integrate the Davao City and Samal catalog. PostgreSQL confirmed 74 published after two reviewed subsets. See the checkpoint for remaining gaps.
+4. Audit architecture, database and file organization. Refactor verified problems.
+5. Finish product workflows and responsive interfaces.
+6. Run comprehensive regression, accessibility, security and performance checks.
+7. Record local acceptance evidence and remaining limitations.
+8. **Production preparation** starts after local acceptance. Evaluate Render, Neon, Mailjet and FreeDNS at ₱0 mandatory monthly cost. Prepare migration, backup, restore, monitoring and rollback procedures under [the acceptance requirements](finalization/04_ACCEPTANCE.md). Obtain approval before external changes.
+9. **Production activation and operational verification** require explicit owner authorization. Record live workflow checks and recovery evidence before declaring launch. Keep IskoLink isolated.
+
+## Original implementation phases
 
 | Batch | Phase | Key Deliverables | Exit / Approval Gate |
 |---|---|---|---|

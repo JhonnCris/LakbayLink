@@ -1,5 +1,17 @@
 # LakbayLink — Progress Checkpoint
 
+## Finalization C1 | Codex | 2026-12-26
+
+Reviewed-local-02 added four listings and seven observations. PostgreSQL now has 74 published, 28 draft and two archived real listings. The 12 new publications across both reviewed subsets have accepted observations. Second preview returned four matches and no inserts, destination updates, new observations or publications. All 16 limited Wikidata searches completed. Two matches and one hold, no API publications. See docs/RESEARCH_API_EVALUATION.md.
+
+Remaining category gaps are dining 12, cafés 7, beaches 11, hotels 7, stays 6, nature 1, culture 4 and recreation 3. Check operator and institutional evidence next. Royal Mandaya domain, Hotel Tropika status, Matina Swiss Deli address and Dusit Gourmet branch remain unresolved. Keep production gated under docs/finalization/04_ACCEPTANCE.md.
+
+## Finalization B2 | Codex | 2026-12-26
+
+Starting from 6291b01, added opt-in Wikidata discovery and fixed replay counts and destination verification timestamps. Local PostgreSQL import of research/reports/reviewed-local-01.json inserted and published eight independently reviewed listings with ten source observations. PostgreSQL confirmed 70 published, 28 drafts and two archived. A repeat preview matched eight with zero new listings, destination updates, observations or publications. It still proposes seven hours upserts and one amenity upsert.
+
+Research and admin tests passed (28 tests, 219 assertions). After the city suffix fix, all ten discovery tests passed. Live evidence is in docs/RESEARCH_API_EVALUATION.md. Continue primary-source checks and record remaining geographic gaps. Do not bulk-import the unreviewed master. Minimum publication gap is 55. Batch 8 preparation follows local acceptance. Batch 9 activation and live verification require owner approval.
+
 ## Finalization B1 | Codex | 2026-12-26
 
 After fe85b20, tightened publication in ImportResearchBatchCommand and documented it in research/schema/README.md. Nonlegacy publication requires R-initial, explicit open status and a qualifying recommendation. Other campaigns skip non-draft matches. Keep automated input separate from trusted campaign files. The importer trusts campaign metadata and cannot verify sources itself.

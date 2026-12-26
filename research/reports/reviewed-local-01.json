@@ -1,0 +1,151 @@
+{
+  "schema_version": "2.0",
+  "dataset_id": "reviewed-local-01",
+  "campaign_id": "R-initial",
+  "research_date": "2026-12-26",
+  "records": [
+    {
+      "name": "dusitD2 Davao",
+      "category": "hotels",
+      "city": "davao-city",
+      "address": "Stella Hizon Reyes Drive, Bo. Pampanga, Davao City, Philippines",
+      "sources": [
+        "https://www.dusit.com/dusitd2-davao/",
+        "https://www.dusit.com/dusitd2-davao/contact-us/"
+      ],
+      "description": "Hotel with rooms and suites, courtyard pool, fitness centre, spa and dining facilities.",
+      "contact": {
+        "phone": "+63822727500",
+        "email": "davao@dusit.com"
+      },
+      "amenities": [
+        "pool"
+      ],
+      "evidence_level": "operator website",
+      "operating_status": "open",
+      "publication_recommendation": "eligible",
+      "review": "Operator lists rooms and accepts bookings. Separate hotel from Dusit Thani Residence at the same address."
+    },
+    {
+      "name": "Martin Asian Cuisine",
+      "category": "dining",
+      "city": "davao-city",
+      "address": "Corner Walnut Street and Ecoland Drive, Phase 7, Davao City, Philippines",
+      "sources": [
+        "https://martinasiancuisine.com/"
+      ],
+      "description": "Southeast Asian restaurant at the corner of Walnut Street and Ecoland Drive.",
+      "opening_hours": "10:00-22:00 daily",
+      "evidence_level": "operator website",
+      "operating_status": "open",
+      "publication_recommendation": "eligible",
+      "review": "Operator lists the Ecoland address, menu, daily hours and reservation instructions."
+    },
+    {
+      "name": "Benjarong Bar and Restaurant",
+      "category": "dining",
+      "city": "davao-city",
+      "address": "Stella Hizon Reyes Drive, Bo Pampanga, Davao City, Philippines",
+      "sources": [
+        "https://www.dusit.com/dusitthani-residencedavao/dining/benjarong-bar-and-restaurant/"
+      ],
+      "description": "Thai restaurant at the Dusit hotel complex.",
+      "contact": {
+        "phone": "+639055621370",
+        "email": "d2dv.fbreservations@dusit.com"
+      },
+      "opening_hours": "Lunch 11:30-15:00 and dinner 17:30-22:00",
+      "evidence_level": "operator website",
+      "operating_status": "open",
+      "publication_recommendation": "eligible",
+      "review": "Operator lists a lower foyer Thai restaurant with separate lunch and dinner services. Smart casual dress code."
+    },
+    {
+      "name": "Siam Lounge",
+      "category": "dining",
+      "city": "davao-city",
+      "address": "Stella Hizon Reyes Drive, Bo Pampanga, Davao City, Philippines",
+      "sources": [
+        "https://www.dusit.com/dusitd2-davao/dining/siam-lounge/"
+      ],
+      "description": "Hotel lounge serving drinks and light meals at dusitD2 Davao.",
+      "opening_hours": "11:00 to midnight",
+      "evidence_level": "operator website",
+      "operating_status": "open",
+      "publication_recommendation": "eligible",
+      "review": "Operator lists lounge service and opening hours. Confirm hotel visitor access before travel."
+    },
+    {
+      "name": "Blue Lotus Hotel",
+      "category": "hotels",
+      "city": "davao-city",
+      "address": "Quimpo Boulevard, Ecoland, Barangay 76-A Bucana, Talomo District, Davao City",
+      "sources": [
+        "https://www.bluelotushotel.com/contact/",
+        "https://www.bluelotushotel.com/room-type/rooms/"
+      ],
+      "description": "Hotel in Ecoland with superior and deluxe rooms.",
+      "contact": {
+        "phone": "+63823333333",
+        "email": "reservation1@bluelotushotel.com"
+      },
+      "evidence_level": "operator website",
+      "operating_status": "open",
+      "publication_recommendation": "eligible",
+      "review": "Reservation contacts and room inventory match the Ecoland hotel. The operator advertises superior rooms from PHP 2,900 per night. Confirm the rate for your dates. SkyView is a separate restaurant."
+    },
+    {
+      "name": "The Pinnacle Hotel and Suites",
+      "category": "hotels",
+      "city": "davao-city",
+      "address": "Sta. Ana Avenue, Poblacion District, Davao City",
+      "sources": [
+        "https://thepinnaclehotel.com/"
+      ],
+      "description": "Hotel with guest rooms, restaurant and event halls.",
+      "contact": {
+        "email": "sales@thepinnaclehotel.com"
+      },
+      "evidence_level": "operator website",
+      "operating_status": "open",
+      "publication_recommendation": "eligible",
+      "review": "Hotel publishes its street address, booking link, rooms and function halls."
+    },
+    {
+      "name": "Punta de Gloria Villas",
+      "category": "stays",
+      "city": "samal-island",
+      "address": "Sitio Ilihan, Barangay Camudmud, Babak, Samal Island, Philippines",
+      "sources": [
+        "https://puntadegloria.com/"
+      ],
+      "description": "Villas in Camudmud on Samal Island. The resort provides directions from the Samal ferry terminal.",
+      "contact": {
+        "phone": [
+          "09165395533",
+          "09468135804"
+        ],
+        "email": "puntadegloriaresort@gmail.com"
+      },
+      "evidence_level": "operator website",
+      "operating_status": "open",
+      "publication_recommendation": "eligible",
+      "review": "Operator publishes villa reservations, the Camudmud address and ferry directions. Confirm access and availability before travel."
+    },
+    {
+      "name": "Cafe De Vivre",
+      "category": "cafes",
+      "city": "davao-city",
+      "address": "3rd Floor Expansion Wing, Abreeza Mall, J.P. Laurel Avenue, Davao City",
+      "sources": [
+        "https://cafedevivre.cococart.co/"
+      ],
+      "description": "Coffee, pasta, sandwiches and pastries.",
+      "opening_hours": "Sun-Thu 10:00-21:00; Fri-Sat 10:00-22:00",
+      "evidence_level": "operator website",
+      "operating_status": "open",
+      "publication_recommendation": "eligible",
+      "review": "The ordering page identifies the Abreeza expansion wing, menu, pickup service and weekday-specific hours."
+    }
+  ]
+}

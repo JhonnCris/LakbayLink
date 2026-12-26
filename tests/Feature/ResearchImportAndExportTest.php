@@ -80,6 +80,17 @@ class ResearchImportAndExportTest extends TestCase
         }
 
         $this->assertDatabaseHas('destinations', ['official_name' => 'R-initial Open', 'publication_status' => 'published']);
+        $this->travel(2)->days();
+        $replay = $this->writeJson('replay.json', [
+            'schema_version' => '2.0',
+            'research_date' => now()->subDays(2)->toDateString(),
+            'campaign_id' => 'R-initial',
+            'records' => [[...$record, 'name' => 'R-initial Open', 'operating_status' => 'open']],
+        ]);
+        $verifiedAt = DB::table('destinations')->where('official_name', 'R-initial Open')->value('last_verified_at');
+        $this->artisan('lakbay:import-research', ['file' => $replay])->assertExitCode(0);
+        $this->assertDatabaseHas('destinations', ['official_name' => 'R-initial Open', 'last_verified_at' => $verifiedAt]);
+        $this->travelBack();
         $update = $this->writeJson('update.json', [
             'schema_version' => '2.0',
             'campaign_id' => 'future',
@@ -230,6 +241,14 @@ class ResearchImportAndExportTest extends TestCase
         $this->assertNotNull($cafeId);
         $this->assertSame(0, DB::table('destination_prices')->where('destination_id', $cafeId)->count());
         $this->assertSame(2, DB::table('destination_amenities')->where('destination_id', $cafeId)->count());
+
+        $this->artisan('lakbay:import-research', [
+            'file' => $file,
+            '--dry-run' => true,
+            '--report' => $reportPath,
+        ])->assertExitCode(0);
+        $preview = json_decode((string) file_get_contents($reportPath), true);
+        $this->assertSame(0, $preview['observations_added']);
 
         // Second run must be idempotent
         $this->artisan('lakbay:import-research', [

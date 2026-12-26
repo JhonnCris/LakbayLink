@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'wikidata' => [
+        'enabled' => env('WIKIDATA_RESEARCH_ENABLED', false),
+    ],
 
     /*
     |--------------------------------------------------------------------------
