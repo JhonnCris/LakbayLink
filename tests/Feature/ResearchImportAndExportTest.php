@@ -14,6 +14,21 @@ class ResearchImportAndExportTest extends TestCase
 
     private string $tempDir;
 
+    public function test_invalid_paths_and_report_collisions_stop_before_importing(): void
+    {
+        $input = 'research/reports/reviewed-local-08.json';
+        $other = $this->writeJson('unrelated.json', ['keep' => true]);
+        foreach ([$input, $other, 'research/exports/test.json', 'research/reports/../test.json', 'research/reports/test.txt'] as $path) {
+            $this->artisan('lakbay:import-research', ['file' => $input, '--report' => $path])->assertFailed();
+        }
+        $this->artisan('lakbay:import-research', ['file' => $input, '--report' => 'research/reports/latest-import.json', '--dry-run' => true])->assertFailed();
+        foreach (['package.json', 'research/../package.json', 'research/reports/../reports/reviewed-local-08.json'] as $path) {
+            $this->artisan('lakbay:import-research', ['file' => $path])->assertFailed();
+        }
+        $this->assertJsonStringEqualsJsonString('{"keep":true}', file_get_contents($other));
+        $this->assertDatabaseMissing('destinations', ['official_name' => 'Museo Dabawenyo Event Center']);
+    }
+
     public function test_museum_split_preserves_the_original_route_and_moves_only_reviewed_photos(): void
     {
         $slug = 'national-museum-of-the-philippines-davao-museo-dabawenyo-db8e8e';
@@ -49,13 +64,13 @@ class ResearchImportAndExportTest extends TestCase
     {
         parent::setUp();
         $this->seed(DatabaseSeeder::class);
-        $this->tempDir = sys_get_temp_dir().DIRECTORY_SEPARATOR.'lakbay_research_test_'.uniqid();
+        $this->tempDir = base_path('research/reports/lakbay_research_test_'.uniqid());
         mkdir($this->tempDir, 0775, true);
     }
 
     protected function tearDown(): void
     {
-        if (is_dir($this->tempDir)) {
+        if (isset($this->tempDir) && is_dir($this->tempDir)) {
             $files = glob($this->tempDir.DIRECTORY_SEPARATOR.'*') ?: [];
             foreach ($files as $file) {
                 @unlink($file);

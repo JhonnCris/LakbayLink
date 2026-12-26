@@ -86,7 +86,16 @@ class ImportResearchBatchCommand extends Command
     {
         $path = $this->resolveFilePath((string) $this->argument('file'));
         if ($path === null) {
-            $this->error("Research file not found: {$this->argument('file')}");
+            $this->error('Use an existing JSON dataset inside research/.');
+
+            return self::FAILURE;
+        }
+
+        $output = trim((string) $this->option('report'));
+        $reportPath = $output === '' ? null : $this->resolveFilePath($output, report: true);
+        if ($output !== '' && (! $reportPath || $path === $reportPath
+            || ($this->option('dry-run') && strtolower(basename($reportPath)) === 'latest-import.json'))) {
+            $this->error('Choose a separate JSON report under research/reports/. Reserve latest-import.json for completed imports.');
 
             return self::FAILURE;
         }
@@ -190,17 +199,18 @@ class ImportResearchBatchCommand extends Command
         }
 
         $reportJson = json_encode($report, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
-        $reportPath = $this->option('report');
-        if (is_string($reportPath) && trim($reportPath) !== '') {
-            $fullReportPath = $this->resolveOutputPath(trim($reportPath));
-            if (! is_dir(dirname($fullReportPath))) {
-                mkdir(dirname($fullReportPath), 0775, true);
-            }
-            file_put_contents($fullReportPath, $reportJson.PHP_EOL);
-            $this->info("Import report written to: {$fullReportPath}");
-        }
-
         $this->line($reportJson);
+        if ($reportPath !== null) {
+            try {
+                app('files')->replace($reportPath, $reportJson.PHP_EOL, 0644);
+            } catch (\Throwable $error) {
+                report($error);
+                $this->error($dryRun ? 'Preview report could not be saved.' : 'Import committed. Save the console report before retrying.');
+
+                return self::FAILURE;
+            }
+            $this->info("Import report written to: {$reportPath}");
+        }
 
         return self::SUCCESS;
     }
@@ -952,25 +962,35 @@ class ImportResearchBatchCommand extends Command
             ->first(fn (Destination $d): bool => in_array(mb_strtolower(trim($d->official_name)), $candidates, true));
     }
 
-    private function resolveFilePath(string $input): ?string
+    private function resolveFilePath(string $input, bool $report = false): ?string
     {
-        if (is_file($input)) {
-            return realpath($input) ?: $input;
+        $input = str_replace('\\', '/', $input);
+        if (str_contains($input, "\0") || str_contains($input, '://') || str_starts_with($input, '//')
+            || in_array('..', explode('/', $input), true) || ! preg_match('/^[^:]+\.json$/iD', basename($input))) {
+            return null;
         }
-        $relative = base_path($input);
-        if (is_file($relative)) {
-            return realpath($relative) ?: $relative;
+        $path = preg_match('~^(?:[A-Za-z]:)?/~', $input) ? $input : base_path($input);
+        $parent = realpath(dirname($path));
+        $root = realpath(base_path($report ? 'research/reports' : 'research'));
+        if (! $parent || ! $root || is_link($path)) {
+            return null;
+        }
+        if (! str_starts_with($parent.DIRECTORY_SEPARATOR, $root.DIRECTORY_SEPARATOR)) {
+            return null;
+        }
+        if (! $report) {
+            return is_file($path) && is_readable($path) ? realpath($path) ?: null : null;
+        }
+        if (! is_writable($parent)) {
+            return null;
+        }
+        if (file_exists($path)) {
+            $previous = is_file($path) ? json_decode((string) file_get_contents($path), true) : null;
+            if (! isset($previous['dataset_file'], $previous['dry_run'], $previous['processed'])) {
+                return null;
+            }
         }
 
-        return null;
-    }
-
-    private function resolveOutputPath(string $input): string
-    {
-        if (preg_match('/^[A-Za-z]:\\\\|^\//', $input)) {
-            return $input;
-        }
-
-        return base_path($input);
+        return $parent.DIRECTORY_SEPARATOR.basename($input);
     }
 }

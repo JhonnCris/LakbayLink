@@ -1,5 +1,13 @@
 # LakbayLink — Progress Checkpoint
 
+## Finalization C8 | Owner pause | 2026-12-26
+
+Paused after 7cf6562 and the importer file safeguards. Paths are checked before import, reports cannot replace unrelated data and previews cannot replace latest-import.json. Preserved the December 25 consolidated report and transcribed the actual subset 08 console JSON into [latest-import.json](research/reports/latest-import.json). No new import at this checkpoint.
+
+Pint and the importer suite passed on SQLite and PostgreSQL (10 tests, 86 assertions each). PHP syntax checks passed on 105 files. Last full runs were C7, before these file checks. Local PostgreSQL last verified at 156 real records, 127 published, 27 draft and two archived. Subsets 01–08 and the museum photo correction are complete. Do not replay them or bulk-import the master.
+
+Resume only when requested. Keep the local master (145 distinct names), AGENTS.md, tooling changes and owner instruction files intact. Next run full regression after C8, review remaining source conflicts and complete accessibility, recovery and acceptance checks. Batches 8 and 9 remain in the roadmap. No production activation, external infrastructure changes or billing authorized.
+
 ## Finalization C7 | Codex | 2026-12-26
 
 After 60a4417, built 34 licensed WebP display copies from 17 checksum-matched originals. The [catalog report](docs/REAL_DESTINATION_CATALOG_REPORT.md) records sizes and regeneration. Chromium confirmed WebP card/detail requests without original JPEG downloads and a localized error when blocked. Corrected foreign estimates to use actual PHP amounts. Failed rate lookups back off for five minutes. Marked historical readiness reports explicitly.

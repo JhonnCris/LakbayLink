@@ -1,11 +1,13 @@
 # LakbayLink Research Dataset Schema (v2.0)
 
-This directory defines the standardized, API-independent JSON contract used by ChatGPT research campaigns (`R01`–`R12`) and consumed by LakbayLink's single idempotent importer:
+Place reviewed JSON datasets under `research/`. Use a separate JSON report under an existing `research/reports/` directory. The importer rejects parent traversal, symlink files, input overwrites and unrelated report targets before processing records. Only run the second command after reviewing the source evidence, publication authority and preview.
 
 ```bash
-php artisan lakbay:import-research research/<dataset>.json --dry-run
+php artisan lakbay:import-research research/<dataset>.json --dry-run --report=research/reports/preview.json
 php artisan lakbay:import-research research/<dataset>.json --report=research/reports/latest-import.json
 ```
+
+Reserve `latest-import.json` for an actual import. If saving a report fails after commit, preserve the JSON printed to the console and verify the database before retrying. Repeated imports can still refresh hours, prices and amenities.
 
 ## Files
 

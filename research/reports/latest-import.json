@@ -1,48 +1,27 @@
 {
-    "dataset_file": "lakbaylink_master_research.json",
-    "schema_version": "consolidated-1",
-    "dataset_id": "lakbaylink_master_research",
+    "dataset_file": "reviewed-local-08.json",
+    "schema_version": "2.0",
+    "dataset_id": "reviewed-local-08",
     "campaign_id": "R-initial",
     "dry_run": false,
-    "executed_at": "2026-12-25T06:22:40+00:00",
-    "processed": 8,
-    "matched_existing": 3,
-    "inserted": 5,
-    "updated": 2,
-    "published": 3,
-    "withheld_draft": 4,
+    "executed_at": "2026-12-26T03:13:49+00:00",
+    "processed": 2,
+    "matched_existing": 1,
+    "inserted": 1,
+    "updated": 1,
+    "published": 1,
+    "withheld_draft": 0,
     "enriched_only": 0,
-    "duplicates_prevented": 1,
+    "duplicates_prevented": 0,
     "discovery_leads_skipped": 0,
     "invalid_records": 0,
-    "conflicts_flagged": 1,
-    "observations_added": 11,
-    "prices_upserted": 0,
-    "hours_upserted": 0,
-    "amenities_upserted": 1,
+    "conflicts_flagged": 0,
+    "observations_added": 2,
+    "prices_upserted": 1,
+    "hours_upserted": 6,
+    "amenities_upserted": 0,
     "media_manifest_items": 0,
-    "withheld_details": [
-        {
-            "name": "The Bistro at Discovery Samal",
-            "status": "draft",
-            "reason": "Confirm nonresident access and rates; may be parent amenity rather than separate destination."
-        },
-        {
-            "name": "Morning Catch at Discovery Samal",
-            "status": "draft",
-            "reason": "Confirm nonresident access; avoid duplicate parent listing."
-        },
-        {
-            "name": "Madayaw Cafe",
-            "status": "draft",
-            "reason": "Confirm independent visitor access, hours and prices."
-        },
-        {
-            "name": "Pearl Farm Beach Resort",
-            "status": "published",
-            "reason": "Source identity audit hold (existing listing preserved)."
-        }
-    ],
+    "withheld_details": [],
     "skipped_leads": [],
     "media_manifest_review": [],
     "errors": []
