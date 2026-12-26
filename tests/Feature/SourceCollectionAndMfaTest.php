@@ -167,6 +167,10 @@ HTML;
         $result = $collector->collect($sourceId, $jsonFixture, 'application/json', $admin->id);
 
         $this->assertSame(2, $result['proposed_updates']);
+        $retry = $collector->collect($sourceId, $jsonFixture, 'application/json', $admin->id);
+        $this->assertSame('completed', $retry['status']);
+        $this->assertSame(0, $retry['proposed_updates']);
+        $this->assertSame(2, DB::table('proposed_updates')->where('destination_id', $dest->id)->where('status', 'pending')->count());
         $dest->refresh();
         // Original value MUST NOT be silently overwritten!
         $this->assertSame($originalSummary, $dest->summary);

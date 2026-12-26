@@ -25,6 +25,14 @@ class ScheduledMaintenanceTest extends TestCase
         $published = DB::table('destinations')->where('publication_status', 'published')->count();
         $this->artisan('lakbay:maintenance')->assertSuccessful();
         $this->assertDatabaseCount('source_collection_jobs', 0);
+        $completedId = DB::table('information_sources')->insertGetId([
+            'name' => 'Completed fixture', 'source_type' => 'official_website',
+            'base_url' => 'http://127.0.0.1/completed', 'is_active' => true,
+        ]);
+        DB::table('source_collection_jobs')->insert([
+            'information_source_id' => $completedId, 'status' => 'completed',
+            'started_at' => now(), 'finished_at' => now(),
+        ]);
         $snapshots = DB::table('resource_usage_snapshots')->count();
         $this->assertGreaterThan(0, $snapshots);
         $this->assertDatabaseMissing('resource_usage_snapshots', ['service_key' => 'app_storage']);
@@ -36,7 +44,8 @@ class ScheduledMaintenanceTest extends TestCase
         $this->assertSame($published, DB::table('destinations')->where('publication_status', 'published')->count());
         $this->travel(1)->day();
         $this->artisan('lakbay:maintenance --include-collection')->expectsOutput('snapshot-resources completed')->assertSuccessful();
-        $this->assertDatabaseCount('source_collection_jobs', 1);
+        $this->assertSame(1, DB::table('source_collection_jobs')->where('information_source_id', $completedId)->count());
+        $this->assertSame(1, DB::table('source_collection_jobs')->where('information_source_id', $id)->count());
         $this->assertDatabaseHas('audit_logs', ['action' => 'maintenance.collect-sources.failed']);
         $this->assertDatabaseHas('audit_logs', ['action' => 'maintenance.snapshot-resources.completed']);
     }

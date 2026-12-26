@@ -203,6 +203,19 @@ class SourceCollectionService
                     $proposed = isset($record[$srcKey]) ? trim((string) $record[$srcKey]) : '';
                     $current = trim((string) ($existing->{$destCol} ?? ''));
                     if ($proposed !== '' && $proposed !== $current) {
+                        $pending = DB::table('proposed_updates as p')
+                            ->join('source_observations as o', 'o.id', '=', 'p.source_observation_id')
+                            ->where('o.information_source_id', $source->id)
+                            ->where('p.destination_id', $existing->id)
+                            ->where('p.field_name', $destCol)
+                            ->where('p.current_value', $current !== '' ? $current : null)
+                            ->where('p.proposed_value', $proposed)
+                            ->where('p.status', 'pending')
+                            ->exists();
+                        if ($pending) {
+                            continue;
+                        }
+
                         DB::table('proposed_updates')->insert([
                             'destination_id' => $existing->id,
                             'source_observation_id' => $obsId,
