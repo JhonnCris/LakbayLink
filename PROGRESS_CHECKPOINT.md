@@ -2,6 +2,8 @@
 
 ## On-device route guidance · 27 December 2026
 
+**Live revision [4199902](https://github.com/JhonnCris/LakbayLink/commit/4199902)** passed [CI](https://github.com/JhonnCris/LakbayLink/actions/runs/52015878823). Render Events confirmed deployment to https://lakbaylink.ddnsfree.com. On both screen sizes the National Museum route kept just the selected pin visible, switched to walking and restored nearby pins on close. The origin cleared from the navigation link. Health returned 200 and guest access to admin redirected. The final read-only comparison matched all 156 records. No further deployment is needed for this documentation checkpoint.
+
 Render confirmed `4d3d58a` after [CI 52015176608](https://github.com/JhonnCris/LakbayLink/actions/runs/52015176608). Production matched all 98 pins and all 156 database IDs, slugs and statuses (127 published, 27 draft, 2 archived). Chrome at 390 and 1366 px verified road and walking guidance from a simulated origin, gallery position, Back, search, pagination and guest trips. A follow-up hides nearby clusters during guidance because they covered the starting point on mobile. Closing directions restores markers and clears the origin.
 
 The route preview uses a local road graph and an on-demand browser worker. Driving and walking follow mapped roads between nearby access points. Travel times exclude live traffic, stops and ferries. Manual pins work without location permission. Google navigation, area exploration and photo or review searches open separately. No account, database or paid service changes.

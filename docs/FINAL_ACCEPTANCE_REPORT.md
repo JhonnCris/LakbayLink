@@ -1,6 +1,14 @@
 # LakbayLink — Final Acceptance Report
 
-## Public map · 27 December 2026
+## On-device directions · 27 December 2026
+
+Render Events confirmed `4199902` after [CI 52015878823](https://github.com/JhonnCris/LakbayLink/actions/runs/52015878823). The production map returned 98 reviewed pins. The database retained 127 published, 27 draft and 2 archived records with matching IDs and slugs. Guest admin access redirected and health returned 200.
+
+At 390 and 1366 px, the live National Museum entrance preview showed an estimated 1.5 km drive from a simulated origin. Switching to walking redrew the route. Nearby clusters no longer covered the start. Closing directions restored the pins and cleared the origin. The initial live build also passed the Museo Dabawenyo Event Center search, route, gallery, trip and Back checks. No road journey, live traffic, native navigation or physical-device result is implied.
+
+Local tests covered denied and imprecise GPS, manual origin selection, failed and delayed road downloads, a map tile outage, address-only fallback, one-way roads and turn restrictions. Rendered routes passed automated axe checks. Driving and walking connected Club Samal to Hagimit Falls in the graph. A mainland-to-island request returned no route. Road coverage and access can change. Keep Google navigation available for unsupported trips.
+
+## Previous public map · 27 December 2026
 
 Render confirmed `2429ab8` live after [CI](https://github.com/JhonnCris/LakbayLink/actions/runs/52011529139). A read-only Neon comparison matched 127 published, 27 draft and 2 archived records by ID, slug and status. The live map returned exactly the 93 reviewed coordinates. The 34 address-only listings remain visible without invented pins.
 
