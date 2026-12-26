@@ -53,7 +53,7 @@
                         <td class="px-4 py-3 text-ink-muted truncate max-w-[220px]">{{ $s->base_url }}</td>
                         <td class="px-4 py-3 capitalize text-ink">{{ $s->reliability_tier }}</td>
                         <td class="px-4 py-3 text-right space-x-3 whitespace-nowrap">
-                            @if ($s->is_active)
+                            @if ($s->is_active && $s->base_url)
                                 <form action="{{ route('admin.sources.collect', $s->id) }}" method="post" class="inline">
                                     @csrf
                                     <button type="submit" class="font-semibold text-ink hover:underline cursor-pointer">Run collection</button>

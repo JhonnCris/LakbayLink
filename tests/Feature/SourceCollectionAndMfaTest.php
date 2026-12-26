@@ -26,7 +26,34 @@ class SourceCollectionAndMfaTest extends TestCase
         $admin = User::factory()->create();
         $roleId = DB::table('roles')->where('name', 'admin')->value('id');
         DB::table('role_user')->insert(['role_id' => $roleId, 'user_id' => $admin->id, 'assigned_at' => now()]);
+
         return $admin;
+    }
+
+    public function test_collection_requires_an_active_feed_and_an_in_scope_location_for_new_places(): void
+    {
+        $collector = app(SourceCollectionService::class);
+        $id = DB::table('information_sources')->insertGetId([
+            'name' => 'Scope test',
+            'source_type' => 'official_website',
+            'is_active' => true,
+        ]);
+        $this->assertSame(0, $collector->collect($id)['job_id']);
+        DB::table('information_sources')->where('id', $id)->update(['base_url' => 'https://example.org/feed', 'is_active' => false]);
+        $this->assertSame(0, $collector->collect($id)['job_id']);
+        DB::table('information_sources')->where('id', $id)->update(['is_active' => true]);
+        $fixture = [];
+        foreach (['', 'Manila', 'Tagum, Davao del Norte', 'Samal, Bataan', 'Samal, Davao del Norte'] as $index => $address) {
+            $fixture[] = ['name' => 'Scope Cafe '.$index, 'address' => $address, 'type' => 'Cafe'];
+        }
+        $result = $collector->collect($id, json_encode($fixture), 'application/json');
+        $this->assertSame(1, $result['extracted']);
+        $this->assertSame(1, DB::table('destinations')->where('official_name', 'like', 'Scope Cafe %')->count());
+        $this->assertDatabaseHas('destinations', [
+            'official_name' => 'Scope Cafe 4',
+            'publication_status' => 'draft',
+            'city_id' => DB::table('cities')->where('slug', 'samal-island')->value('id'),
+        ]);
     }
 
     public function test_json_ld_collection_stages_new_destination_as_draft_and_never_auto_publishes(): void
@@ -112,18 +139,33 @@ HTML;
         // Original value MUST NOT be silently overwritten!
         $this->assertSame($originalSummary, $dest->summary);
 
-        // Admin approves the summary update
+        $this->actingAs($admin)->get('/admin/updates')->assertOk()->assertSee($dest->official_name);
         $update = DB::table('proposed_updates')
             ->where('destination_id', $dest->id)
             ->where('field_name', 'summary')
             ->firstOrFail();
 
-        $this->actingAs($admin)->post("/admin/updates/{$update->id}/resolve", [
+        $path = "/admin/updates/{$update->id}/resolve";
+        $verifiedAt = $dest->getRawOriginal('last_verified_at');
+        $dest->update(['summary' => 'Newer editorial review']);
+        $this->post($path, ['decision' => 'approve'])->assertStatus(409);
+        $this->assertSame('Newer editorial review', $dest->refresh()->summary);
+        $dest->update(['summary' => $originalSummary]);
+        $this->post($path, [
             'decision' => 'approve',
         ])->assertRedirect();
 
         $dest->refresh();
         $this->assertSame('Updated roastery summary from official site.', $dest->summary);
+        $this->assertSame($verifiedAt, $dest->getRawOriginal('last_verified_at'));
+        $this->post($path, ['decision' => 'reject'])->assertStatus(409);
+        $this->assertDatabaseHas('proposed_updates', ['id' => $update->id, 'status' => 'approved']);
+        $pending = DB::table('proposed_updates')->where('destination_id', $dest->id)->where('status', 'pending')->firstOrFail();
+        foreach (['official_website_url' => 'file:///local', 'address_line' => 'Cebu City', 'contact_phone' => str_repeat('0', 65), 'publication_status' => 'published'] as $field => $value) {
+            DB::table('proposed_updates')->where('id', $pending->id)->update(['field_name' => $field, 'proposed_value' => $value]);
+            $this->post("/admin/updates/{$pending->id}/resolve", ['decision' => 'approve'])->assertStatus(422);
+        }
+        $this->post("/admin/updates/{$pending->id}/resolve", ['decision' => 'reject'])->assertRedirect();
         $this->assertDatabaseHas('audit_logs', ['action' => 'proposed_update.approve', 'entity_id' => $dest->id]);
     }
 

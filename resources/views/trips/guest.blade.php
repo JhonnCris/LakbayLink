@@ -106,7 +106,7 @@
                         </div>
                         <div class="text-right">
                             <span class="block text-[11px] uppercase tracking-wider text-ink-muted">{{ __('lakbay.trips.estimated_total') }}</span>
-                            <span class="font-serif text-xl font-medium text-forest" x-text="formatPhp(totalEstimatedPhp())"></span>
+                            <span class="font-serif text-xl font-medium text-forest" x-text="estimateLabel()" aria-live="polite"></span>
                         </div>
                     </div>
 
@@ -194,9 +194,7 @@
                                                     <p class="truncate text-sm font-medium text-ink" x-text="item.title"></p>
                                                     <p class="text-xs text-ink-muted">
                                                         <span x-text="item.city || @js(__('lakbay.trips.custom_stop'))"></span>
-                                                        <template x-if="item.estimated_cost_php !== null && item.estimated_cost_php !== ''">
-                                                            <span> · <span x-text="formatPhp(item.estimated_cost_php)"></span></span>
-                                                        </template>
+                                                        <span> · <span x-text="estimateLabel(item)"></span></span>
                                                     </p>
                                                 </div>
                                                 <div class="flex shrink-0 items-center gap-1">
@@ -421,21 +419,37 @@ document.addEventListener('alpine:init', () => {
             this.persist();
         },
 
-        totalEstimatedPhp() {
-            let sum = 0;
-            for (const day of this.activeDraft.days || []) {
-                for (const item of day.items || []) {
-                    if (item.estimated_cost_php !== null && item.estimated_cost_php !== '') {
-                        sum += Number(item.estimated_cost_php) || 0;
-                    }
+        estimateLabel(stop = null) {
+            const draft = this.activeDraft;
+            const items = stop ? [stop] : (draft.days || []).flatMap(day => day.items || []);
+            const unknown = @js(__('lakbay.trips.cost_unknown'));
+            if (!items.length) return '—';
+            let min = 0, max = 0, missing = 0;
+            for (const item of items) {
+                const place = item.slug ? this.catalog.find(d => d.slug === item.slug) : null;
+                const amount = place ? place.price_php : item.estimated_cost_php;
+                let factor = 1;
+                if (['per_person', 'entrance_fee', 'day_tour', 'per_activity'].includes(place?.price_unit)) {
+                    factor = Number(draft.travelers_count);
+                } else if (place?.price_unit === 'per_night') {
+                    factor = (Date.parse(draft.end_date) - Date.parse(draft.start_date)) / 86400000;
+                    if (factor > 60) factor = 0;
                 }
+                if (amount == null || amount === '' || !Number.isFinite(Number(amount)) || !Number.isInteger(factor) || factor < 1) {
+                    missing++;
+                    continue;
+                }
+                min += Math.round(amount * 100) * factor;
+                max += Math.round((place?.price_max_php ?? amount) * 100) * factor;
             }
-            return sum;
+            if (missing === items.length) return unknown;
+            const range = min === max ? this.formatPhp(min / 100) : this.formatPhp(min / 100) + '–' + this.formatPhp(max / 100);
+            return missing ? range + ' · ' + @js(__('lakbay.trips.partial_cost')) : range;
         },
 
         formatPhp(amount) {
             const num = Number(amount) || 0;
-            return '₱' + num.toLocaleString('en-PH', { maximumFractionDigits: 0 });
+            return '₱' + num.toLocaleString('en-PH', { maximumFractionDigits: 2 });
         },
 
         persist() {

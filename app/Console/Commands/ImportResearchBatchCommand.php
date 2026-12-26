@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Domains\Destinations\Models\Destination;
+use App\Domains\Destinations\ResearchCity;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -370,12 +371,13 @@ class ImportResearchBatchCommand extends Command
             : null;
 
         $existing = $this->findMatchingDestination($name, $aliases, $existingRefId, $existingRefSlug);
-        $cityId = $this->resolveCityId((string) ($record['address'] ?? ''), $cities);
+        $address = trim((string) ($record['address'] ?? ''));
+        $cityId = $cities[ResearchCity::fromAddress($address)] ?? null;
         $declaredCity = $record['city'] ?? null;
         $resolvedCityId = $cityId ?? $existing?->city_id;
         $invalidCity = $declaredCity !== null && (! in_array($declaredCity, ['davao-city', 'samal-island'], true)
             || ! isset($cities[$declaredCity]) || ($resolvedCityId !== null && $cities[$declaredCity] !== $resolvedCityId));
-        if ($invalidCity || ($existing && $cityId !== null && $existing->city_id !== $cityId)) {
+        if ($invalidCity || ($address !== '' && $cityId === null) || ($existing && $cityId !== null && $existing->city_id !== $cityId)) {
             $report['invalid_records']++;
             $report['errors'][] = "{$batchLabel}: skipped '{$name}' because the city is unsupported or conflicts with the address or catalog.";
 
@@ -942,22 +944,6 @@ class ImportResearchBatchCommand extends Command
             ->where('is_sample_data', false)
             ->get()
             ->first(fn (Destination $d): bool => in_array(mb_strtolower(trim($d->official_name)), $candidates, true));
-    }
-
-    /**
-     * @param  Collection<string, int>  $cities
-     */
-    private function resolveCityId(string $address, $cities): ?int
-    {
-        $lower = mb_strtolower($address);
-        if (str_contains($lower, 'samal') || str_contains($lower, 'igacos') || str_contains($lower, 'talikud')) {
-            return $cities['samal-island'] ?? null;
-        }
-        if (str_contains($lower, 'davao')) {
-            return $cities['davao-city'] ?? null;
-        }
-
-        return null;
     }
 
     private function resolveFilePath(string $input): ?string

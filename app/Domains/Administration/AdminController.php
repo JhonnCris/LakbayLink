@@ -3,6 +3,7 @@
 namespace App\Domains\Administration;
 
 use App\Domains\Destinations\Models\Destination;
+use App\Domains\Destinations\ResearchCity;
 use App\Domains\Shared\Security\SafeUrlValidator;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
@@ -286,12 +287,11 @@ class AdminController extends Controller
         $updates = DB::table('proposed_updates')
             ->where('status', 'pending')
             ->orderByDesc('created_at')
-            ->get()
-            ->map(function ($row) {
-                $row->destination = Destination::find($row->destination_id);
-
-                return $row;
-            });
+            ->get();
+        $destinations = Destination::whereKey($updates->pluck('destination_id')->unique())->get()->keyBy('id');
+        foreach ($updates as $row) {
+            $row->destination = $destinations->get($row->destination_id);
+        }
 
         return view('admin.updates', ['updates' => $updates]);
     }
@@ -299,18 +299,23 @@ class AdminController extends Controller
     public function resolveUpdate(Request $request, int $id): RedirectResponse
     {
         $validated = $request->validate(['decision' => ['required', 'in:approve,reject']]);
-        $update = DB::table('proposed_updates')->where('id', $id)->firstOrFail();
-
-        DB::transaction(function () use ($request, $update, $validated) {
+        DB::transaction(function () use ($request, $id, $validated) {
+            $update = DB::table('proposed_updates')->where('id', $id)->lockForUpdate()->firstOrFail();
+            abort_unless($update->status === 'pending', 409, 'This proposal has already been reviewed.');
             if ($validated['decision'] === 'approve') {
-                $allowedFields = ['summary', 'address_line', 'contact_phone', 'official_website_url'];
-                if (in_array($update->field_name, $allowedFields, true)) {
-                    Destination::where('id', $update->destination_id)->update([
-                        $update->field_name => $update->proposed_value,
-                        'last_verified_at' => now(),
-                        'updated_at' => now(),
-                    ]);
-                }
+                $destination = Destination::lockForUpdate()->findOrFail($update->destination_id);
+                $field = $update->field_name;
+                $value = trim((string) $update->proposed_value);
+                $valid = match ($field) {
+                    'summary' => true,
+                    'address_line' => mb_strlen($value) <= 255 && ResearchCity::fromAddress($value) === $destination->city->slug,
+                    'contact_phone' => mb_strlen($value) <= 64,
+                    'official_website_url' => mb_strlen($value) <= 500 && $this->urlValidator->isAllowed($value),
+                    default => false,
+                };
+                abort_unless($valid && $value !== '', 422, 'Invalid proposed field or value.');
+                abort_unless(trim((string) $destination->{$field}) === (string) $update->current_value, 409, 'The listing changed after collection.');
+                $destination->update([$field => $value]);
             }
 
             DB::table('proposed_updates')->where('id', $update->id)->update([
@@ -329,7 +334,7 @@ class AdminController extends Controller
             );
         });
 
-        return back()->with('status', 'Proposed update '.$validated['decision'].'d.');
+        return back()->with('status', $validated['decision'] === 'approve' ? 'Proposed update approved.' : 'Proposed update rejected.');
     }
 
     public function security(Request $request, TotpMfaService $totp): View

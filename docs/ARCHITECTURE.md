@@ -1,6 +1,6 @@
 # LakbayLink — System Architecture
 
-> **Status:** Batch 0 (Proposed Architecture — Pending Visual Direction Approval)
+> Historical design proposal. See the [implementation audit](ARCHITECTURE_AUDIT.md) for current structure and measured findings.
 > **System Title:** LakbayLink: A Preference-Based Tourism Discovery and Personalized Travel Planning System
 
 ---

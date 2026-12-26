@@ -3,6 +3,7 @@
 namespace App\Domains\Administration;
 
 use App\Domains\Destinations\Models\Destination;
+use App\Domains\Destinations\ResearchCity;
 use App\Domains\Shared\Security\SafeUrlValidator;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
@@ -30,14 +31,14 @@ class SourceCollectionService
     /**
      * Run collection for a single registered source.
      *
-     * @param string|null $fixtureBody Optional controlled fixture content for deterministic testing
+     * @param  string|null  $fixtureBody  Optional controlled fixture content for deterministic testing
      * @return array{job_id: int, status: string, discovered: int, extracted: int, proposed_updates: int, error: ?string}
      */
     public function collect(int $sourceId, ?string $fixtureBody = null, string $contentType = 'text/html', ?int $actorId = null): array
     {
         $source = DB::table('information_sources')->where('id', $sourceId)->first();
-        if (! $source) {
-            return ['job_id' => 0, 'status' => 'failed', 'discovered' => 0, 'extracted' => 0, 'proposed_updates' => 0, 'error' => 'Source not found.'];
+        if (! $source || ! $source->is_active || empty($source->base_url)) {
+            return ['job_id' => 0, 'status' => 'failed', 'discovered' => 0, 'extracted' => 0, 'proposed_updates' => 0, 'error' => 'An active source with a feed URL is required.'];
         }
 
         $jobId = DB::table('source_collection_jobs')->insertGetId([
@@ -106,12 +107,32 @@ class SourceCollectionService
             $discovered = count($records);
             $extracted = 0;
             $proposedCount = 0;
+            $cities = DB::table('cities')->pluck('id', 'slug');
 
             foreach ($records as $record) {
                 $name = trim((string) ($record['name'] ?? ''));
                 if ($name === '') {
                     continue;
                 }
+
+                $locality = trim((string) ($record['city'] ?? ''));
+                $address = trim((string) ($record['address'] ?? ''));
+                $citySlug = ResearchCity::fromAddress($locality ?: $address);
+                $addressCity = ResearchCity::fromAddress($address);
+                $cityId = $cities[$citySlug] ?? null;
+                if (($locality !== '' || $address !== '') && (! $cityId || ($addressCity && $citySlug !== $addressCity))) {
+                    continue;
+                }
+
+                $query = Destination::query()->whereRaw('LOWER(official_name) = ?', [mb_strtolower($name)]);
+                if ($cityId) {
+                    $query->where('city_id', $cityId);
+                }
+                $matches = $query->limit(2)->get();
+                if ($matches->count() > 1 || ($matches->isEmpty() && ! $cityId)) {
+                    continue;
+                }
+                $existing = $matches->first();
 
                 $obsId = DB::table('source_observations')->insertGetId([
                     'information_source_id' => $source->id,
@@ -123,10 +144,6 @@ class SourceCollectionService
                     'created_at' => now(),
                     'updated_at' => now(),
                 ]);
-
-                $existing = Destination::query()
-                    ->whereRaw('LOWER(official_name) = ?', [mb_strtolower($name)])
-                    ->first();
 
                 if ($existing) {
                     DB::table('source_observations')->where('id', $obsId)->update([
@@ -158,10 +175,10 @@ class SourceCollectionService
                         }
                     }
                     $extracted++;
+
                     continue;
                 }
 
-                $cityId = $this->resolveCityId((string) ($record['city'] ?? $record['address'] ?? ''));
                 $categoryId = $this->resolveCategoryId((string) ($record['type'] ?? ''));
                 $slug = Str::slug($name).'-'.substr(md5($name.($record['url'] ?? '')), 0, 6);
 
@@ -270,6 +287,7 @@ class SourceCollectionService
                     }
                 }
             }
+
             return $records;
         }
 
@@ -334,7 +352,7 @@ class SourceCollectionService
     }
 
     /**
-     * @param array<string, mixed> $item
+     * @param  array<string, mixed>  $item
      * @return array<string, mixed>
      */
     private function normalizeSchemaItem(array $item, string $fallbackUrl): array
@@ -365,20 +383,6 @@ class SourceCollectionService
             'lat' => $geo['latitude'] ?? $item['lat'] ?? null,
             'lng' => $geo['longitude'] ?? $item['lng'] ?? null,
         ];
-    }
-
-    private function resolveCityId(string $hint): int
-    {
-        $lower = strtolower($hint);
-        if (str_contains($lower, 'samal') || str_contains($lower, 'igacos')) {
-            $samal = DB::table('cities')->where('slug', 'samal-island')->value('id');
-            if ($samal) {
-                return (int) $samal;
-            }
-        }
-
-        return (int) DB::table('cities')->where('slug', 'davao-city')->value('id')
-            ?: (int) DB::table('cities')->value('id');
     }
 
     private function resolveCategoryId(string $typeHint): int

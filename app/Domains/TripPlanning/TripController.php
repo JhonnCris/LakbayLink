@@ -39,8 +39,9 @@ class TripController extends Controller
                     'name' => $destination->official_name,
                     'city' => $destination->city?->name ?? 'Davao Region',
                     'category' => $destination->primaryCategory?->name ?? 'Place',
-                    'price_php' => $price ? (float) ($price->amount_min ?? $price->amount_max ?? 0) : null,
-                    'price_unit' => $price?->unit?->label ?? '',
+                    'price_php' => $price?->amount_min_php,
+                    'price_max_php' => $price?->amount_max_php,
+                    'price_unit' => $price?->unit?->code,
                     'url' => route('destinations.show', $destination->slug),
                 ];
             })
@@ -54,6 +55,7 @@ class TripController extends Controller
     public function mergeGuest(Request $request): JsonResponse
     {
         $validated = $request->validate([
+            'confirmed' => ['required', 'accepted'],
             'trips' => ['required', 'array', 'list', 'max:15'],
             'trips.*.title' => ['required', 'string', 'max:160'],
             'trips.*.travelers_count' => ['nullable', 'integer', 'min:1', 'max:50'],
@@ -78,6 +80,10 @@ class TripController extends Controller
         $mergedIndexes = [];
 
         DB::transaction(function () use ($validated, $userId, &$existingTitles, &$mergedIndexes) {
+            $slugs = collect(data_get($validated, 'trips.*.days.*.items.*.slug'))->filter()->unique();
+            $catalog = Destination::query()->published()->with(['prices.unit', 'primaryCategory', 'city'])
+                ->whereIn('slug', $slugs)->get()->keyBy('slug');
+
             foreach ($validated['trips'] as $index => $draft) {
                 $normalizedTitle = mb_strtolower(trim($draft['title']));
                 if ($normalizedTitle === '' || in_array($normalizedTitle, $existingTitles, true)) {
@@ -89,11 +95,22 @@ class TripController extends Controller
                 if ($startDate && $endDate && $endDate < $startDate) {
                     continue;
                 }
+                foreach ($draft['days'] ?? [] as $day) {
+                    foreach ($day['items'] ?? [] as $item) {
+                        if (! $catalog->has($item['slug'] ?? '') && trim($item['title'] ?? '') === '') {
+                            continue 3;
+                        }
+                    }
+                }
+                $nights = $startDate && $endDate
+                    ? (new \DateTimeImmutable($startDate))->diff(new \DateTimeImmutable($endDate))->days
+                    : null;
 
                 $trip = Itinerary::create([
                     'user_id' => $userId,
                     'title' => trim($draft['title']),
                     'travelers_count' => $draft['travelers_count'] ?? 1,
+                    'nights_count' => $nights && $nights <= 60 ? $nights : null,
                     'start_date' => $startDate,
                     'end_date' => $endDate,
                     'visibility' => 'private',
@@ -112,24 +129,22 @@ class TripController extends Controller
                     ]);
 
                     foreach (($dayData['items'] ?? []) as $itemIndex => $item) {
-                        $destination = ! empty($item['slug'])
-                            ? Destination::query()->published()->where('slug', $item['slug'])->first()
-                            : null;
+                        $destination = $catalog->get($item['slug'] ?? '');
 
                         $itemTitle = $destination?->official_name ?? trim((string) ($item['title'] ?? ''));
-                        if ($itemTitle === '') {
-                            continue;
-                        }
-
-                        $costPhp = isset($item['estimated_cost_php']) && $item['estimated_cost_php'] !== ''
-                            ? (float) $item['estimated_cost_php']
-                            : ($destination?->primary_price?->amount_min ?? $destination?->primary_price?->amount_max ?? null);
+                        $costPhp = $item['estimated_cost_php'] ?? null;
+                        $centavos = $costPhp !== null ? (int) round($costPhp * 100) : null;
 
                         ItineraryActivity::create([
                             'itinerary_day_id' => $day->id,
                             'destination_id' => $destination?->id,
                             'title' => $itemTitle,
-                            'estimated_cost_php' => $costPhp,
+                            ...($destination ? $this->destinationCosts($destination) : [
+                                'estimated_cost_php' => $costPhp ?? 0,
+                                'estimated_min_centavos' => $centavos,
+                                'estimated_max_centavos' => $centavos,
+                                'cost_source' => $centavos === null ? 'unknown' : 'custom',
+                            ]),
                             'is_custom' => $destination === null,
                             'sort_order' => $itemIndex + 1,
                         ]);
@@ -142,6 +157,27 @@ class TripController extends Controller
         });
 
         return response()->json(['merged' => count($mergedIndexes), 'merged_indexes' => $mergedIndexes]);
+    }
+
+    /** @return array<string, mixed> */
+    private function destinationCosts(Destination $destination, int $rooms = 1): array
+    {
+        $price = $destination->primary_price;
+        $unit = $price?->unit?->code;
+        $minimum = $price ? (int) round($price->amount_min_php * 100) : null;
+
+        return [
+            'location_text' => $destination->city?->name,
+            'expense_category' => $destination->primaryCategory?->slug ?? 'activity',
+            'price_unit' => $unit,
+            'unit_quantity' => 1,
+            'rooms_count' => $unit === 'per_night' ? $rooms : null,
+            'estimated_cost_php' => $price?->amount_min_php ?? 0,
+            'estimated_min_centavos' => $minimum,
+            'estimated_max_centavos' => $price?->amount_max_php !== null ? (int) round($price->amount_max_php * 100) : $minimum,
+            'cost_source' => $price ? ($price->is_estimated ? 'destination_estimated' : 'destination_verified') : 'unknown',
+            'price_snapshot_at' => now(),
+        ];
     }
 
     public function index(Request $request): View
@@ -356,28 +392,14 @@ class TripController extends Controller
 
         if (! empty($validated['destination_slug'])) {
             $dest = Destination::query()->published()->with(['city', 'primaryCategory', 'prices.unit'])->where('slug', $validated['destination_slug'])->firstOrFail();
-            $price = $dest->primary_price;
-            $unitCode = $price?->unit?->code;
-
-            $minCents = $price ? (int) round($price->amount_min_php * 100) : null;
-            $maxCents = $price && $price->amount_max_php !== null ? (int) round($price->amount_max_php * 100) : $minCents;
 
             ItineraryActivity::create([
                 'itinerary_day_id' => $day->id,
                 'destination_id' => $dest->id,
                 'title' => $dest->official_name,
-                'location_text' => $dest->city?->name,
                 'start_time' => $validated['start_time'] ?? null,
-                'expense_category' => $dest->primaryCategory?->slug ?? 'activity',
-                'price_unit' => $unitCode,
-                'unit_quantity' => 1,
-                'rooms_count' => $unitCode === 'per_night' ? ($validated['rooms_count'] ?? 1) : null,
-                'estimated_cost_php' => $price ? $price->amount_min_php : 0,
-                'estimated_min_centavos' => $minCents,
-                'estimated_max_centavos' => $maxCents,
-                'cost_source' => $price ? ($price->is_estimated ? 'destination_estimated' : 'destination_verified') : 'unknown',
+                ...$this->destinationCosts($dest, (int) ($validated['rooms_count'] ?? 1)),
                 'is_custom' => false,
-                'price_snapshot_at' => now(),
                 'notes' => $validated['notes'] ?? null,
                 'sort_order' => $nextOrder,
             ]);

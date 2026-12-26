@@ -126,6 +126,11 @@ class TripPlanningTest extends TestCase
 
     public function test_guest_trip_drafts_merge_into_account_without_duplicates(): void
     {
+        $this->get('/my-trips')->assertViewHas('catalogDestinations', function ($catalog): bool {
+            $price = $catalog->firstWhere('slug', 'pearl-farm-cove-demo');
+
+            return $price['price_php'] === 2500.0 && $price['price_max_php'] === 4500.0 && $price['price_unit'] === 'day_tour';
+        });
         $user = User::factory()->create(['email_verified_at' => now()]);
 
         $payload = [
@@ -149,6 +154,10 @@ class TripPlanningTest extends TestCase
             ],
         ];
 
+        $this->actingAs($user)->postJson('/api/trips/merge-guest', $payload)
+            ->assertUnprocessable()->assertJsonValidationErrors('confirmed');
+        $this->assertDatabaseMissing('itineraries', ['title' => 'Samal Coastal Weekend']);
+        $payload['confirmed'] = true;
         $this->actingAs($user)
             ->postJson('/api/trips/merge-guest', $payload)
             ->assertOk()
@@ -168,7 +177,12 @@ class TripPlanningTest extends TestCase
             'itinerary_day_id' => $trip->days()->firstOrFail()->id,
             'title' => 'Pearl Farm Beach Resort (Sample)',
             'is_custom' => false,
+            'estimated_min_centavos' => 250000,
+            'estimated_max_centavos' => 450000,
+            'price_unit' => 'day_tour',
         ]);
+        $this->assertSame(2, $trip->nights_count);
+        $this->assertDatabaseHas('itinerary_activities', ['title' => 'Ferry terminal transfer', 'estimated_min_centavos' => 15000]);
     }
 
     public function test_guest_trip_merge_preserves_skipped_and_invalid_drafts_and_handles_unpublished_destinations(): void
@@ -177,6 +191,7 @@ class TripPlanningTest extends TestCase
         Itinerary::create(['user_id' => $user->id, 'title' => 'Existing Trip']);
 
         $payload = [
+            'confirmed' => true,
             'trips' => [
                 [
                     'title' => 'Existing Trip', // Duplicate title -> skipped, index 0 preserved
@@ -205,13 +220,14 @@ class TripPlanningTest extends TestCase
             ],
         ];
 
+        $payload['trips'][] = ['title' => 'Incomplete', 'days' => [['day_number' => 1, 'items' => [
+            ['title' => 'Keep this stop'], ['slug' => 'unresolved-stop'],
+        ]]]];
         $this->actingAs($user)
             ->postJson('/api/trips/merge-guest', $payload)
             ->assertOk()
-            ->assertJson([
-                'merged' => 1,
-                'merged_indexes' => [2],
-            ]);
+            ->assertJson(['merged' => 1, 'merged_indexes' => [2]]);
+        $this->assertDatabaseMissing('itineraries', ['title' => 'Incomplete']);
 
         $mergedTrip = Itinerary::where('user_id', $user->id)->where('title', 'Davao Heritage Walk')->firstOrFail();
         $activities = $mergedTrip->days()->firstOrFail()->activities()->orderBy('sort_order')->get();

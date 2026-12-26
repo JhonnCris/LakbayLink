@@ -1,19 +1,25 @@
 <?php
 
+use App\Domains\Administration\ResourceMonitoringService;
 use App\Domains\Administration\SourceCollectionService;
+use App\Domains\Administration\VisitorAnalyticsService;
+use App\Models\User;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Schedule;
+use Illuminate\Support\Str;
 
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
 Artisan::command('lakbay:collect-sources', function (SourceCollectionService $collector) {
-    $sources = DB::table('information_sources')->where('is_active', true)->get();
+    $sources = DB::table('information_sources')->where('is_active', true)->whereNotNull('base_url')->where('base_url', '!=', '')->get();
     if ($sources->isEmpty()) {
         $this->info('No active information sources registered.');
+
         return 0;
     }
 
@@ -36,6 +42,7 @@ Artisan::command('lakbay:check-stale', function () {
         ->update(['verification_status' => 'stale', 'updated_at' => now()]);
 
     $this->info("Flagged {$staleCount} destination(s) as stale for re-verification.");
+
     return 0;
 })->purpose('Flag published destinations older than 90 days for re-verification');
 
@@ -46,12 +53,13 @@ Artisan::command('lakbay:create-admin {email} {name=LakbayLink Owner}', function
 
     if (strlen($password) < 12) {
         $this->error('Password must be at least 12 characters.');
+
         return 1;
     }
 
-    $user = \App\Models\User::updateOrCreate(
+    $user = User::updateOrCreate(
         ['email' => $email],
-        ['name' => $name, 'password' => \Illuminate\Support\Facades\Hash::make($password), 'email_verified_at' => now()]
+        ['name' => $name, 'password' => Hash::make($password), 'email_verified_at' => now()]
     );
 
     $adminRoleId = DB::table('roles')->where('name', 'admin')->value('id');
@@ -64,25 +72,29 @@ Artisan::command('lakbay:create-admin {email} {name=LakbayLink Owner}', function
     }
 
     $this->info("Administrator account provisioned for {$email}. Enroll TOTP MFA under /admin/security.");
+
     return 0;
 })->purpose('Securely provision an administrator account (no hardcoded defaults)');
 
-Artisan::command('lakbay:prune-analytics {--days=90}', function (\App\Domains\Administration\VisitorAnalyticsService $analytics) {
+Artisan::command('lakbay:prune-analytics {--days=90}', function (VisitorAnalyticsService $analytics) {
     $days = (int) $this->option('days');
     $result = $analytics->pruneExpired($days);
     $this->info("Pruned {$result['events_deleted']} event(s) and {$result['sessions_deleted']} session(s) older than {$days} days.");
+
     return 0;
 })->purpose('Delete expired raw analytics records per privacy retention policy');
 
-Artisan::command('lakbay:snapshot-resources', function (\App\Domains\Administration\ResourceMonitoringService $resources) {
+Artisan::command('lakbay:snapshot-resources', function (ResourceMonitoringService $resources) {
     $count = $resources->recordSnapshot();
     $this->info("Captured {$count} resource monitoring snapshot metric(s).");
+
     return 0;
 })->purpose('Record free-tier resource usage snapshot');
 
 Artisan::command('lakbay:create-local-traveler {email=traveler@lakbaylink.test} {name=Local Traveler}', function () {
     if (! app()->environment('local', 'testing')) {
         $this->error('Refusing to create a local test account outside local/testing environment.');
+
         return 1;
     }
 
@@ -93,6 +105,7 @@ Artisan::command('lakbay:create-local-traveler {email=traveler@lakbaylink.test} 
 
     if (! $isLocalDb) {
         $this->error('Refusing to provision local test account on a non-local database host.');
+
         return 1;
     }
 
@@ -102,16 +115,17 @@ Artisan::command('lakbay:create-local-traveler {email=traveler@lakbaylink.test} 
     $generated = false;
 
     if ($password === '') {
-        $password = \Illuminate\Support\Str::password(14, true, true, false);
+        $password = Str::password(14, true, true, false);
         $generated = true;
     } elseif (strlen($password) < 8) {
         $this->error('Password must be at least 8 characters.');
+
         return 1;
     }
 
-    $user = \App\Models\User::updateOrCreate(
+    $user = User::updateOrCreate(
         ['email' => $email],
-        ['name' => $name, 'password' => \Illuminate\Support\Facades\Hash::make($password), 'email_verified_at' => now()]
+        ['name' => $name, 'password' => Hash::make($password), 'email_verified_at' => now()]
     );
 
     $roleId = DB::table('roles')->where('name', 'traveler')->value('id');
@@ -127,6 +141,7 @@ Artisan::command('lakbay:create-local-traveler {email=traveler@lakbaylink.test} 
     if ($generated) {
         $this->line("Generated local-only password (save this now, not stored in source): {$password}");
     }
+
     return 0;
 })->purpose('Provision a verified local-only tourist account for development testing');
 

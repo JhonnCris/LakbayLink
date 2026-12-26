@@ -1,5 +1,7 @@
 # LakbayLink development handoff
 
+See the [architecture audit](ARCHITECTURE_AUDIT.md) for current findings. After building assets, run `node tests/playwright/verify-map.mjs` with configuration uncached and port 8797 free. It uses temporary SQLite data, blocks external browser requests and checks explicit guest import consent.
+
 Resume from [the latest checkpoint](../PROGRESS_CHECKPOINT.md). Reviewed subsets 01–07 are already in PostgreSQL. Keep the master and verified import evidence separate. Follow [the production gates](finalization/04_ACCEPTANCE.md) for Batches 8 and 9.
 
 Research imports require independent source review. Follow [the schema rules](../research/schema/README.md) before using the master file. Its publication recommendations include unresolved operating status.

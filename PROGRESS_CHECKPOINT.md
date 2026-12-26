@@ -1,5 +1,13 @@
 # LakbayLink — Progress Checkpoint
 
+## Finalization C3 | Codex | 2026-12-26
+
+Local changes after e5ac0b4 cover city checks, feed eligibility, proposal review, guest budgets and explicit single-draft saving, plus Explore map failure states in three languages. See [architecture findings](docs/ARCHITECTURE_AUDIT.md). Moved the stale ignored public/hot marker to storage/app/vite-stale-hot. No catalog import or deployment in this pass.
+
+Pint and Vite passed. Before the final proposal guard, SQLite and PostgreSQL each passed 100 tests (686 assertions). After the guard, SourceCollectionAndMfaTest passed on both (7 tests, 53 assertions each). Isolated Chromium with external requests blocked passed layouts at 360/768/1440, map retry and no coordinates, detail navigation, guest pricing, login without upload and saving only the chosen draft. No live map tile or physical device claim.
+
+Next verify recommendation intent, remaining browser workflows and catalog evidence. Continue architecture and documentation review before local acceptance. Batches 8 and 9 remain gated.
+
 ## Finalization C2 | Codex | 2026-12-26
 
 After 13d71d5, imported reviewed subsets 03–07. Across all seven imports PostgreSQL gained 63 new destinations and one existing draft became public (Isla Reta). Confirmed 126 published, 27 drafts, two archived, 155 real total. All 64 publications have accepted observations (106). Each subset passed JSON Schema validation. Repeat previews matched 64 without new listings, destination updates, publications, observations or invalid records. Hours and amenity upserts can still replay. No external publication.

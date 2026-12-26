@@ -7,7 +7,8 @@
     x-data="{
         filtersOpen: false,
         showMap: false,
-        mapInitialized: false,
+        mapLoading: false,
+        mapFailed: false,
         compareSlugs: [],
         markers: @js($mapMarkers),
         query: @js($activeFilters['q']),
@@ -74,7 +75,7 @@
                 const resultsEl = document.getElementById('explore-results-region');
                 if (intentEl) intentEl.innerHTML = data.intent_html;
                 if (resultsEl) resultsEl.innerHTML = data.results_html;
-                if (this.showMap && window.L) this.initMap();
+                if (this.showMap) this.loadLeaflet();
             } catch (e) {
                 if (e.name !== 'AbortError') {
                     // Fallback gracefully without breaking UI
@@ -92,31 +93,39 @@
             }
         },
 
-        async toggleMap() {
+        toggleMap() {
             this.showMap = !this.showMap;
-            if (this.showMap && !this.mapInitialized) {
-                this.mapInitialized = true;
-                await this.loadLeaflet();
-            }
+            if (this.showMap) this.loadLeaflet();
         },
 
-        loadLeaflet() {
-            return new Promise((resolve) => {
-                if (window.L) {
-                    this.initMap();
-                    return resolve();
-                }
-                const link = document.createElement('link');
-                link.rel = 'stylesheet';
-                link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
-                document.head.appendChild(link);
-
-                const script = document.createElement('script');
-                script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-                script.onload = () => { this.initMap(); resolve(); };
-                script.onerror = () => resolve();
-                document.head.appendChild(script);
-            });
+        async loadLeaflet() {
+            if (this.mapLoading) return;
+            this.mapFailed = false;
+            if (!this.markers.length) return;
+            this.mapLoading = true;
+            try {
+                await Promise.all(['css', 'js'].map(type => new Promise((resolve, reject) => {
+                        if (type === 'js' ? window.L : document.getElementById('leaflet-css')?.sheet) return resolve();
+                        const asset = document.createElement(type === 'css' ? 'link' : 'script');
+                        const url = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.' + type;
+                        if (type === 'css') {
+                            asset.id = 'leaflet-css';
+                            asset.rel = 'stylesheet';
+                            asset.href = url;
+                        } else {
+                            asset.src = url;
+                        }
+                        asset.onload = resolve;
+                        asset.onerror = () => { asset.remove(); reject(); };
+                        document.head.appendChild(asset);
+                    })));
+                await this.$nextTick();
+                if (this.showMap && this.markers.length) this.initMap();
+            } catch {
+                this.mapFailed = true;
+            } finally {
+                this.mapLoading = false;
+            }
         },
 
         initMap() {
@@ -125,15 +134,26 @@
             if (el._leaflet_map) el._leaflet_map.remove();
             const map = window.L.map(el).setView([7.0731, 125.645], 11);
             el._leaflet_map = map;
-            window.L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            let loaded = false;
+            window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
                 maxZoom: 18,
                 attribution: '&copy; OpenStreetMap contributors'
-            }).addTo(map);
+            }).on('tileload', () => { loaded = true; })
+              .on('load', () => {
+                  if (el._leaflet_map === map && !loaded) this.mapFailed = true;
+              }).addTo(map);
 
             const bounds = [];
             this.markers.forEach((m) => {
                 const marker = window.L.marker([m.lat, m.lng]).addTo(map);
-                marker.bindPopup(`<strong>${m.name}</strong><br>${m.price}<br><a href='${m.url}'>View details</a>`);
+                const popup = document.createElement('div');
+                const name = document.createElement('strong');
+                name.textContent = m.name;
+                const link = document.createElement('a');
+                link.href = m.url;
+                link.textContent = @js(__('lakbay.explore.view_details'));
+                popup.append(name, document.createElement('br'), m.price ?? '', document.createElement('br'), link);
+                marker.bindPopup(popup);
                 bounds.push([m.lat, m.lng]);
             });
             if (bounds.length > 0) {
@@ -315,13 +335,15 @@
             </div>
 
             <!-- Lazy-loaded Optional Leaflet Map -->
-            <aside x-show="showMap" x-cloak class="rounded-lg border border-border-subtle bg-surface p-3 lg:sticky lg:top-20" aria-label="Interactive map view">
+            <aside x-show="showMap" x-cloak class="order-first rounded-lg border border-border-subtle bg-surface p-3 lg:sticky lg:top-20 lg:order-last" aria-label="{{ __('lakbay.explore.map_view') }}">
                 <div class="mb-2 flex items-center justify-between px-1">
-                    <span class="text-xs font-semibold text-ink">Map view · <span x-text="markers.length"></span> mapped places</span>
-                    <button type="button" @click="showMap = false" class="text-xs font-medium text-ink-muted hover:text-ink cursor-pointer">Hide</button>
+                    <span class="text-xs font-semibold text-ink" x-text="@js(__('lakbay.explore.mapped_places')).replace(':count', markers.length)"></span>
+                    <button type="button" @click="showMap = false" class="text-xs font-medium text-ink-muted hover:text-ink cursor-pointer">{{ __('lakbay.explore.hide_map') }}</button>
                 </div>
-                <div id="lakbay-map" class="h-[380px] w-full rounded-md bg-surface-warm"></div>
-                <p class="mt-2 px-1 text-[11px] text-ink-muted">{{ __('lakbay.explore.map_attribution') }}</p>
+                <p role="status" x-show="!markers.length || mapFailed" class="px-1 py-3 text-sm text-ink-muted"
+                   x-text="markers.length ? @js(__('lakbay.explore.map_unavailable')) : @js(__('lakbay.explore.map_empty'))"></p>
+                <div x-show="markers.length && !mapFailed" id="lakbay-map" class="h-[380px] w-full rounded-md bg-surface-warm"></div>
+                <p x-show="markers.length && !mapFailed" class="mt-2 px-1 text-[11px] text-ink-muted">{{ __('lakbay.explore.map_attribution') }}</p>
             </aside>
         </div>
     </div>
