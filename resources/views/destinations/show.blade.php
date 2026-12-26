@@ -28,6 +28,7 @@
             <i class="ph ph-map-pin text-base text-forest" aria-hidden="true"></i>
             <span>{{ $destination->address_line ?? $destination->city?->name }}</span>
         </p>
+        <x-place-reviews :place="$destination" />
     </div>
 
     @include('business.public-details')
@@ -48,7 +49,7 @@
         }
     @endphp
     <div class="mb-8">
-        <x-image-gallery :images="$detailGallery" :eager="true" aspect-class="h-64 sm:h-80 lg:h-[410px]" rounded-class="rounded-xl" />
+        <x-image-gallery :place="$destination" :images="$detailGallery" :eager="true" aspect-class="h-64 sm:h-80 lg:h-[410px]" rounded-class="rounded-xl" />
 
     </div>
 
@@ -200,19 +201,15 @@
             <h2 class="mb-4 font-serif text-2xl font-medium text-ink">Nearby &amp; related</h2>
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 @foreach ($related as $item)
-                    <a href="{{ route('destinations.show', $item->slug) }}" class="flex min-w-0 items-center gap-3 rounded-lg border border-border-subtle bg-surface p-2.5 hover:border-border-strong">
-                        @if ($item->primary_image)
-                            <img src="{{ $item->primary_image }}" alt="{{ $item->official_name }}" loading="lazy" class="h-16 w-20 shrink-0 rounded-md object-cover">
-                        @else
-                            <div class="flex h-16 w-20 shrink-0 items-center justify-center rounded-md bg-surface-warm text-sage">
-                                <i class="ph ph-image text-lg" aria-hidden="true"></i>
-                            </div>
-                        @endif
-                        <div class="min-w-0 flex-1">
+                    <div class="flex min-w-0 items-center gap-3 rounded-lg border border-border-subtle bg-surface p-2.5 hover:border-border-strong">
+                        <div class="h-16 w-20 shrink-0 overflow-hidden rounded-md">
+                            <x-place-directions :place="$item" thumbnail />
+                        </div>
+                        <a href="{{ route('destinations.show', $item->slug) }}" class="min-w-0 flex-1 hover:underline">
                             <p class="truncate text-sm font-semibold text-ink">{{ $item->official_name }}</p>
                             <p class="truncate text-xs text-ink-muted">{{ $item->city?->name }} · {{ $item->formatted_price }}</p>
-                        </div>
-                    </a>
+                        </a>
+                    </div>
                 @endforeach
             </div>
         </section>

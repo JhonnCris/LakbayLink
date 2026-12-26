@@ -97,14 +97,14 @@ class RecommendationEngineTest extends TestCase
         $this->assertSame($run1, $run2);
     }
 
-    public function test_explore_ui_displays_why_this_place_and_needs_confirmation_separately(): void
+    public function test_explore_ui_separates_review_links_from_unconfirmed_requirements(): void
     {
         $response = $this->get('/explore?q='.urlencode('Somewhere accessible for wheelchair users'));
 
         $response->assertStatus(200);
         $response->assertSee('Wheelchair / step-free access');
         $response->assertSee('May fit — needs confirmation');
-        $response->assertSee('Why?');
+        $response->assertSee('Find reviews on Google Maps')->assertDontSee('Why?');
     }
 
     public function test_recommendation_engine_benchmark_on_200_synthetic_candidates(): void

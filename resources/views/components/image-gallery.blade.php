@@ -1,4 +1,5 @@
 @props([
+    'place',
     'images' => [], // [['src' => ?string, 'alt' => string, 'attribution' => ?string]]
     'eager' => false,
     'href' => null,
@@ -15,9 +16,8 @@
 @endphp
 
 @if ($count === 0)
-    <div class="relative flex flex-col items-center justify-center gap-1.5 overflow-hidden bg-surface-warm/80 text-ink-muted {{ $aspectClass }} {{ $roundedClass }}">
-        <i class="ph ph-image text-2xl text-sage" aria-hidden="true"></i>
-        <span class="px-3 text-center text-[11px] font-medium">{{ __('lakbay.detail.photo_unavailable') }}</span>
+    <div class="relative overflow-hidden {{ $aspectClass }} {{ $roundedClass }}">
+        <x-place-directions :place="$place" />
     </div>
 @else
 <div
@@ -44,6 +44,7 @@
     @if ($href)
         </a>
     @endif
+    <x-place-directions :place="$place" overlay />
     <p x-cloak x-show="failed[idx]" role="status" class="flex h-full items-center justify-center px-10 text-center text-xs text-ink-muted">
         {{ __('lakbay.detail.photo_failed') }}
     </p>

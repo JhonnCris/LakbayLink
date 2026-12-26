@@ -16,10 +16,25 @@ class DestinationDiscoveryService
         private readonly RecommendationEngine $engine,
     ) {}
 
+    private function foodPattern(string $query): ?string
+    {
+        $allYouCanEat = '(?:eat[\s-]+all[\s-]+you[\s-]+can|all[\s-]+you[\s-]+can[\s-]+eat)';
+        $unlimited = '(?:unli(?:mited)?|'.$allYouCanEat.')';
+        if (preg_match('/\bwings\b/u', $query)) {
+            return preg_match('/\b'.$unlimited.'\b/u', $query)
+                ? '/\b(?:'.$unlimited.'[\s-]+(?:chicken[\s-]+)?wings|wings[\s-]+'.$unlimited.')\b/iu'
+                : '/\bwings\b/iu';
+        }
+
+        $buffet = '/\b(?:buffets?|'.$allYouCanEat.')\b/iu';
+
+        return preg_match($buffet, $query) ? $buffet : null;
+    }
+
     /**
      * @param  array<string, mixed>  $filters
      * @return array{
-     *     destinations: LengthAwarePaginator,
+     *     destinations: LengthAwarePaginator<int, Destination>,
      *     has_published_catalog: bool,
      *     needs_confirmation: \Illuminate\Support\Collection<int, Destination>,
      *     intent: array<string, mixed>,
@@ -62,14 +77,22 @@ class DestinationDiscoveryService
         $hasPublishedCatalog = $candidates->isNotEmpty();
         if ($rawQuery !== '') {
             $name = mb_strtolower($rawQuery);
-            $exact = $candidates->filter(fn (Destination $place): bool => mb_strtolower($place->official_name) === $name);
-            if ($exact->isNotEmpty()) {
+            $nameMatches = $candidates->filter(fn (Destination $place): bool => mb_strtolower($place->official_name) === $name);
+            if ($nameMatches->isEmpty() && str_contains($name, ' ') && ! in_array($name, ['davao city', 'samal island'], true)) {
+                $nameMatches = $candidates->filter(fn (Destination $place): bool => mb_stripos($place->official_name, $name) !== false);
+            }
+            if ($nameMatches->isNotEmpty()) {
                 // City and category words in an official name are not additional requirements.
-                $candidates = $exact;
+                $candidates = $nameMatches;
                 $intent = $this->interpreter->interpret('');
                 $intent['raw_query'] = $rawQuery;
+            } elseif ($pattern = $this->foodPattern($name)) {
+                $candidates = $candidates->filter(fn (Destination $place): bool => $place->verification_status !== 'disputed'
+                    && preg_match($pattern, $place->official_name.' '.$place->visitorSummary().' '.$place->visitorDescription()) === 1);
             } elseif (empty($intent['explicit']) && empty($intent['soft']) && empty($intent['exclusions']) && empty($intent['budget_detail'])) {
-                $candidates = $candidates->filter(fn (Destination $place): bool => mb_stripos($place->official_name, $rawQuery) !== false);
+                $candidates = $candidates->filter(fn (Destination $place): bool => mb_stripos($place->official_name, $rawQuery) !== false
+                    || (mb_strlen($name) >= 3 && $place->verification_status !== 'disputed'
+                        && mb_stripos($place->visitorSummary().' '.$place->visitorDescription(), $rawQuery) !== false));
             }
         }
 
@@ -131,7 +154,7 @@ class DestinationDiscoveryService
             $page,
             [
                 'path' => request()->url(),
-                'query' => request()->query(),
+                'query' => $filters,
             ]
         );
 

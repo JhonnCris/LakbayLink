@@ -5,6 +5,7 @@
 @section('content')
 <div
     x-data="{
+        ...searchPreview(true),
         filtersOpen: false,
         showMap: false,
         mapLoading: false,
@@ -12,77 +13,30 @@
         compareSlugs: [],
         markers: @js($mapMarkers),
         query: @js($activeFilters['q']),
-        isSearching: false,
-        debounceTimer: null,
-        abortCtrl: null,
         headingText: @js(__('lakbay.explore.places_in', ['area' => in_array($activeFilters['area'], ['samal', 'samal-island'], true) ? 'Samal Island' : (in_array($activeFilters['area'], ['davao', 'davao-city'], true) ? 'Davao City' : __('lakbay.explore.davao_and_samal'))])),
         totalLabel: @js($destinations->total() . ' ' . ($destinations->total() === 1 ? __('lakbay.explore.destination_singular') : __('lakbay.explore.destination_plural'))),
 
         init() {
-            window.addEventListener('popstate', () => {
-                const params = new URLSearchParams(window.location.search);
-                this.query = params.get('q') || '';
-                this.fetchResults(window.location.href, false);
-            });
-        },
-
-        scheduleSearch() {
-            clearTimeout(this.debounceTimer);
-            this.debounceTimer = setTimeout(() => {
-                this.runSearch(true);
-            }, 400);
+            const url = new URL(window.location.href);
+            if (url.searchParams.has('partial') || url.searchParams.has('preview')) {
+                url.searchParams.delete('partial');
+                url.searchParams.delete('preview');
+                window.history.replaceState({}, '', url);
+            }
         },
 
         clearSearch() {
-            this.query = '';
-            this.runSearch(true);
+            this.scheduleSearch('');
+            this.runSearch();
         },
 
-        async runSearch(replaceHistory = true) {
-            clearTimeout(this.debounceTimer);
-            const params = new URLSearchParams(window.location.search);
-            if (this.query.trim()) {
-                params.set('q', this.query.trim());
-            } else {
-                params.delete('q');
-            }
-            params.delete('page');
-            const qs = params.toString();
-            const targetUrl = '{{ route('explore') }}' + (qs ? '?' + qs : '');
-            if (replaceHistory) {
-                window.history.replaceState({}, '', targetUrl);
-            }
-            await this.fetchResults(targetUrl, true);
-        },
-
-        async fetchResults(targetUrl) {
-            if (this.abortCtrl) this.abortCtrl.abort();
-            this.abortCtrl = new AbortController();
-            this.isSearching = true;
-
-            try {
-                const sep = targetUrl.includes('?') ? '&' : '?';
-                const res = await fetch(targetUrl + sep + 'partial=1', {
-                    signal: this.abortCtrl.signal,
-                    headers: { 'X-Lakbay-Partial': '1', 'Accept': 'application/json' }
-                });
-                if (!res.ok) return;
-                const data = await res.json();
-                this.headingText = data.heading;
-                this.totalLabel = data.total_label;
-                this.markers = data.markers || [];
-                const intentEl = document.getElementById('explore-intent-region');
-                const resultsEl = document.getElementById('explore-results-region');
-                if (intentEl) intentEl.innerHTML = data.intent_html;
-                if (resultsEl) resultsEl.innerHTML = data.results_html;
-                if (this.showMap) this.loadLeaflet();
-            } catch (e) {
-                if (e.name !== 'AbortError') {
-                    // Fallback gracefully without breaking UI
-                }
-            } finally {
-                this.isSearching = false;
-            }
+        applyResults(data) {
+            this.headingText = data.heading;
+            this.totalLabel = data.total_label;
+            this.markers = data.markers || [];
+            document.getElementById('explore-intent-region').innerHTML = data.intent_html;
+            document.getElementById('explore-results-region').innerHTML = data.results_html;
+            if (this.showMap) this.loadLeaflet();
         },
 
         toggleCompare(slug) {
@@ -173,15 +127,28 @@
                     action="{{ route('explore') }}"
                     method="get"
                     role="search"
-                    @submit.prevent="runSearch(true)"
-                    class="flex min-h-11 min-w-0 flex-1 basis-[260px] items-center gap-2 rounded-lg border border-border-strong bg-surface px-3.5 focus-within:border-forest"
+                    @submit.prevent="closePreview(); runSearch()"
+                    @click.outside="closePreview()"
+                    class="relative flex min-h-11 min-w-0 flex-1 basis-[260px] items-center gap-2 rounded-lg border border-border-strong bg-surface px-3.5 focus-within:border-forest"
                 >
                     <i class="ph ph-magnifying-glass text-base text-ink-muted shrink-0" aria-hidden="true"></i>
                     <input
                         type="text"
                         name="q"
                         x-model="query"
-                        @input="scheduleSearch()"
+                        role="combobox"
+                        aria-autocomplete="list"
+                        aria-controls="place-previews"
+                        :aria-expanded="previewOpen.toString()"
+                        :aria-activedescendant="previewIndex >= 0 ? 'place-option-' + previewIndex : null"
+                        @keydown.down.prevent="movePreview(1)"
+                        @keydown.up.prevent="movePreview(-1)"
+                        @keydown.enter="choosePreview($event)"
+                        @keydown.escape="closePreview()"
+                        @keydown.tab="closePreview()"
+                        maxlength="200"
+                        @input="scheduleSearch($event.target.value)"
+                        @focus="previewOpen = query.trim().length >= 2 && (places.length || maps.length) > 0"
                         autocomplete="off"
                         aria-label="Search destinations"
                         placeholder="{{ __('lakbay.explore.search_placeholder') }}"
@@ -205,6 +172,7 @@
                     >
                         <i class="ph ph-x text-sm" aria-hidden="true"></i>
                     </button>
+                    <x-place-previews />
                 </form>
 
                 <div class="relative flex flex-wrap items-stretch gap-2 shrink-0">
@@ -329,6 +297,7 @@
             </span>
         </div>
 
+        <p role="alert" x-show="searchFailed && !previewOpen" x-cloak>{{ __('lakbay.explore.search_error') }}</p>
         <div class="grid gap-6" :class="showMap ? 'lg:grid-cols-[1.35fr_1fr] lg:items-start' : ''">
             <div id="explore-results-region">
                 @include('partials.explore-results')

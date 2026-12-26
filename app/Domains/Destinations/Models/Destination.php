@@ -165,6 +165,16 @@ class Destination extends Model
         return $this->verification_status !== 'disputed' && $this->latitude !== null && $this->longitude !== null;
     }
 
+    public function mapSearchQuery(): string
+    {
+        $address = $this->verification_status === 'disputed' ? '' : trim((string) $this->address_line);
+        $city = (string) $this->city?->name;
+
+        return implode(' ', array_filter([
+            $this->official_name, $address, str_contains($address, $city) ? null : $city, 'Philippines',
+        ]));
+    }
+
     public function getFormattedPriceAttribute(): string
     {
         $price = $this->primary_price;

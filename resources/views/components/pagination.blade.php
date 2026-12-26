@@ -1,6 +1,6 @@
 @if ($paginator->hasPages())
-    <nav aria-label="Pagination" class="flex flex-col items-center justify-between gap-3 border-t border-border-subtle pt-5 sm:flex-row">
-        <p class="text-xs text-ink-muted">
+    <nav aria-label="Pagination" class="flex flex-col items-center gap-3 border-t border-border-subtle pt-5">
+        <p class="text-center text-xs text-ink-muted">
             {{ __('lakbay.pagination.showing', [
                 'first' => $paginator->firstItem(),
                 'last' => $paginator->lastItem(),

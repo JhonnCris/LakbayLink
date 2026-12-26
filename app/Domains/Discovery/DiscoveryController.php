@@ -82,10 +82,43 @@ class DiscoveryController extends Controller
             'status' => ['nullable', 'string', 'max:32'],
         ]);
 
-        $page = max(1, (int) $request->query('page', 1));
-        $result = $this->discovery->search($validated, 9, $page);
+        $preview = $request->wantsJson() && $request->boolean('preview');
+        $page = $preview ? 1 : max(1, (int) $request->query('page', 1));
+        $result = $this->discovery->search($validated, $preview ? 5 : 9, $page);
+
+        $partial = $request->header('X-Lakbay-Partial') === '1'
+            || ($request->wantsJson() && $request->boolean('partial'));
+
+        $maps = [];
+        $filters = $result['active_filters'];
+        if ($result['destinations']->total() === 0 && mb_strlen($filters['q']) >= 2) {
+            $areas = match ($filters['area']) {
+                'samal', 'samal-island' => ['Samal Island'],
+                'davao', 'davao-city' => ['Davao City'],
+                default => ['Davao City', 'Samal Island'],
+            };
+            foreach ($areas as $area) {
+                $maps[$area] = 'https://www.google.com/maps/search/?api=1&query='.rawurlencode($filters['q'].' '.$area.', Philippines');
+            }
+        }
+
+        $places = [];
+        if ($preview || $partial) {
+            $places = $result['destinations']->getCollection()->take(5)->map(fn (Destination $place) => [
+                'name' => $place->official_name,
+                'location' => $place->address_line ?: $place->city?->name,
+                'summary' => $place->verification_status === 'disputed' ? '' : $place->visitorSummary(),
+                'url' => route('destinations.show', $place->slug, false),
+            ]);
+
+            if ($preview) {
+                return response()->json(['places' => $places, 'maps' => $maps])->header('X-Robots-Tag', 'noindex');
+            }
+        }
 
         $viewData = [
+            'searchFilters' => $validated,
+            'maps' => $maps,
             'destinations' => $result['destinations'],
             'hasPublishedCatalog' => $result['has_published_catalog'],
             'needsConfirmation' => $result['needs_confirmation'],
@@ -95,7 +128,7 @@ class DiscoveryController extends Controller
             'isCuratedFallback' => $result['is_curated_fallback'],
         ];
 
-        if ($request->boolean('partial') || $request->header('X-Lakbay-Partial') === '1') {
+        if ($partial) {
             $area = $result['active_filters']['area'] ?? '';
             $headingLocation = in_array($area, ['samal', 'samal-island'], true)
                 ? 'Samal Island'
@@ -103,6 +136,8 @@ class DiscoveryController extends Controller
             $totalCount = $result['destinations']->total();
 
             return response()->json([
+                'places' => $places,
+                'maps' => $maps,
                 'heading' => __('lakbay.explore.places_in', ['area' => $headingLocation]),
                 'total_label' => $totalCount.' '.($totalCount === 1 ? __('lakbay.explore.destination_singular') : __('lakbay.explore.destination_plural')),
                 'intent_html' => view('partials.explore-intent', $viewData)->render(),

@@ -141,6 +141,41 @@ try {
         }
     }
 
+    const search = page.locator('input[name="q"][role="combobox"]');
+    for (const path of ['/', '/explore']) {
+        await page.goto(path);
+        await search.fill('unli wings');
+        const maps = page.locator('#place-previews a[href*="maps/search"]');
+        await maps.first().waitFor();
+        assert.equal(new URL(await maps.first().getAttribute('href')).searchParams.get('query'), 'unli wings Davao City, Philippines');
+        await search.fill('Kapeweños');
+        const option = page.getByRole('option', { name: /Kapeweños/ });
+        await option.waitFor();
+        await search.press('ArrowDown');
+        assert.equal(await search.getAttribute('aria-activedescendant'), await option.getAttribute('id'));
+        await search.press('Enter');
+        await page.waitForURL('**/destinations/kapewenos-roastery-demo');
+        const reviews = page.locator('a[href*="maps/search"]').first();
+        assert.match(new URL(await reviews.getAttribute('href')).searchParams.get('query'), /Kapeweños Roastery/);
+        const directions = page.locator('a[href*="maps/dir/"]').first();
+        assert.equal(new URL(await directions.getAttribute('href')).searchParams.get('destination'), '7.0842,125.6131');
+        await directions.click({ trial: true });
+    }
+    await page.goto('/explore');
+    await search.fill('Sample');
+    await page.locator('#place-previews [role="option"]').first().waitFor();
+    await search.press('Escape');
+    const next = page.locator('nav[aria-label="Pagination"] a[rel="next"]');
+    const pageTwo = new URL(await next.getAttribute('href'));
+    assert.equal(pageTwo.searchParams.get('q'), 'Sample');
+    assert.equal(pageTwo.searchParams.has('partial'), false);
+    await next.click();
+    await page.waitForURL(pageTwo.href);
+    await page.locator('article').first().waitFor();
+    await page.locator('nav[aria-label="Pagination"] a[rel="prev"]').click();
+    await page.waitForURL(url => url.searchParams.get('page') === '1');
+    await page.locator('article').first().waitFor();
+
     await page.goto('/explore');
     const toggle = page.locator('button[aria-pressed]').filter({ hasText: /map/i }).first();
     await toggle.click();

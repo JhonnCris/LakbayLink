@@ -1,5 +1,14 @@
 # LakbayLink — Progress Checkpoint
 
+## C21 discovery checkpoint · paused before map preview
+
+Based on `55e6eff`. Render Events still showed `f5c9a58` live. No deploy or catalog changes in this checkpoint.
+
+- Centered pagination and fixed raw JSON navigation from live results and suggested filters. The old café page 2 URL now opens HTML. Added keyboard previews on Home and Explore, branch-specific Google Maps review searches, and directions on photos and missing-photo pins.
+- Directions currently open Google Maps separately. Reviews stay on Maps. No Google data was imported. “Unli wings” offers a Maps search when the catalog has no match.
+- Passed 35 focused tests with 248 assertions on each of SQLite and isolated PostgreSQL, Pint, Larastan level 5, Vite, and the isolated Playwright suite. Desktop and mobile checks covered the old link, refresh, Back, branch previews and link targets. One earlier registration navigation timed out and passed on rerun. External route guidance and physical Android remain unverified.
+- Next work is the in-page map preview and return flow in the handoff. Resume from this checkpoint before deployment.
+
 ## C21 guest release on the LakbayLink domain · 27 December 2026
 
 Render confirmed `f5c9a58` live at https://lakbaylink.ddnsfree.com after [CI 51966347201](https://github.com/JhonnCris/LakbayLink/actions/runs/51966347201). This is a guest release with staff MFA. The former homepage redirects here. Keep other old paths reachable for trips stored on the original browser origin.

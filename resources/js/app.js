@@ -7,11 +7,109 @@ document.addEventListener('submit', event => {
     if (message && !window.confirm(message)) event.preventDefault();
 });
 
+function searchPreview(live = false) {
+    return {
+        previewOpen: false,
+        previewIndex: -1,
+        places: [],
+        maps: [],
+        searchFailed: false,
+        isSearching: false,
+        debounceTimer: null,
+        abortCtrl: null,
+
+        closePreview() {
+            this.previewOpen = false;
+            this.previewIndex = -1;
+        },
+
+        movePreview(step) {
+            const count = this.places.length || this.maps.length;
+            if (!count) return;
+            this.previewOpen = true;
+            this.previewIndex = this.previewIndex < 0
+                ? (step > 0 ? 0 : count - 1)
+                : (this.previewIndex + step + count) % count;
+            this.$nextTick(() => document.getElementById('place-option-' + this.previewIndex)?.scrollIntoView({block: 'nearest'}));
+        },
+
+        choosePreview(event) {
+            if (event.isComposing) return;
+            const selected = this.places[this.previewIndex];
+            const map = this.maps[this.previewIndex];
+            this.closePreview();
+            if (selected) {
+                event.preventDefault();
+                window.location.assign(selected.url);
+            } else if (map) {
+                event.preventDefault();
+                window.open(map[1], '_blank', 'noopener,noreferrer');
+            }
+        },
+
+        scheduleSearch(value) {
+            this.query = value;
+            clearTimeout(this.debounceTimer);
+            this.abortCtrl?.abort();
+            this.places = [];
+            this.maps = [];
+            this.closePreview();
+            this.searchFailed = false;
+            this.previewOpen = value.trim().length >= 2;
+            this.isSearching = live || this.previewOpen;
+            if (this.isSearching) {
+                this.debounceTimer = setTimeout(() => this.runSearch(), 300);
+            }
+        },
+
+        async runSearch() {
+            clearTimeout(this.debounceTimer);
+            this.abortCtrl?.abort();
+            const controller = new AbortController();
+            this.abortCtrl = controller;
+            const url = new URL('/explore', window.location.origin);
+            if (live) url.search = window.location.search;
+            if (!live && this.region) url.searchParams.set('area', this.region);
+            url.searchParams.delete('partial');
+            url.searchParams.delete('preview');
+            url.searchParams.delete('page');
+            url.searchParams.delete('q');
+            if (this.query.trim()) url.searchParams.set('q', this.query.trim());
+            this.isSearching = true;
+            this.searchFailed = false;
+            try {
+                const request = new URL(url);
+                request.searchParams.set(live ? 'partial' : 'preview', '1');
+                const response = await fetch(request, {
+                    signal: controller.signal,
+                    headers: { Accept: 'application/json' },
+                });
+                if (!response.ok) throw new Error('Search unavailable');
+                const data = await response.json();
+                if (controller.signal.aborted) return;
+                this.places = data.places;
+                this.maps = Object.entries(data.maps);
+                if (live) {
+                    window.history.replaceState({}, '', url);
+                    this.applyResults(data);
+                }
+            } catch {
+                if (!controller.signal.aborted) this.searchFailed = true;
+            } finally {
+                if (!controller.signal.aborted) this.isSearching = false;
+            }
+        },
+    };
+}
+
+Alpine.data('searchPreview', searchPreview);
+
 /**
  * Progressive, one-decision-at-a-time Discovery Composer (max 3 decisions).
  * Adapts budget options and units to the selected experience category.
  */
 Alpine.data('discoveryComposer', (initialRegion = '') => ({
+    ...searchPreview(),
     open: false,
     mode: 'search', // 'search' | 'guide'
     query: '',
@@ -71,10 +169,12 @@ Alpine.data('discoveryComposer', (initialRegion = '') => ({
     ],
 
     openPanel() {
-        this.open = true;
+        this.open = this.query.trim().length < 2;
+        this.previewOpen = !this.open;
     },
 
     closePanel() {
+        this.closePreview();
         this.open = false;
     },
 

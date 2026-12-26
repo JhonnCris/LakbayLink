@@ -16,7 +16,17 @@
             @click="openPanel()"
             autocomplete="off"
             aria-label="{{ __('lakbay.home.search_placeholder') }}"
-            aria-controls="lakbay-composer-panel"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-controls="place-previews"
+            :aria-expanded="previewOpen.toString()"
+            :aria-activedescendant="previewIndex >= 0 ? 'place-option-' + previewIndex : null"
+            @keydown.down.prevent="movePreview(1)"
+            @keydown.up.prevent="movePreview(-1)"
+            @keydown.enter="choosePreview($event)"
+            @keydown.escape="closePreview()"
+            @keydown.tab="closePreview()"
+            @input="open = false; scheduleSearch($event.target.value)"
             placeholder="{{ __('lakbay.home.search_placeholder') }}"
             class="min-w-0 flex-1 bg-transparent py-2 text-[0.96rem] text-ink placeholder:text-ink-muted/80 focus:outline-none"
         >
@@ -24,7 +34,7 @@
             <label class="order-last flex min-h-11 w-full items-center gap-2 border-t border-border-subtle pt-1 sm:order-none sm:w-auto sm:border-t-0 sm:border-l sm:pt-0 sm:pl-3">
                 <i class="ph ph-map-pin text-xl text-forest" aria-hidden="true"></i>
                 <span class="sr-only">{{ __('lakbay.home.locations') }}</span>
-                <select name="area" x-model="region" @focus="closePanel()" @change="selectedLocation = region" class="min-h-11 min-w-0 flex-1 cursor-pointer bg-transparent text-sm font-medium sm:max-w-40">
+                <select name="area" x-model="region" @focus="closePanel()" @change="selectedLocation = $event.target.value; query.trim().length >= 2 && scheduleSearch(query)" class="min-h-11 min-w-0 flex-1 cursor-pointer bg-transparent text-sm font-medium sm:max-w-40">
                     <option value="">{{ __('lakbay.home.anywhere') }}</option>
                     @foreach($cities as $city)
                         <option value="{{ $city->slug }}">{{ $city->name }}</option>
@@ -39,6 +49,7 @@
             <span class="sr-only sm:not-sr-only">{{ __('lakbay.home.search_action') }}</span>
             <i class="ph ph-arrow-right text-base" aria-hidden="true"></i>
         </button>
+        <x-place-previews />
     </form>
 
     <!-- Progressively revealed panel (adaptive bottom sheet on mobile) -->

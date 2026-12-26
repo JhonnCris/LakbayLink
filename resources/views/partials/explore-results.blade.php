@@ -18,6 +18,15 @@
             <p class="mx-auto mt-1 max-w-md text-sm text-ink-muted">
                 {{ __('lakbay.explore.no_matches_body') }}
             </p>
+            @foreach ($maps as $area => $url)
+                <div>
+                    <a href="{{ $url }}" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-forest hover:underline">
+                        {{ __('lakbay.explore.search_maps') }} · {{ $area }}
+                        <span class="sr-only">{{ __('lakbay.explore.new_tab') }}</span>
+                        <i class="ph ph-arrow-up-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+            @endforeach
             <a href="{{ route('explore') }}" class="mt-4 inline-flex min-h-11 items-center rounded-md bg-forest px-5 text-sm font-semibold text-white hover:bg-forest-hover">
                 {{ __('lakbay.explore.show_all') }}
             </a>
@@ -41,7 +50,7 @@
             <article class="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border-subtle bg-surface shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-sage hover:shadow-md">
                 {{-- Edge-to-edge Photography Container --}}
                 <div class="relative shrink-0">
-                    <x-image-gallery :href="route('destinations.show', $dest->slug)" :images="$galleryImages" aspect-class="h-48" rounded-class="rounded-none" />
+                    <x-image-gallery :place="$dest" :href="route('destinations.show', $dest->slug)" :images="$galleryImages" aspect-class="h-48" rounded-class="rounded-none" />
 
                     {{-- Independent Bookmark Button --}}
                     <button
@@ -76,31 +85,11 @@
                         <p class="mt-1.5 text-sm leading-relaxed text-ink-muted line-clamp-2">{{ $dest->visitorSummary() }}</p>
                     </div>
 
-                    <div class="space-y-3" x-data="{ whyOpen: false }">
-                        {{-- 4. Compact Recommendation Indicator --}}
-                        <div class="relative z-20 text-xs">
-                            <div class="flex items-start justify-between gap-2 text-forest">
-                                <span class="inline-flex items-start gap-1.5 font-medium">
-                                    <i class="ph-fill ph-check-circle mt-0.5 text-sm shrink-0" aria-hidden="true"></i>
-                                    <span class="text-ink-muted">{{ $dest->getAttribute('match_explanation') }}</span>
-                                </span>
-                                @if (!empty($dest->getAttribute('why_details')))
-                                    <button
-                                        type="button"
-                                        @click.stop.prevent="whyOpen = !whyOpen"
-                                        :aria-expanded="whyOpen.toString()"
-                                        class="shrink-0 font-semibold text-forest underline underline-offset-2 hover:text-evergreen cursor-pointer"
-                                    >
-                                        {{ __('lakbay.explore.why') }}
-                                    </button>
-                                @endif
-                            </div>
-                            <ul x-show="whyOpen" x-cloak class="mt-2 space-y-1 rounded-lg bg-canvas p-2.5 text-[11px] font-normal text-ink">
-                                @foreach ($dest->getAttribute('why_details') ?? [] as $wd)
-                                    <li><strong>{{ $wd['dimension'] }}:</strong> {{ $wd['detail'] }}</li>
-                                @endforeach
-                            </ul>
-                        </div>
+                    <div class="space-y-2">
+                        @if(collect($dest->getAttribute('why_details'))->whereNotIn('dimension', ['Experience', 'Location'])->isNotEmpty())
+                            <p class="text-xs text-ink-muted">{{ $dest->getAttribute('match_explanation') }}</p>
+                        @endif
+                        <x-place-reviews :place="$dest" />
 
                         {{-- 5 & 6. Price + Compare Section --}}
                         <div class="relative z-20 flex items-center justify-between gap-3 border-t border-border-subtle/70 pt-3">

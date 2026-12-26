@@ -73,7 +73,7 @@
             @forelse($featured as $place)
                 <article class="group">
                     @php($gallery = $place->media->map(fn ($photo) => ['src' => $photo->displayUrl(), 'alt' => $photo->alt_text])->values()->all())
-                    <x-image-gallery :images="$gallery" :href="route('destinations.show', $place->slug)" aspect-class="aspect-[4/3]" />
+                    <x-image-gallery :place="$place" :images="$gallery" :href="route('destinations.show', $place->slug)" aspect-class="aspect-[4/3]" />
                     <a class="block" href="{{ route('destinations.show', $place->slug) }}">
                         <p class="mt-4 text-xs font-semibold text-terracotta-ink">{{ $place->city->name }} · {{ $place->primaryCategory?->name }}</p>
                         <h3 class="mt-2 font-serif text-2xl leading-tight text-evergreen group-hover:underline">{{ $place->official_name }}</h3>

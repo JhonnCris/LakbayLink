@@ -1,5 +1,11 @@
 # LakbayLink development handoff
 
+## Resume at the map preview
+
+The owner paused before implementation of the in-page preview. The existing directions link in `components/place-directions.blade.php` is the fallback. Reuse Explore’s lazy Leaflet loader and attributed OpenStreetMap tiles for a shared accessible dialog. Show the name, address, trusted marker where available, Back and Open in Google Maps. Keep the external link separate and request no location permission. Exclude disputed coordinates. Only 19 of 127 real published listings have verified coordinate pairs in the local catalog.
+
+Test the button, Escape, browser and Android Back with search, filters, page, scroll, gallery, focus and guest trips preserved. Cover missing coordinates, unavailable tiles and gallery controls. Check CI and scan before deployment. Render last showed `f5c9a58`. Preserve unrelated working changes and the existing guest release settings.
+
 ## C21 guest release on the LakbayLink domain · 27 December 2026
 
 Use https://lakbaylink.ddnsfree.com and staff-only /login. Render serves `f5c9a58` in browse mode. Never import the catalog again to update the photos. The hosted review manifest has already been applied. Keep credited assets in any rollback build. Check the 106 photo notes in Admin → Photography. Match destination identity and reuse terms independently. Do not replace the disputed Pearl Farm information with editorial copy.

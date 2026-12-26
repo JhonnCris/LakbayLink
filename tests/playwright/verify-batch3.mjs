@@ -65,9 +65,8 @@ try {
             await page.screenshot({ path: path.join(OUT_DIR, 'batch3-accessibility-mobile.png') });
         } else if (route.includes('Wi-Fi')) {
             await page.setViewportSize({ width: 1440, height: 900 });
-            await page.locator('button:has-text("Why?")').first().click();
-            await sleep(150);
-            await page.screenshot({ path: path.join(OUT_DIR, 'batch3-why-desktop.png') });
+            await page.getByRole('link', { name: /Find reviews on Google Maps/ }).first().waitFor();
+            await page.screenshot({ path: path.join(OUT_DIR, 'batch3-reviews-desktop.png') });
         } else if (route.includes('overnight')) {
             await page.setViewportSize({ width: 1440, height: 900 });
             await page.screenshot({ path: path.join(OUT_DIR, 'batch3-exclusion-desktop.png') });

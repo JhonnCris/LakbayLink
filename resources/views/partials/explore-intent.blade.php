@@ -22,7 +22,7 @@
             @foreach ($intent['suggestions'] as $sug)
                 @php
                     $sugKey = $sug['key'] === 'category' ? 'cat' : ($sug['key'] === 'budget' ? 'budget' : 'area');
-                    $sugParams = array_merge(request()->query(), [$sugKey => $sug['value']]);
+                    $sugParams = array_merge($searchFilters, [$sugKey => $sug['value']]);
                 @endphp
                 <a href="{{ route('explore', $sugParams) }}" class="rounded-md bg-forest-soft px-2.5 py-1 font-semibold text-forest-soft-ink hover:underline">
                     {{ $sug['label'] }}
