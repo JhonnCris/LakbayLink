@@ -1,5 +1,9 @@
 # LakbayLink development handoff
 
+## C21 reviewer acceptance and analysis
+
+Resume after 5c7dc09 on Render. Do not repeat enrollment. Use the ignored QA file for the synthetic owner and staging reviewer. Reviewer TOTP is Windows DPAPI protected in the ignored MFA file. Recovery codes were not captured. Preserve MFA. Requests 1 and 2 ended in changes requested and rejected. Do not approve synthetic data into the real catalog. Use an isolated copy for approval tests. Next check deployment, performance, scheduling, backup, security and sender authentication. No launch.
+
 ## C21 MFA recovery correction
 
 Two stale account snapshots reproduced recovery code reuse. The controller now checks the stored hash under a row lock and commits consumption and audit before granting the session. The regression failed before correction. Afterward 9 tests and 76 assertions passed on each of SQLite and PostgreSQL 18. This exercises stale reads, not simultaneous HTTP traffic. Confirm restricted rollout and hosted admin acceptance before closing the finding.

@@ -31,7 +31,7 @@ class ListingPublisher
             throw ValidationException::withMessages(['address_line' => __('business.scope')]);
         }
         $key = $this->identity($data['official_name']);
-        $sameCity = Destination::where('city_id', $city->id)->where('is_sample_data', false)->where('id', '!=', $place?->id ?? 0)->pluck('official_name');
+        $sameCity = Destination::where('city_id', $city->id)->where('is_sample_data', false)->where('id', '!=', $place->id ?? 0)->pluck('official_name');
         if ($sameCity->contains(fn ($name) => $this->identity($name) === $key)) {
             throw ValidationException::withMessages(['official_name' => __('business.duplicate')]);
         }

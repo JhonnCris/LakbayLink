@@ -1,5 +1,9 @@
 # LakbayLink — Final Acceptance Report
 
+## C21 reviewer acceptance and analysis
+
+Local level 5 Larastan passed with zero findings. PostgreSQL 18 passed 133 tests and 1,156 assertions. SQLite passed 130 with 1,130 assertions and three skips. Pint, Vite and Playwright with axe passed. On staging the owner dashboard and form returned 200 and admin review returned 403 for that owner. A fresh reviewer session required TOTP. Both synthetic submissions had private PNG proof and photo responses with no-store. Revision feedback, prefilled retry and rejection worked. Reviewer IDs persisted and both requests cleared uploads. Neither created a destination. Mailjet reported both notices sent. Inbox receipt of those notices and hosted approval remain unverified.
+
 ## C21 hosted account acceptance
 
 Hosted Playwright registered a business owner on 9b0dea2. Both roles persisted. Account lacked a resend button. On 5581915 resend, signed verification, recovery, reset and new password sign-in passed. Gmail received all three messages in Spam. Neon confirmed verification and zero remaining reset tokens. HTTPS health 200, anonymous root 401, authenticated Explore 200. Catalog row digests matched for 127 published, 27 draft and 2 archived. Local PostgreSQL 133 passed (1,147 assertions), SQLite 130 passed (1,123 assertions, three skips). Pint applied. Larastan level 5 fell from 57 to 42.

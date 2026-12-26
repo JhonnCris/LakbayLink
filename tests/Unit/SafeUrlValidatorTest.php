@@ -9,7 +9,7 @@ class SafeUrlValidatorTest extends TestCase
 {
     public function test_blocks_unsafe_schemes_and_reserved_hosts(): void
     {
-        $validator = new SafeUrlValidator();
+        $validator = new SafeUrlValidator;
 
         $this->assertFalse($validator->isAllowed('file:///etc/passwd'));
         $this->assertFalse($validator->isAllowed('ftp://example.com/data.json'));
@@ -18,11 +18,13 @@ class SafeUrlValidatorTest extends TestCase
         $this->assertFalse($validator->isAllowed('http://metadata.google.internal/computeMetadata/v1/'));
         $this->assertFalse($validator->isAllowed('http://service.internal/feed'));
         $this->assertFalse($validator->isAllowed('http://printer.local/status'));
+        $this->assertFalse($validator->isAllowed('https://8.8.8.8:0/'));
+        $this->assertFalse($validator->isAllowed('https://8.8.8.8:65536/'));
     }
 
     public function test_blocks_private_loopback_link_local_cgnat_and_ipv4_mapped_ipv6(): void
     {
-        $validator = new SafeUrlValidator();
+        $validator = new SafeUrlValidator;
 
         $blocked = [
             '127.0.0.1',

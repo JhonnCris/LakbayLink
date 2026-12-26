@@ -145,7 +145,7 @@ class Destination extends Model
             ? "{$min}–₱".number_format((float) $price->amount_max_php, 0)
             : $min;
 
-        $unit = $price->unit?->label ?? '';
+        $unit = $price->unit->label ?? '';
         $prefix = $price->is_estimated ? 'Est. ' : '';
 
         return trim("{$prefix}{$range} {$unit}");

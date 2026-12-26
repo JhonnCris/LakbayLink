@@ -1,5 +1,9 @@
 # LakbayLink — Security Audit Summary (Batch 6)
 
+## C21 reviewer acceptance and analysis
+
+The stale recovery fix is live in 5c7dc09. Reviewer enrollment timed out in the browser after the database committed. A fresh sign-in with TOTP succeeded. One-time recovery codes were not retained. The synthetic owner was denied admin review. Pending uploads were readable by the reviewer with private no-store headers and cleared on decisions. Simultaneous hosted MFA, storage after redeployment and independent release checks remain open.
+
 ## C21 MFA recovery correction
 
 Two stale account snapshots reproduced recovery code reuse. The controller now checks the stored hash under a row lock and commits consumption and audit before granting the session. The regression failed before correction. Afterward 9 tests and 76 assertions passed on each of SQLite and PostgreSQL 18. This exercises stale reads, not simultaneous HTTP traffic. Confirm restricted rollout and hosted admin acceptance before closing the finding.

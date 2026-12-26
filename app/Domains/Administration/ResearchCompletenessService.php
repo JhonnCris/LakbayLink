@@ -199,13 +199,13 @@ class ResearchCompletenessService
             $pub = $categoryPublished[$slug] ?? 0;
             $categoryDistribution[] = [
                 'slug' => $slug,
-                'campaign_id' => self::CATEGORY_CAMPAIGNS[$slug] ?? 'R10',
+                'campaign_id' => self::CATEGORY_CAMPAIGNS[$slug],
                 'target' => $target,
                 'published' => $pub,
                 'draft' => $categoryDraft[$slug] ?? 0,
                 'archived' => $categoryArchived[$slug] ?? 0,
                 'gap' => max(0, $target - $pub),
-                'percent' => $target > 0 ? min(100, (int) round(($pub / $target) * 100)) : 0,
+                'percent' => min(100, (int) round(($pub / $target) * 100)),
             ];
         }
 

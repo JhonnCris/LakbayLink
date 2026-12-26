@@ -16,7 +16,7 @@ class SafeUrlValidator
     private readonly ?Closure $dnsResolver;
 
     /**
-     * @param (Closure(string): array<int, string>)|null $dnsResolver Optional resolver for deterministic testing
+     * @param  (Closure(string): array<int, string>)|null  $dnsResolver  Optional resolver for deterministic testing
      */
     public function __construct(?callable $dnsResolver = null)
     {
@@ -90,6 +90,7 @@ class SafeUrlValidator
             if (filter_var($mapped, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
                 return $this->isPublicIp($mapped);
             }
+
             return false;
         }
 
@@ -147,7 +148,8 @@ class SafeUrlValidator
         }
 
         $port = isset($parts['port']) ? (int) $parts['port'] : ($scheme === 'https' ? 443 : 80);
-        if ($port < 1 || $port > 65535) {
+        // parse_url rejects ports above 65535 but accepts zero.
+        if ($port < 1) {
             return null;
         }
 

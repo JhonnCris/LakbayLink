@@ -14,8 +14,8 @@ class BudgetEvaluator
      * Evaluate a destination's primary price against an explicit numeric budget
      * or a soft category-relative affordability preference.
      *
-     * @param array{amount_min: float, amount_max: ?float, unit_code: ?string, is_estimated: bool}|null $price
-     * @param array{amount: float, unit: ?string, is_total_group: bool}|null $explicitBudget
+     * @param  array{amount_min: float, amount_max: ?float, unit_code: ?string, is_estimated: bool}|null  $price
+     * @param  array{amount: float, unit: ?string, is_total_group?: bool}|null  $explicitBudget
      * @return array{
      *     status: string,          // confirmed_fit | partial_fit | mismatch | unknown | incompatible_unit | not_applicable
      *     score: float|null,       // 0.0 to 1.0 when applicable
@@ -38,7 +38,7 @@ class BudgetEvaluator
         }
 
         $min = (float) $price['amount_min'];
-        $max = isset($price['amount_max']) && $price['amount_max'] !== null ? (float) $price['amount_max'] : $min;
+        $max = isset($price['amount_max']) ? (float) $price['amount_max'] : $min;
         $priceUnit = $price['unit_code'] ?? null;
 
         // Case 1: Explicit numeric budget
@@ -50,6 +50,7 @@ class BudgetEvaluator
             // Handle total-group budget converted to per-person equivalent when group size is known
             if ($isTotalGroup && $priceUnit === 'per_person' && $groupSize !== null && $groupSize > 0) {
                 $effectiveBudget = $budgetAmount / $groupSize;
+
                 return $this->compareRange(
                     $min,
                     $max,
@@ -80,6 +81,7 @@ class BudgetEvaluator
             }
 
             $unitLabel = $priceUnit ? str_replace('_', ' ', $priceUnit) : 'applicable rate';
+
             return $this->compareRange($min, $max, $budgetAmount, "({$unitLabel})");
         }
 

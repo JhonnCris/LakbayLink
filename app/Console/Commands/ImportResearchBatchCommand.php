@@ -638,12 +638,12 @@ class ImportResearchBatchCommand extends Command
                 }
 
                 $incomingDesc = trim((string) ($record['description'] ?? ''));
-                if ($incomingDesc !== '' && ! $isHold && ($forceAddressUpdate || empty($existing->description))) {
+                if ($incomingDesc !== '' && ($forceAddressUpdate || empty($existing->description))) {
                     if ($existing->description !== $incomingDesc) {
                         $updates['description'] = $incomingDesc;
                     }
                 }
-                if ($incomingDesc !== '' && ! $isHold && ($forceAddressUpdate || empty($existing->summary))) {
+                if ($incomingDesc !== '' && ($forceAddressUpdate || empty($existing->summary))) {
                     if ($existing->summary !== $incomingDesc) {
                         $updates['summary'] = $incomingDesc;
                     }
@@ -657,11 +657,11 @@ class ImportResearchBatchCommand extends Command
                     $updates['contact_email'] = $email;
                 }
 
-                if ($primarySourceUrl && str_contains($evidenceLevel, 'operator') && ! $isHold) {
+                if ($primarySourceUrl && str_contains($evidenceLevel, 'operator')) {
                     if (empty($existing->official_website_url) || str_contains((string) $existing->official_website_url, 'gov.ph')) {
                         $updates['official_website_url'] = $primarySourceUrl;
                     }
-                } elseif ($primarySourceUrl && empty($existing->official_website_url) && ! $isHold) {
+                } elseif ($primarySourceUrl && empty($existing->official_website_url)) {
                     $updates['official_website_url'] = $primarySourceUrl;
                 }
             }
@@ -700,7 +700,7 @@ class ImportResearchBatchCommand extends Command
             foreach (($record['amenities'] ?? []) as $rawAmenity) {
                 $key = mb_strtolower(trim((string) $rawAmenity));
                 if (isset(self::AMENITY_MAP[$key]) && isset($amenities[self::AMENITY_MAP[$key]])) {
-                    if (! $dryRun && $destId !== null) {
+                    if (! $dryRun) {
                         DB::table('destination_amenities')->updateOrInsert(
                             [
                                 'destination_id' => $destId,
@@ -734,7 +734,7 @@ class ImportResearchBatchCommand extends Command
                 if (isset($price['occupancy'])) {
                     $label = "For {$price['occupancy']} guests — {$label}";
                 }
-                if (! $dryRun && $destId !== null) {
+                if (! $dryRun) {
                     DB::table('destination_prices')->updateOrInsert(
                         [
                             'destination_id' => $destId,
@@ -770,7 +770,7 @@ class ImportResearchBatchCommand extends Command
                     $closes = strlen($record['hours']['closes']) === 5 ? $record['hours']['closes'].':00' : $record['hours']['closes'];
                     $notes = isset($record['hours']['qualification']) ? Str::limit((string) $record['hours']['qualification'], 160, '') : null;
 
-                    if (! $dryRun && $destId !== null) {
+                    if (! $dryRun) {
                         foreach ($openDays as $day) {
                             DB::table('operating_hours')->updateOrInsert(
                                 ['destination_id' => $destId, 'day_of_week' => $day],
@@ -789,7 +789,7 @@ class ImportResearchBatchCommand extends Command
             } elseif (! empty($record['opening_hours']) && is_string($record['opening_hours'])) {
                 $hoursText = trim($record['opening_hours']);
                 if (preg_match('/^(\d{2}:\d{2})-(\d{2}:\d{2})\s+daily$/i', $hoursText, $m)) {
-                    if (! $dryRun && $destId !== null) {
+                    if (! $dryRun) {
                         for ($day = 0; $day <= 6; $day++) {
                             DB::table('operating_hours')->updateOrInsert(
                                 ['destination_id' => $destId, 'day_of_week' => $day],
@@ -807,7 +807,7 @@ class ImportResearchBatchCommand extends Command
                 } elseif ($legacyBatch && preg_match_all('/(\d{2}:\d{2})-(\d{2}:\d{2})/', $hoursText, $ms) && str_contains(mb_strtolower($hoursText), 'daily')) {
                     $firstOpen = $ms[1][0].':00';
                     $lastClose = $ms[2][count($ms[2]) - 1].':00';
-                    if (! $dryRun && $destId !== null) {
+                    if (! $dryRun) {
                         for ($day = 0; $day <= 6; $day++) {
                             DB::table('operating_hours')->updateOrInsert(
                                 ['destination_id' => $destId, 'day_of_week' => $day],
@@ -855,13 +855,13 @@ class ImportResearchBatchCommand extends Command
                 continue;
             }
 
-            if (! $dryRun && $destId !== null) {
+            if (! $dryRun) {
                 DB::table('source_observations')->insert([
                     'information_source_id' => $this->ensureInformationSource($batchLabel, $url, $primarySourceUrl),
                     'destination_id' => $destId,
                     'source_url' => $url,
                     'extracted_payload' => json_encode($record, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
-                    'review_status' => ($isEligibleToPublish && ! $hasUnverifiedLookalikeWarning) ? 'accepted' : 'pending',
+                    'review_status' => $isEligibleToPublish ? 'accepted' : 'pending',
                     'retrieved_at' => now(),
                     'created_at' => now(),
                     'updated_at' => now(),
@@ -917,11 +917,11 @@ class ImportResearchBatchCommand extends Command
         }
 
         $evidenceNotes = implode(' ', $noteParts);
-        $verStatus = ($isEligibleToPublish || ($isEnrichOnly && ! $evidenceOnly && ! $isNew && $fromStatus === 'published'))
+        $verStatus = ($isEligibleToPublish || ($isEnrichOnly && ! $evidenceOnly && $fromStatus === 'published'))
             ? 'verified'
             : ($isConflictHold ? 'disputed' : 'needs_update');
 
-        if (! $dryRun && $destId !== null) {
+        if (! $dryRun) {
             $existsVer = DB::table('verification_records')
                 ->where('destination_id', $destId)
                 ->where('status', $verStatus)
@@ -942,7 +942,7 @@ class ImportResearchBatchCommand extends Command
 
         // Record publication transition when newly published
         if ($isEligibleToPublish && $fromStatus !== 'published' && $fromStatus !== 'archived') {
-            if (! $dryRun && $destId !== null) {
+            if (! $dryRun) {
                 DB::table('publication_records')->insert([
                     'destination_id' => $destId,
                     'actor_id' => null,
@@ -957,7 +957,7 @@ class ImportResearchBatchCommand extends Command
             $report['withheld_draft']++;
             $report['withheld_details'][] = [
                 'name' => $name,
-                'status' => $toStatus ?? 'draft',
+                'status' => $toStatus,
                 'reason' => $hasUnverifiedLookalikeWarning
                     ? 'Source identity audit hold (existing listing preserved).'
                     : ($reviewText !== '' ? Str::limit($reviewText, 160, '...') : 'Operating status or source verification pending.'),

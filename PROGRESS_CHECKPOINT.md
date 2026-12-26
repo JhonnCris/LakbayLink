@@ -1,5 +1,9 @@
 # LakbayLink — Progress Checkpoint
 
+## C21 reviewer acceptance and analysis
+
+Render confirmed 5c7dc09 live. Health 200, anonymous 401, gated Explore 200 and unchanged digests for 156 records. Hosted owner and reviewer tests are in the acceptance report. Subsequent static analysis fixes passed locally and require rollout.
+
 ## C21 MFA recovery correction
 
 Two stale account snapshots reproduced recovery code reuse. The controller now checks the stored hash under a row lock and commits consumption and audit before granting the session. The regression failed before correction. Afterward 9 tests and 76 assertions passed on each of SQLite and PostgreSQL 18. This exercises stale reads, not simultaneous HTTP traffic. Confirm restricted rollout and hosted admin acceptance before closing the finding.

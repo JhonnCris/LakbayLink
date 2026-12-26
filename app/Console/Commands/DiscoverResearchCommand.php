@@ -100,7 +100,7 @@ class DiscoverResearchCommand extends Command
     /** @return list<array<string, mixed>>|null */
     private function fetch(string $query): ?array
     {
-        for ($attempt = 0; $attempt < 2; $attempt++) {
+        for ($attempt = 0; ; $attempt++) {
             $response = Http::withUserAgent('LakbayLinkResearch/1.0 (https://github.com/JhonnCris/LakbayLink)')
                 ->accept('application/sparql-results+json')->connectTimeout(4)->timeout(12)
                 ->withOptions(['allow_redirects' => false, 'stream' => true, 'read_timeout' => 5])
@@ -124,12 +124,18 @@ class DiscoverResearchCommand extends Command
                 }
                 $body = '';
                 $deadline = microtime(true) + 8;
-                while (! $stream->eof()) {
+                while (true) {
                     $chunk = $stream->read(8192);
-                    if (($chunk === '' && ! $stream->eof()) || microtime(true) > $deadline || strlen($body) + strlen($chunk) > 262144) {
+                    if (microtime(true) > $deadline || strlen($body) + strlen($chunk) > 262144) {
                         return null;
                     }
                     $body .= $chunk;
+                    if ($stream->eof()) {
+                        break;
+                    }
+                    if ($chunk === '') {
+                        return null;
+                    }
                 }
                 $rows = json_decode($body, true, 16)['results']['bindings'] ?? null;
 
@@ -139,6 +145,5 @@ class DiscoverResearchCommand extends Command
             }
         }
 
-        return null;
     }
 }

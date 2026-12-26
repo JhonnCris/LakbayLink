@@ -264,6 +264,7 @@ class BusinessManagementTest extends TestCase
         $other = DB::connection('second_claim');
         foreach ([$registration, $claim] as $id) {
             $row = DB::table('business_requests')->find($id);
+            $this->assertIsObject($row);
             $other->beginTransaction();
             try {
                 $other->statement("set local lock_timeout='250ms'");

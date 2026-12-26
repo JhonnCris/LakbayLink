@@ -95,10 +95,10 @@ class VisitorAnalyticsService
     {
         return match (true) {
             str_contains($ua, 'Edg/') => 'Edge',
+            str_contains($ua, 'OPR/') || str_contains($ua, 'Opera') => 'Opera',
             str_contains($ua, 'Chrome/') => 'Chrome',
             str_contains($ua, 'Firefox/') => 'Firefox',
-            str_contains($ua, 'Safari/') && ! str_contains($ua, 'Chrome/') => 'Safari',
-            str_contains($ua, 'OPR/') || str_contains($ua, 'Opera') => 'Opera',
+            str_contains($ua, 'Safari/') => 'Safari',
             default => 'Other',
         };
     }

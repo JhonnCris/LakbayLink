@@ -332,7 +332,7 @@ class ExportResearchBacklogCommand extends Command
             $pub = $categoryPublished[$slug] ?? 0;
             $categoryGaps[] = [
                 'category' => $slug,
-                'campaign_id' => self::CATEGORY_CAMPAIGNS[$slug] ?? null,
+                'campaign_id' => self::CATEGORY_CAMPAIGNS[$slug],
                 'planning_target' => $target,
                 'published' => $pub,
                 'draft' => $categoryDraft[$slug] ?? 0,

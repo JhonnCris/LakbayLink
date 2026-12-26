@@ -211,7 +211,7 @@ class RecommendationEngine
                     if ($matchedCuisine) {
                         $shortReasons[] = 'serves '.implode(', ', $softCuisines);
                     }
-                } elseif ($catSlug !== '' && $dest->primaryCategory?->slug === $catSlug) {
+                } elseif ($dest->primaryCategory?->slug === $catSlug) {
                     $expScore = 1.0;
                 }
                 $dimensions['experience'] = $expScore;
@@ -238,8 +238,8 @@ class RecommendationEngine
 
             if ($citySlugFilter !== '') {
                 $dimensions['location'] = 1.0;
-                $whyDetails[] = ['dimension' => 'Location', 'status' => 'confirmed_fit', 'detail' => 'Located in '.$dest->city?->name];
-                $shortReasons[] = 'in '.$dest->city?->name;
+                $whyDetails[] = ['dimension' => 'Location', 'status' => 'confirmed_fit', 'detail' => 'Located in '.$dest->city->name];
+                $shortReasons[] = 'in '.$dest->city->name;
             }
 
             if (! empty($amenitySlugs)) {
