@@ -1,5 +1,9 @@
 # LakbayLink deployment and recovery
 
+## C21 restricted runtime 24c3aba
+
+Keep HOME=/var/www for Apache workers. On 27f4158 libpq attempted certificate lookup under inaccessible /root and returned SQLSTATE 08006. Preserve verify-full. After every deployment verify anonymous root 401, health 200, gated login and Explore 200, then an MFA session. Health alone missed the database outage. Use 24c3aba as the corrected baseline.
+
 ## C21 admin and public access candidate
 
 Keep LAKBAY_ACCESS=restricted (default) and STAGING_PASSWORD on staging. Apply the additive users.suspended_at migration before the new image. On code rollback retain the column and protect any suspended accounts. Only after separate authorization on a production service set LAKBAY_ACCESS=public, remove STAGING_PASSWORD and configure HTTPS APP_URL to the actual origin. Keep APP_ENV=production and APP_DEBUG=false. Test with a clean browser, check private redirects, draft 404, canonical URLs and sitemap. No production hostname reserved.

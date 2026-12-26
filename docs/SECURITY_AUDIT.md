@@ -1,5 +1,9 @@
 # LakbayLink — Security Audit Summary (Batch 6)
 
+## C21 restricted runtime 24c3aba
+
+Docker Scout reported zero Critical and High findings across 165 packages in local linux/amd64 image 3fe709ef294b (135 MB) with the worker home fix. Render rebuilt from 24c3aba. Its exact image digest was not independently scanned. No severity overrides. Recheck upstream Expat releases before removing backports. Staging denied anonymous root access and returned noindex. Neon had zero retained proofs on decided requests.
+
 ## C21 container release gate
 
 The local reproduction of the previous PHP 8.4 Apache Trixie image contained all four source packages below. Scout listed no fixed Trixie version for any of these findings. Render does not expose the running package inventory through the Free dashboard. Treat a local rebuild and a hosted deploy as separate evidence.

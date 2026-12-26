@@ -1,5 +1,9 @@
 # LakbayLink — Final Acceptance Report
 
+## C21 restricted runtime 24c3aba
+
+Fresh isolated production browser passed home, Explore, search, published detail, draft 404, protected redirects, robots and sitemap. Restricted image denied anonymous root and asset access. Hosted guest behind the gate reached login for admin and business. Warm Explore measured 4008 ms on 6399074 and 4026 ms on 24c3aba. Health 309 ms, gated static 1512 ms. Chromium TTFB 3694 ms, transfer 33 ms, DOMContentLoaded another 3485 ms with external assets filtered. Local kernel 144 ms including 54 ms across 28 queries. Local warm public/gated Explore 103/436 ms. Idle health previously took 23.6 s. No demonstrated speedup or basis for weakening authentication. TECNO KI5k Android 12 portrait passed touch search, detail, registration and login layout and simulated offline recovery on isolated data. Spoken TalkBack, landscape, camera, uploads, real interruption and device owner/admin flows remain pending. Hosted MFA reached Business review. Operations showed four completions with no horizontal overflow at 390 and 1366 px. Logout restored the login redirect.
+
 ## C21 restricted release 6399074
 
 CI 51931747812 passed. Render reported 6399074 live. Anonymous requests received 401. Gated Explore and health returned 200. No catalog digest changed and zero decided submissions retained proof. Playwright confirmed MFA, four completed maintenance events at 390 and 1366 pixels, and logout redirect. Isolated guest search returned 200 with the Explore canonical and no browser challenge. Titles, descriptions, Open Graph image and URLs passed. Warm health, login and Explore samples before and after rollout were 277/258 ms, 4127/3280 ms and 4574/3772 ms respectively. The initial idle health request took 23.7 seconds. Single samples cannot establish a speedup. The daily timer was enabled, but no schedule event appeared by 10:07 UTC for the 09:57 slot. Hosted dispatch 51930820424 passed.

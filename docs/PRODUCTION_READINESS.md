@@ -1,5 +1,9 @@
 # Production readiness
 
+## C21 restricted runtime 24c3aba
+
+Hold launch. Gmail placed all five review messages in Spam. The inspected message passed SPF and DKIM (bnc3.mailjet.com) but failed DMARC. Use an existing DNS-controlled sender domain and mailbox, authenticate on the staging Mailjet subaccount, merge SPF into one record, configure DKIM and retest alignment and placement. Hosted revision and rejection were received. The approval message was from local testing. Automatic schedule, weekly collection, hosted image assurance, performance and remaining device checks are outstanding. No new paid services.
+
 ## C21 restricted release 6399074
 
 Restricted release 6399074 passed CI and hosted smoke checks. Mandatory cost remains ₱0 per month. The daily timer was enabled, but no schedule event appeared by 10:07 UTC for the 09:57 slot. Hosted dispatch 51930820424 passed. The 13 local image advisories, mail placement, weekly source readiness, physical Android checks and separate launch authorization remain open. The local Scout scan does not attest to the exact hosted image. Backup and recovery are owner-deferred.

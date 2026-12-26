@@ -1,5 +1,9 @@
 # LakbayLink development handoff
 
+## C21 restricted runtime 24c3aba
+
+Keep 24c3aba restricted. Check for a schedule event after the 09:57 UTC timer and match Actions with Operations. Only manual dispatch 51930820424 observed, with four prior completions and duplicate skips. Weekly research remains required but disabled pending a supported feed, scoped writes and safe partial retries. Preserve administrative review and owner protections. Do not publish synthetic listings on the shared catalog. Hosted approval mail needs an isolated fixture. Backup and recovery deferred.
+
 ## C21 restricted release 6399074
 
 Keep 6399074 restricted. Verify the next schedule event in Actions and match its UTC completion with Operations. The daily timer was enabled, but no schedule event appeared by 10:07 UTC for the 09:57 slot. Hosted dispatch 51930820424 passed. Do not count dispatch as cron. Keep collection disabled until there is a suitable feed and a separately reviewed authorization path. Recheck package advisories before release. Physical Android unavailable. No restore exercise or public activation authorized.
