@@ -1,5 +1,11 @@
 # LakbayLink — Progress Checkpoint
 
+## Owner pause after C15 | 2026-12-26
+
+Last verified implementation is 04e2254. Resume with coordinate and price validation in ImportResearchBatchCommand and SourceCollectionService. PostgreSQL catalog inspection found zero CHECK constraints despite the conceptual ERD. No existing invalid coordinate pairs or negative or inverted price ranges were found in lakbaylink_dev. The generated empty migration was removed before use. Add a forward migration after intake validation, test rollback on isolated data and correct docs/DATABASE_ERD.md. Local acceptance remains open.
+
+Preserve the uncommitted master dataset, owner configuration and finalization files. Do not reimport subsets 01–09. Local catalog remains 127 published, 27 draft and two archived. See C15 for regression results and the [roadmap](docs/IMPLEMENTATION_ROADMAP.md) for Batches 8 and 9. No hosted changes or activation.
+
 ## Finalization C15 | 2026-12-26
 
 Separated estimates from dated non-estimated prices. Government links remain evidence and no longer count as operator sites. Regenerated the three research exports. See the [catalog report](docs/REAL_DESTINATION_CATALOG_REPORT.md). No database writes to the catalog. Pint, Chromium, PostgreSQL (118 tests, 897 assertions) and SQLite (117 passed, 887 assertions, one PostgreSQL-only skip) passed. Next address missing database constraints for prices and coordinate pairs.
