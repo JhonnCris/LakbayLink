@@ -195,6 +195,7 @@ return [
         'empty_body' => 'Paghimo og unang itineraryo sa ibabaw — ngalan lang sa biyahe ang kinahanglan.',
     ],
     'auth' => [
+        'registration_received' => 'Pag-sign in aron mopadayon. Kung bag-o ang account, tan-awa ang email para sa link sa pag-verify. Makapangayo ka og laing link sa Account.',
         'reset_requested' => 'Kon naa kay account, tan-awa ang inbox ug spam folder para sa link sa pag-ilis sa password. Kon wala pa, sulayi pag-usab human sa pipila ka minuto.',
         'verification_failed' => 'Wala mapadala ang email sa pagberipika. Sulayi pag-usab human sa pipila ka minuto.',
         'sign_in_title' => 'Sulod sa LakbayLink',

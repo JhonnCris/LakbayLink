@@ -80,7 +80,9 @@ class BusinessManagementTest extends TestCase
     public function test_enrollment_verification_and_existing_account(): void
     {
         Notification::fake();
-        $this->post('/register', ['name' => 'Sample owner', 'business_owner' => 1, 'email' => 'sample@example.org', 'password' => 'ExamplePassword123', 'password_confirmation' => 'ExamplePassword123', 'role' => 'admin'])->assertRedirect('/account');
+        $this->post('/register', ['name' => 'Sample owner', 'business_owner' => 1, 'email' => 'sample@example.org', 'password' => 'ExamplePassword123', 'password_confirmation' => 'ExamplePassword123', 'role' => 'admin'])->assertRedirect('/login');
+        $this->assertGuest();
+        $this->post('/login', ['email' => 'sample@example.org', 'password' => 'ExamplePassword123'])->assertRedirect('/account');
         $user = User::where('email', 'sample@example.org')->firstOrFail();
         Notification::assertSentTo($user, VerifyEmail::class);
         $this->get('/business')->assertRedirect('/account');

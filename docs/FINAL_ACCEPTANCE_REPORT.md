@@ -1,5 +1,9 @@
 # LakbayLink — Final Acceptance Report
 
+## C21 authentication follow-up
+
+After the sign-in changes PostgreSQL passed 133 tests and 1,140 assertions. SQLite passed 130 tests and 1,116 assertions with three PostgreSQL skips. Chromium and axe passed the revised owner flow. After normalizing the reset error, the four mail and recovery tests passed on both databases with 60 assertions each. Pint passed. These local results exclude external delivery. Hosted health recovered to 200, anonymous home returned 401 and authorized Explore returned 200 on the prior release.
+
 ## C21 recovery
 
 The original Docker gate blocked startup without a password and returned 401 for missing and invalid credentials. A rewrite initially blocked valid requests too. Scoping header removal to the PHP entry point fixed it before deployment. On staging, anonymous requests to pages, proof and build assets returned 401. Authorized requests reached home, search, trips and registration. Business and admin routes redirected to login. The public proof path returned 404 behind the gate. Recovery observed an initial 502 on the health alias followed by a 401 challenge on home.

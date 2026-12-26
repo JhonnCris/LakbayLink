@@ -1,5 +1,21 @@
 # LakbayLink — Security Audit Summary (Batch 6)
 
+## C21 recovery review
+
+The review targets [OWASP ASVS Level 2](https://owasp.org/www-project-application-security-verification-standard/) and [authentication guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html). Coverage is partial. A staging password grants network access only. Guest, traveler, owner and staff permissions remain separate. Protect accounts, the catalog, staff actions, private files, backups and provider credentials across the browser, Apache, Laravel, PostgreSQL, email and automation boundaries.
+
+| ID | Severity | Evidence and impact | Correction and verification |
+| --- | --- | --- | --- |
+| C21-01 | Medium | Registration returned different responses and sessions based on account existence. | Both paths now require sign-in. Duplicate submissions leave role membership unchanged. Local HTTP and browser tests passed. Timing differences from synchronous email remain possible. |
+| C21-02 | Medium | Login accepted an intended address based on a partial origin match, risking external redirection. | Require the full local base followed by a path separator. The foreign-origin regression passed locally. |
+| C21-03 | Medium | Recovery could return different account and invalid-token errors. | Invalid submissions now return the same token error. Known and unknown address regressions passed locally. |
+
+These corrections require staging rollout and verification. No complete hosted ASVS assessment has been performed. Do not infer absence of other findings or hidden access from this review.
+
+Gitleaks scanned 52 commits through recovery across local branches and tags. The remote advertised main only. All three historical matches were the same public guest-trip storage key. Redacted scans covered app, config, resources, tests, routes, docs, .github, public/build and storage/logs. The three new local environment files are ignored. Provider logs, CI logs, private exports and image layers still need separate review. Repeat the scan after changes. Audit both release locks and container packages before deployment and retest after dependency fixes.
+
+For suspected compromise, restrict ingress, pause scheduled writes and retain restricted metadata without message bodies or tokens. Revoke the affected credential, replace only the scoped service secret, verify the old credential fails and invalidate affected sessions. Preserve the previous encryption key securely until private records can be recovered and re-encrypted. For database incidents restore privately, reconcile catalog and audit history, remove expired proof, verify permissions and test recovery before reopening access. Record incident ownership, impact, timeline and required notices.
+
 ## Business access review
 
 Server checks enforce verified email, role membership, current assignment and suspension. The administrator gate uses the role set by EnsureAdminRole. Generic publication, proposal acceptance and catalog editing require a non-owner administrator on managed listings. Production staff must enroll MFA. Requests use CSRF-protected web routes, explicit payload fields, separate throttles and at most 12 open submissions per account. Password changes rotate remember tokens and clear stored database sessions on recovery.

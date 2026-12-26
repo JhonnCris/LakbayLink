@@ -24,7 +24,7 @@ class AuthController extends Controller
     public function showLogin(Request $request): View
     {
         $intended = (string) $request->query('intended', '');
-        if ($intended !== '' && str_starts_with($intended, url('/'))) {
+        if (str_starts_with($intended, rtrim(url('/'), '/').'/')) {
             $request->session()->put('url.intended', $intended);
         }
 
@@ -58,16 +58,18 @@ class AuthController extends Controller
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:120'],
-            'email' => ['required', 'string', 'email', 'max:160', 'unique:users,email'],
+            'email' => ['required', 'string', 'email', 'max:160'],
             'password' => ['required', 'confirmed', Password::min(8)],
         ]);
 
         $user = DB::transaction(function () use ($validated, $request) {
-            $user = User::create([
-                'name' => $validated['name'],
-                'email' => $validated['email'],
-                'password' => Hash::make($validated['password']),
-            ]);
+            $user = User::firstOrCreate(
+                ['email' => $validated['email']],
+                ['name' => $validated['name'], 'password' => Hash::make($validated['password'])]
+            );
+            if (! $user->wasRecentlyCreated) {
+                return $user;
+            }
 
             $travelerRoleId = DB::table('roles')->where('name', 'traveler')->value('id');
             if ($travelerRoleId) {
@@ -84,20 +86,19 @@ class AuthController extends Controller
 
             return $user;
         });
-        Auth::login($user);
-        $request->session()->regenerate();
-
-        try {
-            event(new Registered($user));
-        } catch (TransportExceptionInterface) {
-            return redirect()->route('account')->with('status', 'Account created. Please request a new verification link.');
+        if ($user->wasRecentlyCreated) {
+            try {
+                event(new Registered($user));
+            } catch (TransportExceptionInterface) {
+                Log::warning('Registration verification submission failed.');
+            }
         }
 
         if ($request->boolean('business_owner')) {
-            return redirect()->route('account')->with('status', __('business.verify'));
+            $request->session()->put('url.intended', route('account'));
         }
 
-        return redirect()->route('trips.index')->with('status', 'Account created. Your saved places and trips are now stored privately.');
+        return redirect()->route('login')->with('status', __('lakbay.auth.registration_received'));
     }
 
     public function logout(Request $request): RedirectResponse
@@ -164,7 +165,7 @@ class AuthController extends Controller
     public function resetPassword(Request $request): RedirectResponse
     {
         $request->validate([
-            'token' => ['required'],
+            'token' => ['required', 'string'],
             'email' => ['required', 'email'],
             'password' => ['required', 'confirmed', Password::min(8)],
         ]);
@@ -186,7 +187,7 @@ class AuthController extends Controller
 
         return $status === PasswordBroker::PASSWORD_RESET
             ? redirect()->route('login')->with('status', __($status))
-            : back()->withErrors(['email' => [__($status)]]);
+            : back()->withErrors(['email' => [__('passwords.token')]]);
     }
 
     public function resendVerification(Request $request): RedirectResponse

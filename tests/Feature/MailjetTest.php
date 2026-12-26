@@ -30,7 +30,14 @@ class MailjetTest extends TestCase
         Http::fake(['https://api.mailjet.com/v3.1/send' => Http::response(['Messages' => [['Status' => 'success']]])]);
         $email = 'traveler@example.test';
         $credentials = ['email' => $email, 'password' => 'Example123!', 'password_confirmation' => 'Example123!'];
-        $this->post('/register', ['name' => 'Traveler'] + $credentials)->assertRedirect(route('trips.index'));
+        $this->get('/login?intended='.urlencode(url('/').'.example.test/'))->assertSessionMissing('url.intended');
+        foreach ([false, true] as $owner) {
+            $this->post('/register', ['name' => 'Traveler', 'business_owner' => $owner] + $credentials)
+                ->assertRedirect(route('login'))->assertSessionHas('status', __('lakbay.auth.registration_received'));
+            $this->assertGuest();
+        }
+        $this->post('/login', $credentials)->assertRedirect(route('account'));
+        $this->get('/business')->assertForbidden();
         Http::assertSentCount(1);
         $this->post('/email/verification-notification')->assertRedirect();
         Http::assertSentCount(2);
@@ -55,7 +62,10 @@ class MailjetTest extends TestCase
         $this->assertSame(1, preg_match('~/reset-password/([a-zA-Z0-9]+)~', $body, $match));
         $token = $match[1];
         $this->assertStringContainsString(route('password.reset', compact('token', 'email')), $body);
-        $this->post('/reset-password', ['token' => 'invalid'] + $credentials)->assertSessionHasErrors('email');
+        foreach ([$email, 'absent@example.test'] as $address) {
+            $this->post('/reset-password', ['token' => 'invalid', 'email' => $address] + $credentials)
+                ->assertSessionHasErrors(['email' => __('passwords.token')]);
+        }
         $this->travel(61)->minutes();
         $this->post('/reset-password', compact('token') + $credentials)->assertSessionHasErrors('email');
         $this->travelBack();

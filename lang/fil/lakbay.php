@@ -195,6 +195,7 @@ return [
         'empty_body' => 'Gumawa ng unang itineraryo sa itaas — pangalan ng biyahe lang ang kailangan para magsimula.',
     ],
     'auth' => [
+        'registration_received' => 'Mag-sign in para magpatuloy. Kung bago ang account, tingnan ang email para sa link sa pag-verify. Maaari kang humiling ng bagong link sa Account.',
         'reset_requested' => 'Kung may account ka, tingnan ang inbox at spam folder para sa link na pampalit ng password. Kung wala pa, subukan ulit pagkalipas ng ilang minuto.',
         'verification_failed' => 'Hindi naipadala ang email para sa beripikasyon. Subukan ulit pagkalipas ng ilang minuto.',
         'sign_in_title' => 'Mag-sign in sa LakbayLink',

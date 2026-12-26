@@ -1,5 +1,7 @@
 # LakbayLink development handoff
 
+The C21 recovery commit is 043a0f6. Later authentication corrections require users to sign in after registration. Treat the [security checklist](SECURITY_AUDIT.md) as open. Confirm the sender under LakbayLink staging, not the primary account. No need to recreate secrets or infrastructure.
+
 ## C21 safe pause
 
 Read the C21 checkpoint first. Restricted staging exists. Do not recreate services, reimport the catalog or touch My Workspace. The initial live deployment is 7f43675. Later PHP corrections and decision notifications need a reviewed manual rollout. Confirm secondary Mailjet sender status via the dedicated API credentials before enabling real email. Use [deployment instructions](DEPLOYMENT_GUIDE.md). No public launch.

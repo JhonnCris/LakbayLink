@@ -341,6 +341,10 @@ try {
     }
     await ownerPage.getByLabel('Manage a tourism business for free').check();
     await ownerPage.locator('form[action$="/register"] button[type="submit"]').click();
+    await ownerPage.waitForURL('**/login');
+    await ownerPage.locator('input[name=email]').fill(ownerEmail);
+    await ownerPage.locator('input[name=password]').fill(credential);
+    await ownerPage.locator('input[name=password]').press('Enter');
     await ownerPage.waitForURL('**/account');
     await ownerPage.goto('/business');
     await ownerPage.waitForURL('**/account');

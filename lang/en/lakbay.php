@@ -195,6 +195,7 @@ return [
         'empty_body' => 'Create your first itinerary above — a trip name is all you need to start.',
     ],
     'auth' => [
+        'registration_received' => 'Sign in to continue. For a new account, check your email for a verification link. You can request another link from Account.',
         'reset_requested' => 'If you have an account, check your inbox and spam folder for a reset link. If it does not arrive, try again in a few minutes.',
         'verification_failed' => 'We could not send the verification email. Please try again in a few minutes.',
         'sign_in_title' => 'Sign in to LakbayLink',

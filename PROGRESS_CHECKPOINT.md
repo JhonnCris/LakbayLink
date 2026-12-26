@@ -1,5 +1,9 @@
 # LakbayLink — Progress Checkpoint
 
+## C21 security follow-up
+
+Recovery checkpoint 043a0f6 is pushed. Registration now requires sign-in, intended redirects require a local path, and recovery errors are uniform. See [security review](docs/SECURITY_AUDIT.md) and [test results](docs/FINAL_ACCEPTANCE_REPORT.md). These changes are local to the repository until manual rollout. The last confirmed Render build was 7f43675. Health recovered to 200 and Explore returned 200 behind the gate. Dedicated sender remains inactive. Continue with secondary sender validation, security gates, scheduling and hosted verification. No public launch.
+
 ## C21 recovery | Restricted staging
 
 Recovered the interrupted checkpoint. Remote main was 7f43675, the initial gated deployment. Local decision notices, type corrections and tests were not in that release. PostgreSQL passed 133 tests with 1,127 assertions. SQLite passed 130 with 1,103 assertions and three skips. Chromium with axe, Pint and Vite passed. The initial level 5 Larastan run reported 137 diagnostics. Review and rerun before release.
