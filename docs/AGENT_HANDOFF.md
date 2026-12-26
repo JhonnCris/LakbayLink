@@ -1,5 +1,9 @@
 # LakbayLink development handoff
 
+## C21 restricted admin rollout
+
+18b2794 is live and restricted. Migration applied. Skip the candidate deployment steps below. Next resolve protected scheduler access, source eligibility and partial retry safety. Preserve the staging gate. Outstanding checks include hosted synthetic approval, email placement, security, performance and Android. Backup and recovery deferred.
+
 ## C21 admin and public access candidate
 
 Verify CI, check migration state, apply only the additive users.suspended_at migration and deploy the matching revision to existing restricted staging. Check Basic access, database-backed pages, admin MFA, accounts and catalog digests. Keep hosted scheduling disabled until credentials, retries and source permissions are verified. Backup and recovery deferred by owner.

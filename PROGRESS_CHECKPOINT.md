@@ -1,5 +1,9 @@
 # LakbayLink — Progress Checkpoint
 
+## C21 restricted admin rollout
+
+GitHub CI passed for 18b2794. Applied only the nullable users.suspended_at migration to isolated Neon and verified its registration. Render confirmed 18b2794 live on the existing Free staging service. HTTPS health 200, anonymous root 401 and gated Explore 200. All 156 catalog row fingerprints matched by status before and after rollout.
+
 ## C21 admin and public access candidate
 
 Local candidate adds account controls, dashboard counts, operations history and explicit public access configuration. PostgreSQL passed 138 tests (1,230 assertions) and isolated suspension migration rollback and reapply. SQLite passed 135 with three skips (1,204 assertions). Pint and isolated level 5 static analysis passed. Last confirmed restricted Render revision remains ae54bbc. See deployment guide before updating staging.

@@ -1,5 +1,9 @@
 # Production readiness
 
+## C21 restricted admin rollout
+
+Restricted staging runs 18b2794. The additive migration, CI, HTTP checks, catalog fingerprints (127 published, 27 draft, 2 archived) and admin browser checks passed. No public activation. Hosted scheduling remains inactive. Email placement and remaining security and operational gates still require evidence.
+
 ## C21 admin and public access candidate
 
 No launch authorization. Public mode tested on loopback only. Retain the restricted service. Pending hosted rollout, scheduler evidence, isolated approval, authenticated sender domain and inbox placement, security review, performance and physical Android checks. Backup and recovery remain owner-deferred. No new paid services.

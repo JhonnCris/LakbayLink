@@ -1,5 +1,9 @@
 # LakbayLink — Final Acceptance Report
 
+## C21 restricted admin rollout
+
+Hosted Playwright confirmed MFA challenge and successful access to Business Review. Filtered owner accounts, maintenance operations and admin overview returned headings without horizontal overflow at 390 and 1366 pixels. The first script timed out seeking logout on the dashboard. A separate session used the Account form and confirmed /admin redirected to /login after logout. Viewport checks do not establish physical accessibility.
+
 ## C21 admin and public access candidate
 
 PostgreSQL passed 138 tests (1,230 assertions) and isolated suspension migration rollback and reapply. SQLite passed 135 with three skips (1,204 assertions). Pint and isolated level 5 static analysis passed. Local fresh Chromium in public Docker mode reached home, Explore and a published detail without credentials. Draft returned 404. Admin and business redirected to login with noindex. Checked canonical metadata, robots and sitemap. Restricted Docker returned 200 health, 401 anonymous root and 200 gated login. Vite and desktop/mobile browser checks with axe passed before final suspension and audit assertions. Hosted acceptance pending.
