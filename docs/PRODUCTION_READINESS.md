@@ -1,5 +1,11 @@
 # Production readiness
 
+## Guest map live · 27 December 2026
+
+The public guest site runs `2429ab8`. No new service, key or subscription is required. [OSM standard tiles](https://operations.osmfoundation.org/policies/tiles/) have no guaranteed capacity or uptime. Only request visible tiles on demand, keep the referrer and browser caching, and preserve attribution. On failure, keep the destination selector, address and external directions available. Reassess the tile provider before heavy use. Google Maps handles actual routes under its [Maps URLs](https://developers.google.com/maps/documentation/urls/get-started) interface. No internal route estimates are shown.
+
+The [reviewed location data](../resources/map-locations.json) is derived from [OpenStreetMap contributors under ODbL](https://www.openstreetmap.org/copyright). Approximate pins do not identify entrances. Account release restrictions, physical-device testing and the owner-deferred recovery risk remain unchanged.
+
 ## C21 guest release on the LakbayLink domain · 27 December 2026
 
 **Live for guest tourism and local trip planning.** Render confirmed `f5c9a58` on https://lakbaylink.ddnsfree.com. One existing free service, the dedicated Neon database and a Dynu hostname retain ₱0 mandatory monthly cost. The new domain uses Render TLS. Free hosting may sleep between visits. See [acceptance results](FINAL_ACCEPTANCE_REPORT.md).

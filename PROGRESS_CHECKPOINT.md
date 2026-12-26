@@ -1,12 +1,14 @@
 # LakbayLink — Progress Checkpoint
 
-## Interactive map release candidate
+## Interactive map live · 27 December 2026
+
+Render Events confirmed [`2429ab8`](https://github.com/JhonnCris/LakbayLink/commit/2429ab8) after [CI 52011529139](https://github.com/JhonnCris/LakbayLink/actions/runs/52011529139). Guest access at https://lakbaylink.ddnsfree.com and `/_health` returned 200. The hosted database matched all 156 local IDs, slugs and statuses. All 93 public pins matched their reviewed coordinates.
 
 Continues `2a46b4a`. Home, Explore, details, comparisons, saved places and guest stops share a single on-demand map. Explore sends the whole filtered marker set. Browser Back restores the list, gallery and scroll state. Routing stays in Google Maps. No database writes, migrations, credentials or paid resources were needed for the map.
 
 Checked all 127 published records. 29 matched a named point, 51 matched a mapped area and 13 matched the surrounding venue. The remaining 34 use address lookup, including one disputed location with its address withheld. The [location dataset](resources/map-locations.json) uses OpenStreetMap data under ODbL. Local API checks matched all 93 selected features.
 
-PostgreSQL passed 152 tests with 1,390 assertions. SQLite passed 149 with 3 skipped. The isolated Playwright suite passed, including map failure and accessibility. Desktop and mobile Chromium loaded live tiles, tested return navigation and saved a stop. A simulated geolocation check verified opt-in only. Pint, Vite and Larastan level 5 passed. Physical Android and in-person entrance accuracy remain unverified. Confirm CI and Render revision separately.
+PostgreSQL passed 152 tests with 1,390 assertions. SQLite passed 149 with 3 skipped. The isolated Playwright suite passed, including map failure and accessibility. Desktop and mobile Chromium loaded live tiles, tested return navigation and saved a stop. A simulated geolocation check verified opt-in only. Pint, Vite and Larastan level 5 passed. Physical Android and in-person entrance accuracy remain unverified.
 
 ## C21 discovery checkpoint · paused before map preview
 

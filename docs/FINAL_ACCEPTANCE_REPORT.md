@@ -1,5 +1,13 @@
 # LakbayLink — Final Acceptance Report
 
+## Public map · 27 December 2026
+
+Render confirmed `2429ab8` live after [CI](https://github.com/JhonnCris/LakbayLink/actions/runs/52011529139). A read-only Neon comparison matched 127 published, 27 draft and 2 archived records by ID, slug and status. The live map returned exactly the 93 reviewed coordinates. The 34 address-only listings remain visible without invented pins.
+
+Fresh Chromium sessions at 390 and 1366 pixels loaded live tiles and a destination preview. Both saved a temporary browser-only stop and returned to the same URL, scroll position and photo. Explore showed 11 clusters at the initial desktop zoom and the first category reduced 93 places to 13. The old café page 2 link returned nine cards. Green Coffee Marfori displayed the address fallback. Guest admin access redirected. A draft preview and archived detail each returned 404.
+
+Local checks covered panning, zoom, blocked map assets, simulated opt-in location, browser history, keyboard selection, comparison and guest planning. Browser tests checked the external route URL and origin without submitting a real journey. Android hardware, native navigation and field checks remain pending. See the progress checkpoint for suite totals.
+
 ## C21 guest release on the LakbayLink domain · 27 December 2026
 
 The public guest release at https://lakbaylink.ddnsfree.com passed [CI](https://github.com/JhonnCris/LakbayLink/actions/runs/51966347201). Render reported `f5c9a58` live. The old landing page depended on collections and the hosted database has none. The replacement selects eligible published places directly. It offers a searchable location selector, category links, featured galleries, city views, experiences, trip planning, sources and credits.
