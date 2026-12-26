@@ -35,7 +35,55 @@ try {
     const errors = [];
     const cdp = await page.context().newCDPSession(page);
     await cdp.send('Accessibility.enable');
+    const contrast = new Set();
+    async function checkContrast(path) {
+        const findings = await page.evaluate(() => {
+            const ctx = document.createElement('canvas').getContext('2d');
+            const luminance = color => {
+                ctx.clearRect(0, 0, 1, 1);
+                ctx.fillStyle = color;
+                ctx.fillRect(0, 0, 1, 1);
+                const [r,g,b,a] = ctx.getImageData(0, 0, 1, 1).data;
+                if (a < 255) return null;
+                const linear = x => x <= 10 ? x / 3294.6 : ((x / 255 + .055) / 1.055) ** 2.4;
+                return .2126 * linear(r) + .7152 * linear(g) + .0722 * linear(b);
+            };
+            const failures = new Set();
+            for (const el of document.querySelectorAll('body *')) {
+                if (!el.checkVisibility({opacityProperty:true,visibilityProperty:true}) || el.offsetWidth < 2
+                    || ![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) continue;
+                const style = getComputedStyle(el);
+                const fg = luminance(style.color);
+                if (fg === null) continue;
+                let bg = null;
+                for (let parent = el; parent; parent = parent.parentElement) {
+                    const layer = getComputedStyle(parent);
+                    if (layer.backgroundImage !== 'none' || layer.opacity !== '1') break;
+                    if (layer.backgroundColor === 'rgba(0, 0, 0, 0)') continue;
+                    bg = luminance(layer.backgroundColor);
+                    break;
+                }
+                if (bg === null) continue;
+                const ratio = (Math.max(fg,bg)+.05)/(Math.min(fg,bg)+.05);
+                const large = parseFloat(style.fontSize) >= (Number(style.fontWeight) >= 700 ? 18.667 : 24);
+                if (ratio < (large ? 3 : 4.5)) failures.add([el.tagName, style.color, ratio.toFixed(2), el.textContent.trim().slice(0,22)].join(' '));
+            }
+            return [...failures];
+        });
+        for (const finding of findings) contrast.add(path + ' ' + finding);
+    }
+    async function checkViewport(path, width) {
+        if (width === 360) await checkControlNames(path);
+        if (width === 1440) {
+            await checkContrast(path);
+            console.log(path, await page.evaluate(() => {
+                const nav = performance.getEntriesByType('navigation')[0];
+                return { responseMs: Math.round(nav.responseStart), loadMs: Math.round(nav.loadEventEnd), htmlBytes: nav.decodedBodySize };
+            }));
+        }
+    }
     async function checkControlNames(path) {
+        await checkContrast(path);
         const { nodes } = await cdp.send('Accessibility.getFullAXTree');
         const missing = nodes.filter(n => !n.ignored && ['button', 'link', 'textbox', 'combobox', 'checkbox', 'radio', 'searchbox'].includes(n.role?.value) && !n.name?.value?.trim());
         if (missing.length) {
@@ -63,7 +111,7 @@ try {
             assert.equal(response.status(), 200, path);
             await page.locator('h1').first().waitFor();
             assert.equal(await page.locator('h1').count(), 1, path);
-            if (width === 360) await checkControlNames(path);
+            await checkViewport(path, width);
             assert.equal(await page.locator('img:not([alt])').count(), 0, path);
             if (path === '/') {
                 const color = await page.locator('.text-terracotta-ink').first().evaluate(el => getComputedStyle(el).color);
@@ -184,10 +232,10 @@ try {
     `, database, email]);
     for (const width of [360, 1440]) {
         await page.setViewportSize({ width, height: 900 });
-        for (const path of ['/admin/queue', '/admin/research', '/admin/sources', '/admin/updates']) {
+        for (const path of ['/admin/queue', '/admin/research', '/admin/research/photos', '/admin/sources', '/admin/updates']) {
             assert.equal((await page.goto(path)).status(), 200, path);
             await page.locator('h1').first().waitFor();
-            if (width === 360) await checkControlNames(path);
+            await checkViewport(path, width);
             if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) {
                 console.log(await page.evaluate(() => Array.from(document.querySelectorAll('main *'))
                     .filter(el => el.getBoundingClientRect().right > innerWidth && !el.closest('.overflow-x-auto'))
@@ -198,6 +246,26 @@ try {
     }
     const draftPath = '/destinations/unpublished-draft-cafe';
     await page.setViewportSize({ width: 360, height: 820 });
+    await page.goto('/admin/research/photos');
+    const candidate = page.getByRole('article').first();
+    await candidate.getByLabel('Reason for decision').fill('Browser fixture for review only');
+    await candidate.getByRole('button', {name: 'Reject'}).click();
+    await page.getByText(/Rejected on .*Browser fixture/).waitFor();
+    await page.goto('/admin/research/import');
+    await page.getByLabel('Dataset').setInputFiles({
+        name: 'places.json', mimeType: 'application/json',
+        buffer: Buffer.from(JSON.stringify({schema_version: '2.0', records: [{
+            name: 'Browser intake fixture', address: 'Davao City', category: 'cafes',
+            sources: ['https://example.org/place'], publication_recommendation: 'publish'
+        }]}))
+    });
+    await page.getByRole('button', { name: 'Preview drafts' }).click();
+    await page.getByText('Preview only. Nothing saved.').waitFor();
+    await checkControlNames('/admin/research/import');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'preview overflow');
+    await page.getByLabel('I reviewed these entries').check();
+    await page.getByRole('button', { name: 'Create new drafts' }).click();
+    await page.getByText('New drafts created: 1.', { exact: false }).waitFor();
     await page.goto('/admin/catalog');
     await page.getByRole('link', { name: 'New destination' }).click();
     await checkControlNames('/admin/catalog/draft');
@@ -229,6 +297,7 @@ try {
     await page.getByRole('link', { name: 'Review', exact: true }).waitFor();
     assert.equal((await page.goto(draftPath)).status(), 404);
     assert.deepEqual(errors, []);
+    assert.deepEqual([...contrast].slice(0, 12), [], 'Low contrast');
     console.log('Layouts, map fallback, guest pricing, explicit import, search, bookmarks, comparison and language switching passed.');
 } finally {
     if (browser) await browser.close();

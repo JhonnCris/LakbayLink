@@ -10,7 +10,7 @@ class AuditLogger
     /**
      * Write an immutable record to `audit_logs`.
      *
-     * @param array<string, mixed>|null $changes
+     * @param  array<string, mixed>|null  $changes
      */
     public function log(
         string $action,
@@ -19,14 +19,14 @@ class AuditLogger
         ?array $changes = null,
         ?Request $request = null,
         ?int $actorId = null,
-        string $actorRole = 'admin'
+        ?string $actorRole = null
     ): void {
         $req = $request ?? (app()->runningInConsole() ? null : request());
         $uid = $actorId ?? $req?->user()?->id;
 
         DB::table('audit_logs')->insert([
             'actor_id' => $uid,
-            'actor_role' => $actorRole,
+            'actor_role' => $actorRole ?? $req?->attributes->get('admin_role') ?? 'admin',
             'action' => $action,
             'entity_type' => $entityType,
             'entity_id' => $entityId,

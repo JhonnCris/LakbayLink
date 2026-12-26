@@ -2,6 +2,14 @@
 
 From Catalog, create a draft or edit an undisputed draft or pending entry. Include the city and an evidence note. Changes return to verification. If someone else saves first, reload and compare their changes before resubmitting. Published and archived entries stay outside this editor.
 
+## Research intake
+
+Choose **Import drafts** under Research. Upload a JSON file up to 256 KB with string `schema_version` set to `2.0` and a `records` list of 1–100 entries. The importer takes only `name`, `category` (active slug), `address` and `sources` (1–5 public HTTP or HTTPS URLs). An optional `city` slug must match the address. Leave out credentials and private data.
+
+Review the preview and confirm within ten minutes in the same session. A new preview replaces the previous one. Import checks for matches again, skips existing listings and creates private drafts. Repeated entries may reduce the actual count. Use the verification queue to review evidence before publication. The file report table lists completed CLI imports. Web imports record counts in the audit log.
+
+Under **Review photography**, inspect the Commons file and license, check the subject and rights, then record the reason for approval or rejection. Each decision applies to that version of the manifest entry and its stated scope. A collection photo cannot establish the identity of a destination. This step leaves public media unchanged.
+
 > **Portal Route:** `/admin` (separate data-centric layout `layouts/admin.blade.php`, `noindex, nofollow`)
 > **Middleware:** `auth` + `EnsureAdminRole` (`admin` or `verifier` role required; guests → `/login`, non-admin tourists → `403 Forbidden`)
 

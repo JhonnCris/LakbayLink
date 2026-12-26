@@ -265,9 +265,12 @@ class ResearchCompletenessService
         usort($files, fn (string $a, string $b): int => filemtime($b) <=> filemtime($a));
 
         $reports = [];
-        foreach (array_slice($files, 0, 8) as $file) {
+        foreach ($files as $file) {
+            if (count($reports) === 8) {
+                break;
+            }
             $decoded = json_decode((string) file_get_contents($file), true);
-            if (! is_array($decoded)) {
+            if (($decoded['dry_run'] ?? null) !== false || ! isset($decoded['dataset_file'], $decoded['processed'], $decoded['executed_at'])) {
                 continue;
             }
             $reports[] = [

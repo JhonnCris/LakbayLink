@@ -22,13 +22,14 @@ class EnsureAdminRole
             return redirect()->route('login');
         }
 
-        $hasRole = DB::table('role_user')
+        $role = DB::table('role_user')
             ->join('roles', 'roles.id', '=', 'role_user.role_id')
             ->where('role_user.user_id', $user->id)
             ->whereIn('roles.name', ['admin', 'verifier'])
-            ->exists();
+            ->orderBy('roles.name')->value('roles.name');
 
-        abort_unless($hasRole, 403, 'Administrator privileges are required to access this area.');
+        abort_unless($role, 403, 'Administrator privileges are required to access this area.');
+        $request->attributes->set('admin_role', $role);
 
         if (app()->environment('production')) {
             abort_if($request->routeIs('admin.security.disable'), 403, 'Production requires MFA.');

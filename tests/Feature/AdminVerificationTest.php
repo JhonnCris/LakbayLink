@@ -8,6 +8,7 @@ use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Database\Seeders\VerifiedRealCatalogSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Tests\TestCase;
@@ -20,6 +21,51 @@ class AdminVerificationTest extends TestCase
     {
         parent::setUp();
         $this->seed(DatabaseSeeder::class);
+    }
+
+    public function test_import_preview_cannot_publish_or_overwrite_catalog_entries(): void
+    {
+        $row = ['name' => 'Private intake', 'category' => 'cafes', 'address' => 'Davao City',
+            'sources' => ['https://example.org/place'], 'publication_recommendation' => 'publish',
+            'evidence_level' => 'verified', 'existing_destination_id' => 1];
+        $upload = fn ($record) => ['dataset' => UploadedFile::fake()->createWithContent('places.json',
+            json_encode(['schema_version' => '2.0', 'campaign_id' => 'R-initial', 'records' => [$record]]))];
+        $url = route('admin.research.preview');
+        $this->actingAs(User::factory()->create())->post($url, $upload($row))->assertForbidden();
+        $this->actingAs($this->makeAdmin());
+        $this->post($url, $upload(['address' => 'Manila'] + $row))->assertSessionHasErrors('dataset');
+        $this->post($url, $upload(['sources' => ['http://127.0.0.1/']] + $row))->assertSessionHasErrors('dataset');
+        $preview = $this->post($url, $upload($row))->assertOk()->assertSee('Projected drafts 1');
+        $this->assertDatabaseMissing('destinations', ['official_name' => $row['name']]);
+        $confirm = ['token' => $preview->viewData('token'), 'confirm' => 'on'];
+        $this->post(route('admin.research.confirm'), ['token' => 'bad'] + $confirm)->assertConflict();
+        $this->post(route('admin.research.confirm'), $confirm)->assertRedirect(route('admin.research'));
+        $this->assertDatabaseHas('destinations', ['official_name' => $row['name'], 'publication_status' => 'draft', 'verification_status' => 'unverified']);
+        $this->assertDatabaseHas('audit_logs', ['action' => 'research.imported']);
+        $this->post(route('admin.research.confirm'), $confirm)->assertConflict();
+        $this->post($url, $upload($row))->assertSee('Existing matches 1')->assertDontSee('Create new drafts');
+    }
+
+    public function test_photography_decisions_require_rights_and_do_not_publish_media(): void
+    {
+        $user = User::factory()->create();
+        $this->actingAs($user)->get(route('admin.photos'))->assertForbidden();
+        DB::table('role_user')->insert(['role_id' => DB::table('roles')->where('name', 'verifier')->value('id'), 'user_id' => $user->id, 'assigned_at' => now()]);
+        $count = DB::table('destination_media')->count();
+        $photos = $this->get(route('admin.photos'))->assertOk()->viewData('photos');
+        $key = array_key_first($photos);
+        $url = route('admin.photos.review', $key);
+        $data = ['decision' => 'approve', 'revision' => 0, 'reason' => 'Review fixture'];
+        $this->post($url, $data)->assertSessionHasErrors('rights');
+        $this->post($url, $data + ['rights' => 1])->assertRedirect(route('admin.photos'));
+        $this->assertDatabaseHas('audit_logs', ['actor_role' => 'verifier', 'action' => 'photography.approve', 'entity_type' => $key]);
+        $this->get(route('admin.photos'))->assertSee('Review fixture');
+        $data['decision'] = 'reject';
+        $this->post($url, $data)->assertConflict();
+        $data['revision'] = DB::table('audit_logs')->where('entity_type', $key)->max('id');
+        $this->post($url, $data)->assertRedirect(route('admin.photos'));
+        $this->assertDatabaseHas('audit_logs', ['action' => 'photography.reject', 'entity_type' => $key]);
+        $this->assertDatabaseCount('destination_media', $count);
     }
 
     private function makeAdmin(): User

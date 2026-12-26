@@ -97,7 +97,7 @@
                     <div>
                         {{-- 1. Category & Location --}}
                         <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-muted">
-                            {{ $dest->primaryCategory?->name }} <span class="text-terracotta">·</span> {{ $dest->city?->name }}
+                            {{ $dest->primaryCategory?->name }} <span class="text-terracotta-ink">·</span> {{ $dest->city?->name }}
                         </p>
 
                         {{-- 2. Editorial Serif Destination Name (Stretched Link) --}}
@@ -177,7 +177,7 @@
             @foreach ($needsConfirmation as $item)
                 <article class="flex flex-col justify-between rounded-xl border border-dashed border-border-strong bg-surface p-4">
                     <div>
-                        <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-muted">{{ $item->primaryCategory?->name }} <span class="text-terracotta">·</span> {{ $item->city?->name }}</p>
+                        <p class="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-muted">{{ $item->primaryCategory?->name }} <span class="text-terracotta-ink">·</span> {{ $item->city?->name }}</p>
                         <h3 class="mt-1 font-serif text-lg font-medium text-evergreen">
                             <a href="{{ route('destinations.show', $item->slug) }}" class="hover:text-forest">{{ $item->official_name }}</a>
                         </h3>

@@ -1,5 +1,11 @@
 # LakbayLink — Progress Checkpoint
 
+## Finalization C13 | 2026-12-26
+
+Reused the CLI import logic for authenticated, session-bound draft previews. Confirmation skips existing listings and ignores publication fields. Dashboard reports exclude previews and unrelated JSON. Photography decisions record the reviewer role and a versioned manifest entry without publishing files. See [administration](docs/administration.md). No real imports, photography decisions or deployments in this batch.
+
+Pint, Vite and 104 PHP syntax checks passed. PostgreSQL passed 117 tests (874 assertions). SQLite passed 116 (864 assertions), with the PostgreSQL lock test skipped. Chromium passed mobile import, photo rejection and sampled opaque text contrast after darkening the Explore separator (initial ratio 3.67). One 1440px loopback run measured load events at 110 ms home, 145 ms Explore and 121 ms My Trips. External browser requests were blocked. This excludes production latency, physical devices and contrast over images. Next check remaining local acceptance gaps before Batch 8. Batch 9 requires activation approval.
+
 ## Finalization C12 | 2026-12-26
 
 Added an audited draft editor with stale edit protection. Chromium passed the mobile create and edit flow. Mailjet failure tests cover password reset privacy and resend errors with simulated responses. Live delivery remains untested. Pint and Vite passed. PostgreSQL passed 115 tests (845 assertions), SQLite passed 114 (835 assertions) with one PostgreSQL-only skip. Next finish admin dataset intake and photography review. No catalog or deployment changes.

@@ -9,6 +9,8 @@
             <h1 class="text-2xl font-semibold text-ink">Research &amp; data completeness</h1>
             <p class="mt-1 text-sm text-ink-muted">API-independent catalog metrics across real destinations only (sample data excluded). Stale threshold: {{ $metrics['stale_threshold_days'] }} days.</p>
         </div>
+        <a class="text-forest underline" href="{{ route('admin.photos') }}">Review photography</a>
+        <a class="text-forest underline" href="{{ route('admin.research.import') }}">Import drafts</a>
         <form method="POST" action="{{ route('admin.research.export') }}">
             @csrf
             <button type="submit" class="inline-flex min-h-10 items-center gap-2 rounded-md bg-forest px-4 text-sm font-medium text-white hover:bg-evergreen">
@@ -139,7 +141,7 @@
 
     <section class="rounded-lg border border-border-subtle bg-surface">
         <div class="border-b border-border-subtle px-5 py-3.5">
-            <h2 class="text-sm font-semibold text-ink">Recent research import reports</h2>
+            <h2 class="text-sm font-semibold text-ink">Completed research imports from files</h2>
         </div>
         <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">

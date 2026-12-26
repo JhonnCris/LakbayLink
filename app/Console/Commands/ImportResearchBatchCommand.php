@@ -118,6 +118,44 @@ class ImportResearchBatchCommand extends Command
             return self::FAILURE;
         }
 
+        try {
+            $report = $this->processBatches($sourceBatches, $decoded, $path, $dryRun);
+        } catch (\DomainException $error) {
+            $this->error($error->getMessage());
+
+            return self::FAILURE;
+        }
+
+        $reportJson = json_encode($report, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
+        $this->line($reportJson);
+        if ($reportPath !== null) {
+            try {
+                app('files')->replace($reportPath, $reportJson.PHP_EOL, 0644);
+            } catch (\Throwable $error) {
+                report($error);
+                $this->error($dryRun ? 'Preview report could not be saved.' : 'Import committed. Save the console report before retrying.');
+
+                return self::FAILURE;
+            }
+            $this->info("Import report written to: {$reportPath}");
+        }
+
+        return self::SUCCESS;
+    }
+
+    public function reviewDrafts(array $records, bool $dryRun): array
+    {
+        $dataset = [
+            'schema_version' => '2.0',
+            'campaign_id' => 'admin-review',
+            'records' => array_map(static fn (array $row) => array_intersect_key($row, array_flip(['name', 'category', 'address', 'sources'])) + ['publication_recommendation' => 'hold'], $records),
+        ];
+
+        return $this->processBatches($this->extractBatches($dataset, 'admin.json', false), $dataset, 'admin.json', $dryRun);
+    }
+
+    private function processBatches(array $sourceBatches, array $decoded, string $path, bool $dryRun): array
+    {
         $cats = DB::table('destination_categories')->pluck('id', 'slug');
         $cities = DB::table('cities')->pluck('id', 'slug');
         $units = DB::table('price_units')->pluck('id', 'code');
@@ -206,27 +244,11 @@ class ImportResearchBatchCommand extends Command
                 return true;
             });
             if (! $completed) {
-                $this->error('Another research import is running. No changes were made. Retry after it finishes.');
-
-                return self::FAILURE;
+                throw new \DomainException('Another research import is running. No changes were made. Retry after it finishes.');
             }
         }
 
-        $reportJson = json_encode($report, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
-        $this->line($reportJson);
-        if ($reportPath !== null) {
-            try {
-                app('files')->replace($reportPath, $reportJson.PHP_EOL, 0644);
-            } catch (\Throwable $error) {
-                report($error);
-                $this->error($dryRun ? 'Preview report could not be saved.' : 'Import committed. Save the console report before retrying.');
-
-                return self::FAILURE;
-            }
-            $this->info("Import report written to: {$reportPath}");
-        }
-
-        return self::SUCCESS;
+        return $report;
     }
 
     /**
@@ -427,6 +449,12 @@ class ImportResearchBatchCommand extends Command
 
         if (! $isNew) {
             $report['matched_existing']++;
+            if ($report['campaign_id'] === 'admin-review') {
+                $report['duplicates_prevented']++;
+                $report['skipped_leads'][] = ['name' => $name, 'reason' => 'Already in the catalog.'];
+
+                return;
+            }
             if (! $legacyBatch && $report['campaign_id'] !== 'R-initial' && $existing->publication_status !== 'draft') {
                 $report['skipped_leads'][] = [
                     'name' => $name,
