@@ -8,6 +8,7 @@ use App\Domains\Discovery\DestinationDiscoveryService;
 use Database\Seeders\DatabaseSeeder;
 use Database\Seeders\MuseumMediaSeeder;
 use Database\Seeders\PearlFarmEvidenceSeeder;
+use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
@@ -167,6 +168,42 @@ class ResearchImportAndExportTest extends TestCase
             @rmdir($this->tempDir);
         }
         parent::tearDown();
+    }
+
+    public function test_import_rejects_invalid_ranges_before_any_writes(): void
+    {
+        $rows = [];
+        foreach ([['coordinates' => ['lat' => 7]], ['coordinates' => ['lat' => 91, 'lng' => 125]],
+            ['prices' => [['min' => -1]]], ['prices' => [['min' => 30, 'max' => 20]]],
+            ['prices' => [['min' => 100000000]]], ['prices' => [['min' => 5, 'currency' => 'USD']]]] as $index => $fields) {
+            $rows[] = $fields + ['name' => "Invalid range {$index}", 'category' => 'cafes', 'address' => 'Davao City', 'sources' => ['https://example.org/cafe']];
+        }
+        $file = $this->writeJson('ranges.json', ['schema_version' => '2.0', 'records' => $rows]);
+        foreach ([true, false] as $preview) {
+            $this->artisan('lakbay:import-research', ['file' => $file, '--dry-run' => $preview])
+                ->expectsOutputToContain('"invalid_records": 6')->assertSuccessful();
+        }
+        $this->assertFalse(Destination::where('official_name', 'like', 'Invalid range%')->exists());
+    }
+
+    public function test_postgres_catalog_checks_can_be_reversed_and_reapplied(): void
+    {
+        if (DB::connection()->getDriverName() !== 'pgsql') {
+            $this->markTestSkipped('PostgreSQL check constraints');
+        }
+        $this->assertSame('lakbaylink_test', DB::connection()->getDatabaseName());
+        $migration = require database_path('migrations/2026_12_26_041249_enforce_catalog_coordinate_and_price_ranges.php');
+        $migration->down();
+        $migration->up();
+        foreach (['update destinations set latitude=91', 'update destinations set longitude=null, latitude=7',
+            'update destination_prices set amount_min_php=-1', 'update destination_prices set amount_max_php=1, amount_min_php=2'] as $sql) {
+            try {
+                DB::transaction(fn () => DB::statement($sql));
+                $this->fail('Invalid range accepted');
+            } catch (QueryException $error) {
+                $this->assertSame('23514', $error->errorInfo[0]);
+            }
+        }
     }
 
     public function test_import_rejects_city_conflicts_before_inserting_or_updating(): void

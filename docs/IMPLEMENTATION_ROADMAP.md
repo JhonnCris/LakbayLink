@@ -7,7 +7,7 @@
 1. Verify the local baseline. Completed at fe85b20.
 2. Discovery and import safeguards tested. The first Wikidata pass covered 16 city/type combinations. Reconciliation continues alongside source review.
 3. PostgreSQL confirmed 127 published after eight reviewed subsets. All category minimums met. Field enrichment, media identity checks and unresolved candidates remain ongoing.
-4. [Initial architecture audit](ARCHITECTURE_AUDIT.md) recorded. Continue dependency, schema and file organization review.
+4. [Architecture audit](ARCHITECTURE_AUDIT.md) covers domain dependencies and database keys. PostgreSQL now enforces coordinate and price ranges.
 5. Search, bookmark persistence, proposal review, guest import and mobile research layouts corrected. Continue remaining workflow checks.
 6. SQLite, PostgreSQL and isolated Chromium coverage expanded. Accessibility, operational security, evidence and performance checks remain open.
 7. Record local acceptance evidence and remaining limitations.

@@ -1,18 +1,14 @@
 # LakbayLink — Database Architecture & ERD
 
-> **Status:** Batch 0 (Initial Conceptual & Logical Schema)
-> **Target RDBMS:** PostgreSQL 18 (BCNF-aligned)
+## PostgreSQL 18 verification, 2026-12-26
 
----
+The diagram below is conceptual. The migrations and PostgreSQL catalog describe the installed schema.
 
-## 1. Normalization & Design Principles
-
-- **Target:** Boyce-Codd Normal Form (BCNF) across core relational entities.
-- **Documented Exceptions:**
-  - `audit_logs.changes` (`JSONB`): Immutable event payload storing before/after diffs for arbitrary audited models.
-  - `source_observations.extracted_payload` (`JSONB`): Heterogeneous raw/normalized field snapshots from external tourism sources prior to admin verification.
-  - `preference_intents.raw_tokens` (`JSONB`): Optional diagnostic trace of deterministic NL interpretation tokens.
-- **Referential Integrity:** All foreign keys, `NOT NULL` constraints, `CHECK` constraints (e.g., `price_min <= price_max`, `latitude BETWEEN -90 AND 90`), and partial unique indexes are enforced at the database level.
+- Destination slugs identify listings. Names can repeat across branches. Assignment tables use destination and attribute IDs as composite keys. The primary category also appears in the assignments for filtering. This redundancy requires coordinated writes. The local check found no missing primary assignments.
+- Operating hours use one row per destination and weekday. The key cannot represent split service intervals. Preserve split schedules in evidence until multiple intervals are supported.
+- Itinerary day numbers are unique within a trip. Activity prices are snapshots and can differ from current rates. Audit changes and extracted evidence use PostgreSQL `json` columns. The earlier proposed raw token column was absent.
+- The [range migration](../database/migrations/2026_12_26_041249_enforce_catalog_coordinate_and_price_ranges.php) requires both coordinates or neither, latitude within ±90 and longitude within ±180. Prices use nonnegative PHP amounts with an optional upper bound at least as large as the lower bound. SQLite relies on intake validation. Geographic scope and branch identity still require separate checks.
+- Duplicate candidate pairs have an ordered unique key. It cannot rule out reversed pairs. No reversed or self pairs were found locally. No partial unique index was found. These checks cover selected functional dependencies and do not establish BCNF for every relation.
 
 ---
 

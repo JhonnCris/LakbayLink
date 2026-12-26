@@ -1,5 +1,11 @@
 # LakbayLink — Progress Checkpoint
 
+## Finalization C16 | 2026-12-26
+
+The importer rejects malformed coordinate pairs and invalid PHP ranges before writes. Feed drafts omit invalid pins. Both PostgreSQL constraints were reversed and reapplied in lakbaylink_test, then applied and verified in lakbaylink_dev. No pending migrations. Counts unchanged at 127 published, 27 drafts and two archived. See the [ERD review](docs/DATABASE_ERD.md) for scope and limitations.
+
+Pint passed. PostgreSQL passed all 120 tests (909 assertions). SQLite passed 118 (894 assertions), skipping the two PostgreSQL-specific cases. Chromium passed including a lost response after a committed trip save and a duplicate-safe retry. Next reconcile the acceptance evidence and outstanding operational work. No production actions.
+
 ## Owner pause after C15 | 2026-12-26
 
 Last verified implementation is 04e2254. Resume with coordinate and price validation in ImportResearchBatchCommand and SourceCollectionService. PostgreSQL catalog inspection found zero CHECK constraints despite the conceptual ERD. No existing invalid coordinate pairs or negative or inverted price ranges were found in lakbaylink_dev. The generated empty migration was removed before use. Add a forward migration after intake validation, test rollback on isolated data and correct docs/DATABASE_ERD.md. Local acceptance remains open.

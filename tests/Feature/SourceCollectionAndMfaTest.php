@@ -105,6 +105,10 @@ HTML;
         $this->assertFalse($created->is_sample_data);
         $this->assertDatabaseHas('source_observations', ['destination_id' => $created->id]);
 
+        $this->assertSame(7.1852, (float) $created->latitude);
+        $collector->collect($sourceId, str_replace(['Malagos Cacao House', '125.4321'], ['Invalid Pin Cafe', '190'], $htmlFixture), 'text/html');
+        $this->assertDatabaseHas('destinations', ['official_name' => 'Invalid Pin Cafe', 'latitude' => null, 'longitude' => null]);
+
         // Must remain hidden from public routes!
         $this->get("/destinations/{$created->slug}")->assertStatus(404);
     }

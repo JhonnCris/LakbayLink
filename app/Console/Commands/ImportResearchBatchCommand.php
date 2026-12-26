@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Domains\Destinations\CatalogRanges;
 use App\Domains\Destinations\Models\Destination;
 use App\Domains\Destinations\ResearchCity;
 use App\Domains\Destinations\ResearchWebsite;
@@ -389,6 +390,14 @@ class ImportResearchBatchCommand extends Command
         }
 
         $report['processed']++;
+        $coords = $record['coordinates'] ?? null;
+        if (($coords !== null && ! CatalogRanges::validPoint($coords['lat'] ?? null, $coords['lng'] ?? null))
+            || ! CatalogRanges::validPrices($record['prices'] ?? [])) {
+            $report['invalid_records']++;
+            $report['errors'][] = "{$batchLabel}: invalid coordinates or PHP price range for {$name}.";
+
+            return;
+        }
 
         $sources = $this->sanitizeSourceUrls($record['sources'] ?? []);
         $pubRecommendation = mb_strtolower(trim((string) ($record['publication_recommendation'] ?? '')));
@@ -565,9 +574,8 @@ class ImportResearchBatchCommand extends Command
             $report['inserted']++;
 
             if (! $dryRun) {
-                $coords = $record['coordinates'] ?? null;
-                $lat = is_array($coords) && isset($coords['lat']) && is_numeric($coords['lat']) ? (float) $coords['lat'] : null;
-                $lng = is_array($coords) && isset($coords['lng']) && is_numeric($coords['lng']) ? (float) $coords['lng'] : null;
+                $lat = $coords['lat'] ?? null;
+                $lng = $coords['lng'] ?? null;
 
                 $destId = DB::table('destinations')->insertGetId([
                     ...$visitorNotes,

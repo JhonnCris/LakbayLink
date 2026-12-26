@@ -2,6 +2,7 @@
 
 namespace App\Domains\Administration;
 
+use App\Domains\Destinations\CatalogRanges;
 use App\Domains\Destinations\Models\Destination;
 use App\Domains\Destinations\ResearchCity;
 use App\Domains\Shared\Security\SafeUrlValidator;
@@ -179,6 +180,7 @@ class SourceCollectionService
                     continue;
                 }
 
+                $validPoint = CatalogRanges::validPoint($record['lat'] ?? null, $record['lng'] ?? null);
                 $categoryId = $this->resolveCategoryId((string) ($record['type'] ?? ''));
                 $slug = Str::slug($name).'-'.substr(md5($name.($record['url'] ?? '')), 0, 6);
 
@@ -190,8 +192,8 @@ class SourceCollectionService
                     'slug' => $slug,
                     'summary' => ! empty($record['summary']) ? Str::limit(strip_tags((string) $record['summary']), 300) : null,
                     'address_line' => ! empty($record['address']) ? Str::limit(strip_tags((string) $record['address']), 255) : null,
-                    'latitude' => isset($record['lat']) && is_numeric($record['lat']) ? (float) $record['lat'] : null,
-                    'longitude' => isset($record['lng']) && is_numeric($record['lng']) ? (float) $record['lng'] : null,
+                    'latitude' => $validPoint ? (float) $record['lat'] : null,
+                    'longitude' => $validPoint ? (float) $record['lng'] : null,
                     'contact_phone' => ! empty($record['telephone']) ? Str::limit(strip_tags((string) $record['telephone']), 64) : null,
                     'official_website_url' => (! empty($record['url']) && $this->urlValidator->isAllowed((string) $record['url'])) ? (string) $record['url'] : null,
                     'publication_status' => 'draft',

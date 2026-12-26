@@ -4,7 +4,7 @@ See the [current checkpoint](../PROGRESS_CHECKPOINT.md) and [acceptance requirem
 
 | Workflow | Current evidence | Remaining checks |
 | --- | --- | --- |
-| Guest trip import | TripPlanningTest and isolated Chromium confirm explicit saving, retention of unselected drafts and retry after a blocked request | Response loss after server commit |
+| Guest trip import | TripPlanningTest and isolated Chromium confirm explicit saving, retention of unselected drafts and retry after a blocked request and a lost response after commit. Retry created no duplicate | Physical device checks |
 | Public discovery | DiscoveryTest and Chromium cover name filters, language switching, map failures and bookmark persistence | Live tile delivery and broader accessibility checks |
 | Review | AdminVerificationTest and Chromium cover publication and withdrawal. SourceCollectionAndMfaTest covers production-mode enrollment locally | Operational verification after approval |
 | Research | [Catalog report](REAL_DESTINATION_CATALOG_REPORT.md) records actual imports, rights evidence and gaps | Further source and photo identity review |

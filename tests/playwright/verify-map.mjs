@@ -170,6 +170,24 @@ try {
     await page.getByText('Trip saved to your account.', { exact: true }).waitFor();
     assert.equal(merges, 2);
     assert.deepEqual(await page.evaluate(key => JSON.parse(localStorage.getItem(key)), key), drafts.slice(1));
+    // Lose the response after the server commits, then retry the same local draft.
+    const retry = page.getByRole('button', { name: /Save to my account.*Leave on device/ });
+    let committed;
+    await page.route('**/api/trips/merge-guest', async route => {
+        const response = await route.fetch({ maxRedirects: 0 });
+        committed = await response.json();
+        await route.abort();
+    }, { times: 1 });
+    await retry.click();
+    await page.getByText(/Draft kept on this device/).waitFor();
+    assert.equal(committed.merged, 1);
+    const duplicate = page.waitForResponse(r => r.url().endsWith('/api/trips/merge-guest'));
+    await retry.click();
+    assert.equal((await (await duplicate).json()).merged, 0);
+    await page.reload();
+    await retry.waitFor();
+    assert.equal(await page.getByRole('link', { name: 'Leave on device', exact: true }).count(), 1);
+    assert.deepEqual(await page.evaluate(key => JSON.parse(localStorage.getItem(key)), key), drafts.slice(1));
     const coffee = 'kapewenos-roastery-demo';
     await page.goto('/explore?q=Kapewe%C3%B1os&cat=cafes');
     await page.locator('a[href$="/destinations/' + coffee + '"]').first().click();
