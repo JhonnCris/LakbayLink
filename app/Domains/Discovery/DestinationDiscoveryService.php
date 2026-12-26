@@ -50,12 +50,12 @@ class DestinationDiscoveryService
             ->with([
                 'city',
                 'primaryCategory',
-                'categories',
+                ...($catSlug !== '' || $rawQuery !== '' ? ['categories'] : []),
                 'media',
                 'prices.unit',
                 'amenities',
                 'atmospheres',
-                'cuisines',
+                ...($rawQuery !== '' ? ['cuisines'] : []),
             ])
             ->get();
 

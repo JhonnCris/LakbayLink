@@ -132,6 +132,8 @@ RUN cat > /usr/local/bin/lakbay-start <<'SH'
 set -eu
 # libpq checks HOME for optional client certificates after Apache drops privileges.
 export HOME=/var/www
+# Compare package versions and the backported library across independent builds.
+printf 'Runtime packages %s, Expat %s\n' "$(apk info -v | LC_ALL=C sort | sha256sum | cut -d' ' -f1)" "$(sha256sum /usr/lib/libexpat.so.1 | cut -d' ' -f1)"
 test "${APP_ENV:-}" = production
 test "${APP_DEBUG:-false}" = false
 test -n "${APP_KEY:-}"

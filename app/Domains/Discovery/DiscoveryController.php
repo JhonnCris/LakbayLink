@@ -70,18 +70,6 @@ class DiscoveryController extends Controller
             'activeFilters' => $result['active_filters'],
             'mapMarkers' => $result['map_markers'],
             'isCuratedFallback' => $result['is_curated_fallback'],
-            'categories' => DestinationCategory::query()->where('is_active', true)->orderBy('sort_order')->get(),
-            'cities' => City::query()->where('is_active', true)->orderBy('name')->get(),
-            'amenities' => Amenity::query()->orderBy('name')->get(),
-            'atmospheres' => AtmosphereAttribute::query()->orderBy('name')->get(),
-            'categoryFilterMap' => [
-                'cafes' => ['wifi', 'outlets', 'aircon'],
-                'dining' => ['aircon', 'parking', 'accessible'],
-                'beaches' => ['pool', 'cottages', 'beachfront'],
-                'stays' => ['pool', 'parking', 'wifi', 'aircon'],
-                'hotels' => ['wifi', 'aircon', 'parking', 'accessible'],
-                'nature' => ['parking', 'accessible'],
-            ],
         ];
 
         if ($request->boolean('partial') || $request->header('X-Lakbay-Partial') === '1') {
@@ -100,7 +88,20 @@ class DiscoveryController extends Controller
             ]);
         }
 
-        return view('explore', $viewData);
+        return view('explore', $viewData + [
+            'categories' => DestinationCategory::query()->where('is_active', true)->orderBy('sort_order')->get(),
+            'cities' => City::query()->where('is_active', true)->orderBy('name')->get(),
+            'amenities' => Amenity::query()->orderBy('name')->get(),
+            'atmospheres' => AtmosphereAttribute::query()->orderBy('name')->get(),
+            'categoryFilterMap' => [
+                'cafes' => ['wifi', 'outlets', 'aircon'],
+                'dining' => ['aircon', 'parking', 'accessible'],
+                'beaches' => ['pool', 'cottages', 'beachfront'],
+                'stays' => ['pool', 'parking', 'wifi', 'aircon'],
+                'hotels' => ['wifi', 'aircon', 'parking', 'accessible'],
+                'nature' => ['parking', 'accessible'],
+            ],
+        ]);
     }
 
     public function show(Request $request, string $slug): View
