@@ -1,5 +1,11 @@
 # LakbayLink — Security Audit Summary (Batch 6)
 
+## C21 public browsing release 180fea7
+
+The public release permits guest routes and staff sign-in. A separate Secure, HttpOnly, SameSite=Lax session cookie isolates browsing sessions from the restricted deployment. Clean browser checks confirmed HSTS, staff redirects on admin and business routes, MFA before the review queue, and a login redirect after logout. Registration and password recovery returned 503. Draft and archive probes returned 404. No verification evidence remained on decided requests in the database check.
+
+The 8986545 Scout scan found zero Critical and zero High findings in 165 packages. Render logged matching package and patched Expat fingerprints. Scout found zero Critical and zero High findings in 165 packages on the clean 180fea7 image (local digest prefix `333d48ed0348`). Both SHA-256 values matched the Render startup log at 21:06:01 Manila time, four seconds before the live event. These checks do not establish byte identity. Render did not expose the Git build's final image digest. Recheck package fingerprints and rescan after future builds.
+
 ## C21 operator monitoring and email acceptance 8f3b312
 
 Local image ff3ba02d4b07 at 8f3b312 had 165 packages, zero Critical and zero High findings. Render startup fingerprints matched sorted package versions and patched Expat, without an independent hosted image digest. The staging scheduler role cannot insert destinations, change publication status, set proposal status on insert or update observation review status. PostgreSQL pending defaults apply. The runner can record evidence, job progress and system audit metadata. No direct ownership edits. DNS registration used a reserved documentation address, never a home IP. Wildcards disabled.

@@ -1,5 +1,11 @@
 # LakbayLink — Progress Checkpoint
 
+## C21 public browsing release 180fea7
+
+The owner authorized a public launch with browsing only while email is unreliable. The existing Render service at https://lakbaylink-staging-c21.onrender.com serves guests without Basic authentication. The service name is historical. Render activated `LAKBAY_ACCESS=browse` on 8986545. Render then deployed 180fea7 after CI 51951494457 passed. Touch and desktop pagination and filter checks passed on the live site. A clean browser verified anonymous access, private route restrictions and sitemap coverage. Preserve the 127 published, 27 draft and 2 archived destinations. The status group checksums matched. This entry supersedes prior instructions to wait for launch approval.
+
+Keep tourist and business accounts paused. Verify a real GitHub schedule event against Operations, including the Sunday source job. Backup and recovery remain owner-deferred.
+
 ## C21 operator monitoring and email acceptance 8f3b312
 
 Restricted staging 8f3b312. CI 51946496158 passed. Discovery Samal operator monitoring queued one observation and three pending proposals, with no extra job on replay. All 156 destination digests matched by status. GitHub manual dispatch 51946574354 skipped four completed tasks. Automatic schedule and Sunday execution remain unverified. No public activation or new paid resources. Health 200, anonymous root 401, authenticated Explore 200 and noindex.

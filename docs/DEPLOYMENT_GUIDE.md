@@ -1,5 +1,11 @@
 # LakbayLink deployment and recovery
 
+## C21 public browsing release 180fea7
+
+The active service is https://lakbaylink-staging-c21.onrender.com in Cris's workspace. Keep the current origin for `APP_URL` and canonical URLs. Render uses the Git-backed Docker build and manual deployment. Check the exact main revision and CI before deploying. Keep production mode, debugging off, PostgreSQL verify-full and `LAKBAY_ACCESS=browse`. The entrypoint unsets the staging password for Apache in this mode. Leave the secret in Render so `restricted` can be restored. Do not use `public` while email remains blocked.
+
+After a deploy, compare Events and startup fingerprints with the clean build. Check `/_health`, then load Explore and use its filters from an anonymous session. Verify a hidden listing returns 404, registration returns 503, staff need MFA and the sitemap contains only public pages. If a critical control fails, set `LAKBAY_ACCESS=restricted`, choose Save and deploy, then confirm the root requires Basic authentication. Keep the database intact. Older deployment notes follow.
+
 ## C21 restricted runtime 24c3aba
 
 Keep HOME=/var/www for Apache workers. On 27f4158 libpq attempted certificate lookup under inaccessible /root and returned SQLSTATE 08006. Preserve verify-full. After every deployment verify anonymous root 401, health 200, gated login and Explore 200, then an MFA session. Health alone missed the database outage. Use 24c3aba as the corrected baseline.

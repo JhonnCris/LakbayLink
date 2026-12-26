@@ -1,5 +1,11 @@
 # Production readiness
 
+## C21 public browsing release 180fea7
+
+Public browsing is live on the existing Render Free service. Guest discovery and device-local trips work. Full account service is on hold. The owner deferred email remediation after Gmail rejected the authenticated sender. Do not enable tourist or business accounts on the strength of prior staging tests. Recheck verification, resend, reset, approval, rejection and revision messages with actual inbox evidence first.
+
+The mandatory cost remains ₱0/month. No new resources or billing commitments. Render idle starts, delayed Actions jobs and limited free database capacity remain operational risks. No automatic schedule event has been confirmed. Physical Android follow-up and backup and recovery remain deferred. Without a verified recovery procedure, data loss could be permanent.
+
 ## C21 operator monitoring and email acceptance 8f3b312
 
 Hold release. Mailjet reports Active and SPF/DKIM OK for lakbaylink.ddnsfree.com. Public DNS matched ownership, SPF, DKIM and monitoring-only DMARC. Gmail rejected all three tests before inbox delivery. Recipient DMARC results are unavailable. Restored the previous sender, previously observed in Spam. Weekly operator monitoring enabled with pending-only writes. Broader discovery remains a separate administrative process. Automatic timer, Android, performance and exact image verification remain open.

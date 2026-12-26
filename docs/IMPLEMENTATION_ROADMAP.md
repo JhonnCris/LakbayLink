@@ -1,5 +1,9 @@
 # LakbayLink — Implementation Roadmap
 
+## C21 public browsing release 180fea7
+
+The owner authorized public browsing on the existing service while email remains unreliable. The deployment and access rules in the latest [acceptance report](FINAL_ACCEPTANCE_REPORT.md) supersede the earlier staging restrictions below. Full tourist and business access remains gated on reliable email and account acceptance. Keep automated research subject to administrative review. Backup and recovery remain deferred.
+
 ## C21 admin and public access candidate
 
 Integrated admin statistics, user controls, operational events and public discovery metadata into C21. Verify the updated restricted deployment before release. Public activation requires separate authorization. Backup and recovery remain deferred.

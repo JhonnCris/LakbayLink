@@ -1,5 +1,16 @@
 # LakbayLink — Final Acceptance Report
 
+## C21 public browsing release 180fea7
+
+The owner authorized browsing while account services remain unavailable. Render activated 8986545 after CI 51947947317 passed. SQLite passed 138 tests with 3 skips (1,273 assertions). Isolated PostgreSQL passed all 141 (1,299 assertions). Pint and changed-file static analysis passed. Local Docker checks covered both restricted and browsing modes.
+
+- Clean Chromium reached the public home, Explore, text search, published detail and About without an HTTP authentication prompt. Draft and archive requests returned 404. Login and dashboard redirects excluded private pages from indexing. The HTTPS canonical and Open Graph URLs matched. Robots advertised a 129-URL sitemap covering home, Explore and 127 listings.
+- At 390 and 1366 pixels, guest search opened the matching detail and a named trip persisted on reload. Automated axe WCAG 2.0/2.1 A and AA checks found no violations on home, search results, detail and guest trips. This does not cover spoken navigation.
+- Staff sign-in required MFA. Business review opened, Operations showed four maintenance completions without horizontal overflow at either width, and logout restored the login redirect. Guest signup and password recovery returned 503 by design. New tourist or vendor accounts and end-to-end email delivery are outside this release.
+- On 8986545 five warm public Explore requests took 898, 849, 802, 826 and 868 ms. Median 849 ms compared with 3,766 ms under the earlier restricted configuration. Access and network conditions differ. Five more requests on 180fea7 took 842, 986, 820, 994 and 791 ms (median 842 ms). These figures do not predict cold starts.
+- Touch testing found a destination link intercepted Apply filters. The isolated browser fixture reproduced this before the fix. Commit 180fea7 isolates the results and lets the filter overlay stack above cards. CI 51951494457, production asset build, Pint and the Playwright suite with filter submission at 360, 768 and 1440 pixels passed. Live Chromium at 390 and 1366 pixels navigated to page two, applied the Samal filter and verified all nine displayed locations. No page errors. A second clean session after deployment passed public pages, account restrictions, sitemap, cookie and metadata checks.
+- GitHub reported an active workflow on main, the enabled flag and zero scheduled runs. The timer remains unverified. Runs 51946574354 and 51930820424 were manual. Replay skipped four completed tasks. The controlled source run left one completed job and three pending proposals, with no duplicate job. Publication requires separate administrative review.
+
 ## C21 operator monitoring and email acceptance 8f3b312
 
 CI 51946496158 passed. Local PHP selection 38 passed, 2 skipped, 265 assertions. Pint and level 5 analysis of changed PHP files passed. Manual protected dispatch 51946574354 succeeded. Direct restricted operator run extracted one of two nodes and staged summary, telephone and URL for listing 25. Replay left one completed job. All 127 published, 27 draft and 2 archived records matched prior checksums. Gmail returned 550 5.7.1 suspected unsolicited mail on hosted registration, hosted reset and isolated release-image approval notification. No confirmed inbox receipt or hosted approval. No automatic schedule evidence yet.

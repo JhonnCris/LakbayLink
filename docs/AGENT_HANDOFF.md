@@ -1,5 +1,11 @@
 # LakbayLink development handoff
 
+## C21 public browsing release 180fea7
+
+The existing Render service is public for browsing only. The older staging instructions below are historical. Keep `LAKBAY_ACCESS=browse`, HTTPS, the dedicated secure session cookie and staff MFA. Do not use unrestricted accounts until email and account acceptance pass. Keep the test administrator separate from permanent production staff. Never import test accounts into another service.
+
+The workflow began on 26 December 2026 at 09:51 UTC. The first check after the 09:57 UTC slot showed no scheduled event. Next, correlate the first automatic maintenance run with Operations. The daily trigger is 09:57 UTC (17:57 Manila). Sunday adds collection. Check the scheduler if another slot passes without an event. A manual dispatch cannot prove the trigger ran. One operator job left three proposals for independent review. Do not publish them automatically. The owner postponed email work and backups. When email work resumes, address Gmail 550 5.7.1 before any new sends. Require actual receipt and link checks. Retain the existing DNS records.
+
 ## C21 operator monitoring and email acceptance 8f3b312
 
 Do not recreate DNS or resend rejected messages. The dedicated Dynu domain remains authenticated in the staging Mailjet subaccount. Gmail rejected all three tests. Prior staging sender restored on Render. Obtain Mailjet deliverability review before further testing. Check for a GitHub schedule event after 09:57 UTC, correlate Operations and verify Sunday source jobs. Leave the three Discovery Samal proposals pending independent review. Do not ingest Malagos under its shorter name without resolving the existing combined listing. Android and exact image digest remain pending. Backup and recovery deferred.
