@@ -37,6 +37,7 @@ class MailjetTest extends TestCase
             $this->assertGuest();
         }
         $this->post('/login', $credentials)->assertRedirect(route('account'));
+        $this->get('/account')->assertOk()->assertSee(route('verification.send'));
         $this->get('/business')->assertForbidden();
         Http::assertSentCount(1);
         $this->post('/email/verification-notification')->assertRedirect();
@@ -55,6 +56,7 @@ class MailjetTest extends TestCase
         $this->get($link)->assertForbidden();
         $this->travelBack();
         $this->get($link)->assertRedirect(route('account'));
+        $this->get('/account')->assertOk()->assertDontSee(route('verification.send'));
         $this->post('/logout');
         $this->post('/forgot-password', compact('email'))->assertSessionHas('status');
         Http::assertSentCount(3);
