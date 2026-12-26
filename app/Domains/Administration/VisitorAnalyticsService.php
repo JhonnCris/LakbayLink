@@ -27,9 +27,11 @@ class VisitorAnalyticsService
             return true;
         }
 
-        $path = '/' . ltrim($request->path(), '/');
+        $path = '/'.ltrim($request->path(), '/');
         foreach ([
             '/admin',
+            '/business',
+            '/listing-photos/',
             '/up',
             '/api/',
             '/build/',
@@ -85,6 +87,7 @@ class VisitorAnalyticsService
         if (str_contains($lower, 'mobile') || str_contains($lower, 'android') || str_contains($lower, 'iphone')) {
             return 'mobile';
         }
+
         return $ua !== '' ? 'desktop' : 'unknown';
     }
 
@@ -123,7 +126,7 @@ class VisitorAnalyticsService
             ->where('started_at', '<', $now->copy()->subMinutes(30))
             ->exists();
 
-        $sessionToken = hash_hmac('sha256', $visitorHash . ':' . $now->format('Y-m-d-H'), (string) config('app.key', 'lakbaylink'));
+        $sessionToken = hash_hmac('sha256', $visitorHash.':'.$now->format('Y-m-d-H'), (string) config('app.key', 'lakbaylink'));
         $session = DB::table('analytics_sessions')->where('session_token', $sessionToken)->first();
 
         $ua = (string) $request->userAgent();
@@ -165,7 +168,7 @@ class VisitorAnalyticsService
             ]);
         }
 
-        $path = Str::limit('/' . ltrim($request->path(), '/'), 255, '');
+        $path = Str::limit('/'.ltrim($request->path(), '/'), 255, '');
         DB::table('analytics_events')->insert([
             'analytics_session_id' => $sessionId,
             'user_id' => $userId,
@@ -188,7 +191,7 @@ class VisitorAnalyticsService
     /**
      * Record a domain event (search, zero-result search, recommendation, compare, save, trip_create, registration, email).
      *
-     * @param array<string, mixed> $metadata
+     * @param  array<string, mixed>  $metadata
      */
     public function recordEvent(
         string $eventType,

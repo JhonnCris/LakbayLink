@@ -30,6 +30,7 @@
         </p>
     </div>
 
+    @include('business.public-details')
     <!-- Responsive Shared Photo Gallery -->
     @php
         $detailGallery = $destination->media->map(fn ($m) => [
@@ -74,11 +75,12 @@
                 <p class="mt-2 text-[11px] text-ink-muted">{{ __('lakbay.detail.description_note') }}</p>
             </section>
 
-            @if (!empty($destination->category_attributes))
+            @php($details = collect($destination->category_attributes)->except(['services','social']))
+            @if ($details->isNotEmpty())
                 <section class="border-b border-border-subtle pb-6">
                     <h2 class="font-serif text-xl font-medium text-ink">Good to know</h2>
                     <dl class="mt-3 grid gap-3 sm:grid-cols-2">
-                        @foreach ($destination->category_attributes as $label => $value)
+                        @foreach ($details as $label => $value)
                             <div class="rounded-md border border-border-subtle bg-surface px-3.5 py-2.5">
                                 <dt class="text-xs font-medium text-ink-muted capitalize">{{ str_replace('_', ' ', $label) }}</dt>
                                 <dd class="mt-0.5 text-sm font-semibold text-ink">{{ $value }}</dd>
@@ -162,6 +164,22 @@
                     <dt class="text-ink-muted">Area</dt>
                     <dd class="text-ink text-right">{{ $destination->city?->name }}</dd>
                 </div>
+                @foreach(['contact_phone','contact_email'] as $contact)
+                    @if($destination->$contact)
+                        <div class="flex flex-wrap justify-between gap-2 py-2.5">
+                            <dt>{{ __('business.'.$contact) }}</dt><dd class="min-w-0 break-all">{{ $destination->$contact }}</dd>
+                        </div>
+                    @endif
+                @endforeach
+                @if($destination->verification_status!=='disputed' && $destination->operatingHours->isNotEmpty())
+                    <div class="py-2.5"><dt>{{ __('business.hours') }}</dt>
+                    <dd>@foreach($destination->operatingHours->sortBy('day_of_week') as $hours)
+                        @if($hours->is_closed || $hours->is_24_hours || ($hours->opens_at && $hours->closes_at))
+                            <div class="flex justify-between gap-2"><span>{{ explode(',',__('business.days'))[$hours->day_of_week] }}</span>
+                            <span>{{ $hours->is_closed ? __('business.closed') : ($hours->is_24_hours?'24h':substr($hours->opens_at,0,5).'–'.substr($hours->closes_at,0,5)) }}</span></div>
+                        @endif
+                    @endforeach</dd></div>
+                @endif
                 @if ($destination->safe_website_url)
                     <div class="flex justify-between gap-4 py-2.5">
                         <dt class="text-ink-muted">Website</dt>

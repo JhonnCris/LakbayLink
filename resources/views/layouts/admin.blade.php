@@ -38,6 +38,7 @@
                 @foreach ([
                     ['route' => 'admin.research', 'label' => 'Research & Data', 'icon' => 'ph-clipboard-text'],
                     ['route' => 'admin.catalog', 'label' => 'Destination Catalog', 'icon' => 'ph-database'],
+                    ...(request()->attributes->get('admin_role')==='admin' ? [['route'=>'admin.business','label'=>'Businesses','icon'=>'ph-storefront']] : []),
                     ['route' => 'admin.queue', 'label' => 'Review Queue', 'icon' => 'ph-check-square-offset'],
                     ['route' => 'admin.updates', 'label' => 'Proposed Updates', 'icon' => 'ph-git-diff'],
                     ['route' => 'admin.duplicates', 'label' => 'Duplicate Candidates', 'icon' => 'ph-copy'],

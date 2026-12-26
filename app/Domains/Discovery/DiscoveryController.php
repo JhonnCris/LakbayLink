@@ -2,6 +2,7 @@
 
 namespace App\Domains\Discovery;
 
+use App\Domains\Business\ListingPublisher;
 use App\Domains\Destinations\Models\Amenity;
 use App\Domains\Destinations\Models\AtmosphereAttribute;
 use App\Domains\Destinations\Models\City;
@@ -105,10 +106,12 @@ class DiscoveryController extends Controller
     public function show(Request $request, string $slug): View
     {
         $destination = $this->discovery->findPublishedBySlug($slug);
+        $request->attributes->set('viewed_destination', $destination->id);
         $related = $this->discovery->relatedFor($destination, 3);
 
         return view('destinations.show', [
             'destination' => $destination,
+            'businessPhotos' => ListingPublisher::photos($destination->id),
             'licenses' => DB::table('media_licenses')
                 ->whereIn('id', $destination->media->pluck('media_license_id')->filter()->unique())
                 ->get(['id', 'name', 'license_url'])->keyBy('id'),

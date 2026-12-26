@@ -314,6 +314,61 @@ try {
     await page.getByRole('button', { name: 'Unpublish', exact: true }).click();
     await page.getByRole('link', { name: 'Review', exact: true }).waitFor();
     assert.equal((await page.goto(draftPath)).status(), 404);
+    assert.equal((await page.goto('/admin/business')).status(), 403);
+    const ownerPage = await browser.newPage({ baseURL, viewport: {width: 360, height: 840}, serviceWorkers: 'block' });
+    await ownerPage.route('**/*', route => new URL(route.request().url()).host === host ? route.continue() : route.abort());
+    ownerPage.setDefaultTimeout(7000);
+    const ownerEmail = 'business-owner@example.test';
+    await ownerPage.goto('/register');
+    for (const [key, value] of Object.entries({name: 'Browser Owner', email: ownerEmail, password: credential, password_confirmation: credential})) {
+        await ownerPage.locator('input[name='+key+']').fill(value);
+    }
+    await ownerPage.getByLabel('Manage a tourism business for free').check();
+    await ownerPage.locator('form[action$="/register"] button[type="submit"]').click();
+    await ownerPage.waitForURL('**/account');
+    await ownerPage.goto('/business');
+    await ownerPage.waitForURL('**/account');
+    execFileSync('php', ['-r', `
+        $db = new PDO('sqlite:'.$argv[1]);
+        $db->prepare('UPDATE users SET email_verified_at=CURRENT_TIMESTAMP WHERE email=?')->execute([$argv[2]]);
+        $db->prepare("INSERT INTO role_user(user_id,role_id,assigned_at) SELECT users.id,roles.id,CURRENT_TIMESTAMP FROM users CROSS JOIN roles WHERE users.email=? AND roles.name='admin'")->execute([$argv[3]]);
+    `, database, ownerEmail, email]);
+    for (const width of [1440,360]) {
+        await ownerPage.setViewportSize({width,height:900});
+        for(const path of ['/business','/business/listing']){
+            assert.equal((await ownerPage.goto(path)).status(),200);
+            assert.ok(await ownerPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),path+' overflow');
+            assert.equal(await ownerPage.locator('input:visible:not([type=hidden]),select:visible,textarea:visible').evaluateAll(els=>els.filter(e=>!e.labels.length&&!e.getAttribute('aria-label')).length),0);
+        }
+    }
+    await ownerPage.getByLabel('Establishment and branch name').fill('Browser owner tours');
+    await ownerPage.locator('[name=primary_category_id]').selectOption({label:'Tourism services'});
+    await ownerPage.locator('[name=description]').fill('Guided tours fixture');
+    await ownerPage.getByLabel('Address including city').fill('Davao City');
+    const png = await ownerPage.locator('h1').screenshot();
+    await ownerPage.locator('[name=proof]').setInputFiles({name:'fixture.png',mimeType:'image/png',buffer:png});
+    await ownerPage.getByLabel('I am authorized').check();
+    await ownerPage.getByRole('button',{name:'Submit for review'}).click();
+    await ownerPage.getByText('Submitted for administrative review.').waitFor();
+    for (const width of [360,1440]){
+        await page.setViewportSize({width,height:900});
+        assert.equal((await page.goto('/admin/business')).status(),200);
+        await checkViewport('/admin/business',width);
+        assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'review overflow');
+    }
+    const ownerReview=page.locator('article').filter({hasText:'Browser owner tours'});
+    await ownerReview.getByLabel('Feedback for applicant').fill('Approved fixture');
+    await ownerReview.getByRole('checkbox').check();
+    await ownerReview.locator('select').selectOption('approve');
+    await ownerReview.getByRole('button',{name:'Record decision'}).click();
+    await page.getByText('Review recorded.').waitFor();
+    await ownerPage.goto('/business');
+    await ownerPage.getByRole('link',{name:'Propose changes'}).click();
+    await ownerPage.locator('[name=description]').fill('Owner revision fixture');
+    await ownerPage.getByLabel('I am authorized').check();
+    await ownerPage.getByRole('button',{name:'Submit for review'}).click();
+    await ownerPage.getByText('Submitted for administrative review.').waitFor();
+    await ownerPage.close();
     assert.deepEqual(errors, []);
     assert.deepEqual([...contrast].slice(0, 12), [], 'Low contrast');
     console.log('Layouts, map fallback, guest pricing, explicit import, search, bookmarks, comparison and language switching passed.');

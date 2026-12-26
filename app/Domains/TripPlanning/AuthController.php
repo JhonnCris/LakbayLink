@@ -2,6 +2,7 @@
 
 namespace App\Domains\TripPlanning;
 
+use App\Domains\Business\BusinessAccess;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Auth\Events\Registered;
@@ -61,21 +62,28 @@ class AuthController extends Controller
             'password' => ['required', 'confirmed', Password::min(8)],
         ]);
 
-        $user = User::create([
-            'name' => $validated['name'],
-            'email' => $validated['email'],
-            'password' => Hash::make($validated['password']),
-        ]);
-
-        $travelerRoleId = DB::table('roles')->where('name', 'traveler')->value('id');
-        if ($travelerRoleId) {
-            DB::table('role_user')->insertOrIgnore([
-                'role_id' => $travelerRoleId,
-                'user_id' => $user->id,
-                'assigned_at' => now(),
+        $user = DB::transaction(function () use ($validated, $request) {
+            $user = User::create([
+                'name' => $validated['name'],
+                'email' => $validated['email'],
+                'password' => Hash::make($validated['password']),
             ]);
-        }
 
+            $travelerRoleId = DB::table('roles')->where('name', 'traveler')->value('id');
+            if ($travelerRoleId) {
+                DB::table('role_user')->insertOrIgnore([
+                    'role_id' => $travelerRoleId,
+                    'user_id' => $user->id,
+                    'assigned_at' => now(),
+                ]);
+            }
+
+            if ($request->boolean('business_owner')) {
+                BusinessAccess::enroll($user->id);
+            }
+
+            return $user;
+        });
         Auth::login($user);
         $request->session()->regenerate();
 
@@ -83,6 +91,10 @@ class AuthController extends Controller
             event(new Registered($user));
         } catch (TransportExceptionInterface) {
             return redirect()->route('account')->with('status', 'Account created. Please request a new verification link.');
+        }
+
+        if ($request->boolean('business_owner')) {
+            return redirect()->route('account')->with('status', __('business.verify'));
         }
 
         return redirect()->route('trips.index')->with('status', 'Account created. Your saved places and trips are now stored privately.');
@@ -113,7 +125,13 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        $user->delete();
+        DB::transaction(function () use ($user) {
+            User::lockForUpdate()->findOrFail($user->id);
+            DB::table('business_ownerships')->where('user_id', $user->id)->update(['user_id' => null, 'status' => 'revoked', 'revision' => DB::raw('revision + 1'), 'updated_at' => now()]);
+            DB::table('business_requests')->where('user_id', $user->id)->whereIn('status', ['pending', 'disputed'])->update(['status' => 'expired', 'pending_key' => null]);
+            DB::table('business_requests')->where('user_id', $user->id)->update(['proof' => null, 'photo' => null, 'feedback' => null, 'proposal' => '{}']);
+            $user->delete();
+        });
 
         return redirect()->route('home')->with('status', 'Your account and private trip data have been deleted.');
     }
@@ -154,10 +172,15 @@ class AuthController extends Controller
         $status = PasswordBroker::reset(
             $request->only('email', 'password', 'password_confirmation', 'token'),
             function (User $user, string $password) {
-                $user->forceFill([
-                    'password' => Hash::make($password),
-                    'remember_token' => Str::random(60),
-                ])->save();
+                DB::transaction(function () use ($user, $password) {
+                    $user->forceFill([
+                        'password' => Hash::make($password),
+                        'remember_token' => Str::random(60),
+                    ])->save();
+                    if (config('session.driver') === 'database') {
+                        DB::connection(config('session.connection'))->table(config('session.table', 'sessions'))->where('user_id', $user->id)->delete();
+                    }
+                });
             }
         );
 

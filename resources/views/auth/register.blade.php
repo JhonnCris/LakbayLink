@@ -39,6 +39,7 @@
                 <label for="password_confirmation" class="mb-1 block text-xs font-semibold text-ink-muted">{{ __('lakbay.auth.confirm_password') }}</label>
                 <input id="password_confirmation" type="password" name="password_confirmation" required autocomplete="new-password" class="min-h-11 w-full rounded-md border border-border-strong bg-canvas px-3 text-sm">
             </div>
+            <label class="flex items-center gap-2 text-sm"><input type="checkbox" name="business_owner" value="1" @checked(old('business_owner'))>{{ __('business.join') }}</label>
             <button type="submit" class="min-h-11 w-full rounded-md bg-forest px-4 text-sm font-semibold text-white hover:bg-forest-hover cursor-pointer">
                 {{ __('lakbay.auth.create_account') }}
             </button>

@@ -1,5 +1,15 @@
 # Architecture audit
 
+## Business management audit before implementation at c549c3f
+
+The local role table contained traveler, verifier and admin. Guest access is anonymous. User already implements MustVerifyEmail. AuthController handles signed verification, recovery, registration and account deletion. Registration assigns traveler through role_user. EnsureAdminRole admits both administrators and verifiers, so it cannot alone authorize access to ownership evidence. No vendor or owner role, establishment model, claim records or ownership links were found in application code, routes, migrations or PostgreSQL.
+
+Destinations remain the sole catalog. Use existing categories, prices, hours, amenities, verification and publication records. Reuse visitor event counts without exposing user or session identifiers. AdminController publishes draft destinations, CatalogEditorController edits drafts, source collection proposes changes and the campaign importer writes directly. Keep new submissions outside destinations until approval, lock existing rows on review and block imports from changing owner-managed data. Keep existing account recovery and add business participation without replacing traveler access.
+
+One current management relationship per destination prevents simultaneous owners. Keep claim, decision and proposed change history separate from the current assignment. A competing claim needs manual resolution. Only an administrator other than the applicant may approve. Preserve private evidence outside public media and exported catalog data. Explicit account deletion must remove proof and revoke access without deleting verified listings.
+
+Before migration the 156 real destinations comprised 127 published, 27 drafts and two archived. A PostgreSQL EXPLAIN ANALYZE search for Davao among public names returned 15 rows in 0.483 ms with nine shared buffer hits. A sequential scan at this size does not justify a new text index. Use indexes on owner, review state and destination for the new workflows.
+
 ## Local inventory, 2026-12-26
 
 Retain the Laravel modular monolith. Discovery, editorial review and trips share destination IDs and need consistent publication state. Separate deployments would add synchronization and operating costs without an observed bottleneck.

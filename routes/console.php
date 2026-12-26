@@ -137,3 +137,11 @@ Schedule::command('lakbay:collect-sources')->weekly()->withoutOverlapping();
 Schedule::command('lakbay:check-stale')->daily()->withoutOverlapping();
 Schedule::command('lakbay:prune-analytics')->daily()->withoutOverlapping();
 Schedule::command('lakbay:snapshot-resources')->daily()->withoutOverlapping();
+
+// Delete abandoned proof without touching published destinations.
+Artisan::command('lakbay:expire-business-evidence', function () {
+    $count = DB::table('business_requests')->whereIn('status', ['pending', 'disputed'])->where('created_at', '<', now()->subDays(30))
+        ->update(['status' => 'expired', 'proof' => null, 'photo' => null, 'pending_key' => null, 'updated_at' => now()]);
+    $this->info("Expired {$count} business submissions.");
+})->purpose('Purge abandoned ownership evidence after 30 days');
+Schedule::command('lakbay:expire-business-evidence')->daily()->withoutOverlapping();

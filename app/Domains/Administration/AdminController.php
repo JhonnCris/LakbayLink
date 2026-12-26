@@ -2,6 +2,7 @@
 
 namespace App\Domains\Administration;
 
+use App\Domains\Business\BusinessAccess;
 use App\Domains\Destinations\Models\Destination;
 use App\Domains\Destinations\ResearchCity;
 use App\Domains\Shared\Security\SafeUrlValidator;
@@ -131,6 +132,7 @@ class AdminController extends Controller
 
         DB::transaction(function () use ($request, $destination, $toStatus, $validated) {
             $destination = Destination::lockForUpdate()->findOrFail($destination->id);
+            BusinessAccess::authorizeCatalogChange($request, $destination->id);
             $fromStatus = $destination->publication_status;
             if ($toStatus === 'published') {
                 if (! in_array($fromStatus, ['draft', 'pending_review'], true)
@@ -333,6 +335,7 @@ class AdminController extends Controller
             abort_unless($update->status === 'pending', 409, 'This proposal has already been reviewed.');
             if ($validated['decision'] === 'approve') {
                 $destination = Destination::lockForUpdate()->findOrFail($update->destination_id);
+                BusinessAccess::authorizeCatalogChange($request, $destination->id);
                 $field = $update->field_name;
                 $value = trim((string) $update->proposed_value);
                 $valid = match ($field) {

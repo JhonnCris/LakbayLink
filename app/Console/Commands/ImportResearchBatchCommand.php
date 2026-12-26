@@ -459,6 +459,15 @@ class ImportResearchBatchCommand extends Command
 
         if (! $isNew) {
             $report['matched_existing']++;
+            if (! $dryRun) {
+                $existing = Destination::lockForUpdate()->findOrFail($existing->id);
+            }
+            if (DB::table('business_ownerships')->where('destination_id', $existing->id)->exists()) {
+                $report['skipped_leads'][] = ['name' => $name, 'reason' => 'Owner-managed listing requires manual review.'];
+                $report['discovery_leads_skipped']++;
+
+                return;
+            }
             if ($report['campaign_id'] === 'admin-review') {
                 $report['duplicates_prevented']++;
                 $report['skipped_leads'][] = ['name' => $name, 'reason' => 'Already in the catalog.'];

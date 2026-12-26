@@ -6,6 +6,9 @@ use App\Domains\Administration\CatalogEditorController;
 use App\Domains\Administration\EnsureAdminRole;
 use App\Domains\Administration\PhotographyReviewController;
 use App\Domains\Administration\ResearchImportController;
+use App\Domains\Business\BusinessAccess;
+use App\Domains\Business\BusinessController;
+use App\Domains\Business\ReviewController;
 use App\Domains\Discovery\DiscoveryController;
 use App\Domains\Recommendation\PreferenceInterpreter;
 use App\Domains\Shared\Http\PreferencesController;
@@ -62,7 +65,9 @@ Route::view('/privacy', 'info.page', [
     'kicker' => 'Privacy',
     'title' => 'Privacy policy',
     'paragraphs' => [
-        'Browsing, searching, and viewing destination recommendations require zero registration. When you create an account, only your name, email address, hashed password, saved places, and private trip itineraries are stored.',
+        'Browsing, searching, and viewing destination recommendations require zero registration. Accounts store profile and security information, saved places and private itineraries.',
+        'Business registration is free. Only administrators review private proof. We encrypt proof and remove it on a final decision or in the daily cleanup after 30 days. Redact financial details and unrelated identifiers before uploading.',
+        'Approved business contact details and photos are public. Account deletion ends management rights and removes uploaded business images from the active database. Verified listings, decisions and security logs may remain. Audit entries can include actor IDs, IP addresses and browser details.',
         'First-party aggregate analytics use an HMAC-hashed session cookie without storing raw IP addresses, passwords, or private trip notes. You may permanently delete your account and private trips at any time from Account settings.',
     ],
 ])->name('info.privacy');
@@ -81,7 +86,7 @@ Route::view('/report-issue', 'info.page', [
     'title' => 'Report incorrect information',
     'paragraphs' => [
         'If you notice outdated prices, changed operating hours, or closed establishments in Davao City or Samal Island, administrators review proposed updates and source evidence through LakbayLink’s verification queue.',
-        'Official establishment owners can publish updated Schema.org metadata or contact information on their official website for automated verification.',
+        'Business owners can verify their email, join from Account settings and claim a published listing. An administrator must approve ownership and material changes.',
     ],
 ])->name('info.report');
 
@@ -102,12 +107,21 @@ Route::middleware('guest')->group(function () {
     Route::post('/reset-password', [AuthController::class, 'resetPassword'])->middleware('throttle:10,1')->name('password.update');
 });
 
+Route::get('/listing-photos/{id}', [BusinessController::class, 'photo'])->whereNumber('id')->name('business.photo');
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/email/verify/{id}/{hash}', [AuthController::class, 'verifyEmail'])->middleware(['signed', 'throttle:6,1'])->name('verification.verify');
     Route::post('/email/verification-notification', [AuthController::class, 'resendVerification'])->middleware('throttle:6,1')->name('verification.send');
     Route::get('/account', [AuthController::class, 'account'])->name('account');
     Route::delete('/account', [AuthController::class, 'destroyAccount'])->name('account.destroy');
+
+    Route::post('/business/join', [BusinessController::class, 'join'])->middleware([BusinessAccess::class.':join', 'throttle:5,1,business-join-'])->name('business.join');
+    Route::prefix('business')->name('business.')->middleware(BusinessAccess::class)->group(function () {
+        Route::get('/', [BusinessController::class, 'index'])->name('index');
+        Route::post('/profile', [BusinessController::class, 'profile'])->middleware('throttle:10,1,business-profile-')->name('profile');
+        Route::get('/listing/{id?}', [BusinessController::class, 'form'])->whereNumber('id')->name('form');
+        Route::post('/submit', [BusinessController::class, 'store'])->middleware('throttle:8,1,business-submit-')->name('submit');
+    });
 
     // Saved places
     Route::get('/saved', [SavedDestinationController::class, 'index'])->name('saved.index');
@@ -139,6 +153,12 @@ Route::prefix('admin')
     ->middleware(['auth', EnsureAdminRole::class])
     ->name('admin.')
     ->group(function () {
+        Route::prefix('business')->middleware(BusinessAccess::class.':admin')->group(function () {
+            Route::get('/', [ReviewController::class, 'index'])->name('business');
+            Route::get('/requests/{id}/{type}', [ReviewController::class, 'evidence'])->whereNumber('id')->middleware('throttle:40,1,business-evidence-')->name('business.evidence');
+            Route::post('/requests/{id}', [ReviewController::class, 'decide'])->whereNumber('id')->name('business.decide');
+            Route::post('/control/{target}/{id}', [ReviewController::class, 'control'])->whereIn('target', ['account', 'listing'])->whereNumber('id')->name('business.control');
+        });
         Route::get('/', [AdminController::class, 'overview'])->name('overview');
         Route::get('/analytics', [AnalyticsAndResourcesController::class, 'analytics'])->name('analytics');
         Route::get('/analytics/export', [AnalyticsAndResourcesController::class, 'exportAnalyticsCsv'])->name('analytics.export');

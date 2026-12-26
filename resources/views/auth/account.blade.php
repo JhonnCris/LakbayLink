@@ -42,4 +42,15 @@
         </div>
     </div>
 </div>
+<section class="lakbay-container mb-10">
+<h2 class="font-serif text-xl">{{ __('business.title') }}</h2>
+@if ($user->business_suspended_at)
+<p>{{ __('business.suspended') }}</p>
+@elseif (\App\Domains\Business\BusinessAccess::enrolled($user->id))
+<a href="{{ route('business.index') }}" class="text-forest underline">{{ __('business.manage') }}</a>
+@else
+<form method="post" action="{{ route('business.join') }}">@csrf
+<button class="min-h-11 text-forest underline">{{ __('business.join') }}</button></form>
+@endif
+</section>
 @endsection

@@ -2,6 +2,7 @@
 
 namespace App\Domains\Administration;
 
+use App\Domains\Business\BusinessAccess;
 use App\Domains\Destinations\Models\City;
 use App\Domains\Destinations\Models\Destination;
 use App\Domains\Destinations\Models\DestinationCategory;
@@ -47,6 +48,7 @@ class CatalogEditorController extends Controller
             $city->newQuery()->whereKey($city->id)->lockForUpdate()->firstOrFail();
             $place = $destination ? Destination::lockForUpdate()->findOrFail($destination->id) : new Destination;
             if ($destination) {
+                BusinessAccess::authorizeCatalogChange($request, $place->id);
                 $this->ensureEditable($place);
                 abort_unless($this->version($place) === $data['version'], 409, 'Draft changed. Reload before editing.');
                 if ($place->hasUsableCoordinates() && $place->address_line !== $data['address_line']) {

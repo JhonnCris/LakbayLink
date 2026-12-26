@@ -22,7 +22,7 @@ class TrackVisitorMiddleware
 
         try {
             if ($response->getStatusCode() >= 200 && $response->getStatusCode() < 400) {
-                $newToken = $this->analytics->recordPageView($request);
+                $newToken = $this->analytics->recordPageView($request, $request->attributes->get('viewed_destination'));
                 if ($newToken !== null) {
                     $response->headers->setCookie(cookie(
                         'll_vid',
