@@ -130,6 +130,8 @@ RUN mkdir -p /var/www/health && printf 'ok\n' > /var/www/health/status \
 RUN cat > /usr/local/bin/lakbay-start <<'SH'
 #!/bin/sh
 set -eu
+# libpq checks HOME for optional client certificates after Apache drops privileges.
+export HOME=/var/www
 test "${APP_ENV:-}" = production
 test "${APP_DEBUG:-false}" = false
 test -n "${APP_KEY:-}"
