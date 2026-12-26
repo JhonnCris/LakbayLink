@@ -1,5 +1,11 @@
 # LakbayLink — Progress Checkpoint
 
+## Finalization C5 | Codex | 2026-12-26
+
+After bc30f85, checked all 17 local destination photos against Commons checksums and license identifiers. Added localized photo credits. [Subset 08](research/reports/reviewed-local-08.json) ran locally, correcting the National Museum listing and publishing the separate Museo Dabawenyo Event Center. MuseumMediaSeeder moved two photos while retaining row IDs. Database and export confirm 127 published, 27 drafts, two archived. Repeat preview matched both, no new listings, updates, observations or publications. Six hour rows and a price can replay. Local master now holds 145 distinct names. Master and subset passed schema validation.
+
+Pint, Vite, SQLite and PostgreSQL passed (105 tests, 740 assertions per database). Isolated Chromium passed including keyboard access to photo credits. See the [catalog report](docs/REAL_DESTINATION_CATALOG_REPORT.md) for sources and limits. Next verify remaining media identities, performance and browser review workflows. No activation or external changes.
+
 ## Finalization C4 | Codex | 2026-12-26
 
 After 6561df3, fixed literal searches with filters, account-specific bookmark state, mobile research overflow and small terracotta text (calculated contrast on ivory rose from 3.37 to 5.88). Provisioning now creates verified accounts with roles atomically and refuses existing addresses. Production requires reviewer MFA enrollment and blocks removal. No production action.

@@ -237,7 +237,7 @@ class VerifiedRealCatalogSeeder extends Seeder
     {
         return [
             'national-museum-of-the-philippines-davao-museo-dabawenyo-db8e8e' => [
-                'url' => 'https://www.nationalmuseum.gov.ph',
+                'url' => 'https://www.nationalmuseum.gov.ph/nmp-davao/',
                 'price' => ['unit' => 'free', 'min' => 0, 'max' => 0, 'label' => 'Free museum admission (valid ID required)', 'estimated' => false],
                 'hours' => [
                     0 => ['open' => '09:00:00', 'close' => '17:00:00'],
@@ -249,24 +249,7 @@ class VerifiedRealCatalogSeeder extends Seeder
                     6 => ['open' => '09:00:00', 'close' => '17:00:00'],
                 ],
                 'policies' => 'Valid ID required for entry; tumblers, beverages, and mini-fans prohibited inside galleries.',
-                'media' => [
-                    [
-                        'file_path' => 'images/destinations/national-museum-davao-1.jpg',
-                        'license' => 'cc-by-sa-4.0',
-                        'alt_text' => 'Exhibits inside Museo Dabawenyo / National Museum Davao',
-                        'caption' => 'Cultural heritage exhibits in Davao City',
-                        'source_url' => 'https://commons.wikimedia.org/wiki/File:Museo_Dabawenyo,_Exhibits,_August_2026-_07.jpg',
-                        'attribution' => 'Herbertkikoy (Wikimedia Commons, CC BY-SA 4.0)',
-                    ],
-                    [
-                        'file_path' => 'images/destinations/national-museum-davao-2.jpg',
-                        'license' => 'cc-by-sa-4.0',
-                        'alt_text' => 'Davao heritage gallery display',
-                        'caption' => 'Regional history gallery',
-                        'source_url' => 'https://commons.wikimedia.org/wiki/File:Museo_Dabawenyo,_Exhibits,_August_2026-_19.jpg',
-                        'attribution' => 'Herbertkikoy (Wikimedia Commons, CC BY-SA 4.0)',
-                    ],
-                ],
+                // Museo Dabawenyo photographs belong to the Mabini Street venue (MuseumMediaSeeder).
                 'evidence' => 'Verified against nationalmuseum.gov.ph and local museum guides: Tue–Sun 9:00 AM–5:00 PM, free admission with valid ID.',
             ],
             'peoples-park-davao-9c4409' => [

@@ -106,6 +106,8 @@ return [
         'go_to_page' => 'Go to page :page',
     ],
     'detail' => [
+        'photo_credits' => 'Photo credits and licenses',
+        'photo_source' => 'Original photo',
         'overview' => 'Overview',
         'description_note' => 'Destination descriptions are preserved in their original verified source language.',
         'good_to_know' => 'Good to know',

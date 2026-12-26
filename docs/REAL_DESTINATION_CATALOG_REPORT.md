@@ -2,7 +2,7 @@
 
 ## Local catalog on 2026-12-26
 
-PostgreSQL contains 155 real listings. Of these, 126 are published, 27 are drafts and two are archived. The seven reviewed imports added 63 listings and published one existing draft. The earlier 62 publications were counted separately. Publication is local.
+PostgreSQL contains 156 real listings. Of these, 127 are published, 27 are drafts and two are archived. Eight reviewed imports added 64 listings and published one existing draft. The earlier 62 publications were counted separately. Publication is local.
 
 | Category | Published | Minimum |
 | --- | ---: | ---: |
@@ -12,10 +12,14 @@ PostgreSQL contains 155 real listings. Of these, 126 are published, 27 are draft
 | Hotels | 20 | 20 |
 | Stays | 10 | 10 |
 | Nature | 10 | 10 |
-| Culture | 11 | 10 |
+| Culture | 12 | 10 |
 | Recreation | 10 | 10 |
 
-The [reviewed import files](../research/reports/) contain source URLs, branch decisions and qualifications. The [coverage export](../research/exports/coverage_gaps.json) counts all real rows, including unpublished ones. Only 20 have coordinates, nine have authorized photos and 26 have confirmed pricing. No structured accessibility or transport notes were counted. Prices and hours preserved as narrative evidence do not support hard filters.
+The [reviewed import files](../research/reports/) contain source URLs, branch decisions and qualifications. The [coverage export](../research/exports/coverage_gaps.json) counts all real rows, including unpublished ones. Only 20 have coordinates, nine have authorized photos and 27 have confirmed pricing. No structured accessibility or transport notes were counted. Prices and hours preserved as narrative evidence do not support hard filters.
+
+The [National Museum](https://www.nationalmuseum.gov.ph/nmp-davao/) describes a floor reserved for Museo Dabawenyo at People's Park. [Davao City](https://davaocity.gov.ph/local-government/museo-dabawenyo-event-center-opens-exhibit-a-history-of-davao-city-in-50-objects/) lists the city museum's event center on Mabini Street. Subset 08 preserves the People's Park URL and adds a separate visitor location for the city exhibit. After importing that subset locally, we ran `php artisan db:seed --class=MuseumMediaSeeder` to associate the two Museo Dabawenyo exhibit photos with the city museum. Their filenames remain unchanged. Camera positions are not visitor entrance coordinates.
+
+The [Commons audit](../research/reports/commons-media-audit.json) records source pages, original URLs, creators, licenses and checksums. All 17 local originals matched Commons imageinfo checksums and license identifiers. Sixteen use CC BY-SA 4.0 and one uses CC0. Keep attribution, source and license links with the photos. Document changes and retain the applicable share-alike terms on adaptations. This check does not certify every caption or every image's precise location.
 
 Retain holds on unresolved branches and access, including Cavanico, Tala Cafe and Swiss Deli Matina. Confirm current operation before reconsidering Luna de Samal, whose website described a planned opening. Do not use the master as a blind production import.
 

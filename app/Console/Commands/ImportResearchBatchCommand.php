@@ -69,6 +69,7 @@ class ImportResearchBatchCommand extends Command
 
     /** @var list<list<string>> */
     private const ALIAS_GROUPS = [
+        ['national museum of the philippines – davao & museo dabawenyo', 'national museum of the philippines – davao'],
         ['giant clam sanctuary', 'taklobo tours', 'giant clam sanctuary (taklobo tours)', 'taklobo tours giant clam sanctuary'],
         ['kapeweñoz v. mapa', 'kapeweñoz'],
         ['costa azalea - crusoe cabins', 'costa azalea', 'crusoe cabins'],
@@ -650,13 +651,18 @@ class ImportResearchBatchCommand extends Command
         if (! $isEnrichOnly && ! $isHold && ! $hasUnverifiedLookalikeWarning) {
             if (! empty($record['hours']['opens']) && ! empty($record['hours']['closes'])) {
                 $days = mb_strtolower((string) ($record['hours']['days'] ?? ''));
-                if (str_contains($days, 'monday-sunday') || str_contains($days, 'daily')) {
+                $openDays = match (trim($days)) {
+                    'monday-saturday' => range(1, 6),
+                    'monday-sunday', 'daily' => range(0, 6),
+                    default => [],
+                };
+                if ($openDays !== []) {
                     $opens = strlen($record['hours']['opens']) === 5 ? $record['hours']['opens'].':00' : $record['hours']['opens'];
                     $closes = strlen($record['hours']['closes']) === 5 ? $record['hours']['closes'].':00' : $record['hours']['closes'];
                     $notes = isset($record['hours']['qualification']) ? Str::limit((string) $record['hours']['qualification'], 160, '') : null;
 
                     if (! $dryRun && $destId !== null) {
-                        for ($day = 0; $day <= 6; $day++) {
+                        foreach ($openDays as $day) {
                             DB::table('operating_hours')->updateOrInsert(
                                 ['destination_id' => $destId, 'day_of_week' => $day],
                                 [
@@ -669,7 +675,7 @@ class ImportResearchBatchCommand extends Command
                             );
                         }
                     }
-                    $report['hours_upserted'] += 7;
+                    $report['hours_upserted'] += count($openDays);
                 }
             } elseif (! empty($record['opening_hours']) && is_string($record['opening_hours'])) {
                 $hoursText = trim($record['opening_hours']);

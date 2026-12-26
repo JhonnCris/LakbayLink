@@ -1,0 +1,159 @@
+{
+  "checked_on": "2026-12-26",
+  "method": "Wikimedia Commons imageinfo. SHA-1 matched all local originals. License identifiers matched the catalog. File identity does not establish current operating status or a precise branch match.",
+  "files": [
+    {
+      "file_path": "images/destinations/eden-nature-park-2.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Cabin_in_Eden.jpg",
+      "code": "cc0-1.0",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/87/Cabin_in_Eden.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "RoseAnnMay21",
+      "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+      "sha1": "c5d603f70926012fdb2b693bdc466d45974128ec"
+    },
+    {
+      "file_path": "images/destinations/philippine-eagle-center-1.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Etlingera_elatior,_Philippine_Eagle_Center,_Davao,_Philippines.jpg",
+      "code": "cc-by-sa-4.0",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Etlingera_elatior%2C_Philippine_Eagle_Center%2C_Davao%2C_Philippines.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "Julia Sumangil",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha1": "7a465533b1b9f3f3224068de506e77c38fcc85b9"
+    },
+    {
+      "file_path": "images/destinations/hagimit-falls-1.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hagimit_Falls_003.jpg",
+      "code": "cc-by-sa-4.0",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/8/83/Hagimit_Falls_003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "RoyKabanlit",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha1": "436414129f45f16e94f7af9f47c87826cafba414"
+    },
+    {
+      "file_path": "images/destinations/hagimit-falls-2.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hagimit_Falls_004.jpg",
+      "code": "cc-by-sa-4.0",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/51/Hagimit_Falls_004.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "RoyKabanlit",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha1": "79d021668725a3759a5270b7dc41d5d17ba302a2"
+    },
+    {
+      "file_path": "images/destinations/kaputian-beach-1.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kaputian_Beach_001.jpg",
+      "code": "cc-by-sa-4.0",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Kaputian_Beach_001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "RoyKabanlit",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha1": "b9b2f36137470d94edd12a68709bb055c13a52a9"
+    },
+    {
+      "file_path": "images/destinations/kaputian-beach-2.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Kaputian_Beach_002.jpg",
+      "code": "cc-by-sa-4.0",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/1/11/Kaputian_Beach_002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "RoyKabanlit",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha1": "9e2dfbb0295e459d3a617a9f42e52e0f6ef85ba9"
+    },
+    {
+      "file_path": "images/destinations/monfort-bat-cave-1.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Monfort_Bat_Cave_Number_Five.jpg",
+      "code": "cc-by-sa-4.0",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Monfort_Bat_Cave_Number_Five.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "RoyKabanlit",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha1": "6a00f6e5a3cf736d615c1c5eee78341a2bc37969"
+    },
+    {
+      "file_path": "images/destinations/monfort-bat-cave-2.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Monfort_Bat_Cave_Number_Four.jpg",
+      "code": "cc-by-sa-4.0",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Monfort_Bat_Cave_Number_Four.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "RoyKabanlit",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha1": "169a11b94c4d9f58e4ec68f71e46a25fdd9d5d03"
+    },
+    {
+      "file_path": "images/destinations/national-museum-davao-1.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Museo_Dabawenyo,_Exhibits,_August_2026-_07.jpg",
+      "code": "cc-by-sa-4.0",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/c5/Museo_Dabawenyo%2C_Exhibits%2C_August_2026-_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "Herbertkikoy",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha1": "46888564d4f7d8fb5c7f04b51f0ba4f010c81d1d"
+    },
+    {
+      "file_path": "images/destinations/national-museum-davao-2.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Museo_Dabawenyo,_Exhibits,_August_2026-_19.jpg",
+      "code": "cc-by-sa-4.0",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Museo_Dabawenyo%2C_Exhibits%2C_August_2026-_19.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "Herbertkikoy",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha1": "f56a1e9ba0c4ed383abe4540d5ff382276bc8e92"
+    },
+    {
+      "file_path": "images/destinations/pearl-farm-beach-resort-1.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Pearl_Farm_at_Samal_Island,_Davao.jpg",
+      "code": "cc-by-sa-4.0",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Pearl_Farm_at_Samal_Island%2C_Davao.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "Wikityrey",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha1": "510e4a78fb10f9f616da9796b8f23e04151278a5"
+    },
+    {
+      "file_path": "images/destinations/philippine-eagle-center-2.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Philippine_warty_pig_(Sus_philippensis)_in_Philippine_Eagle_Center,_Davao,_Philippines.jpg",
+      "code": "cc-by-sa-4.0",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Philippine_warty_pig_%28Sus_philippensis%29_in_Philippine_Eagle_Center%2C_Davao%2C_Philippines.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "Julia Sumangil",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha1": "9a2d2d9793b1134ea2b14865e69b5b4d019b3005"
+    },
+    {
+      "file_path": "images/destinations/roxas-night-market-1.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Roxas_Night_Market_Davao_2026-11-08_I.jpg",
+      "code": "cc-by-sa-4.0",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Roxas_Night_Market_Davao_2026-11-08_I.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "Wolfgang Hägele",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha1": "bc7f00f4ff5f63b3d492b24f7c0386216740e970"
+    },
+    {
+      "file_path": "images/destinations/roxas-night-market-2.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Roxas_Night_Market_Davao_2026-11-08_II.jpg",
+      "code": "cc-by-sa-4.0",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Roxas_Night_Market_Davao_2026-11-08_II.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "Wolfgang Hägele",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha1": "b3b41138f95582e2434f3f8b6053487403c6f91c"
+    },
+    {
+      "file_path": "images/destinations/san-pedro-cathedral-1.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:San_Pedro_Cathedral_(Poblacion,_Davao_City;_11-25-2021).jpg",
+      "code": "cc-by-sa-4.0",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/e/e5/San_Pedro_Cathedral_%28Poblacion%2C_Davao_City%3B_11-25-2021%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "patrickroque01",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha1": "9732bd0b067def7edcc34ee48b0aa4645ef7acf1"
+    },
+    {
+      "file_path": "images/destinations/san-pedro-cathedral-2.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:San_Pedro_Metropolitan_2_Cathedral_in_Davao_City.jpg",
+      "code": "cc-by-sa-4.0",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/5/5d/San_Pedro_Metropolitan_2_Cathedral_in_Davao_City.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "Herbertkikoy",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha1": "9225210adcfb78945efa2cd6fe077b3c4a95a3ea"
+    },
+    {
+      "file_path": "images/destinations/philippine-eagle-center-3.jpg",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Saribus_rotundifolius_in_Philippine_Eagle_Center,_Davao,_Philippines.jpg",
+      "code": "cc-by-sa-4.0",
+      "original_url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Saribus_rotundifolius_in_Philippine_Eagle_Center%2C_Davao%2C_Philippines.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "author": "Julia Sumangil",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+      "sha1": "20da397c3783a37bf87364399b6cc84bd0c0f8b7"
+    }
+  ]
+}

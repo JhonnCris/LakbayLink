@@ -1,16 +1,16 @@
 {
     "export_type": "research_backlog",
     "schema_version": "2.0",
-    "generated_at": "2026-12-26T02:38:19+00:00",
-    "total_active_backlog_items": 153,
+    "generated_at": "2026-12-26T03:13:57+00:00",
+    "total_active_backlog_items": 154,
     "completeness_summary": {
-        "total_real": 155,
-        "published": 126,
+        "total_real": 156,
+        "published": 127,
         "draft": 27,
         "archived": 2,
         "verified_coordinates": 20,
-        "confirmed_pricing": 26,
-        "confirmed_hours": 28,
+        "confirmed_pricing": 27,
+        "confirmed_hours": 29,
         "official_website": 124,
         "contact_phone": 56,
         "contact_email": 32,
@@ -26,10 +26,10 @@
         {
             "id": 13,
             "slug": "national-museum-of-the-philippines-davao-museo-dabawenyo-db8e8e",
-            "official_name": "National Museum of the Philippines – Davao & Museo Dabawenyo",
+            "official_name": "National Museum of the Philippines – Davao",
             "category": "culture",
             "city": "davao-city",
-            "address": "People's Park Compound, J. Palma Gil Street, Barangay 4-A, Poblacion District, Davao City, Davao Region",
+            "address": "People’s Park Compound, J. Palma Gil Street, Barangay 4-A, Poblacion District, Davao City",
             "publication_status": "published",
             "operating_status": "open",
             "verified_fields": {
@@ -43,29 +43,28 @@
                 "accessibility_notes": false,
                 "visitor_policies": true,
                 "transportation_guidance": false,
-                "authorized_photo_count": 2
+                "authorized_photo_count": 0
             },
             "existing_source_urls": [
                 "https://www.nationalmuseum.gov.ph",
                 "https://www.nationalmuseum.gov.ph/nmp-davao/",
                 "https://www.sunstar.com.ph/davao/davao-museum-bares-operating-hours-extension-for-araw-ng-dabaw"
             ],
-            "photo_licenses": [
-                "cc-by-sa-4.0"
-            ],
+            "photo_licenses": [],
             "missing_applicable_fields": [
                 "coordinates",
                 "prices",
                 "amenities",
                 "accessibility_notes",
-                "transportation_guidance"
+                "transportation_guidance",
+                "licensed_photography"
             ],
             "conflicting": false,
             "stale": false,
             "publication_blockers": [],
             "priority": "medium",
-            "recommended_campaign": "R10",
-            "latest_verification_note": "Research batch 2026-12-25 (official museum and dated local reporting). Existing published record correction; March 2026 report identifies floors 1–4 as NMP and fifth as Museo Dabawenyo. Do not duplicate or imply identical institutional management. Regular NMP hours reported 09:00–17:00 daily and free admission; holiday exceptions unknown. Advertised hours (unconfirmed): 09:00–17:00 daily."
+            "recommended_campaign": "R09",
+            "latest_verification_note": "Research batch 2026-12-26 (official government museum and city publications). Branch matching correction. Replace old combined description. NMP describes a floor reserved for the city museum, while the city directs visitors to Mabini Street. Keep the existing public URL and National Museum hours. Remove the city museum photo association from this venue."
         },
         {
             "id": 14,
@@ -6954,6 +6953,51 @@
             "priority": "medium",
             "recommended_campaign": "R09",
             "latest_verification_note": "Research batch 2026-12-26 (booking platforms and dated guest stays). Two accommodation platforms match the building and property name. Guest feedback includes an August 2026 stay. No general access to private condominium amenities assumed."
+        },
+        {
+            "id": 168,
+            "slug": "museo-dabawenyo-event-center-48dcaa",
+            "official_name": "Museo Dabawenyo Event Center",
+            "category": "culture",
+            "city": "davao-city",
+            "address": "Mabini Street, Barangay 10-A, behind Davao City National High School, Davao City",
+            "publication_status": "published",
+            "operating_status": "open",
+            "verified_fields": {
+                "coordinates": false,
+                "prices": true,
+                "operating_hours": true,
+                "official_website": false,
+                "contact_phone": false,
+                "contact_email": false,
+                "amenities": [],
+                "accessibility_notes": false,
+                "visitor_policies": false,
+                "transportation_guidance": false,
+                "authorized_photo_count": 2
+            },
+            "existing_source_urls": [
+                "https://davaocity.gov.ph/local-government/museo-dabawenyo-event-center-opens-exhibit-a-history-of-davao-city-in-50-objects/",
+                "https://davaocity.gov.ph/uncategorized/heritage-month-highlights-davao-city-heritage/"
+            ],
+            "photo_licenses": [
+                "cc-by-sa-4.0"
+            ],
+            "missing_applicable_fields": [
+                "coordinates",
+                "contact_phone",
+                "contact_email",
+                "amenities",
+                "accessibility_notes",
+                "visitor_policies",
+                "transportation_guidance"
+            ],
+            "conflicting": false,
+            "stale": false,
+            "publication_blockers": [],
+            "priority": "medium",
+            "recommended_campaign": "R10",
+            "latest_verification_note": "Research batch 2026-12-26 (official government museum and city publications). Davao City confirms free admission and public visiting hours on Mabini Street. The National Museum in People’s Park is a separate visitor location. No entrance coordinates inferred from gallery photographs."
         }
     ]
 }

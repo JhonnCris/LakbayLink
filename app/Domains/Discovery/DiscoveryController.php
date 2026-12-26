@@ -109,6 +109,9 @@ class DiscoveryController extends Controller
 
         return view('destinations.show', [
             'destination' => $destination,
+            'licenses' => DB::table('media_licenses')
+                ->whereIn('id', $destination->media->pluck('media_license_id')->filter()->unique())
+                ->get(['id', 'name', 'license_url'])->keyBy('id'),
             'isSaved' => $request->user() !== null && DB::table('saved_destinations')
                 ->where('user_id', $request->user()->id)
                 ->where('destination_id', $destination->id)

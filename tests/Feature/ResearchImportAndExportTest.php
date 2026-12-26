@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use Database\Seeders\DatabaseSeeder;
+use Database\Seeders\MuseumMediaSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
@@ -12,6 +13,35 @@ class ResearchImportAndExportTest extends TestCase
     use RefreshDatabase;
 
     private string $tempDir;
+
+    public function test_museum_split_preserves_the_original_route_and_moves_only_reviewed_photos(): void
+    {
+        $slug = 'national-museum-of-the-philippines-davao-museo-dabawenyo-db8e8e';
+        $national = DB::table('destinations')->insertGetId([
+            'slug' => $slug,
+            'city_id' => DB::table('cities')->where('slug', 'davao-city')->value('id'),
+            'primary_category_id' => DB::table('destination_categories')->where('slug', 'culture')->value('id'),
+            'official_name' => 'National Museum of the Philippines – Davao & Museo Dabawenyo',
+            'publication_status' => 'published', 'verification_status' => 'verified', 'is_sample_data' => false,
+        ]);
+        DB::table('media_licenses')->insert(['code' => 'cc-by-sa-4.0', 'name' => 'CC BY-SA 4.0', 'license_url' => 'https://creativecommons.org/licenses/by-sa/4.0/']);
+        $photo = DB::table('destination_media')->insertGetId([
+            'destination_id' => $national,
+            'file_path' => 'images/destinations/national-museum-davao-1.jpg',
+            'source_url' => 'https://commons.wikimedia.org/wiki/File:Museo_Dabawenyo,_Exhibits,_August_2026-_07.jpg',
+            'alt_text' => 'Gallery',
+        ]);
+        for ($i = 0; $i < 2; $i++) {
+            $this->artisan('lakbay:import-research', ['file' => 'research/reports/reviewed-local-08.json'])->assertSuccessful();
+            $this->seed(MuseumMediaSeeder::class);
+        }
+        $city = DB::table('destinations')->where('official_name', 'Museo Dabawenyo Event Center')->sole();
+        $this->assertDatabaseHas('destination_media', ['id' => $photo, 'destination_id' => $city->id]);
+        $this->assertSame(2, DB::table('destination_media')->where('destination_id', $city->id)->count());
+        $this->assertSame([1, 2, 3, 4, 5, 6], DB::table('operating_hours')->where('destination_id', $city->id)->orderBy('day_of_week')->pluck('day_of_week')->all());
+        $this->get('/destinations/'.$slug)->assertOk()->assertDontSee('Herbertkikoy');
+        $this->get('/destinations/'.$city->slug)->assertOk()->assertSee('Herbertkikoy')->assertSee('https://creativecommons.org/licenses/by-sa/4.0/')->assertSee('Museo_Dabawenyo,_Exhibits');
+    }
 
     protected function setUp(): void
     {

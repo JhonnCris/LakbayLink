@@ -106,6 +106,8 @@ return [
         'go_to_page' => 'Pumunta sa pahina :page',
     ],
     'detail' => [
+        'photo_credits' => 'Mga kumuha ng larawan at lisensya',
+        'photo_source' => 'Orihinal na larawan',
         'overview' => 'Pangkalahatang-ideya',
         'description_note' => 'Pinananatili ang mga paglalarawan ng destinasyon sa orihinal na wika ng pinagmulang sanggunian.',
         'good_to_know' => 'Mahalagang malaman',

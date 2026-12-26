@@ -1,18 +1,18 @@
 {
     "export_type": "catalog_snapshot",
     "schema_version": "2.0",
-    "generated_at": "2026-12-26T02:38:19+00:00",
+    "generated_at": "2026-12-26T03:13:57+00:00",
     "excludes_sample_data": true,
     "excludes_private_user_data": true,
-    "total_real_destinations": 155,
+    "total_real_destinations": 156,
     "destinations": [
         {
             "id": 13,
             "slug": "national-museum-of-the-philippines-davao-museo-dabawenyo-db8e8e",
-            "official_name": "National Museum of the Philippines – Davao & Museo Dabawenyo",
+            "official_name": "National Museum of the Philippines – Davao",
             "category": "culture",
             "city": "davao-city",
-            "address": "People's Park Compound, J. Palma Gil Street, Barangay 4-A, Poblacion District, Davao City, Davao Region",
+            "address": "People’s Park Compound, J. Palma Gil Street, Barangay 4-A, Poblacion District, Davao City",
             "coordinates": null,
             "publication_status": "published",
             "operating_status": "open",
@@ -2646,6 +2646,23 @@
             "existing_source_urls": [
                 "https://www.booking.com/hotel/ph/apartments-phars.html",
                 "https://www.trip.com/hotels/davao-hotel-detail-21857041/1-bedroom-deluxe-condo-at-apartelle-d-oasis/review.html"
+            ]
+        },
+        {
+            "id": 168,
+            "slug": "museo-dabawenyo-event-center-48dcaa",
+            "official_name": "Museo Dabawenyo Event Center",
+            "category": "culture",
+            "city": "davao-city",
+            "address": "Mabini Street, Barangay 10-A, behind Davao City National High School, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": null,
+            "existing_source_urls": [
+                "https://davaocity.gov.ph/local-government/museo-dabawenyo-event-center-opens-exhibit-a-history-of-davao-city-in-50-objects/",
+                "https://davaocity.gov.ph/uncategorized/heritage-month-highlights-davao-city-heritage/"
             ]
         }
     ]

@@ -42,6 +42,25 @@
     @endphp
     <div class="mb-8">
         <x-image-gallery :images="$detailGallery" :eager="true" aspect-class="h-64 sm:h-80 lg:h-[410px]" rounded-class="rounded-xl" />
+        @if ($destination->media->isNotEmpty())
+            <details class="mt-2 text-xs leading-relaxed text-ink-muted">
+                <summary class="cursor-pointer py-2 font-medium text-forest">{{ __('lakbay.detail.photo_credits') }}</summary>
+                <ol class="list-decimal space-y-2 ps-5 wrap-anywhere">
+                    @foreach ($destination->media as $photo)
+                        @php($license = $licenses->get($photo->media_license_id))
+                        <li>
+                            {{ $photo->attribution }}
+                            @if (filter_var($photo->source_url, FILTER_VALIDATE_URL) && str_starts_with($photo->source_url, 'https://'))
+                                <a class="underline" href="{{ $photo->source_url }}" rel="noreferrer">{{ __('lakbay.detail.photo_source') }}</a>
+                            @endif
+                            @if (filter_var($license?->license_url, FILTER_VALIDATE_URL) && str_starts_with($license->license_url, 'https://'))
+                                <a class="underline" href="{{ $license->license_url }}" rel="noreferrer">{{ $license->name }}</a>
+                            @endif
+                        </li>
+                    @endforeach
+                </ol>
+            </details>
+        @endif
     </div>
 
     <div class="grid gap-8 lg:grid-cols-[1.55fr_1fr] lg:items-start">

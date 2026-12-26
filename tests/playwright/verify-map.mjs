@@ -103,6 +103,8 @@ try {
     const coffee = 'kapewenos-roastery-demo';
     await page.goto('/explore?q=Kapewe%C3%B1os&cat=cafes');
     await page.locator('a[href$="/destinations/' + coffee + '"]').first().click();
+    await page.getByText('Photo credits and licenses', { exact: true }).press('Enter');
+    await page.getByText(/Unsplash \(Illustrative sample photo/).first().waitFor();
     const bookmark = page.locator('button[x-data^="savePlace"]');
     await bookmark.press('Enter');
     await page.locator('button[x-data^="savePlace"][aria-pressed="true"]').waitFor();

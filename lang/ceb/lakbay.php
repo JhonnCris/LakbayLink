@@ -106,6 +106,8 @@ return [
         'go_to_page' => 'Adto sa panid :page',
     ],
     'detail' => [
+        'photo_credits' => 'Mga nagkuha sa hulagway ug mga lisensiya',
+        'photo_source' => 'Orihinal nga hulagway',
         'overview' => 'Kinatibuk-ang paghulagway',
         'description_note' => 'Gipabilin ang paghulagway sa destinasyon sa orihinal nga pinulongan gikan sa beripikadong tinubdan.',
         'good_to_know' => 'Maayong mahibaw-an',

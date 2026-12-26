@@ -1,0 +1,55 @@
+{
+  "schema_version": "2.0",
+  "dataset_id": "reviewed-local-08",
+  "campaign_id": "R-initial",
+  "research_date": "2026-12-26",
+  "records": [
+    {
+      "name": "National Museum of the Philippines – Davao",
+      "existing_slug": "national-museum-of-the-philippines-davao-museo-dabawenyo-db8e8e",
+      "address": "People’s Park Compound, J. Palma Gil Street, Barangay 4-A, Poblacion District, Davao City",
+      "sources": [
+        "https://www.nationalmuseum.gov.ph/nmp-davao/"
+      ],
+      "description": "The National Museum’s Davao branch presents regional collections and works by local and national artists at People’s Park. For the city museum’s history exhibit, visit the Museo Dabawenyo Event Center on Mabini Street.",
+      "contact": {
+        "email": "davao@nationalmuseum.gov.ph"
+      },
+      "review": "Branch matching correction. Replace old combined description. NMP describes a floor reserved for the city museum, while the city directs visitors to Mabini Street. Keep the existing public URL and National Museum hours. Remove the city museum photo association from this venue.",
+      "publication_recommendation": "update_existing",
+      "city": "davao-city",
+      "category": "culture",
+      "operating_status": "open",
+      "evidence_level": "official government museum and city publications"
+    },
+    {
+      "name": "Museo Dabawenyo Event Center",
+      "address": "Mabini Street, Barangay 10-A, behind Davao City National High School, Davao City",
+      "sources": [
+        "https://davaocity.gov.ph/local-government/museo-dabawenyo-event-center-opens-exhibit-a-history-of-davao-city-in-50-objects/",
+        "https://davaocity.gov.ph/uncategorized/heritage-month-highlights-davao-city-heritage/"
+      ],
+      "description": "The city museum tells Davao’s history through 50 objects at the event center behind Davao City National High School. The city lists visiting hours of 8:30 am to 5:30 pm, Monday through Saturday.",
+      "prices": [
+        {
+          "min": 0,
+          "max": 0,
+          "currency": "PHP",
+          "unit": "admission",
+          "qualification": "Free museum admission according to the City Government of Davao"
+        }
+      ],
+      "hours": {
+        "days": "Monday-Saturday",
+        "opens": "08:30",
+        "closes": "17:30"
+      },
+      "review": "Davao City confirms free admission and public visiting hours on Mabini Street. The National Museum in People’s Park is a separate visitor location. No entrance coordinates inferred from gallery photographs.",
+      "publication_recommendation": "eligible",
+      "city": "davao-city",
+      "category": "culture",
+      "operating_status": "open",
+      "evidence_level": "official government museum and city publications"
+    }
+  ]
+}

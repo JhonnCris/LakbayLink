@@ -1,15 +1,15 @@
 {
     "export_type": "coverage_gaps",
     "schema_version": "2.0",
-    "generated_at": "2026-12-26T02:38:19+00:00",
+    "generated_at": "2026-12-26T03:13:57+00:00",
     "completeness_summary": {
-        "total_real": 155,
-        "published": 126,
+        "total_real": 156,
+        "published": 127,
         "draft": 27,
         "archived": 2,
         "verified_coordinates": 20,
-        "confirmed_pricing": 26,
-        "confirmed_hours": 28,
+        "confirmed_pricing": 27,
+        "confirmed_hours": 29,
         "official_website": 124,
         "contact_phone": 56,
         "contact_email": 32,
@@ -80,7 +80,7 @@
             "category": "culture",
             "campaign_id": "R07",
             "planning_target": 10,
-            "published": 11,
+            "published": 12,
             "draft": 3,
             "archived": 0,
             "gap_to_target": 0
@@ -98,7 +98,7 @@
     "geographic_distribution": [
         {
             "city": "davao-city",
-            "published": 97,
+            "published": 98,
             "draft": 19
         },
         {
@@ -107,6 +107,6 @@
             "draft": 8
         }
     ],
-    "total_published": 126,
+    "total_published": 127,
     "total_planning_target": 125
 }
