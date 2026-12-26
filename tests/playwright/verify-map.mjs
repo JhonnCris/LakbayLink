@@ -345,8 +345,23 @@ try {
     await ownerPage.locator('[name=primary_category_id]').selectOption({label:'Tourism services'});
     await ownerPage.locator('[name=description]').fill('Guided tours fixture');
     await ownerPage.getByLabel('Address including city').fill('Davao City');
-    const png = await ownerPage.locator('h1').screenshot();
-    await ownerPage.locator('[name=proof]').setInputFiles({name:'fixture.png',mimeType:'image/png',buffer:png});
+    const photo = ownerPage.locator('[name=photo]');
+    await photo.setInputFiles({name:'broken.png',mimeType:'image/png',buffer:Buffer.from('invalid')});
+    await ownerPage.locator('#upload-help[role=alert]').waitFor();
+    assert.ok(await photo.evaluate(input => !input.files.length && input.validity.valid), 'Optional photo can be omitted after an error');
+    const jpeg = await ownerPage.evaluate(() => {
+        const canvas = document.createElement('canvas');
+        canvas.width = 3024;
+        canvas.height = 4032;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = 'white';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = 'black';
+        ctx.font = '96px sans-serif';
+        ctx.fillText('Synthetic ownership fixture', 100, 200);
+        return canvas.toDataURL('image/jpeg').split(',')[1];
+    });
+    await ownerPage.locator('[name=proof]').setInputFiles({name:'fixture.jpg', mimeType:'image/jpeg', buffer:Buffer.from(jpeg,'base64')});
     await ownerPage.getByLabel('I am authorized').check();
     await ownerPage.getByRole('button',{name:'Submit for review'}).click();
     await ownerPage.getByText('Submitted for administrative review.').waitFor();
@@ -357,11 +372,23 @@ try {
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'review overflow');
     }
     const ownerReview=page.locator('article').filter({hasText:'Browser owner tours'});
+    const proofUrl = await ownerReview.getByText('Private ownership evidence').getAttribute('href');
+    const readProof = url => fetch(url).then(response => response.status);
+    assert.equal(await ownerPage.evaluate(readProof, proofUrl), 403);
+    await page.evaluate(async url => {
+        const response = await fetch(url);
+        const image = await createImageBitmap(await response.blob());
+        if (!response.headers.get('cache-control')?.includes('no-store') ||
+            response.headers.get('content-type') !== 'image/png' ||
+            image.width !== 1313 || image.height !== 1750) throw Error('Unexpected evidence response');
+        image.close();
+    }, proofUrl);
     await ownerReview.getByLabel('Feedback for applicant').fill('Approved fixture');
     await ownerReview.getByRole('checkbox').check();
     await ownerReview.locator('select').selectOption('approve');
     await ownerReview.getByRole('button',{name:'Record decision'}).click();
     await page.getByText('Review recorded.').waitFor();
+    assert.equal(await page.evaluate(readProof, proofUrl), 404);
     await ownerPage.goto('/business');
     await ownerPage.getByRole('link',{name:'Propose changes'}).click();
     await ownerPage.locator('[name=description]').fill('Owner revision fixture');

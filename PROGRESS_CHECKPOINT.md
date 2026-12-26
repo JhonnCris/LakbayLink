@@ -1,5 +1,9 @@
 # LakbayLink — Progress Checkpoint
 
+## C19 | Business upload recovery
+
+Fixed optional photo validation after a failed conversion. The isolated [Chromium regression](docs/FINAL_ACCEPTANCE_REPORT.md) reproduced the failure and passed after the fix. All three development catalog digests still match C18. Physical camera and assistive technology checks remain open. Hosted deployment stays paused.
+
 ## C18 | Business owner and establishment management | 2026-12-26
 
 Preserved c549c3f. Implementation 4d89d6d adds free business enrollment, protected evidence, claims and disputes, managed listing revisions, staff controls, engagement and importer safeguards. PostgreSQL migration 2026_12_26_043540 is applied locally. All three [catalog digests](docs/FINAL_ACCEPTANCE_REPORT.md) matched. No pending migrations. No research imports into development.

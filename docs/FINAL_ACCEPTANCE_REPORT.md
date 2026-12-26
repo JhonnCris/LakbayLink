@@ -1,5 +1,9 @@
 # LakbayLink — Final Acceptance Report
 
+## C19 upload regression
+
+The isolated Chromium test failed when a corrupt optional PNG left the empty photo input invalid. After the fix, the owner could omit the photo and submit a synthetic 3024 × 4032 JPEG as required evidence at 360 px. The applicant received 403 from the staff link. The administrator decoded a 1313 × 1750 PNG with a no-store response and received 404 after approval. The full browser script passed. This checks decoding and access control. Physical camera quality and document legibility still need manual review.
+
 ## Business owner acceptance at 4d89d6d
 
 | Check | Outcome |

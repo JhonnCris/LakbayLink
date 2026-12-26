@@ -85,13 +85,15 @@ let converting = 0;
 for (const input of help.closest('form').querySelectorAll('[type=file]')) {
     input.addEventListener('change', async () => {
         const file = input.files[0];
-        input.setCustomValidity('');
         if (!file) return;
+        help.setAttribute('role','status');
+        help.classList.remove('text-red-800');
         converting++;
         input.form.querySelector('button').disabled = true;
+        let image;
         try {
             if (!['image/jpeg','image/png'].includes(file.type) || file.size > 10000000) throw Error();
-            const image = await createImageBitmap(file);
+            image = await createImageBitmap(file);
             const canvas = document.createElement('canvas');
             let scale = Math.min(1, 1750 / Math.max(image.width,image.height));
             let blob;
@@ -102,18 +104,18 @@ for (const input of help.closest('form').querySelectorAll('[type=file]')) {
                 blob = await new Promise(resolve => canvas.toBlob(resolve,'image/png'));
                 scale *= .8;
             } while (blob && blob.size > 850000 && canvas.width > 120);
-            image.close();
             if (!blob || blob.size > 900000) throw Error();
             const transfer = new DataTransfer();
             transfer.items.add(new File([blob],input.name+'.png',{type:'image/png'}));
             if(input.files[0]===file) input.files = transfer.files;
         } catch {
+            if (input.files[0] !== file) return;
             input.value = '';
-            input.setCustomValidity(help.textContent);
             help.setAttribute('role','alert');
             help.classList.add('text-red-800');
             help.focus();
         } finally {
+            image?.close();
             converting--;
             input.form.querySelector('button').disabled = converting > 0;
         }
