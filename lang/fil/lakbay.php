@@ -106,6 +106,7 @@ return [
         'go_to_page' => 'Pumunta sa pahina :page',
     ],
     'detail' => [
+        'access_notes' => 'Impormasyon sa aksesibilidad',
         'photo_resized' => 'Binago ang laki at ginawang WebP ang mga kopya. Umiiral ang orihinal na mga lisensya.',
         'photo_failed' => 'Hindi maipakita ang larawan.',
         'photo_credits' => 'Mga kumuha ng larawan at lisensya',

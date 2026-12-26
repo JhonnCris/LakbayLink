@@ -106,6 +106,7 @@ return [
         'go_to_page' => 'Adto sa panid :page',
     ],
     'detail' => [
+        'access_notes' => 'Impormasyon sa aksesibilidad',
         'photo_resized' => 'Giusab ang gidak-on ug gihimong WebP ang mga kopya. Magamit gihapon ang orihinal nga mga lisensiya.',
         'photo_failed' => 'Dili mapakita ang hulagway.',
         'photo_credits' => 'Mga nagkuha sa hulagway ug mga lisensiya',

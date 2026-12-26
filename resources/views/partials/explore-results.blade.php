@@ -31,7 +31,7 @@
                     'src' => $m->displayUrl(),
                     'alt' => $m->alt_text ?: $dest->official_name,
                 ])->values()->all();
-                $primaryPrice = $dest->prices->first();
+                $primaryPrice = $dest->primary_price;
                 $fxHint = ($activeCurrency !== 'PHP' && $primaryPrice)
                     ? \App\Domains\Shared\Support\CurrencyFormatter::estimatedConversion($primaryPrice->amount_min_php, $primaryPrice->amount_max_php, $activeCurrency)
                     : null;

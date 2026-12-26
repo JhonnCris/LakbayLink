@@ -25,9 +25,9 @@ class RecommendationEngine
     /**
      * Rank a collection of PUBLISHED Destination models against interpreted intent and UI filters.
      *
-     * @param Collection<int, Destination> $candidates
-     * @param array<string, mixed> $intent
-     * @param array<string, mixed> $uiOverrides
+     * @param  Collection<int, Destination>  $candidates
+     * @param  array<string, mixed>  $intent
+     * @param  array<string, mixed>  $uiOverrides
      * @return array{
      *     confirmed: Collection<int, Destination>,
      *     needs_confirmation: Collection<int, Destination>,
@@ -96,8 +96,8 @@ class RecommendationEngine
             && ! $softAffordable && empty($softVibes) && empty($amenitySlugs)
             && empty($dietaryReqs) && empty($exclusions) && empty($softCuisines);
 
-        $confirmed = new Collection();
-        $needsConfirmation = new Collection();
+        $confirmed = new Collection;
+        $needsConfirmation = new Collection;
 
         $citySlugFilter = $areaSlug === 'samal' ? 'samal-island' : ($areaSlug === 'davao' ? 'davao-city' : $areaSlug);
 
@@ -255,12 +255,24 @@ class RecommendationEngine
             // Evidence Confidence (bounded 0.0 to 1.0, kept SEPARATE from relevance)
             $ev = config('recommendation.evidence');
             $evidenceConfidence = 0.0;
-            if ($dest->primary_price !== null) $evidenceConfidence += $ev['has_price'];
-            if (! empty($dest->description)) $evidenceConfidence += $ev['has_description'];
-            if ($dest->latitude !== null && $dest->longitude !== null) $evidenceConfidence += $ev['has_coordinates'];
-            if ($dest->amenities->isNotEmpty()) $evidenceConfidence += $ev['has_amenities_recorded'];
-            if ($dest->atmospheres->isNotEmpty()) $evidenceConfidence += $ev['has_atmospheres_recorded'];
-            if ($dest->verification_status === 'verified') $evidenceConfidence += $ev['is_verified'];
+            if ($dest->primary_price !== null) {
+                $evidenceConfidence += $ev['has_price'];
+            }
+            if (! empty($dest->description)) {
+                $evidenceConfidence += $ev['has_description'];
+            }
+            if ($dest->hasUsableCoordinates()) {
+                $evidenceConfidence += $ev['has_coordinates'];
+            }
+            if ($dest->amenities->isNotEmpty()) {
+                $evidenceConfidence += $ev['has_amenities_recorded'];
+            }
+            if ($dest->atmospheres->isNotEmpty()) {
+                $evidenceConfidence += $ev['has_atmospheres_recorded'];
+            }
+            if ($dest->verification_status === 'verified') {
+                $evidenceConfidence += $ev['is_verified'];
+            }
             $evidenceConfidence = round(min(1.0, $evidenceConfidence), 3);
 
             // Normalized weighted relevance (zero division-by-zero safe)
@@ -299,8 +311,7 @@ class RecommendationEngine
         }
 
         // Deterministic sort with stable tie-breaking by official_name then id
-        $sortFn = fn (Destination $a, Destination $b) =>
-            ($b->getAttribute('recommendation_score') <=> $a->getAttribute('recommendation_score'))
+        $sortFn = fn (Destination $a, Destination $b) => ($b->getAttribute('recommendation_score') <=> $a->getAttribute('recommendation_score'))
             ?: strcmp($a->official_name, $b->official_name)
             ?: ($a->id <=> $b->id);
 
@@ -324,13 +335,13 @@ class RecommendationEngine
     /**
      * Gentle round-robin diversity so broad searches do not cluster a single category at the top.
      *
-     * @param Collection<int, Destination> $items
+     * @param  Collection<int, Destination>  $items
      * @return Collection<int, Destination>
      */
     private function applyCategoryDiversity(Collection $items): Collection
     {
         $buckets = $items->groupBy(fn (Destination $d) => $d->primaryCategory?->slug ?? 'other');
-        $diversified = new Collection();
+        $diversified = new Collection;
         $queues = $buckets->map(fn ($group) => $group->values()->all())->all();
 
         $added = true;

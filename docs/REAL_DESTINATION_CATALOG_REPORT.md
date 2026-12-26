@@ -15,7 +15,11 @@ PostgreSQL contains 156 real listings. Of these, 127 are published, 27 are draft
 | Culture | 12 | 10 |
 | Recreation | 10 | 10 |
 
-The [reviewed import files](../research/reports/) contain source URLs, branch decisions and qualifications. The [coverage export](../research/exports/coverage_gaps.json) counts all real rows, including unpublished ones. Only 20 have coordinates, nine have authorized photos and 27 have confirmed pricing. No structured accessibility or transport notes were counted. Prices and hours preserved as narrative evidence do not support hard filters.
+The [coverage export](../research/exports/coverage_gaps.json) counts all real rows, including unpublished ones. After excluding actively disputed fields, it counts 19 coordinate pairs, 26 listings with prices and 28 with hours. Nine listings have authorized photos. These figures measure stored field coverage. The export does not check every source independently.
+
+[Subset 09](../research/reports/reviewed-local-09.json) enriched two existing places without publishing any. [Park Inn](https://www.radissonhotels.com/en-us/hotels/park-inn-davao/contact) and [Pearl Farm](https://pearlfarmresort.com/experience/) now have transport guidance and access notes. Neither note establishes wheelchair access. Four source observations remain pending. The [import report](../research/reports/latest-import.json) records the write.
+
+Pearl Farm remains published with disputed evidence. Its stored pin is roughly 11 km from the [mapped resort](https://mapcarta.com/W32428159). The operator describes boat transfers but the review could not confirm the saved day-tour prices or hours. After subset 09, `PearlFarmEvidenceSeeder` recorded this finding without removing historical rows. Exclude the pin from maps and the price from budget calculations pending review. Do not substitute the mainland marina or Isla Malipano.
 
 The [National Museum](https://www.nationalmuseum.gov.ph/nmp-davao/) describes a floor reserved for Museo Dabawenyo at People's Park. [Davao City](https://davaocity.gov.ph/local-government/museo-dabawenyo-event-center-opens-exhibit-a-history-of-davao-city-in-50-objects/) lists the city museum's event center on Mabini Street. Subset 08 preserves the People's Park URL and adds a separate visitor location for the city exhibit. After importing that subset locally, we ran `php artisan db:seed --class=MuseumMediaSeeder` to associate the two Museo Dabawenyo exhibit photos with the city museum. Their filenames remain unchanged. Camera positions are not visitor entrance coordinates.
 

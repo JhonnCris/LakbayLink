@@ -131,13 +131,14 @@ class ResearchCompletenessService
                 $cityStats[$d->city_slug][$bucket]++;
             }
 
-            if ($d->latitude !== null && $d->longitude !== null) {
+            $usable = $d->verification_status !== 'disputed';
+            if ($usable && $d->latitude !== null && $d->longitude !== null) {
                 $metrics['verified_coordinates']++;
             }
-            if ($priceDestIds->has($d->id)) {
+            if ($usable && $priceDestIds->has($d->id)) {
                 $metrics['confirmed_pricing']++;
             }
-            if ($hoursDestIds->has($d->id)) {
+            if ($usable && $hoursDestIds->has($d->id)) {
                 $metrics['confirmed_hours']++;
             }
             if (! empty($d->official_website_url)) {

@@ -150,9 +150,10 @@ class ExportResearchBacklogCommand extends Command
             $destMedia = ($mediaByDest[$d->id] ?? collect())->where('is_illustrative', false)->values();
             $destVerifications = $verificationsByDest[$d->id] ?? collect();
 
-            $hasCoords = $d->latitude !== null && $d->longitude !== null;
-            $hasPrices = $destPrices->isNotEmpty();
-            $hasHours = $destHoursCount > 0;
+            $usable = $d->verification_status !== 'disputed';
+            $hasCoords = $usable && $d->latitude !== null && $d->longitude !== null;
+            $hasPrices = $usable && $destPrices->isNotEmpty();
+            $hasHours = $usable && $destHoursCount > 0;
             $hasWebsite = ! empty($d->official_website_url);
             $hasPhone = ! empty($d->contact_phone);
             $hasEmail = ! empty($d->contact_email);

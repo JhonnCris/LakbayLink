@@ -114,16 +114,23 @@
                 </section>
             @endif
 
+            @if ($destination->accessibility_notes)
+                <section class="border-b border-border-subtle pb-6">
+                    <h2 class="font-serif text-xl font-medium text-ink">{{ __('lakbay.detail.access_notes') }}</h2>
+                    <p class="mt-2 text-sm text-ink-muted">{{ $destination->accessibility_notes }}</p>
+                </section>
+            @endif
+
             @if ($destination->policies)
                 <section class="border-b border-border-subtle pb-6">
-                    <h2 class="font-serif text-xl font-medium text-ink">Policies</h2>
+                    <h2 class="font-serif text-xl font-medium text-ink">{{ rtrim(__('lakbay.detail.policies'), ':') }}</h2>
                     <p class="mt-2 text-sm text-ink-muted">{{ $destination->policies }}</p>
                 </section>
             @endif
 
             @if ($destination->transportation_guidance)
                 <section class="border-b border-border-subtle pb-6">
-                    <h2 class="font-serif text-xl font-medium text-ink">Getting there</h2>
+                    <h2 class="font-serif text-xl font-medium text-ink">{{ rtrim(__('lakbay.detail.transportation'), ':') }}</h2>
                     <p class="mt-2 text-sm text-ink-muted">{{ $destination->transportation_guidance }}</p>
                 </section>
             @endif

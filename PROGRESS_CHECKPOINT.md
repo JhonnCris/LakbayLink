@@ -1,5 +1,11 @@
 # LakbayLink — Progress Checkpoint
 
+## Finalization C9 | Resumed 2026-12-26
+
+C8 regression passed on both databases (108 tests, 778 assertions each). Fixed held evidence mutating public fields. Two legacy draft relocation tests failed initially. Preserved their address-only updates. Added visitor notes without inferring amenity matches. [Subset 09](research/reports/reviewed-local-09.json) enriched Park Inn and Pearl Farm in PostgreSQL. Four pending observations, no new destinations or publications. Repeat preview had zero writes projected. Master schema passed with 147 names. The [catalog report](docs/REAL_DESTINATION_CATALOG_REPORT.md) explains the Pearl Farm hold. Its publication, original price, hours and coordinates remain stored. Export shows 127 published, 27 drafts, two archived.
+
+Pint, Vite, isolated Chromium and both regression suites passed after changes (111 tests, 796 assertions per database). Next test concurrent imports and continue recovery and accessibility checks. Production remains gated.
+
 ## Finalization C8 | Owner pause | 2026-12-26
 
 Paused after 7cf6562 and the importer file safeguards. Paths are checked before import, reports cannot replace unrelated data and previews cannot replace latest-import.json. Preserved the December 25 consolidated report and transcribed the actual subset 08 console JSON into [latest-import.json](research/reports/latest-import.json). No new import at this checkpoint.

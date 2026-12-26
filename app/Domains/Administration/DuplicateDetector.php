@@ -15,7 +15,7 @@ class DuplicateDetector
      */
     public function detect(): array
     {
-        $items = Destination::query()->select(['id', 'official_name', 'city_id', 'latitude', 'longitude'])->get();
+        $items = Destination::query()->select(['id', 'official_name', 'city_id', 'latitude', 'longitude', 'verification_status'])->get();
         $matches = [];
         $count = $items->count();
 
@@ -28,7 +28,7 @@ class DuplicateDetector
                 $normB = $this->normalizeName($b->official_name);
 
                 $sameNameSameCity = $normA !== '' && $normA === $normB && $a->city_id === $b->city_id;
-                $veryCloseCoords = $a->latitude !== null && $b->latitude !== null
+                $veryCloseCoords = $a->hasUsableCoordinates() && $b->hasUsableCoordinates()
                     && abs($a->latitude - $b->latitude) < 0.0008
                     && abs($a->longitude - $b->longitude) < 0.0008;
 

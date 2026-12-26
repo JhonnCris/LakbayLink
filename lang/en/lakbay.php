@@ -106,6 +106,7 @@ return [
         'go_to_page' => 'Go to page :page',
     ],
     'detail' => [
+        'access_notes' => 'Accessibility notes',
         'photo_resized' => 'Display copies resized and converted to WebP. Original licenses apply.',
         'photo_failed' => 'Photo could not load.',
         'photo_credits' => 'Photo credits and licenses',

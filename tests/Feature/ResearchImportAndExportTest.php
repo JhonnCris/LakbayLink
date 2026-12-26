@@ -2,8 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Domains\Discovery\DestinationDiscoveryService;
 use Database\Seeders\DatabaseSeeder;
 use Database\Seeders\MuseumMediaSeeder;
+use Database\Seeders\PearlFarmEvidenceSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
@@ -13,6 +15,25 @@ class ResearchImportAndExportTest extends TestCase
     use RefreshDatabase;
 
     private string $tempDir;
+
+    public function test_disputed_pin_and_price_are_retained_but_excluded_from_public_results(): void
+    {
+        $slug = 'pearl-farm-beach-resort-a4c1d3';
+        $id = DB::table('destinations')->where('slug', 'pearl-farm-cove-demo')->value('id');
+        DB::table('destinations')->where('id', $id)->update([
+            'slug' => $slug, 'official_name' => 'Pearl Farm Beach Resort',
+            'is_sample_data' => false, 'latitude' => 7.104, 'longitude' => 125.712,
+        ]);
+        $this->seed(PearlFarmEvidenceSeeder::class);
+        $this->seed(PearlFarmEvidenceSeeder::class);
+        $this->assertSame(1, DB::table('verification_records')->where('destination_id', $id)->where('status', 'disputed')->count());
+        $results = app(DestinationDiscoveryService::class)->search(['q' => 'Pearl Farm Beach Resort']);
+        $this->assertSame(1, $results['destinations']->total());
+        $this->assertSame([], $results['map_markers']);
+        $this->assertNull($results['destinations']->first()->primary_price);
+        $this->assertDatabaseHas('destination_prices', ['destination_id' => $id]);
+        $this->get('/destinations/'.$slug)->assertOk()->assertSee('Price not yet confirmed');
+    }
 
     public function test_invalid_paths_and_report_collisions_stop_before_importing(): void
     {
@@ -153,6 +174,26 @@ class ResearchImportAndExportTest extends TestCase
                 'published_at' => null,
             ]);
         }
+    }
+
+    public function test_visit_notes_are_additive_and_do_not_confirm_accessibility(): void
+    {
+        $record = [
+            'name' => 'Gallery fixture', 'category' => 'culture', 'address' => 'Davao City',
+            'sources' => ['https://example.org/gallery'], 'publication_recommendation' => 'eligible',
+            'operating_status' => 'open', 'transportation' => 'East entrance by bus.',
+            'accessibility' => ['Steps to the entrance.', 'Steps to the entrance.'],
+        ];
+        $batch = ['schema_version' => '2.0', 'campaign_id' => 'R-initial'];
+        foreach ([$record, [...$record, 'publication_recommendation' => 'enrich_only', 'transportation' => 'West entrance.', 'visitor_policies' => ['No flash photography.']]] as $entry) {
+            $file = $this->writeJson('gallery.json', [...$batch, 'records' => [$entry]]);
+            $this->artisan('lakbay:import-research', ['file' => $file])->assertSuccessful();
+        }
+        $place = DB::table('destinations')->where('official_name', 'Gallery fixture')->sole();
+        $this->assertSame('Steps to the entrance.', $place->accessibility_notes);
+        $this->assertDatabaseMissing('destination_amenities', ['destination_id' => $place->id]);
+        $this->get('/destinations/'.$place->slug)->assertOk()->assertSee('Steps to the entrance.')
+            ->assertSee('East entrance by bus.')->assertSee('No flash photography.');
     }
 
     public function test_government_evidence_is_not_an_establishment_website(): void
@@ -362,6 +403,36 @@ class ResearchImportAndExportTest extends TestCase
         $id = DB::table('destinations')->where('official_name', 'Split Service')->value('id');
         $this->assertDatabaseMissing('operating_hours', ['destination_id' => $id]);
         $this->assertStringContainsString($schedule, DB::table('verification_records')->where('destination_id', $id)->value('evidence_notes'));
+    }
+
+    public function test_held_evidence_cannot_change_public_listing_fields(): void
+    {
+        $place = DB::table('destinations')->where('slug', 'kapewenos-roastery-demo')->first();
+        DB::table('destinations')->where('id', $place->id)->update(['is_sample_data' => false]);
+        $snapshot = function () use ($place): array {
+            $rows = [DB::table('destinations')->find($place->id)];
+            foreach (['destination_amenities', 'destination_prices', 'operating_hours'] as $table) {
+                $rows[] = DB::table($table)->where('destination_id', $place->id)->get()->all();
+            }
+
+            return $rows;
+        };
+        $before = $snapshot();
+        $file = $this->writeJson('held.json', [
+            'schema_version' => '2.0', 'campaign_id' => 'R-initial',
+            'records' => [[
+                'name' => $place->official_name, 'category' => 'cafes',
+                'publication_recommendation' => 'hold', 'operating_status' => 'open',
+                'sources' => ['https://example.org/unconfirmed'], 'contact' => ['email' => 'pending@example.org'],
+                'address' => 'Unconfirmed new site, Davao City', 'review' => 'Possible relocation',
+                'accessibility' => ['Unconfirmed'], 'visitor_policies' => ['Unconfirmed'], 'transportation' => 'Unconfirmed',
+                'amenities' => ['pool'], 'prices' => [['min' => 123, 'unit' => 'per_person']],
+                'hours' => ['days' => 'daily', 'opens' => '01:00', 'closes' => '02:00'],
+            ]],
+        ]);
+        $this->artisan('lakbay:import-research', ['file' => $file])->assertSuccessful();
+        $this->assertEquals($before, $snapshot());
+        $this->assertDatabaseHas('source_observations', ['destination_id' => $place->id, 'review_status' => 'pending', 'source_url' => 'https://example.org/unconfirmed']);
     }
 
     public function test_lookalike_domain_hold_preserves_existing_published_destination(): void

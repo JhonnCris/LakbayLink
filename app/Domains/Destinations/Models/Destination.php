@@ -114,7 +114,12 @@ class Destination extends Model
 
     public function getPrimaryPriceAttribute(): ?DestinationPrice
     {
-        return $this->prices->first();
+        return $this->verification_status === 'disputed' ? null : $this->prices->first();
+    }
+
+    public function hasUsableCoordinates(): bool
+    {
+        return $this->verification_status !== 'disputed' && $this->latitude !== null && $this->longitude !== null;
     }
 
     public function getFormattedPriceAttribute(): string

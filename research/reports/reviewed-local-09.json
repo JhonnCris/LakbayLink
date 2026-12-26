@@ -1,0 +1,52 @@
+{
+  "schema_version": "2.0",
+  "dataset_id": "reviewed-local-09",
+  "campaign_id": "R-initial",
+  "research_date": "2026-12-26",
+  "records": [
+    {
+      "name": "Park Inn by Radisson Davao",
+      "existing_slug": "park-inn-by-radisson-davao-33bab5",
+      "category": "hotels",
+      "city": "davao-city",
+      "sources": [
+        "https://www.radissonhotels.com/en-us/hotels/park-inn-davao/contact",
+        "https://www.radissonhotels.com/en-us/hotels/park-inn-davao/services"
+      ],
+      "contact": {
+        "phone": "+63822727600",
+        "email": "reservations.davao@parkinn.com"
+      },
+      "transportation": "The hotel lists a 6.8 km drive from Davao International Airport. Contact the hotel to arrange a taxi for a fee.",
+      "accessibility": [
+        "The hotel lists accessibility features without specifying the entrance route or bathroom layout. Confirm the features you need before booking."
+      ],
+      "visitor_policies": [
+        "Check-in starts at 3 pm. Check out by noon. Hotel guests can park on site for free."
+      ],
+      "review": "Hotel only, separate from VANDA. No accessible amenity inferred. The stated walking time from parking conflicts with the listed distance, so neither is used.",
+      "publication_recommendation": "enrich_only",
+      "evidence_level": "operator website"
+    },
+    {
+      "name": "Pearl Farm Beach Resort",
+      "existing_slug": "pearl-farm-beach-resort-a4c1d3",
+      "category": "beaches",
+      "city": "samal-island",
+      "sources": [
+        "https://pearlfarmresort.com/experience/",
+        "https://pearlfarmresort.com/reservations/"
+      ],
+      "contact": {
+        "phone": "+639178160665"
+      },
+      "transportation": "Arrange a transfer to Pearl Farm Marina in Davao City. The resort lists daily boats with a crossing of about 40 to 45 minutes. Confirm your departure with reservations.",
+      "accessibility": [
+        "The resort offers help with luggage at the marina. Ask about boarding assistance and step-free access before booking."
+      ],
+      "review": "Only the resort's non-hyphenated domain is used. The separate Isla Malipano speedboat time does not apply. The earlier lookalike dispute remains open. No day-tour prices, visiting hours or map coordinates verified in this observation.",
+      "publication_recommendation": "enrich_only",
+      "evidence_level": "operator website"
+    }
+  ]
+}

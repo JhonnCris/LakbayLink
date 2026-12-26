@@ -103,7 +103,7 @@ class DestinationDiscoveryService
         }
 
         $mapMarkers = $confirmed
-            ->filter(fn (Destination $d) => $d->latitude !== null && $d->longitude !== null)
+            ->filter(fn (Destination $d) => $d->hasUsableCoordinates())
             ->take(50)
             ->map(fn (Destination $d) => [
                 'id' => $d->id,

@@ -1,7 +1,7 @@
 {
     "export_type": "catalog_snapshot",
     "schema_version": "2.0",
-    "generated_at": "2026-12-26T03:13:57+00:00",
+    "generated_at": "2026-12-26T03:38:21+00:00",
     "excludes_sample_data": true,
     "excludes_private_user_data": true,
     "total_real_destinations": 156,
@@ -217,19 +217,18 @@
             "category": "beaches",
             "city": "samal-island",
             "address": "Brgy. Adecor, Kaputian District, Island Garden City of Samal, Davao Region",
-            "coordinates": {
-                "lat": 7.104,
-                "lng": 125.712
-            },
+            "coordinates": null,
             "publication_status": "published",
             "operating_status": "open",
-            "verification_status": "verified",
+            "verification_status": "disputed",
             "official_website_url": "https://pearlfarmresort.com",
             "existing_source_urls": [
                 "https://turismo.samalcity.gov.ph",
                 "https://www.pearlfarm-resort.com/",
                 "https://www.pearlfarm-resorts.com/restaurants",
-                "https://www.discoverysamal.com/"
+                "https://www.discoverysamal.com/",
+                "https://pearlfarmresort.com/experience/",
+                "https://pearlfarmresort.com/reservations/"
             ]
         },
         {
@@ -677,7 +676,9 @@
             "verification_status": "verified",
             "official_website_url": "https://www.radissonhotels.com",
             "existing_source_urls": [
-                "https://tourism.davaocity.gov.ph"
+                "https://tourism.davaocity.gov.ph",
+                "https://www.radissonhotels.com/en-us/hotels/park-inn-davao/contact",
+                "https://www.radissonhotels.com/en-us/hotels/park-inn-davao/services"
             ]
         },
         {

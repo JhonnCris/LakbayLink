@@ -464,6 +464,24 @@ class ImportResearchBatchCommand extends Command
         $hasUnverifiedLookalikeWarning = str_contains($reviewLower, 'do not import their booking links')
             || str_contains($reviewLower, 'repeat discovery samal content');
 
+        if ($hasUnverifiedLookalikeWarning || $existing?->verification_status === 'disputed') {
+            $isEligibleToPublish = false;
+        }
+        $evidenceOnly = $isHold || $hasUnverifiedLookalikeWarning || $requiresCategoryReview || $existing?->verification_status === 'disputed'
+            || ($existing && $existing->publication_status !== 'draft' && ! $isEligibleToPublish && ! $isEnrichOnly);
+        $visitorNotes = [];
+        if (! $evidenceOnly && ($isEligibleToPublish || $isEnrichOnly)) {
+            foreach (['transportation' => 'transportation_guidance', 'accessibility' => 'accessibility_notes', 'visitor_policies' => 'policies'] as $key => $column) {
+                $value = $record[$key] ?? null;
+                $lines = $key === 'transportation' ? [$value] : (is_array($value) ? $value : []);
+                $notes = collect($lines)->filter(fn ($line) => is_string($line))
+                    ->map(fn (string $line) => trim($line))->filter()->unique()->implode(' ');
+                if ($notes !== '' && blank($existing?->{$column})) {
+                    $visitorNotes[$column] = $notes;
+                }
+            }
+        }
+
         $destId = null;
         $fromStatus = null;
         $toStatus = null;
@@ -494,6 +512,7 @@ class ImportResearchBatchCommand extends Command
                 $lng = is_array($coords) && isset($coords['lng']) && is_numeric($coords['lng']) ? (float) $coords['lng'] : null;
 
                 $destId = DB::table('destinations')->insertGetId([
+                    ...$visitorNotes,
                     'city_id' => $cityId,
                     'primary_category_id' => $categoryId,
                     'official_name' => $name,
@@ -503,9 +522,9 @@ class ImportResearchBatchCommand extends Command
                     'address_line' => isset($record['address']) ? trim((string) $record['address']) : null,
                     'latitude' => $lat,
                     'longitude' => $lng,
-                    'contact_phone' => $primaryPhone,
-                    'contact_email' => isset($record['contact']['email']) ? trim((string) $record['contact']['email']) : null,
-                    'official_website_url' => $hasUnverifiedLookalikeWarning ? null : $primarySourceUrl,
+                    'contact_phone' => $evidenceOnly ? null : $primaryPhone,
+                    'contact_email' => ! $evidenceOnly && isset($record['contact']['email']) ? trim((string) $record['contact']['email']) : null,
+                    'official_website_url' => $evidenceOnly ? null : $primarySourceUrl,
                     'operating_status' => $isEligibleToPublish ? 'open' : 'unconfirmed',
                     'publication_status' => $toStatus,
                     'verification_status' => $isEligibleToPublish ? 'verified' : 'unverified',
@@ -524,9 +543,14 @@ class ImportResearchBatchCommand extends Command
         } else {
             $destId = $existing->id;
             $fromStatus = $existing->publication_status;
-            $updates = [];
+            $updates = $visitorNotes;
 
-            if (! $hasUnverifiedLookalikeWarning) {
+            if ($evidenceOnly && $fromStatus === 'draft' && $legacyBatch && $forceAddressUpdate
+                && ! $hasUnverifiedLookalikeWarning && $address !== '' && $address !== $existing->address_line) {
+                $updates['address_line'] = $address;
+            }
+
+            if (! $evidenceOnly) {
                 if (mb_strtolower(trim($existing->official_name)) !== mb_strtolower($name) && str_contains($reviewLower, 'branch matching')) {
                     $updates['official_name'] = $name;
                 }
@@ -597,7 +621,7 @@ class ImportResearchBatchCommand extends Command
 
         // Upsert mapped amenities (never inferring unverified amenities)
         $unmappedAmenities = [];
-        if (! $hasUnverifiedLookalikeWarning) {
+        if (! $evidenceOnly) {
             foreach (($record['amenities'] ?? []) as $rawAmenity) {
                 $key = mb_strtolower(trim((string) $rawAmenity));
                 if (isset(self::AMENITY_MAP[$key]) && isset($amenities[self::AMENITY_MAP[$key]])) {
@@ -621,7 +645,7 @@ class ImportResearchBatchCommand extends Command
         }
 
         // Upsert supported prices with explicit unit & qualification (never turning menu items into budget ranges)
-        if (! $hasUnverifiedLookalikeWarning) {
+        if (! $evidenceOnly) {
             foreach (($record['prices'] ?? []) as $price) {
                 if (! is_array($price) || ! isset($price['min']) || ! is_numeric($price['min'])) {
                     continue;
@@ -658,7 +682,7 @@ class ImportResearchBatchCommand extends Command
 
         // Upsert operating hours only when explicitly structured & not enrich_only / hold
         $hoursNote = null;
-        if (! $isEnrichOnly && ! $isHold && ! $hasUnverifiedLookalikeWarning) {
+        if (! $isEnrichOnly && ! $evidenceOnly) {
             if (! empty($record['hours']['opens']) && ! empty($record['hours']['closes'])) {
                 $days = mb_strtolower((string) ($record['hours']['days'] ?? ''));
                 $openDays = match (trim($days)) {
@@ -816,7 +840,7 @@ class ImportResearchBatchCommand extends Command
         }
 
         $evidenceNotes = implode(' ', $noteParts);
-        $verStatus = ($isEligibleToPublish || ($isEnrichOnly && ! $isNew && $fromStatus === 'published'))
+        $verStatus = ($isEligibleToPublish || ($isEnrichOnly && ! $evidenceOnly && ! $isNew && $fromStatus === 'published'))
             ? 'verified'
             : ($isConflictHold ? 'disputed' : 'needs_update');
 

@@ -1,23 +1,23 @@
 {
     "export_type": "research_backlog",
     "schema_version": "2.0",
-    "generated_at": "2026-12-26T03:13:57+00:00",
+    "generated_at": "2026-12-26T03:38:21+00:00",
     "total_active_backlog_items": 154,
     "completeness_summary": {
         "total_real": 156,
         "published": 127,
         "draft": 27,
         "archived": 2,
-        "verified_coordinates": 20,
-        "confirmed_pricing": 27,
-        "confirmed_hours": 29,
+        "verified_coordinates": 19,
+        "confirmed_pricing": 26,
+        "confirmed_hours": 28,
         "official_website": 124,
-        "contact_phone": 56,
-        "contact_email": 32,
+        "contact_phone": 58,
+        "contact_email": 33,
         "amenities_mapped": 24,
-        "accessibility_notes": 0,
-        "visitor_policies": 3,
-        "transportation_guidance": 0,
+        "accessibility_notes": 2,
+        "visitor_policies": 4,
+        "transportation_guidance": 2,
         "authorized_photos": 9,
         "disputed_or_conflicting": 1,
         "stale_evidence": 0
@@ -513,36 +513,38 @@
             "publication_status": "published",
             "operating_status": "open",
             "verified_fields": {
-                "coordinates": true,
-                "prices": true,
-                "operating_hours": true,
+                "coordinates": false,
+                "prices": false,
+                "operating_hours": false,
                 "official_website": true,
-                "contact_phone": false,
+                "contact_phone": true,
                 "contact_email": false,
                 "amenities": [
                     "pool",
                     "beachfront"
                 ],
-                "accessibility_notes": false,
+                "accessibility_notes": true,
                 "visitor_policies": false,
-                "transportation_guidance": false,
+                "transportation_guidance": true,
                 "authorized_photo_count": 1
             },
             "existing_source_urls": [
                 "https://turismo.samalcity.gov.ph",
                 "https://www.pearlfarm-resort.com/",
                 "https://www.pearlfarm-resorts.com/restaurants",
-                "https://www.discoverysamal.com/"
+                "https://www.discoverysamal.com/",
+                "https://pearlfarmresort.com/experience/",
+                "https://pearlfarmresort.com/reservations/"
             ],
             "photo_licenses": [
                 "cc-by-sa-4.0"
             ],
             "missing_applicable_fields": [
-                "contact_phone",
+                "coordinates",
+                "prices",
+                "operating_hours",
                 "contact_email",
-                "accessibility_notes",
-                "visitor_policies",
-                "transportation_guidance"
+                "visitor_policies"
             ],
             "conflicting": true,
             "stale": false,
@@ -551,7 +553,7 @@
             ],
             "priority": "high",
             "recommended_campaign": "R10",
-            "latest_verification_note": "Research batch 2026-12-25 (source-reported). First two domains repeat Discovery Samal content; do not import their booking links, contacts or operational claims until operator identity established. Hold proposed updates, not existing publication automatically. Unresolved fields: coordinates, licensed photography, accessibility, visitor policies, transport fares. Source identity audit hold: lookalike domains flagged; existing published listing preserved."
+            "latest_verification_note": "2026-12-26 review. The saved pin differs by about 11 km from https://mapcarta.com/W32428159. The resort describes boat transfers at https://pearlfarmresort.com/experience/ but the stored day-tour prices and hours remain unconfirmed. Retain the source rows for review."
         },
         {
             "id": 25,
@@ -1660,30 +1662,27 @@
                 "prices": true,
                 "operating_hours": false,
                 "official_website": true,
-                "contact_phone": false,
-                "contact_email": false,
+                "contact_phone": true,
+                "contact_email": true,
                 "amenities": [
                     "wifi",
                     "pool",
                     "parking",
                     "aircon"
                 ],
-                "accessibility_notes": false,
-                "visitor_policies": false,
-                "transportation_guidance": false,
+                "accessibility_notes": true,
+                "visitor_policies": true,
+                "transportation_guidance": true,
                 "authorized_photo_count": 0
             },
             "existing_source_urls": [
-                "https://tourism.davaocity.gov.ph"
+                "https://tourism.davaocity.gov.ph",
+                "https://www.radissonhotels.com/en-us/hotels/park-inn-davao/contact",
+                "https://www.radissonhotels.com/en-us/hotels/park-inn-davao/services"
             ],
             "photo_licenses": [],
             "missing_applicable_fields": [
                 "operating_hours",
-                "contact_phone",
-                "contact_email",
-                "accessibility_notes",
-                "visitor_policies",
-                "transportation_guidance",
                 "licensed_photography"
             ],
             "conflicting": false,
@@ -1691,7 +1690,7 @@
             "publication_blockers": [],
             "priority": "medium",
             "recommended_campaign": "R09",
-            "latest_verification_note": "Verified via radissonhotels.com & booking guides (7.1085, 125.6387); rates ₱4,700–₱8,500/night."
+            "latest_verification_note": "Research batch 2026-12-26 (operator website). Hotel only, separate from VANDA. No accessible amenity inferred. The stated walking time from parking conflicts with the listed distance, so neither is used. Enrichment only; existing publication status and hours preserved."
         },
         {
             "id": 51,
