@@ -118,6 +118,40 @@ class DiscoveryTest extends TestCase
         $this->get($path)->assertSee($directions.rawurlencode('Kapeweños Roastery (Sample) Obrero District, Davao City Philippines'));
     }
 
+    public function test_map_catalog_and_preview_respect_filters_and_publication(): void
+    {
+        $url = '/api/destinations/kapewenos-roastery-demo/preview';
+        $this->getJson($url)->assertOk()->assertJsonPath('point.lat', 7.0842)
+            ->assertJsonStructure(['name', 'address', 'category', 'hours', 'photos', 'price', 'sources', 'directions']);
+        $results = $this->getJson('/explore?map=1&cat=cafes&q=Kapeweños')->assertOk();
+        $results->assertJsonCount(1, 'markers')->assertJsonPath('markers.0.slug', 'kapewenos-roastery-demo');
+        $this->getJson('/explore?map=1&area=samal-island&q=Kapeweños')->assertJsonCount(0, 'markers');
+        $this->getJson('/explore?map=1')->assertDontSee('unpublished-draft-cafe');
+        Destination::where('slug', 'kapewenos-roastery-demo')->update(['latitude' => 0, 'longitude' => 0]);
+        $this->getJson($url)->assertJsonPath('point', null);
+        Destination::where('slug', 'kapewenos-roastery-demo')->update(['publication_status' => 'draft']);
+        $this->getJson($url)->assertNotFound();
+    }
+
+    public function test_reviewed_location_is_bound_to_the_specific_address_and_verification(): void
+    {
+        $place = Destination::where('slug', 'kapewenos-roastery-demo')->firstOrFail();
+        $place->fill([
+            'official_name' => 'Philippine Eagle Center',
+            'latitude' => 7.1849,
+            'longitude' => 125.4153,
+            'slug' => 'philippine-eagle-center-c55334',
+            'address_line' => 'Purok 5, Malagos, Baguio District, Davao City, Davao Region',
+            'verification_status' => 'verified',
+        ]);
+        $place->is_sample_data = false;
+        $this->assertSame('node/747886405', $place->mapPoint()['source']);
+        $place->address_line = 'A different address';
+        $this->assertNull($place->mapPoint());
+        $place->verification_status = 'disputed';
+        $this->assertNull($place->mapPoint());
+    }
+
     public function test_explicit_english_query_enforces_mandatory_constraints(): void
     {
         $response = $this->get('/explore?q='.urlencode('Quiet café in Davao with Wi-Fi under ₱500'));

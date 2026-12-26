@@ -7,9 +7,6 @@
     x-data="{
         ...searchPreview(true),
         filtersOpen: false,
-        showMap: false,
-        mapLoading: false,
-        mapFailed: false,
         compareSlugs: [],
         markers: @js($mapMarkers),
         query: @js($activeFilters['q']),
@@ -36,7 +33,6 @@
             this.markers = data.markers || [];
             document.getElementById('explore-intent-region').innerHTML = data.intent_html;
             document.getElementById('explore-results-region').innerHTML = data.results_html;
-            if (this.showMap) this.loadLeaflet();
         },
 
         toggleCompare(slug) {
@@ -47,73 +43,10 @@
             }
         },
 
-        toggleMap() {
-            this.showMap = !this.showMap;
-            if (this.showMap) this.loadLeaflet();
+        openResultsMap() {
+            this.closePreview();
+            this.$dispatch('open-map', { markers: this.markers });
         },
-
-        async loadLeaflet() {
-            if (this.mapLoading) return;
-            this.mapFailed = false;
-            if (!this.markers.length) return;
-            this.mapLoading = true;
-            try {
-                await Promise.all(['css', 'js'].map(type => new Promise((resolve, reject) => {
-                        if (type === 'js' ? window.L : document.getElementById('leaflet-css')?.sheet) return resolve();
-                        const asset = document.createElement(type === 'css' ? 'link' : 'script');
-                        const url = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.' + type;
-                        if (type === 'css') {
-                            asset.id = 'leaflet-css';
-                            asset.rel = 'stylesheet';
-                            asset.href = url;
-                        } else {
-                            asset.src = url;
-                        }
-                        asset.onload = resolve;
-                        asset.onerror = () => { asset.remove(); reject(); };
-                        document.head.appendChild(asset);
-                    })));
-                await this.$nextTick();
-                if (this.showMap && this.markers.length) this.initMap();
-            } catch {
-                this.mapFailed = true;
-            } finally {
-                this.mapLoading = false;
-            }
-        },
-
-        initMap() {
-            const el = document.getElementById('lakbay-map');
-            if (!el || !window.L) return;
-            if (el._leaflet_map) el._leaflet_map.remove();
-            const map = window.L.map(el).setView([7.0731, 125.645], 11);
-            el._leaflet_map = map;
-            let loaded = false;
-            window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                maxZoom: 18,
-                attribution: '&copy; OpenStreetMap contributors'
-            }).on('tileload', () => { loaded = true; })
-              .on('load', () => {
-                  if (el._leaflet_map === map && !loaded) this.mapFailed = true;
-              }).addTo(map);
-
-            const bounds = [];
-            this.markers.forEach((m) => {
-                const marker = window.L.marker([m.lat, m.lng]).addTo(map);
-                const popup = document.createElement('div');
-                const name = document.createElement('strong');
-                name.textContent = m.name;
-                const link = document.createElement('a');
-                link.href = m.url;
-                link.textContent = @js(__('lakbay.explore.view_details'));
-                popup.append(name, document.createElement('br'), m.price ?? '', document.createElement('br'), link);
-                marker.bindPopup(popup);
-                bounds.push([m.lat, m.lng]);
-            });
-            if (bounds.length > 0) {
-                map.fitBounds(bounds, { padding: [30, 30], maxZoom: 14 });
-            }
-        }
     }"
     @keydown.escape.window="filtersOpen = false;"
     class="pb-20"
@@ -189,12 +122,12 @@
 
                     <button
                         type="button"
-                        @click="toggleMap()"
-                        :aria-pressed="showMap.toString()"
+                        @click="openResultsMap()"
+                        aria-haspopup="dialog" :disabled="isSearching || searchFailed"
                         class="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3.5 text-sm font-medium text-ink hover:border-forest cursor-pointer"
                     >
                         <i class="ph ph-map-trifold text-base" aria-hidden="true"></i>
-                        <span x-text="showMap ? @js(__('lakbay.explore.hide_map')) : @js(__('lakbay.explore.map_view'))">{{ __('lakbay.explore.map_view') }}</span>
+                        <span>{{ __('lakbay.explore.map_view') }}</span>
                     </button>
 
                     <!-- Contextual Filter Popover (desktop) / Bottom Sheet (mobile) -->
@@ -298,22 +231,8 @@
         </div>
 
         <p role="alert" x-show="searchFailed && !previewOpen" x-cloak>{{ __('lakbay.explore.search_error') }}</p>
-        <div class="grid gap-6" :class="showMap ? 'lg:grid-cols-[1.35fr_1fr] lg:items-start' : ''">
-            <div id="explore-results-region">
-                @include('partials.explore-results')
-            </div>
-
-            <!-- Lazy-loaded Optional Leaflet Map -->
-            <aside x-show="showMap" x-cloak class="order-first rounded-lg border border-border-subtle bg-surface p-3 lg:sticky lg:top-20 lg:order-last" aria-label="{{ __('lakbay.explore.map_view') }}">
-                <div class="mb-2 flex items-center justify-between px-1">
-                    <span class="text-xs font-semibold text-ink" x-text="@js(__('lakbay.explore.mapped_places')).replace(':count', markers.length)"></span>
-                    <button type="button" @click="showMap = false" class="text-xs font-medium text-ink-muted hover:text-ink cursor-pointer">{{ __('lakbay.explore.hide_map') }}</button>
-                </div>
-                <p role="status" x-show="!markers.length || mapFailed" class="px-1 py-3 text-sm text-ink-muted"
-                   x-text="markers.length ? @js(__('lakbay.explore.map_unavailable')) : @js(__('lakbay.explore.map_empty'))"></p>
-                <div x-show="markers.length && !mapFailed" id="lakbay-map" class="h-[380px] w-full rounded-md bg-surface-warm"></div>
-                <p x-show="markers.length && !mapFailed" class="mt-2 px-1 text-[11px] text-ink-muted">{{ __('lakbay.explore.map_attribution') }}</p>
-            </aside>
+        <div id="explore-results-region">
+            @include('partials.explore-results')
         </div>
     </div>
 

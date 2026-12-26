@@ -86,6 +86,10 @@ class DiscoveryController extends Controller
         $page = $preview ? 1 : max(1, (int) $request->query('page', 1));
         $result = $this->discovery->search($validated, $preview ? 5 : 9, $page);
 
+        if ($request->wantsJson() && $request->boolean('map')) {
+            return response()->json(['markers' => $result['map_markers']]);
+        }
+
         $partial = $request->header('X-Lakbay-Partial') === '1'
             || ($request->wantsJson() && $request->boolean('partial'));
 
@@ -170,11 +174,7 @@ class DiscoveryController extends Controller
 
         return view('destinations.show', [
             'destination' => $destination,
-            'sources' => DB::table('source_observations')
-                ->where('destination_id', $destination->id)->where('review_status', 'accepted')
-                ->distinct()->pluck('source_url')->filter(fn ($url) => is_string($url)
-                    && (new SafeUrlValidator)->isAllowed($url) && str_starts_with($url, 'https://')
-                    && ! parse_url($url, PHP_URL_USER) && ! parse_url($url, PHP_URL_QUERY)),
+            'sources' => $this->sources($destination),
             'businessPhotos' => ListingPublisher::photos($destination->id),
             'licenses' => DB::table('media_licenses')
                 ->whereIn('id', $destination->media->pluck('media_license_id')->filter()->unique())
@@ -187,17 +187,57 @@ class DiscoveryController extends Controller
         ]);
     }
 
+    /** @return list<string> */
+    private function sources(Destination $destination): array
+    {
+        return DB::table('source_observations')
+            ->where('destination_id', $destination->id)->where('review_status', 'accepted')
+            ->distinct()->pluck('source_url')->filter(fn ($url) => is_string($url)
+                    && (new SafeUrlValidator)->isAllowed($url) && str_starts_with($url, 'https://')
+                    && ! parse_url($url, PHP_URL_USER) && ! parse_url($url, PHP_URL_QUERY))->values()->all();
+    }
+
     public function preview(string $slug): JsonResponse
     {
         $destination = $this->discovery->findPublishedBySlug($slug);
 
+        $disputed = $destination->verification_status === 'disputed';
+        $hours = [];
+        $days = explode(',', __('business.days'));
+        foreach ($destination->operatingHours as $row) {
+            if ($row->is_closed || $row->is_24_hours || ($row->opens_at && $row->closes_at)) {
+                $hours[] = trim($days[$row->day_of_week]).' '.($row->is_closed ? __('business.closed')
+                    : ($row->is_24_hours ? '24h' : substr($row->opens_at, 0, 5).'–'.substr($row->closes_at, 0, 5)));
+            }
+        }
+        $images = $destination->media->map(fn ($media) => [
+            'src' => $media->displayUrl(), 'alt' => $media->alt_text ?: $destination->official_name,
+            'credit' => $media->attribution,
+        ])->filter(fn (array $image): bool => $image['src'] !== '')->values()->all();
+        foreach (ListingPublisher::photos($destination->id) as $photo) {
+            $images[] = [
+                'src' => route('business.photo', $photo->id),
+                'alt' => json_decode($photo->proposal)->caption ?? $destination->official_name,
+                'credit' => null,
+            ];
+        }
+
         return response()->json([
+            'point' => $destination->mapPoint(),
+            'directions' => $destination->directionsUrl(),
+            'hours' => $disputed ? [] : $hours,
+            'phone' => $disputed ? null : $destination->contact_phone,
+            'email' => $disputed ? null : $destination->contact_email,
+            'website' => $disputed ? null : $destination->safe_website_url,
+            'sources' => $this->sources($destination),
+            'photos' => $images,
+            'cost' => $destination->primary_price?->amount_min_php,
             'slug' => $destination->slug,
             'name' => $destination->official_name,
             'category' => $destination->primaryCategory?->name,
             'location' => $destination->city?->name,
-            'address' => $destination->address_line,
-            'summary' => $destination->visitorSummary(),
+            'address' => $disputed ? null : $destination->address_line,
+            'summary' => $disputed ? null : $destination->visitorSummary(),
             'price' => $destination->formatted_price,
             'image' => $destination->primary_image,
             'is_sample_data' => $destination->is_sample_data,

@@ -126,23 +126,19 @@ class DestinationDiscoveryService
             }
         }
 
-        $mapMarkers = $confirmed
-            ->filter(fn (Destination $d) => $d->hasUsableCoordinates())
-            ->take(50)
-            ->map(fn (Destination $d) => [
-                'id' => $d->id,
-                'slug' => $d->slug,
-                'name' => $d->official_name,
-                'category' => $d->primaryCategory?->name,
-                'location' => $d->city?->name,
-                'price' => $d->formatted_price,
-                'lat' => $d->latitude,
-                'lng' => $d->longitude,
-                'image' => $d->primary_image,
-                'url' => route('destinations.show', $d->slug),
-            ])
-            ->values()
-            ->all();
+        $mapMarkers = [];
+        foreach ($confirmed as $destination) {
+            $point = $destination->mapPoint();
+            if ($point) {
+                $mapMarkers[] = [
+                    'slug' => $destination->slug,
+                    'name' => $destination->official_name,
+                    'category' => $destination->primaryCategory?->name,
+                    'lat' => $point['lat'],
+                    'lng' => $point['lng'],
+                ];
+            }
+        }
 
         $total = $confirmed->count();
         $slice = $confirmed->forPage($page, $perPage)->values();

@@ -255,5 +255,8 @@
             </div>
         </div>
     </footer>
+    @if (request()->routeIs('home', 'explore', 'compare', 'destinations.show', 'trips.guest', 'saved.index'))
+        <x-destination-map />
+    @endif
 </body>
 </html>

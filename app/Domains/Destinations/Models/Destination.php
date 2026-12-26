@@ -165,6 +165,49 @@ class Destination extends Model
         return $this->verification_status !== 'disputed' && $this->latitude !== null && $this->longitude !== null;
     }
 
+    private static function inMapBounds(float $lat, float $lng): bool
+    {
+        return $lat >= 6.8 && $lat <= 7.65 && $lng >= 125 && $lng <= 125.95;
+    }
+
+    /** @return array{lat: float, lng: float, kind: string, source: ?string}|null */
+    public function mapPoint(): ?array
+    {
+        if ($this->verification_status === 'disputed') {
+            return null;
+        }
+        if (! $this->is_sample_data && $this->verification_status !== 'verified') {
+            return null;
+        }
+
+        static $locations;
+        $locations ??= json_decode(file_get_contents(resource_path('map-locations.json')), true, flags: JSON_THROW_ON_ERROR)['places'];
+        $point = $locations[$this->slug] ?? null;
+        // A newer approved pin supersedes the reviewed snapshot. Never reuse a stale pin after an edit.
+        if ($this->hasUsableCoordinates() && ($point['catalog'] ?? null) !== [$this->latitude, $this->longitude]) {
+            return self::inMapBounds($this->latitude, $this->longitude)
+                ? ['lat' => $this->latitude, 'lng' => $this->longitude, 'kind' => 'point', 'source' => null]
+                : null;
+        }
+        if (! $point || (isset($point['catalog']) && ! $this->hasUsableCoordinates())
+            || $point['identity'] !== substr(hash('sha256', $this->official_name.'|'.$this->address_line), 0, 20)
+            || ! self::inMapBounds($point['lat'], $point['lng'])) {
+            return null;
+        }
+        unset($point['identity'], $point['catalog']);
+
+        return $point;
+    }
+
+    public function directionsUrl(): string
+    {
+        $point = $this->mapPoint();
+        $target = $point && $point['kind'] === 'point'
+            ? $point['lat'].','.$point['lng'] : $this->mapSearchQuery();
+
+        return 'https://www.google.com/maps/dir/?api=1&destination='.rawurlencode($target);
+    }
+
     public function mapSearchQuery(): string
     {
         $address = $this->verification_status === 'disputed' ? '' : trim((string) $this->address_line);

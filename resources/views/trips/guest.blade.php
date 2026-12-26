@@ -5,6 +5,7 @@
 @section('content')
 <div
     class="relative overflow-hidden py-8 sm:py-12"
+    @trip-stop-added.window="receiveStop($event.detail)"
     x-data="lakbayGuestTrips(@js($catalogDestinations ?? []))"
 >
     <x-cartographic-bg variant="heading" />
@@ -193,6 +194,12 @@
                                             <div class="flex items-center justify-between gap-2 rounded-lg border border-border-subtle bg-surface px-3 py-2">
                                                 <div class="min-w-0 flex-1">
                                                     <p class="truncate text-sm font-medium text-ink" x-text="item.title"></p>
+                                                    <template x-if="item.slug && catalog.some(p => p.slug === item.slug)">
+                                                        <button type="button" :data-map-place="item.slug" aria-haspopup="dialog"
+                                                            class="inline-flex min-h-9 items-center gap-1 text-sm font-semibold text-forest hover:underline">
+                                                            <i class="ph ph-map-pin" aria-hidden="true"></i>{{ __('lakbay.map.view') }}
+                                                        </button>
+                                                    </template>
                                                     <p class="text-xs text-ink-muted">
                                                         <span x-text="item.city || @js(__('lakbay.trips.custom_stop'))"></span>
                                                         <span> · <span x-text="estimateLabel(item)"></span></span>
@@ -373,6 +380,11 @@ document.addEventListener('alpine:init', () => {
                 d.title = @js(__('lakbay.trips.day_name')) + ' ' + (idx + 1);
             });
             this.persist();
+        },
+
+        receiveStop({index, dayIndex, item}) {
+            const day = this.drafts[index]?.days[dayIndex];
+            if (day && !day.items.some(stop => stop.slug === item.slug)) day.items.push(item);
         },
 
         addCatalogStop(dayIdx) {

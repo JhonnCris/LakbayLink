@@ -1,5 +1,11 @@
 # LakbayLink development handoff
 
+## Interactive map integration
+
+The map preview below is implemented. The bottom sheet and desktop panel share `resources/js/destination-map.js` and a native dialog. A new reviewed catalog pin can supersede the supplemental location. Match changes to the name or address manually before updating the identity hash in [map-locations.json](../resources/map-locations.json). The 2026-12-26 snapshot records OSM feature IDs and labels building and venue centers as approximate. No inference from city centers. Keep disputed records off the map.
+
+Use [OSM standard tiles](https://operations.osmfoundation.org/policies/tiles/) on demand with visible credit, browser caching and the origin referrer. No bulk loads, offline packs or uptime guarantee. External Google Maps handles routes. Preserve browse mode, staff MFA and the existing production host. No catalog reimport is needed.
+
 ## Resume at the map preview
 
 The owner paused before implementation of the in-page preview. The existing directions link in `components/place-directions.blade.php` is the fallback. Reuse Explore’s lazy Leaflet loader and attributed OpenStreetMap tiles for a shared accessible dialog. Show the name, address, trusted marker where available, Back and Open in Google Maps. Keep the external link separate and request no location permission. Exclude disputed coordinates. Only 19 of 127 real published listings have verified coordinate pairs in the local catalog.

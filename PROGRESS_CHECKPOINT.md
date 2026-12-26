@@ -1,5 +1,13 @@
 # LakbayLink — Progress Checkpoint
 
+## Interactive map release candidate
+
+Continues `2a46b4a`. Home, Explore, details, comparisons, saved places and guest stops share a single on-demand map. Explore sends the whole filtered marker set. Browser Back restores the list, gallery and scroll state. Routing stays in Google Maps. No database writes, migrations, credentials or paid resources were needed for the map.
+
+Checked all 127 published records. 29 matched a named point, 51 matched a mapped area and 13 matched the surrounding venue. The remaining 34 use address lookup, including one disputed location with its address withheld. The [location dataset](resources/map-locations.json) uses OpenStreetMap data under ODbL. Local API checks matched all 93 selected features.
+
+PostgreSQL passed 152 tests with 1,390 assertions. SQLite passed 149 with 3 skipped. The isolated Playwright suite passed, including map failure and accessibility. Desktop and mobile Chromium loaded live tiles, tested return navigation and saved a stop. A simulated geolocation check verified opt-in only. Pint, Vite and Larastan level 5 passed. Physical Android and in-person entrance accuracy remain unverified. Confirm CI and Render revision separately.
+
 ## C21 discovery checkpoint · paused before map preview
 
 Based on `55e6eff`. Render Events still showed `f5c9a58` live. No deploy or catalog changes in this checkpoint.

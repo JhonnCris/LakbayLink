@@ -1,0 +1,276 @@
+let leafletAssets;
+function leaflet() {
+    if (!leafletAssets) {
+        leafletAssets = Promise.all(['css', 'js'].map(type => new Promise((resolve, reject) => {
+            const css = type === 'css';
+            if (css ? document.getElementById('leaflet-css')?.sheet : window.L) return resolve();
+            const asset = document.createElement(css ? 'link' : 'script');
+            const url = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.' + type;
+            asset.crossOrigin = 'anonymous';
+            if (css) {
+                asset.id = 'leaflet-css';
+                asset.rel = 'stylesheet';
+                asset.integrity = 'sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=';
+                asset.href = url;
+            } else {
+                asset.integrity = 'sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=';
+                asset.src = url;
+            }
+            const timer = setTimeout(() => asset.onerror(), 12000);
+            asset.onload = () => { clearTimeout(timer); resolve(); };
+            asset.onerror = () => { clearTimeout(timer); asset.remove(); reject(); };
+            document.head.appendChild(asset);
+        }))).catch(error => { leafletAssets = null; throw error; });
+    }
+    return leafletAssets;
+}
+
+async function readJson(url, signal) {
+    const response = await fetch(url, { signal, headers: { Accept: 'application/json' } });
+    if (!response.ok) throw new Error('Request failed');
+    return response.json();
+}
+
+const guestTripStorageName = 'lakbay_guest_trips_v1';
+
+export default function destinationMap() {
+    let dialog, map, layer, userDot, returnFocus, catalogRequest, detailRequest, session, scroll, previousOverflow;
+    let tripSnapshot, drafts;
+    const active = token => dialog.open && token === session;
+
+    return {
+        points: [], selected: '', category: '', place: null, photo: 0, imageFailed: false,
+        loading: false, loadingMap: false, failed: false, failedMap: false, locating: false, locationError: false,
+        tripDays: [], tripDay: 0, tripStatus: '', routing: false, origin: '', mode: '', fallback: '',
+        get images() { return this.place?.photos || []; },
+        get idx() { return this.photo; },
+        get filtered() { return this.points.filter(p => !this.category || p.category === this.category); },
+        get categories() { return [...new Set(this.points.map(p => p.category).filter(Boolean))].sort(); },
+        get target() {
+            const href = this.place?.directions || this.fallback;
+            if (!href) return '';
+            const url = new URL(href);
+            if (this.origin.trim()) url.searchParams.set('origin', this.origin.trim());
+            if (this.mode) url.searchParams.set('travelmode', this.mode);
+            return url.href;
+        },
+        init() { dialog = this.$el; },
+        fromClick(event) {
+            const link = event.target.closest('[data-map-place]');
+            if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            const slug = link.dataset.mapPlace;
+            if (!slug || !dialog.showModal) return;
+            event.preventDefault();
+            this.open({slug, fallback: link.href || '', trigger: link, explore: !!link.closest('#explore-results-region')});
+        },
+        async open({slug = '', markers, fallback = '', explore = false, trigger = document.activeElement}, restore = false) {
+            if (dialog.open) return;
+            const token = session = {};
+            returnFocus = trigger;
+            previousOverflow = document.documentElement.style.overflow;
+            scroll = window.scrollY;
+            if (!restore) {
+                history.pushState({ ...history.state, lakbayMap: {slug, explore: explore || !!markers} }, '');
+            }
+            this.category = '';
+            this.points = markers || [];
+            this.selected = '';
+            this.place = null;
+            this.failed = this.failedMap = this.locationError = this.locating = this.routing = false;
+            this.fallback = fallback;
+            this.origin = this.mode = this.tripStatus = '';
+            this.loadingMap = true;
+            this.loading = false;
+            document.documentElement.style.overflow = 'hidden';
+            dialog.showModal();
+            this.$refs.back.focus({preventScroll: true});
+            if (slug) this.select(slug);
+            catalogRequest = new AbortController();
+            try {
+                if (!markers) {
+                    const url = new URL(dialog.dataset.explore, location.origin);
+                    if (explore) url.search = location.search;
+                    url.searchParams.delete('preview');
+                    url.searchParams.delete('page');
+                    url.searchParams.set('map', '1');
+                    const data = await readJson(url, catalogRequest.signal);
+                    if (!active(token)) return;
+                    this.points = data.markers;
+                }
+                if (!this.points.length) { this.loadingMap = false; return; }
+                await leaflet();
+                if (!active(token)) return;
+                await this.$nextTick();
+                if (!active(token)) return;
+                map = window.L.map(this.$refs.canvas);
+                this.loadingMap = false;
+                await this.$nextTick();
+                if (!active(token)) return;
+                map.invalidateSize();
+                layer = window.L.layerGroup().addTo(map);
+                this.draw(true);
+                let loaded = false;
+                window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    maxZoom: 18,
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap contributors</a>',
+                }).on('loading', () => { loaded = false; })
+                  .on('tileload', () => { loaded = true; })
+                  .on('load', () => { if (active(token)) this.failedMap = !loaded; }).addTo(map);
+                map.on('zoomend', () => this.draw());
+                this.loadingMap = false;
+            } catch {
+                if (active(token)) { this.failedMap = true; this.loadingMap = false; }
+            }
+        },
+        back() {
+            if (history.state?.lakbayMap) history.back();
+            else this.close();
+        },
+        historyChanged(event) {
+            if (dialog.open) this.close();
+            else if (event.state?.lakbayMap) this.open(event.state.lakbayMap, true);
+        },
+        close() {
+            session = null;
+            catalogRequest?.abort();
+            detailRequest?.abort();
+            map?.remove();
+            map = layer = userDot = null;
+            this.origin = '';
+            this.place = null;
+            drafts = tripSnapshot = null;
+            dialog.close();
+            document.documentElement.style.overflow = previousOverflow;
+            returnFocus?.focus({preventScroll:true});
+            window.scrollTo({top:scroll,behavior:'instant'});
+        },
+        filter(value) {
+            this.category = value;
+            if (!this.filtered.some(p => p.slug === this.selected)) {
+                detailRequest?.abort();
+                this.selected = this.fallback = '';
+                this.place = null;
+                this.loading = this.failed = false;
+            }
+            this.draw(true);
+        },
+        async select(slug) {
+            if (!slug || slug.includes('/') || slug.length > 255) return;
+            if (this.selected && this.selected !== slug) this.fallback = '';
+            this.selected = slug;
+            if (history.state?.lakbayMap) {
+                history.replaceState({ ...history.state, lakbayMap: { ...history.state.lakbayMap, slug } }, '');
+            }
+            this.photo = 0;
+            this.routing = this.failed = this.imageFailed = false;
+            this.tripStatus = '';
+            this.place = null;
+            this.loading = true;
+            this.$refs.panel.scrollTop = 0;
+            detailRequest?.abort();
+            const request = detailRequest = new AbortController();
+            this.draw(true);
+            try {
+                const url = dialog.dataset.preview.replace('__slug__', encodeURIComponent(slug));
+                const place = await readJson(url, request.signal);
+                if (!request.signal.aborted) this.place = place;
+            } catch {
+                if (!request.signal.aborted) this.failed = true;
+            } finally {
+                if (!request.signal.aborted) this.loading = false;
+            }
+        },
+        draw(center = false) {
+            if (!map) return;
+            const points = this.filtered;
+            const focus = points.find(p => p.slug === this.selected);
+            if (center) {
+                if (focus) map.setView([focus.lat,focus.lng], 16, { animate:false });
+                else if (points.length) map.fitBounds(points.map(p => [p.lat,p.lng]), { padding:[27,27], maxZoom:15, animate:false });
+            }
+            layer.clearLayers();
+            const groups = [];
+            for (const p of points) {
+                const xy = map.latLngToLayerPoint([p.lat,p.lng]);
+                const group = groups.find(g => g.xy.distanceTo(xy) < 35);
+                if (group) group.places.push(p);
+                else groups.push({xy, places:[p]});
+            }
+            for (const {places} of groups) {
+                const chosen = places.find(p => p.slug === this.selected);
+                const p = chosen || places[0];
+                const cluster = places.length > 1;
+                const icon = window.L.divIcon({
+                    className: 'lakbay-pin' + (chosen ? ' selected' : ''),
+                    html: cluster ? String(places.length) : '<span aria-hidden="true">●</span>',
+                    iconSize:[34,34], iconAnchor:[17,17],
+                });
+                const marker = window.L.marker([p.lat,p.lng], {icon, title:places.map(i=>i.name).join(', ')}).addTo(layer);
+                marker.getElement().setAttribute('aria-label', marker.options.title);
+                const choose = () => {
+                    if (cluster && map.getZoom() < 18) map.setView([p.lat,p.lng], Math.min(18,map.getZoom()+3), {animate:false});
+                    else this.select(places[(places.indexOf(chosen)+1) % places.length].slug);
+                };
+                marker.on('click', choose);
+                marker.getElement().addEventListener('keydown', event => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                        event.preventDefault();
+                        choose();
+                        this.$refs.selector.focus();
+                    }
+                });
+            }
+        },
+        locate() {
+            this.locationError = false;
+            if (!navigator.geolocation || !map) { this.locationError = true; return; }
+            const token = session;
+            this.locating = true;
+            navigator.geolocation.getCurrentPosition(({coords}) => {
+                if (!active(token)) return;
+                this.locating = false;
+                const position = [coords.latitude, coords.longitude];
+                userDot?.remove();
+                userDot = window.L.circleMarker(position, {radius:8,color:'#fff',fillColor:'#2563eb',fillOpacity:1}).addTo(map);
+                map.setView(position, 14);
+            }, () => {
+                if (active(token)) { this.locationError = true; this.locating = false; }
+            }, {timeout:10000});
+        },
+        step(delta) {
+            const count = this.place.photos.length;
+            this.photo = (this.photo + delta + count) % count;
+            this.imageFailed = false;
+        },
+        chooseDay() {
+            try {
+                tripSnapshot = localStorage.getItem(guestTripStorageName);
+                drafts = JSON.parse(tripSnapshot ?? '[]');
+                if (!Array.isArray(drafts)) throw new Error();
+                if (!drafts.length) drafts.push({
+                    id: 'draft_' + Date.now(), title: dialog.dataset.trip, travelers_count:2,
+                    start_date:'',end_date:'',days:[{day_number:1,title:dialog.dataset.day + ' 1',items:[]}],
+                });
+                this.tripDays = drafts.flatMap((trip, index) => trip.days.map((day, dayIndex) => ({
+                    label: (trip.title || dialog.dataset.trip) + ' · ' + (day.title || dialog.dataset.day + ' ' + (dayIndex+1)),
+                    index, dayIndex,
+                })));
+                if (!this.tripDays.length) throw new Error();
+                this.tripDay = 0;
+                this.tripStatus = 'choosing';
+            } catch { this.tripStatus = 'error'; }
+        },
+        add() {
+            try {
+                const {index,dayIndex} = this.tripDays[this.tripDay];
+                const items = drafts[index].days[dayIndex].items;
+                if (localStorage.getItem(guestTripStorageName) !== tripSnapshot) throw new Error();
+                if (items.some(item => item.slug === this.place.slug)) { this.tripStatus = 'duplicate'; return; }
+                items.push({slug:this.place.slug,title:this.place.name,city:this.place.location,estimated_cost_php:this.place.cost});
+                localStorage.setItem(guestTripStorageName, JSON.stringify(drafts));
+                window.dispatchEvent(new CustomEvent('trip-stop-added', {detail:{index,dayIndex,item:items.at(-1)}}));
+                this.tripStatus = 'added';
+            } catch { this.tripStatus = 'error'; }
+        },
+    };
+}

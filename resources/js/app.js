@@ -1,4 +1,7 @@
 import Alpine from 'alpinejs';
+import destinationMap from './destination-map';
+
+Alpine.data('destinationMap', destinationMap);
 
 window.Alpine = Alpine;
 
@@ -244,7 +247,7 @@ Alpine.data('photoGallery', (images) => ({
 
     beginSwipe(event) {
         this.start = images.length > 1 && event.touches.length === 1
-            && !event.target.closest('button, input, form') ? event.touches[0] : null;
+            && !event.target.closest('button, input, form, [data-map-place]') ? event.touches[0] : null;
     },
 
     endSwipe(event) {

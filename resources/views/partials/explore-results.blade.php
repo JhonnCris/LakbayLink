@@ -33,7 +33,7 @@
         @endif
     </div>
 @else
-    <div class="grid gap-6" :class="showMap ? 'sm:grid-cols-2' : 'sm:grid-cols-2 lg:grid-cols-3'">
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         @foreach ($destinations as $dest)
             @php
                 $galleryImages = $dest->media->map(fn ($m) => [

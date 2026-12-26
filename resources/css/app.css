@@ -90,3 +90,36 @@
 @media (max-width: 960px) {
     .hero-shade { background: rgba(10, 38, 32, .7); }
 }
+
+.map-action {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3 text-sm font-semibold text-forest hover:bg-forest-soft;
+}
+
+#destination-map .lakbay-pin {
+    display: grid;
+    place-items: center;
+    border: 2px solid white;
+    border-radius: 50%;
+    box-shadow: 0 2px 5px #17241e55;
+    background-color: var(--color-forest);
+    color: white;
+    font: 700 14px/1 system-ui, sans-serif;
+}
+
+#destination-map .lakbay-pin.selected,
+#destination-map .lakbay-pin:focus-visible {
+    background-color: var(--color-terracotta-ink);
+    outline: 3px solid var(--color-evergreen);
+    outline-offset: 2px;
+}
+
+#destination-map .leaflet-control-attribution {
+    font-size: 11px;
+    background: white;
+    color: var(--color-ink);
+}
+
+#destination-map .leaflet-control-attribution a {
+    color: var(--color-forest);
+    text-decoration: underline;
+}

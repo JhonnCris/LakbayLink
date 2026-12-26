@@ -177,15 +177,24 @@ try {
     await page.locator('article').first().waitFor();
 
     await page.goto('/explore');
-    const toggle = page.locator('button[aria-pressed]').filter({ hasText: /map/i }).first();
+    const toggle = page.getByRole('button', { name: 'Map view', exact: true });
+    const dialog = page.locator('#destination-map');
+    const backToList = dialog.getByRole('button', { name: 'Back', exact: true });
     await toggle.click();
     await page.getByText(/map could not load/i).waitFor();
     const attempts = leafletRequests;
     assert.ok(attempts > 0);
-    await toggle.click();
+    await dialog.locator('select').last().selectOption({ index: 1 });
+    await dialog.locator('h2').waitFor();
+    await checkAxe(page, 'Map with unavailable tiles');
+    assert.equal(await dialog.locator('a[href*="maps/dir/"]').getAttribute('target'), '_blank');
+    await page.goBack();
+    await dialog.waitFor({ state: 'hidden' });
     await toggle.click();
     await page.getByText(/map could not load/i).waitFor();
     assert.ok(leafletRequests > attempts);
+    await backToList.click();
+    await dialog.waitFor({ state: 'hidden' });
     await page.locator('a[href*="/destinations/"]').first().click();
     await page.waitForURL('**/destinations/**');
     assert.equal(await page.locator('h1').count(), 1);
@@ -194,6 +203,8 @@ try {
     await toggle.click();
     await page.getByText(/coordinates yet/).waitFor();
     assert.equal(leafletRequests, before);
+    await page.keyboard.press('Escape');
+    await dialog.waitFor({ state: 'hidden' });
     const key = 'lakbay_guest_trips_v1';
     const drafts = [
         { title: 'Two travelers', travelers_count: 2, days: [{ day_number: 1, items: [

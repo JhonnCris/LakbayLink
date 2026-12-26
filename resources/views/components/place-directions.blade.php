@@ -1,14 +1,11 @@
 @props(['place', 'overlay' => false, 'thumbnail' => false])
 @php
-    $destination = $place->hasUsableCoordinates()
-        ? $place->latitude.','.$place->longitude
-        : $place->mapSearchQuery();
-    $label = __('lakbay.detail.directions');
+    $label = __('lakbay.map.view');
 @endphp
-<a href="https://www.google.com/maps/dir/?api=1&amp;destination={{ rawurlencode($destination) }}"
+<a href="{{ $place->directionsUrl() }}" data-map-place="{{ $place->slug }}" aria-haspopup="dialog"
    target="_blank" rel="noopener noreferrer"
-   aria-label="{{ $label }} · {{ $place->official_name }} · Google Maps · {{ __('lakbay.explore.new_tab') }}"
-   title="{{ $label }} · Google Maps"
+   aria-label="{{ $label }} · {{ $place->official_name }}"
+   title="{{ $label }}"
    @class([
        'group/pin z-20 flex items-center justify-center text-evergreen focus-visible:outline-2 focus-visible:outline-offset-[-3px] focus-visible:outline-forest',
        'absolute left-3 top-3 min-h-11 gap-1.5 rounded-full bg-white/95 px-3 text-xs font-semibold shadow-sm hover:bg-white' => $overlay,
