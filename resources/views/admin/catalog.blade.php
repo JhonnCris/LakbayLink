@@ -47,7 +47,7 @@
                                 @endif
                                 <a href="{{ route('admin.queue') }}#review-{{ $d->id }}" class="font-semibold text-forest hover:underline">Review</a>
                             @else
-                            <form action="{{ route('admin.destinations.publication', $d) }}" method="post" class="inline">
+                            <form data-confirm="Confirm this publication change?" action="{{ route('admin.destinations.publication', $d) }}" method="post" class="inline">
                                 @csrf
                                 <input type="hidden" name="to_status" value="draft">
                                 <button type="submit" class="font-semibold text-forest hover:underline cursor-pointer">

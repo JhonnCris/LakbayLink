@@ -12,16 +12,21 @@
 </head>
 <body class="min-h-screen bg-[#F3F4F2] text-ink antialiased">
     <div class="min-h-screen md:grid md:grid-cols-[230px_1fr]">
-        <aside class="border-b border-border-subtle bg-surface p-4 md:border-b-0 md:border-r">
+        <aside x-data="{ expanded: false }" class="border-b border-border-subtle bg-surface p-4 md:border-b-0 md:border-r">
             <a href="{{ route('admin.overview') }}" class="block">
                 <x-brand-logo />
                 <span class="mt-1 block font-sans text-[11px] font-medium uppercase tracking-wider text-ink-muted">Admin &amp; Verification</span>
             </a>
 
-            <nav aria-label="Admin Navigation" class="mt-6 flex flex-wrap gap-1 md:flex-col text-sm">
+            <button type="button" aria-controls="admin-navigation" :aria-expanded="expanded" @click="expanded = !expanded" class="mt-3 min-h-11 rounded border border-border-strong px-3 md:hidden">Admin menu</button>
+            <nav id="admin-navigation" aria-label="Admin Navigation" :class="expanded ? 'flex' : 'hidden'" class="mt-6 flex-wrap gap-1 md:flex md:flex-col text-sm">
                 <p class="hidden px-3 pb-1 pt-2 text-[10px] font-semibold uppercase tracking-wider text-ink-muted md:block">Overview</p>
                 @foreach ([
                     ['route' => 'admin.overview', 'label' => 'Dashboard', 'icon' => 'ph-squares-four'],
+                    ...(request()->attributes->get('admin_role')==='admin' ? [
+                        ['route'=>'admin.accounts','label'=>'Accounts','icon'=>'ph-users'],
+                        ['route'=>'admin.operations','label'=>'Email & maintenance','icon'=>'ph-clock'],
+                    ] : []),
                     ['route' => 'admin.analytics', 'label' => 'Visitor Analytics', 'icon' => 'ph-chart-line-up'],
                     ['route' => 'admin.resources', 'label' => 'Resource Usage', 'icon' => 'ph-gauge'],
                 ] as $item)

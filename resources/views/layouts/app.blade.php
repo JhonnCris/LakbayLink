@@ -19,6 +19,22 @@
     <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">
     <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
     <title>@yield('title', __('lakbay.brand') . ' — Davao & Samal Discovery')</title>
+    @if(config('app.public_access') && request()->routeIs('home', 'explore', 'destinations.show'))
+        @php
+            $canonical = rtrim(config('app.url'), '/').route(request()->route()->getName(), request()->route()->parameters(), false);
+            $description = \Illuminate\Support\Str::limit(strip_tags($destination->summary ?? $destination->description ?? 'Explore destinations in Davao City and the Island Garden City of Samal. Compare costs, check visitor information and plan a trip.'), 160);
+        @endphp
+        <link rel="canonical" href="{{ $canonical }}">
+        <meta name="description" content="{{ $description }}">
+        <meta property="og:title" content="@yield('title', 'LakbayLink — Davao & Samal Discovery')">
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="LakbayLink">
+        <meta property="og:url" content="{{ $canonical }}">
+        <meta property="og:description" content="{{ $description }}">
+        <meta property="og:image" content="{{ rtrim(config('app.url'), '/') }}/favicon.png">
+    @else
+        <meta name="robots" content="noindex, nofollow">
+    @endif
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">

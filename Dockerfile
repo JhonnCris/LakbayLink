@@ -38,6 +38,7 @@ EXPOSE 10000
 
 # Docker releases are restricted until a separate public launch review.
 RUN a2enmod headers && cat > /etc/apache2/conf-enabled/staging.conf <<'APACHE'
+<IfDefine !LAKBAY_PUBLIC>
 <Location "/">
     AuthType Basic
     AuthName "LakbayLink staging"
@@ -45,11 +46,13 @@ RUN a2enmod headers && cat > /etc/apache2/conf-enabled/staging.conf <<'APACHE'
     Require valid-user
     Header always set X-Robots-Tag "noindex, nofollow"
 </Location>
+</IfDefine>
 <Files "index.php">
     RequestHeader unset Authorization
 </Files>
 <LocationMatch "^/_health$">
     Require all granted
+    Header always set X-Robots-Tag "noindex, nofollow"
 </LocationMatch>
 APACHE
 RUN mkdir -p /var/www/health && printf 'ok\n' > /var/www/health/status \
@@ -61,6 +64,15 @@ set -eu
 test "${APP_ENV:-}" = production
 test "${APP_DEBUG:-false}" = false
 test -n "${APP_KEY:-}"
+case "${LAKBAY_ACCESS:-restricted}" in
+public)
+    test -z "${STAGING_PASSWORD:-}"
+    case "${APP_URL:-}" in https://*) ;; *) exit 1 ;; esac
+    exec apache2-foreground -DLAKBAY_PUBLIC
+    ;;
+restricted) ;;
+*) exit 1 ;;
+esac
 test "${#STAGING_PASSWORD}" -ge 24
 umask 027
 php -r '$p = getenv("STAGING_PASSWORD"); if (strlen($p)>72 || preg_match("/[[:cntrl:]]/", $p)) exit(1); echo "review:", password_hash($p, PASSWORD_BCRYPT), PHP_EOL;' > /run/lakbay-users

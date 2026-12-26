@@ -90,7 +90,7 @@
                     @endif
                 </div>
                 <div class="flex flex-wrap items-center gap-2 lg:w-80 lg:shrink-0">
-                    <form method="post" class="w-full space-y-2 text-xs" action="{{ route('admin.destinations.publication', $item) }}">
+                    <form data-confirm="Confirm this publication change?" method="post" class="w-full space-y-2 text-xs" action="{{ route('admin.destinations.publication', $item) }}">
                         @csrf
                         <input type="hidden" name="to_status" value="published">
                         <p>Operating status · {{ str_replace('_', ' ', $item->operating_status) }}</p>
@@ -106,7 +106,7 @@
                         </button>
                     </form>
                     @if ($item->publication_status === 'pending_review')
-                        <form method="post" action="{{ route('admin.destinations.publication', $item) }}">
+                        <form data-confirm="Confirm this publication change?" method="post" action="{{ route('admin.destinations.publication', $item) }}">
                             @csrf
                             <input type="hidden" name="to_status" value="draft">
                             <input type="hidden" name="reason" value="Returned to draft for further research.">
@@ -115,7 +115,7 @@
                             </button>
                         </form>
                     @endif
-                    <form method="post" action="{{ route('admin.destinations.publication', $item) }}">
+                    <form data-confirm="Confirm this publication change?" method="post" action="{{ route('admin.destinations.publication', $item) }}">
                         @csrf
                         <input type="hidden" name="to_status" value="archived">
                         <input type="hidden" name="reason" value="Archived from review queue.">

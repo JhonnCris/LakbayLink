@@ -1,5 +1,9 @@
 # LakbayLink development handoff
 
+## C21 admin and public access candidate
+
+Verify CI, check migration state, apply only the additive users.suspended_at migration and deploy the matching revision to existing restricted staging. Check Basic access, database-backed pages, admin MFA, accounts and catalog digests. Keep hosted scheduling disabled until credentials, retries and source permissions are verified. Backup and recovery deferred by owner.
+
 ## C21 restricted rollout and maintenance rehearsal
 
 Render runs ae54bbc. Do not repeat that rollout. The next commit adds the external maintenance command only. Rehearse a protected trigger with isolated data before granting access to staging. Verify source eligibility and per-source recovery before weekly collection. Continue performance, recovery, inbox placement, hosted approval isolation and security gates. No public launch.

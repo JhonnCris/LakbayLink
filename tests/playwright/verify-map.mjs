@@ -320,6 +320,13 @@ try {
     await review.getByText(/₱150–₱300/).waitFor();
     await review.locator('textarea[name=reason]').fill('Isolated demo fixture reviewed for browser testing.');
     await review.getByRole('checkbox').check();
+    page.on('dialog', async dialog => {
+        if (dialog.type() === 'confirm' && /publication change|notify the applicant|account or listing change/.test(dialog.message())) {
+            await dialog.accept();
+        } else {
+            await dialog.dismiss();
+        }
+    });
     await review.getByRole('button', { name: /Approve & publish/ }).click();
     await page.getByRole('status').filter({ hasText: 'published' }).waitFor();
     assert.equal((await page.goto(draftPath)).status(), 200);
@@ -388,6 +395,17 @@ try {
     await ownerPage.getByText('Submitted for administrative review.').waitFor();
     for (const width of [360,1440]){
         await page.setViewportSize({width,height:900});
+        for (const path of ['/admin','/admin/accounts','/admin/operations']) {
+            assert.equal((await page.goto(path)).status(),200);
+            await checkViewport(path,width);
+            if (width !== 1440) await checkAxe(page,path);
+            if (width===360) {
+                const menu = page.getByRole('button',{name:'Admin menu'});
+                await menu.click();
+                await page.getByRole('navigation',{name:'Admin Navigation'}).waitFor();
+                await menu.click();
+            }
+        }
         assert.equal((await page.goto('/admin/business')).status(),200);
         await checkViewport('/admin/business',width);
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'review overflow');

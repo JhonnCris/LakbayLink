@@ -24,7 +24,7 @@ class ReviewController
             ->when($request->status, fn ($query, $status) => $query->where('r.status', $status))
             ->when($request->kind, fn ($query, $kind) => $query->where('r.kind', $kind))
             ->when($q !== '', fn ($query) => $query->where(fn ($s) => $s->whereLike('u.email', $like)->orWhereLike('u.name', $like)->orWhereLike('d.official_name', $like)->orWhereLike('r.proposal->official_name', $like)))
-            ->select('r.id', 'r.kind', 'r.status', 'r.user_id', 'r.destination_id', 'r.feedback', 'r.proposal', 'r.created_at', 'u.name', 'u.email', 'u.business_contact', 'u.business_suspended_at', 'd.official_name', 'd.address_line', 'd.slug', 'b.user_id as incumbent')
+            ->select('r.id', 'r.kind', 'r.status', 'r.user_id', 'r.destination_id', 'r.feedback', 'r.proposal', 'r.created_at', 'u.name', 'u.email', 'u.business_contact', 'u.business_suspended_at', 'u.suspended_at', 'd.official_name', 'd.address_line', 'd.slug', 'b.user_id as incumbent')
             ->selectRaw('r.proof is not null as has_proof, r.photo is not null as has_photo')
             ->orderByDesc('r.id')->paginate(10)->withQueryString();
         $owners = DB::table('users as u')->join('role_user as ru', 'ru.user_id', '=', 'u.id')->join('roles as role', 'role.id', '=', 'ru.role_id')->where('role.name', 'business_owner')

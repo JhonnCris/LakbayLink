@@ -1,5 +1,9 @@
 # LakbayLink — Security Audit Summary (Batch 6)
 
+## C21 admin and public access candidate
+
+Account controls exclude staff and self. Suspended accounts cannot sign in or receive listing approval. Tests cover staff exclusions, session invalidation and approval denial. Public indexing is limited to public page routes and discovery files. No hosted security sign-off.
+
 ## C21 reviewer acceptance and analysis
 
 The stale recovery fix is live in 5c7dc09. Reviewer enrollment timed out in the browser after the database committed. A fresh sign-in with TOTP succeeded. One-time recovery codes were not retained. The synthetic owner was denied admin review. Pending uploads were readable by the reviewer with private no-store headers and cleared on decisions. Simultaneous hosted MFA, storage after redeployment and independent release checks remain open.

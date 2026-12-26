@@ -25,10 +25,16 @@ class AdminController extends Controller
 
     public function overview(VisitorAnalyticsService $analytics, ResourceMonitoringService $resources): View
     {
+        $publication = DB::table('destinations')->groupBy('publication_status')->selectRaw('publication_status, count(*) as total')->pluck('total', 'publication_status');
+        $verification = DB::table('destinations')->groupBy('verification_status')->selectRaw('verification_status, count(*) as total')->pluck('total', 'verification_status');
+        $registrations = DB::table('users')->orderByDesc('id')->limit(5)->get(['name', 'created_at']);
+        $roles = DB::table('role_user')->join('roles', 'role_user.role_id', '=', 'roles.id')->groupBy('roles.name')->selectRaw('roles.name, count(distinct role_user.user_id) as total')->pluck('total', 'name');
+        $applications = DB::table('business_requests')->whereIn('kind', ['new', 'claim'])->groupBy('status')->selectRaw('status, count(*) as total')->pluck('total', 'status');
         $counts = [
-            'published' => Destination::query()->where('publication_status', 'published')->count(),
-            'pending_review' => Destination::query()->whereIn('publication_status', ['draft', 'pending_review'])->count(),
-            'archived' => Destination::query()->where('publication_status', 'archived')->count(),
+            'users' => DB::table('users')->count(),
+            'published' => $publication['published'] ?? 0,
+            'pending_review' => ($publication['draft'] ?? 0) + ($publication['pending_review'] ?? 0),
+            'archived' => $publication['archived'] ?? 0,
             'sources' => DB::table('information_sources')->where('is_active', true)->count(),
             'duplicates' => DB::table('duplicate_candidates')->where('status', 'pending')->count(),
             'proposed_updates' => DB::table('proposed_updates')->where('status', 'pending')->count(),
@@ -44,6 +50,7 @@ class AdminController extends Controller
             ->get();
 
         return view('admin.overview', [
+            ...compact('publication', 'verification', 'registrations', 'roles', 'applications'),
             'counts' => $counts,
             'recentLogs' => $recentLogs,
             'todayMetrics' => $todayReport['metrics'],

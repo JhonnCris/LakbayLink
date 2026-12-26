@@ -2,6 +2,11 @@ import Alpine from 'alpinejs';
 
 window.Alpine = Alpine;
 
+document.addEventListener('submit', event => {
+    const message = event.target.dataset.confirm;
+    if (message && !window.confirm(message)) event.preventDefault();
+});
+
 /**
  * Progressive, one-decision-at-a-time Discovery Composer (max 3 decisions).
  * Adapts budget options and units to the selected experience category.

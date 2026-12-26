@@ -1,5 +1,9 @@
 # LakbayLink — Final Acceptance Report
 
+## C21 admin and public access candidate
+
+PostgreSQL passed 138 tests (1,230 assertions) and isolated suspension migration rollback and reapply. SQLite passed 135 with three skips (1,204 assertions). Pint and isolated level 5 static analysis passed. Local fresh Chromium in public Docker mode reached home, Explore and a published detail without credentials. Draft returned 404. Admin and business redirected to login with noindex. Checked canonical metadata, robots and sitemap. Restricted Docker returned 200 health, 401 anonymous root and 200 gated login. Vite and desktop/mobile browser checks with axe passed before final suspension and audit assertions. Hosted acceptance pending.
+
 ## C21 restricted rollout and maintenance rehearsal
 
 Render Events confirmed ae54bbc live with matching catalog digests and restricted access. The new maintenance command passed two tests and 18 assertions each on SQLite and PostgreSQL 18. Covered overlap refusal, daily rollover, snapshot deduplication, a rejected local source fixture, retry after disabling that source and no publication. Pint and isolated level 5 analysis passed. No external clock or live source was exercised.

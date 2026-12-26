@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Domains\Administration\AuditLogger;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
 use Symfony\Component\Mailer\Exception\TransportException;
@@ -22,6 +23,22 @@ final class MailjetTransport extends AbstractTransport
     }
 
     protected function doSend(SentMessage $message): void
+    {
+        $status = 'failed';
+        try {
+            $this->submit($message);
+            $status = 'accepted';
+        } finally {
+            try {
+                app(AuditLogger::class)->operation('mailjet', $status);
+            } catch (\Throwable) {
+                // A monitoring failure must never cause a duplicate email.
+                logger()->warning('Mailjet status could not be recorded.');
+            }
+        }
+    }
+
+    private function submit(SentMessage $message): void
     {
         $email = $message->getOriginalMessage();
         $recipients = $message->getEnvelope()->getRecipients();

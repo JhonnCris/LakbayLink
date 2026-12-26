@@ -51,7 +51,7 @@
                             <a class="mr-4 inline-block py-2 text-forest underline" rel="noopener noreferrer" target="_blank" href="{{ route('admin.business.evidence',[$row->id,$type]) }}">{{ $label }}</a>
                         @endif
                     @endforeach
-                    <form class="space-y-3" action="{{ route('admin.business.decide',$row->id) }}" method="post">
+                    <form data-confirm="Record this decision and notify the applicant?" class="space-y-3" action="{{ route('admin.business.decide',$row->id) }}" method="post">
                         @csrf
                         <label class="block">Feedback for applicant<textarea name="feedback" class="block w-full rounded border p-2" required maxlength="800"></textarea></label>
                         <label class="block"><input name="confirmed" value="1" type="checkbox"> I verified authority, eligibility, evidence and rights for this decision.</label>
@@ -61,7 +61,7 @@
                         <div class="flex flex-wrap gap-2">
                             <label>Decision <select name="decision" required>
                                 <option value="">Select</option>
-                                @if(!$row->business_suspended_at)<option value="approve">Approve {{ $row->kind==='new'?'and publish':'' }}</option>@endif
+                                @if(!$row->business_suspended_at && !$row->suspended_at)<option value="approve">Approve {{ $row->kind==='new'?'and publish':'' }}</option>@endif
                                 <option value="reject">Reject</option><option value="revise">Request revisions</option><option value="dispute">Flag dispute</option>
                             </select></label>
                             <button>Record decision</button>
@@ -78,7 +78,7 @@
         <section>
             <h2 class="text-xl font-semibold">{{ $target==='account'?'Owner accounts':'Managed establishments' }}</h2>
             @foreach($items as $item)
-                <form action="{{ route('admin.business.control',[$target,$item->destination_id??$item->id]) }}" method="post" class="space-y-2 border-b py-4">
+                <form data-confirm="Apply this account or listing change?" action="{{ route('admin.business.control',[$target,$item->destination_id??$item->id]) }}" method="post" class="space-y-2 border-b py-4">
                     @csrf
                     @if($target==='account')
                         <h3>{{ $item->name }} · {{ $item->email }} · {{ $item->business_suspended_at?'Suspended':'Active' }}</h3>

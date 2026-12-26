@@ -1,5 +1,9 @@
 # LakbayLink — Database Architecture & ERD
 
+## C21 admin and public access candidate
+
+users.suspended_at is nullable. Suspension, reactivation and session revocation lock the user, invalidate remembered access, remove database sessions and record an audit entry in one transaction. Existing role_user, sessions and audit_logs support account and operations views. Mailjet acceptance does not prove inbox delivery.
+
 ## C21 staging and load checks
 
 Dedicated Neon PostgreSQL 18.7, TLS 1.3 with verify-full, 15 forward migrations and 57 validated foreign keys. The initial transfer used a read-only development snapshot, a target transaction and per-table comparisons. All 156 real destinations retained IDs and status digests. No development users or sample destinations were copied. The existing Neon project was untouched.

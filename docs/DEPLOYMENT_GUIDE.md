@@ -1,5 +1,9 @@
 # LakbayLink deployment and recovery
 
+## C21 admin and public access candidate
+
+Keep LAKBAY_ACCESS=restricted (default) and STAGING_PASSWORD on staging. Apply the additive users.suspended_at migration before the new image. On code rollback retain the column and protect any suspended accounts. Only after separate authorization on a production service set LAKBAY_ACCESS=public, remove STAGING_PASSWORD and configure HTTPS APP_URL to the actual origin. Keep APP_ENV=production and APP_DEBUG=false. Test with a clean browser, check private redirects, draft 404, canonical URLs and sitemap. No production hostname reserved.
+
 ## C21 active staging
 
 Use only Cris's workspace and lakbaylink-staging-c21 in Singapore. The existing public Git connection uses main, Docker, manual deployment and /_health. Verify the live revision before making changes. Apache requires user review and STAGING_PASSWORD for pages and assets. The health alias checks Apache only. Test /up and /explore separately through the gate. Never roll back to a pre-gate Dockerfile.

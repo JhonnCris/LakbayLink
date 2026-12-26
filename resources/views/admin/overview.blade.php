@@ -12,8 +12,11 @@
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         @foreach ([
             ['label' => 'Published destinations', 'value' => $counts['published'], 'href' => route('admin.catalog', ['status' => 'published'])],
+            ['label' => 'Draft destinations', 'value' => $publication['draft'] ?? 0, 'href' => route('admin.catalog',['status'=>'draft'])],
+            ['label' => 'Archived destinations', 'value' => $counts['archived'], 'href' => route('admin.catalog',['status'=>'archived'])],
             ['label' => 'Pending review / draft', 'value' => $counts['pending_review'], 'href' => route('admin.queue')],
             ['label' => 'Active sources', 'value' => $counts['sources'], 'href' => route('admin.sources')],
+            ['label' => 'Pending updates', 'value' => $counts['proposed_updates'], 'href' => route('admin.updates')],
             ['label' => 'Pending duplicates', 'value' => $counts['duplicates'], 'href' => route('admin.duplicates')],
         ] as $metric)
             <a href="{{ $metric['href'] }}" class="rounded-lg border border-border-subtle bg-surface p-4 hover:border-forest">
@@ -23,6 +26,26 @@
         @endforeach
     </div>
 
+    <section class="grid gap-6 border-y border-border-subtle py-5 sm:grid-cols-2">
+        <div><h2 class="font-semibold">Destination verification</h2>
+            @forelse($verification as $key=>$total)<p>{{ ucfirst(str_replace('_',' ', $key ?: 'Unknown')) }} · {{ $total }}</p>
+            @empty<p>No destinations recorded.</p>@endforelse
+        </div>
+        @if(request()->attributes->get('admin_role')==='admin')
+        <div><h2 class="font-semibold"><a class="underline" href="{{ route('admin.accounts') }}">Registered users · {{ $counts['users'] }}</a></h2>
+            <p>Tourists · {{ $roles['traveler'] ?? 0 }}</p><p>Business owners · {{ $roles['business_owner'] ?? 0 }}</p>
+            <p class="text-sm">Accounts can hold both roles.</p>
+        </div>
+        <div><h2 class="font-semibold">New listings and ownership claims</h2>
+            @foreach(['pending','approved','rejected','changes_requested','disputed'] as $status)
+                <a class="block py-2 text-forest underline" href="{{ route('admin.business',['status'=>$status]) }}">{{ ucfirst(str_replace('_',' ',$status)) }} · {{ $applications[$status] ?? 0 }}</a>
+            @endforeach
+        </div>
+        <div><h2 class="font-semibold">Recent registrations</h2>
+            @foreach($registrations as $registration)<p class="break-words py-1">{{ $registration->name }} · {{ $registration->created_at }}</p>@endforeach
+        </div>
+        @endif
+    </section>
     <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <a href="{{ route('admin.analytics', ['range' => 'today']) }}" class="rounded-lg border border-border-subtle bg-surface p-4 hover:border-forest">
             <p class="text-xs font-medium text-ink-muted">Today's page views</p>
@@ -51,7 +74,7 @@
             <h2 class="text-sm font-semibold text-ink">Recent administrative activity</h2>
             <a href="{{ route('admin.audit') }}" class="text-xs font-medium text-forest hover:underline">View all</a>
         </div>
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto" role="region" aria-label="Recent administrative activity table" tabindex="0">
             <table class="w-full text-left text-xs">
                 <thead class="border-b border-border-subtle text-ink-muted">
                     <tr>

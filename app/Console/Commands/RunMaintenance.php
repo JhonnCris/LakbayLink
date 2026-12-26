@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Domains\Administration\AuditLogger;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
@@ -13,7 +14,7 @@ use Illuminate\Support\Facades\DB;
 #[Description('Run due maintenance once per UTC day from an external scheduler')]
 class RunMaintenance extends Command
 {
-    public function handle(): int
+    public function handle(AuditLogger $audit): int
     {
         $cache = Cache::store('database');
         $store = $cache->getStore();
@@ -24,6 +25,7 @@ class RunMaintenance extends Command
         }
         $lock = $store->lock('maintenance:running', 1800);
         if (! $lock->get()) {
+            $audit->operation('maintenance', 'overlap');
             $this->error('Another maintenance run is active.');
 
             return self::FAILURE;
@@ -57,7 +59,14 @@ class RunMaintenance extends Command
                 };
 
                 // Collection performs network I/O and commits each source independently.
-                $ok = $task === 'collect-sources' ? $run() : DB::transaction($run);
+                $audit->operation('maintenance', $task.'.started');
+                try {
+                    $ok = $task === 'collect-sources' ? $run() : DB::transaction($run);
+                } catch (\Throwable $exception) {
+                    $audit->operation('maintenance', $task.'.failed');
+                    throw $exception;
+                }
+                $audit->operation('maintenance', $task.($ok ? '.completed' : '.failed'));
                 $this->line($task.($ok ? ' completed' : ' failed'));
                 $failed = $failed || ! $ok;
             }

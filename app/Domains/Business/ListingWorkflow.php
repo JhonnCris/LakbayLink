@@ -39,7 +39,7 @@ class ListingWorkflow
     public static function account(int $id): User
     {
         $user = User::lockForUpdate()->findOrFail($id);
-        abort_unless(BusinessAccess::enrolled($id) && $user->hasVerifiedEmail() && ! $user->business_suspended_at, 403);
+        abort_unless(BusinessAccess::enrolled($id) && $user->hasVerifiedEmail() && ! $user->business_suspended_at && ! $user->suspended_at, 403);
 
         return $user;
     }

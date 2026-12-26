@@ -36,6 +36,8 @@ class ScheduledMaintenanceTest extends TestCase
         $this->travel(1)->day();
         $this->artisan('lakbay:maintenance --include-collection')->expectsOutput('snapshot-resources completed')->assertSuccessful();
         $this->assertDatabaseCount('source_collection_jobs', 1);
+        $this->assertDatabaseHas('audit_logs', ['action' => 'maintenance.collect-sources.failed']);
+        $this->assertDatabaseHas('audit_logs', ['action' => 'maintenance.snapshot-resources.completed']);
     }
 
     public function test_overlap_fails_without_running_any_task(): void

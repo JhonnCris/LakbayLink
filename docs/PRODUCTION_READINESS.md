@@ -1,5 +1,9 @@
 # Production readiness
 
+## C21 admin and public access candidate
+
+No launch authorization. Public mode tested on loopback only. Retain the restricted service. Pending hosted rollout, scheduler evidence, isolated approval, authenticated sender domain and inbox placement, security review, performance and physical Android checks. Backup and recovery remain owner-deferred. No new paid services.
+
 ## C21 reviewer acceptance and analysis
 
 No launch recommendation. Render 5c7dc09 served restricted traffic. Concurrent checks measured 11.4 seconds for login and 14.6 seconds for Explore versus 508 ms for health. These are individual observations. Investigate latency and retest. Hosted approval needs isolated data because the publisher marks approved records as real. Mail sender alignment, automation, independent security checks, recovery and physical-device testing remain open.

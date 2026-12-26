@@ -1,0 +1,70 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\User;
+use Database\Seeders\DatabaseSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
+use Tests\TestCase;
+
+class ReleaseAccessTest extends TestCase
+{
+    use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(DatabaseSeeder::class);
+    }
+
+    private function member(string $role): User
+    {
+        $user = User::factory()->create();
+        DB::table('role_user')->insert(['role_id' => DB::table('roles')->where('name', $role)->value('id'), 'user_id' => $user->id, 'assigned_at' => now()]);
+
+        return $user;
+    }
+
+    public function test_indexing_is_explicit_and_private_routes_remain_protected(): void
+    {
+        config(['app.public_access' => false]);
+        $this->get('/')->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+        $this->get('/robots.txt')->assertSee('Disallow: /');
+        $this->get('/sitemap.xml')->assertNotFound();
+        config(['app.public_access' => true, 'app.url' => 'https://example.test']);
+        $this->get('/')->assertOk()->assertSee('property="og:title"', false)->assertHeaderMissing('X-Robots-Tag');
+        $this->get('/explore?q=private')->assertOk()->assertSee('href="https://example.test/explore"', false);
+        $this->get('/robots.txt')->assertSee('Sitemap: https://example.test/sitemap.xml');
+        $this->get('/sitemap.xml')->assertOk()->assertSee('<loc>https://example.test/</loc>', false)->assertDontSee('/admin');
+        $this->get('/login')->assertHeader('X-Robots-Tag', 'noindex, nofollow');
+        foreach (['/business', '/admin', '/admin/accounts', '/admin/operations'] as $path) {
+            $this->get($path)->assertRedirect(route('login'));
+        }
+    }
+
+    public function test_admin_can_suspend_reactivate_and_revoke_only_non_staff(): void
+    {
+        $admin = $this->member('admin');
+        $guest = $this->member('traveler');
+        $other = $this->member('admin');
+        $input = ['reason' => 'Account review', 'action' => 'suspend'];
+        $url = '/admin/accounts/'.$guest->id;
+        $this->actingAs($guest)->get('/admin/accounts')->assertForbidden();
+        $this->post($url, $input)->assertForbidden();
+        $this->actingAs($admin)->get('/admin')->assertOk()->assertSee('Registered users');
+        $this->get('/admin/accounts?role=traveler')->assertOk()->assertSee($guest->email)->assertDontSee($other->email);
+        $this->get('/admin/operations')->assertOk();
+        $this->post('/admin/accounts/'.$other->id, $input)->assertForbidden();
+        $this->post('/admin/accounts/'.$admin->id, $input)->assertForbidden();
+        DB::table('sessions')->insert(['id' => 'test-session', 'user_id' => $guest->id, 'last_activity' => time(), 'payload' => '']);
+        $this->post($url, $input)->assertRedirect();
+        $this->assertDatabaseMissing('sessions', ['id' => 'test-session']);
+        $this->assertDatabaseHas('audit_logs', ['action' => 'account.suspend', 'entity_id' => $guest->id]);
+        $this->actingAs($guest->refresh())->get('/account')->assertRedirect(route('login'));
+        $this->post('/login', ['email' => $guest->email, 'password' => 'password'])->assertSessionHasErrors('email');
+        $this->actingAs($admin)->post($url, ['action' => 'reactivate', 'reason' => 'Resolved'])->assertRedirect();
+        $this->assertNull($guest->refresh()->suspended_at);
+        $this->post($url, ['action' => 'revoke', 'reason' => 'Lost device'])->assertRedirect();
+    }
+}

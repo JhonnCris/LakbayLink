@@ -43,6 +43,7 @@ class MailjetTest extends TestCase
         Http::assertSentCount(1);
         $this->post('/email/verification-notification')->assertRedirect();
         Http::assertSentCount(2);
+        $this->assertDatabaseHas('audit_logs', ['action' => 'mailjet.accepted', 'changes' => null]);
         $request = Http::recorded()[1][0];
         $this->assertTrue($request->hasHeader('Authorization', 'Basic '.base64_encode('dummy:dummy')));
         $message = $request['Messages'][0];
@@ -103,6 +104,7 @@ class MailjetTest extends TestCase
         $this->actingAs($user)->from('/account')->post('/email/verification-notification')
             ->assertRedirect('/account')->assertSessionHas('status', __('lakbay.auth.verification_failed'));
         $this->assertFalse($user->refresh()->hasVerifiedEmail());
+        $this->assertDatabaseHas('audit_logs', ['action' => 'mailjet.failed', 'changes' => null]);
         $this->assertDatabaseMissing('analytics_events', ['event_type' => 'email_sent']);
     }
 

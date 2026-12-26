@@ -7,6 +7,16 @@ use Illuminate\Support\Facades\DB;
 
 class AuditLogger
 {
+    public function operation(string $type, string $action): void
+    {
+        DB::table('audit_logs')->insert([
+            'actor_role' => 'system',
+            'entity_type' => $type,
+            'action' => $type.'.'.$action,
+            'created_at' => now(),
+        ]);
+    }
+
     /**
      * Write an immutable record to `audit_logs`.
      *

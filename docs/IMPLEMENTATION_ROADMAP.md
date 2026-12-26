@@ -1,5 +1,9 @@
 # LakbayLink — Implementation Roadmap
 
+## C21 admin and public access candidate
+
+Integrated admin statistics, user controls, operational events and public discovery metadata into C21. Verify the updated restricted deployment before release. Public activation requires separate authorization. Backup and recovery remain deferred.
+
 ## C21 hosted account acceptance
 
 Batch 8 restricted staging is authorized and active. Batch 9 public activation still requires separate approval. Current results and open gates are in the progress checkpoint and acceptance report.

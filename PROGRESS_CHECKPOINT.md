@@ -1,5 +1,9 @@
 # LakbayLink — Progress Checkpoint
 
+## C21 admin and public access candidate
+
+Local candidate adds account controls, dashboard counts, operations history and explicit public access configuration. PostgreSQL passed 138 tests (1,230 assertions) and isolated suspension migration rollback and reapply. SQLite passed 135 with three skips (1,204 assertions). Pint and isolated level 5 static analysis passed. Last confirmed restricted Render revision remains ae54bbc. See deployment guide before updating staging.
+
 ## C21 restricted rollout and maintenance rehearsal
 
 Render confirmed ae54bbc live in restricted staging. Application code matches 6357e5d. Before and after deployment HTTPS health returned 200, anonymous root 401 and gated Explore 200. All three Neon digests matched (127 published, 27 draft, 2 archived). The maintenance CLI passed isolated checks. Hosted scheduling remains disabled.

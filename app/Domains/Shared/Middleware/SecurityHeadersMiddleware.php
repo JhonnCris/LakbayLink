@@ -10,7 +10,18 @@ class SecurityHeadersMiddleware
 {
     public function handle(Request $request, Closure $next): Response
     {
+        if ($request->user()?->suspended_at !== null) {
+            auth()->logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return redirect()->route('login')->header('X-Robots-Tag', 'noindex, nofollow');
+        }
         $response = $next($request);
+
+        if (! config('app.public_access') || ! $request->routeIs('home', 'explore', 'destinations.show', 'sitemap', 'robots') || ! $response->isSuccessful()) {
+            $response->headers->set('X-Robots-Tag', 'noindex, nofollow');
+        }
 
         $response->headers->set('X-Content-Type-Options', 'nosniff');
         $response->headers->set('X-Frame-Options', 'SAMEORIGIN');

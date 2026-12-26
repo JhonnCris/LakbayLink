@@ -100,6 +100,16 @@ class BusinessManagementTest extends TestCase
         $this->assertSame(2, DB::table('role_user')->where('user_id', $tourist->id)->count());
     }
 
+    public function test_full_account_suspension_blocks_pending_listing_approval(): void
+    {
+        $id = $this->submit($this->data());
+        $this->actingAs($this->admin)->post('/admin/accounts/'.$this->owner->id, ['action' => 'suspend', 'reason' => 'Fixture review'])->assertRedirect();
+        $this->get('/admin/business')->assertOk()->assertDontSee('value="approve"', false);
+        $this->post('/admin/business/requests/'.$id, ['decision' => 'approve', 'feedback' => 'Fixture', 'confirmed' => 1])->assertForbidden();
+        $this->assertDatabaseHas('business_requests', ['id' => $id, 'status' => 'pending']);
+        $this->assertDatabaseMissing('destinations', ['official_name' => 'Example tour desk']);
+    }
+
     public function test_private_evidence_and_publication_with_verified_data_and_photos(): void
     {
         Notification::fake();

@@ -9,14 +9,34 @@ use App\Domains\Administration\ResearchImportController;
 use App\Domains\Business\BusinessAccess;
 use App\Domains\Business\BusinessController;
 use App\Domains\Business\ReviewController;
+use App\Domains\Destinations\Models\Destination;
 use App\Domains\Discovery\DiscoveryController;
 use App\Domains\Recommendation\PreferenceInterpreter;
 use App\Domains\Shared\Http\PreferencesController;
 use App\Domains\TripPlanning\AuthController;
 use App\Domains\TripPlanning\SavedDestinationController;
 use App\Domains\TripPlanning\TripController;
+use App\Http\Controllers\AdminAccountsController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/robots.txt', function () {
+    $rules = config('app.public_access')
+        ? "Allow: /\nSitemap: ".rtrim(config('app.url'), '/').'/sitemap.xml'
+        : 'Disallow: /';
+
+    return response("User-agent: *\n".$rules."\n")->header('Content-Type', 'text/plain; charset=UTF-8');
+})->name('robots');
+
+Route::get('/sitemap.xml', function () {
+    abort_unless(config('app.public_access'), 404);
+    $paths = [route('home', [], false), route('explore', [], false)];
+    foreach (Destination::published()->where('is_sample_data', false)->orderBy('id')->pluck('slug') as $slug) {
+        $paths[] = route('destinations.show', ['slug' => $slug], false);
+    }
+
+    return response()->view('sitemap', compact('paths'))->header('Content-Type', 'application/xml');
+})->name('sitemap');
 
 // Public discovery (zero registration required)
 Route::get('/', [DiscoveryController::class, 'home'])->name('home');
@@ -160,6 +180,11 @@ Route::prefix('admin')
             Route::post('/control/{target}/{id}', [ReviewController::class, 'control'])->whereIn('target', ['account', 'listing'])->whereNumber('id')->name('business.control');
         });
         Route::get('/', [AdminController::class, 'overview'])->name('overview');
+        Route::middleware(BusinessAccess::class.':admin')->group(function () {
+            Route::get('/accounts', [AdminAccountsController::class, 'index'])->name('accounts');
+            Route::post('/accounts/{id}', [AdminAccountsController::class, 'control'])->whereNumber('id')->middleware('throttle:15,1')->name('accounts.control');
+            Route::get('/operations', [AdminAccountsController::class, 'operations'])->name('operations');
+        });
         Route::get('/analytics', [AnalyticsAndResourcesController::class, 'analytics'])->name('analytics');
         Route::get('/analytics/export', [AnalyticsAndResourcesController::class, 'exportAnalyticsCsv'])->name('analytics.export');
         Route::get('/resources', [AnalyticsAndResourcesController::class, 'resources'])->name('resources');
