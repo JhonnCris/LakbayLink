@@ -1,5 +1,14 @@
 # LakbayLink development handoff
 
+## C21 safe pause after 6357e5d
+
+GitHub application revision 6357e5d passed isolated Larastan level 5, PostgreSQL (133 tests), SQLite (130 passed, 3 skipped), Pint, Vite and Playwright with axe. The production Docker image from that commit passed local checks for health (200), restricted root (401), gated login (200) and noindex. Render last confirmed 5c7dc09. No rollout of 6357e5d yet. Catalog digests unchanged across 127 published, 27 draft and 2 archived records.
+
+Resume with the restricted rollout in Cris’s workspace and recheck the live hash, gate and digests. Sequential staging samples were 578 ms for health, 4.84 s for login and 3.98 s for Explore. Investigate latency. Scheduling inspection only. Four daily tasks and one weekly collection still require an isolated rehearsal, durable duplicate protection and an authenticated trigger. One active source requires eligibility review. Do not run maintenance on live data as a test.
+
+See the reviewer checkpoint below for synthetic accounts and remaining release gates. Keep MFA enabled. Approval must use isolated data. Gmail Spam, reviewer recovery, security, operational recovery and physical Android acceptance remain open. Preserve unrelated local edits and ignored credentials. No public launch.
+
+
 ## C21 reviewer acceptance and analysis
 
 Resume after 5c7dc09 on Render. Do not repeat enrollment. Use the ignored QA file for the synthetic owner and staging reviewer. Reviewer TOTP is Windows DPAPI protected in the ignored MFA file. Recovery codes were not captured. Preserve MFA. Requests 1 and 2 ended in changes requested and rejected. Do not approve synthetic data into the real catalog. Use an isolated copy for approval tests. Next check deployment, performance, scheduling, backup, security and sender authentication. No launch.
