@@ -32,7 +32,7 @@ class BusinessAccess
         if ($mode === 'admin') {
             abort_unless($request->attributes->get('admin_role') === 'admin', 403);
         } else {
-            abort_if($request->user()->business_suspended_at, 403);
+            abort_if($request->user()->business_suspended_at !== null, 403);
             if ($mode !== 'join') {
                 abort_unless(self::enrolled($request->user()->id), 403);
             }

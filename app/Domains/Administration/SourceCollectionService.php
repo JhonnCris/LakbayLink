@@ -95,13 +95,13 @@ class SourceCollectionService
                     throw new \RuntimeException("Source returned HTTP {$response->status()}.");
                 }
 
-                $declaredLength = (int) $response->header('Content-Length', 0);
+                $declaredLength = (int) $response->header('Content-Length');
                 if ($declaredLength > $maxBytes) {
                     throw new \RuntimeException('Source response exceeds 1.5 MB size limit.');
                 }
 
                 $body = substr($response->body(), 0, $maxBytes); // cap at 1.5 MB
-                $contentType = (string) $response->header('Content-Type', 'text/html');
+                $contentType = $response->header('Content-Type');
             } else {
                 $body = substr($fixtureBody, 0, 1_500_000);
             }

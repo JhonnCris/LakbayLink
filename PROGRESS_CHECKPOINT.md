@@ -1,5 +1,11 @@
 # LakbayLink — Progress Checkpoint
 
+## C21 recovery | Restricted staging
+
+Recovered the interrupted checkpoint. Remote main was 7f43675, the initial gated deployment. Local decision notices, type corrections and tests were not in that release. PostgreSQL passed 133 tests with 1,127 assertions. SQLite passed 130 with 1,103 assertions and three skips. Chromium with axe, Pint and Vite passed. The initial level 5 Larastan run reported 137 diagnostics. Review and rerun before release.
+
+Neon status digests matched C19 on recovery. Do not reimport. The dedicated Mailjet sender still returned Inactive despite primary account verification. No external delivery verified. Continue the security review, scheduler, hosted acceptance and controlled rollout. See [handoff](docs/AGENT_HANDOFF.md). No public launch.
+
 ## C20 | Local acceptance after 1305acf
 
 Fixed four accessibility issues across five templates. Extended browser coverage through public discovery and revision approval. PostgreSQL passed 133 tests. SQLite passed 130 with three PostgreSQL skips. Chromium with axe, production build, Docker smoke and isolated restore passed. All 156 catalog records matched C19 by status digest. No schema or dependency changes.

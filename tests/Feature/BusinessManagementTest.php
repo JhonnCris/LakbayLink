@@ -6,6 +6,7 @@ use App\Domains\Business\BusinessAccess;
 use App\Domains\Business\ListingWorkflow;
 use App\Domains\Destinations\Models\Destination;
 use App\Models\User;
+use App\Notifications\BusinessDecision;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Auth\Notifications\VerifyEmail;
@@ -99,6 +100,7 @@ class BusinessManagementTest extends TestCase
 
     public function test_private_evidence_and_publication_with_verified_data_and_photos(): void
     {
+        Notification::fake();
         $this->actingAs($this->owner)->get('/business/listing')->assertOk();
         $id = $this->submit($this->data() + ['photo' => $this->image(), 'rights' => 1, 'caption' => 'Our office', 'publication_status' => 'published', 'user_id' => $this->admin->id]);
         $this->assertDatabaseMissing('destinations', ['official_name' => 'Example tour desk']);
@@ -111,6 +113,7 @@ class BusinessManagementTest extends TestCase
         $this->post('/admin/business/requests/'.$id, ['decision' => 'approve', 'feedback' => 'Unchecked'])->assertSessionHasErrors('confirmed');
         $this->review($id)->assertRedirect();
         $this->review($id)->assertConflict();
+        Notification::assertSentToTimes($this->owner, BusinessDecision::class, 1);
         $this->get($path)->assertNotFound();
         $d = Destination::where('official_name', 'Example tour desk')->firstOrFail();
         $this->assertDatabaseHas('business_ownerships', ['destination_id' => $d->id, 'user_id' => $this->owner->id]);
@@ -129,6 +132,7 @@ class BusinessManagementTest extends TestCase
 
     public function test_conflicting_claims_and_owner_only_revisions(): void
     {
+        Notification::fake();
         $place = Destination::where('publication_status', 'published')->whereHas('city', fn ($q) => $q->where('slug', 'davao-city'))->firstOrFail();
         $place->forceFill(['is_sample_data' => false, 'verification_status' => 'verified'])->save();
         $first = $this->owner;
@@ -138,6 +142,7 @@ class BusinessManagementTest extends TestCase
         $this->assertDatabaseHas('business_requests', ['id' => $a, 'status' => 'disputed']);
         $this->review($a)->assertConflict();
         $this->review($b, 'reject')->assertRedirect();
+        Notification::assertSentTo($this->owner, BusinessDecision::class, fn ($notice) => $notice->status === 'rejected');
         $this->review($a)->assertRedirect();
         $url = '/business/listing/'.$place->id;
         $this->actingAs($this->owner)->get($url)->assertForbidden();
@@ -149,6 +154,7 @@ class BusinessManagementTest extends TestCase
         $edit = $this->submit($data);
         $this->assertNotSame('Example tour desk', $place->refresh()->official_name);
         $this->review($edit, 'revise')->assertRedirect();
+        Notification::assertSentTo($first, BusinessDecision::class, fn ($notice) => $notice->status === 'changes_requested');
         $this->actingAs($first)->get($url.'?retry='.$edit)->assertSee('Example tour desk');
         $next = $this->submit($data);
         $this->review($next)->assertRedirect();

@@ -1,5 +1,9 @@
 # LakbayLink development handoff
 
+## C21 safe pause
+
+Read the C21 checkpoint first. Restricted staging exists. Do not recreate services, reimport the catalog or touch My Workspace. The initial live deployment is 7f43675. Later PHP corrections and decision notifications need a reviewed manual rollout. Confirm secondary Mailjet sender status via the dedicated API credentials before enabling real email. Use [deployment instructions](DEPLOYMENT_GUIDE.md). No public launch.
+
 ## C20 final acceptance
 
 Scope is frozen. The owner authorized restricted, isolated, no-billing Render Free staging. My Workspace shares capacity with IskoLink and does not qualify. No public launch. See the [deployment gate](DEPLOYMENT_GUIDE.md) and [Android checklist](FINAL_ACCEPTANCE_REPORT.md). Resume with device testing or a separately authorized isolated workspace. Set LAKBAY_AXE_PATH to a trusted local axe.min.js before running the browser script to include automated WCAG checks. Without that variable the script runs its built-in checks only.

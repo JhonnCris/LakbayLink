@@ -1,5 +1,13 @@
 # Production readiness
 
+## C21 restricted staging, partial acceptance
+
+The owner authorized Cris's workspace. The [restricted service](https://lakbaylink-staging-c21.onrender.com) runs Docker on Render Hobby in Singapore. The initial build used 7f43675. Before creation the dashboard showed 0/750 hours, 0/500 pipeline minutes and 0/5 GB bandwidth. The selected instance has 512 MB and 0.1 CPU at $0. No billing or paid resources were enabled. Post-deploy usage remains to be measured. This supersedes C20's shared workspace blocker. Production is still unauthorized.
+
+Neon Free staging has its own project and non-owner runtime login. The initial database measured 11,403,264 bytes. Two 900 KB files per request could occupy roughly 3.34 MB after base64 and proof encryption, excluding PostgreSQL overhead. At 156 such pairs that is about 521 MB. Retained photo revisions can add more. Test actual growth, cleanup, backups and restart persistence before accepting real evidence.
+
+Mailjet's primary account showed 12/6,000 monthly and 0/200 daily before setup. A dedicated subaccount authenticated. Its sender was still inactive on the last API check. The primary account screenshot does not validate the separate sender. No delivery claim. The staging mail driver remains array. Free scheduling, off-device recovery, private document persistence, Android checks and complete live role testing remain open.
+
 ## C20 staging decision
 
 The owner authorized restricted Render Free staging only with isolated capacity and no billing. Read-only inventory found seven web services in My Workspace, including five IskoLink services. [Render pools 750 hours per workspace](https://render.com/docs/free). A separate service would still share that allowance. No dedicated quota or independent spend boundary was demonstrated. No service, database, DNS record, secret or mail configuration changed. Hosted HTTPS, access restrictions, login, delivery, persistence, backup and scheduling remain unverified.

@@ -1,5 +1,11 @@
 # LakbayLink — Database Architecture & ERD
 
+## C21 staging and load checks
+
+Dedicated Neon PostgreSQL 18.7, TLS 1.3 with verify-full, 15 forward migrations and 57 validated foreign keys. The initial transfer used a read-only development snapshot, a target transaction and per-table comparisons. All 156 real destinations retained IDs and status digests. No development users or sample destinations were copied. The existing Neon project was untouched.
+
+Local PostgreSQL 18 EXPLAIN ANALYZE used temporary tables with 3,120 listing variants, 3,120 assignments, 20,000 requests and 2,000 jobs. Single probes took 4.725 ms for name search, 0.777 ms for city/category filtering, 0.386 ms for an owner page, 0.090 ms for pending requests, 0.198 ms for locking matching claims, 0.061 ms for recent jobs and 16.226 ms for decoding two 900 KB synthetic payloads. Rolled back. These timings exclude network, encryption and HTTP overhead. No schema change justified.
+
 ## C20 database review
 
 PostgreSQL 18 confirmed seven business indexes including the destination ownership primary key and unique pending key. One destination determines the current assignment. A request ID determines an independent proposal snapshot and decision. Multiple requests per account and destination are intentional. No new normalization issue warranted a migration.

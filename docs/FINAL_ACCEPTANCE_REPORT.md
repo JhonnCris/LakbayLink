@@ -1,5 +1,11 @@
 # LakbayLink — Final Acceptance Report
 
+## C21 recovery
+
+The original Docker gate blocked startup without a password and returned 401 for missing and invalid credentials. A rewrite initially blocked valid requests too. Scoping header removal to the PHP entry point fixed it before deployment. On staging, anonymous requests to pages, proof and build assets returned 401. Authorized requests reached home, search, trips and registration. Business and admin routes redirected to login. The public proof path returned 404 behind the gate. Recovery observed an initial 502 on the health alias followed by a 401 challenge on home.
+
+The newer review notices were tested locally with simulated delivery. PostgreSQL passed 133 tests (1,127 assertions). SQLite passed 130 (1,103 assertions) and skipped three PostgreSQL cases. Chromium with axe, Vite and Pint passed. Static analysis remains open. See [readiness](PRODUCTION_READINESS.md) for operational gaps. None of these results authorizes launch.
+
 ## C20 frozen scope
 
 After corrections, PostgreSQL 18 passed 133 tests with 1,124 assertions. SQLite passed 130 with 1,100 assertions and skipped three PostgreSQL cases. Both suites include the empty-module rollback and reapply check. Development destination digests matched C19 for 127 published, 27 draft and two archived rows. Vite, Pint dirty mode, Node syntax and whitespace checks passed. The PHP parser accepted 99 files in app, tests, migrations and routes. PHPStan and Psalm were unavailable. No full static type check was performed.

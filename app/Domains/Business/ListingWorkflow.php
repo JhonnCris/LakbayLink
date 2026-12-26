@@ -6,6 +6,7 @@ use App\Domains\Administration\AuditLogger;
 use App\Domains\Destinations\Models\Destination;
 use App\Http\Requests\BusinessSubmissionRequest;
 use App\Models\User;
+use App\Notifications\BusinessDecision;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
@@ -136,6 +137,18 @@ class ListingWorkflow
             }
             DB::table('business_requests')->where('id', $id)->update($changes);
             $this->audit->log('business.'.$status, 'business_request', $id, ['destination' => $place?->id, 'applicant' => $row->user_id], $request);
+            if ($status !== 'disputed') {
+                DB::afterCommit(function () use ($row, $id, $status): void {
+                    try {
+                        $applicant = User::find($row->user_id);
+                        if ($applicant?->hasVerifiedEmail()) {
+                            $applicant->notify(new BusinessDecision($status));
+                        }
+                    } catch (\Throwable) {
+                        logger()->warning('Business review notification failed', ['request_id' => $id]);
+                    }
+                });
+            }
         }, 3);
     }
 
@@ -165,7 +178,7 @@ class ListingWorkflow
             $place = $this->publisher->apply($data, $place, $reviewer);
             if (! empty($data['remove_photo'])) {
                 $removed = DB::table('business_requests')->where('destination_id', $place->id)->where('status', 'approved')->where('id', $data['remove_photo'])->whereNotNull('photo')->update(['photo' => null]);
-                abort_unless($removed, 409);
+                abort_unless($removed === 1, 409);
             }
         }
         DB::table('business_ownerships')->updateOrInsert(['destination_id' => $place->id], [

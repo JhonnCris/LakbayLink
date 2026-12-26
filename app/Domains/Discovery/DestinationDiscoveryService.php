@@ -20,6 +20,7 @@ class DestinationDiscoveryService
      * @param  array<string, mixed>  $filters
      * @return array{
      *     destinations: LengthAwarePaginator,
+     *     has_published_catalog: bool,
      *     needs_confirmation: \Illuminate\Support\Collection<int, Destination>,
      *     intent: array<string, mixed>,
      *     active_filters: array<string, mixed>,

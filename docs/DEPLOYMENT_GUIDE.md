@@ -1,5 +1,15 @@
 # LakbayLink deployment and recovery
 
+## C21 active staging
+
+Use only Cris's workspace and lakbaylink-staging-c21 in Singapore. The existing public Git connection uses main, Docker, manual deployment and /_health. Verify the live revision before making changes. Apache requires user review and STAGING_PASSWORD for pages and assets. The health alias checks Apache only. Test /up and /explore separately through the gate. Never roll back to a pre-gate Dockerfile.
+
+Local .env.c21.render contains the generated runtime settings, .env.c21.local the staging database owner connection and .env.c21.mail the dedicated sender credentials. All three are Git-ignored. Never print or commit them. Do not upload the owner connection or test recipient to Render. Preserve APP_KEY. The runtime uses DB_SSLMODE=verify-full, encrypted secure database sessions, database cache and synchronous queues. Keep MAIL_MAILER=array until the secondary sender is verified. Then use mailjet with the separate credentials and verify delivery.
+
+The Windows user-protected backup under %LOCALAPPDATA%/LakbayLink/c21-20261226134225 contains catalog.dpapi and runtime.dpapi. Decrypt using ProtectedData.Unprotect with CurrentUser on the same Windows profile. Pipe the custom archive into pg_restore -e --no-owner --no-acl against a new isolated database only. Recreate runtime grants separately. Compare digests before switching. This local backup depends on the Windows profile. No off-device or automatic backup yet.
+
+The five Laravel schedules still need an external runner. Four are daily and source collection is weekly. Do not rely on a sleeping web instance or use keep-alives. Validate durable duplicate prevention, failed runs and source eligibility before enabling automatic collection.
+
 ## C20 restricted staging only
 
 1. Stop in the shared My Workspace. Confirm a separate authorized free workspace, quota, no billing and an isolated database before provisioning. Never use the current production Blueprint unchanged for staging.

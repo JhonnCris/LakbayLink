@@ -59,7 +59,7 @@ class BusinessController
         $initial = $kind === 'revision' ? array_replace($place->toArray(), $place->category_attributes ?? [], ['amenities' => $place->amenities()->wherePivot('confirmation_status', 'confirmed_yes')->pluck('amenities.id')->all()]) : [];
         if ($request->filled('retry')) {
             $old = DB::table('business_requests')->where('user_id', $request->user()->id)->where('kind', $kind)->where('destination_id', $id)->where('status', 'changes_requested')->find($request->integer('retry'));
-            abort_unless($old, 404);
+            abort_if($old === null, 404);
             $initial = json_decode($old->proposal, true);
         }
 
