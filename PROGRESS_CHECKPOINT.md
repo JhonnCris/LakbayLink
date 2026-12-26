@@ -1,5 +1,11 @@
 # LakbayLink — Progress Checkpoint
 
+## Finalization B1 | Codex | 2026-12-26
+
+After fe85b20, tightened publication in ImportResearchBatchCommand and documented it in research/schema/README.md. Nonlegacy publication requires R-initial, explicit open status and a qualifying recommendation. Other campaigns skip non-draft matches. Keep automated input separate from trusted campaign files. The importer trusts campaign metadata and cannot verify sources itself.
+
+Pint and 16 targeted tests passed (161 assertions). PostgreSQL preview fell from 27 to 25 proposed publications. Hotel Tropika and The Royal Mandaya Hotel have unconfirmed operation. No writes. See docs/RESEARCH_API_EVALUATION.md for provider screening. Next, verify the proposed records against primary sources and reconcile legacy identities before any import. API adapter, live checks, architecture review and final QA remain open.
+
 ## Finalization A1 | Codex | 2026-12-26
 
 Local development resumed from f883371. External services and production remain deferred. Follow docs/finalization/00_START_HERE.md. Preserve the existing uncommitted tooling and master dataset edits.

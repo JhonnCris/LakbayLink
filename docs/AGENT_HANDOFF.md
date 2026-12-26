@@ -1,5 +1,7 @@
 # LakbayLink development handoff
 
+Research imports require independent source review. Follow [the schema rules](../research/schema/README.md) before using the master file. Its publication recommendations include unresolved operating status.
+
 Codex resumed local finalization. Start with [the checkpoint](../PROGRESS_CHECKPOINT.md) and the owner’s local finalization instructions. The earlier pause still applies to external accounts, email services and deployment. Historical resume notes follow.
 
 **Owner pause. Do not resume FreeDNS automatically, contact support, create accounts or deploy.** Obtain explicit owner authorization before contacting FreeDNS support or opening any additional external account. Do not purchase services or reset shared credentials.

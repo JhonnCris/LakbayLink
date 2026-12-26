@@ -30,7 +30,7 @@ php artisan lakbay:import-research research/<dataset>.json --report=research/rep
    - Prefer supplying `existing_destination_id` and `existing_slug` from `research/exports/catalog_snapshot.json`.
    - Include known `aliases[]` to prevent duplicates across branch/renamed listings.
 8. **Publication recommendations:**
-   - `eligible` / `eligible_with_access_caveat` / `update_existing`: eligible to publish under the owner's 2026-12-25 authorization when supported by verified `sources[]`.
+   - Only independently reviewed `R-initial` records with verified sources, `operating_status: open` and a recommendation of `eligible`, `eligible_with_access_caveat` or `update_existing` may publish locally. Never assign this campaign to automated discoveries. Other v2 campaigns stage drafts and skip changes to published or archived listings pending administrative review.
    - `enrich_only`: preserves existing `publication_status` and `operating_hours`; adds missing fields/observations/prices only.
    - `hold`: never publishes; never unpublishes or overwrites an already-published destination's website when lookalike domains are flagged.
 9. **Photography manifests (`media_manifest[]`):**

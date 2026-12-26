@@ -57,6 +57,46 @@ class ResearchImportAndExportTest extends TestCase
         $this->assertDatabaseMissing('destinations', ['official_name' => 'Mismatch']);
     }
 
+    public function test_only_open_current_campaign_candidates_can_publish(): void
+    {
+        $record = [
+            'category' => 'hotels',
+            'address' => 'Davao City',
+            'sources' => ['https://example.com/hotel'],
+            'publication_recommendation' => 'eligible',
+            'evidence_level' => 'operator website',
+        ];
+        foreach (['R-initial', 'future'] as $campaign) {
+            $file = $this->writeJson($campaign.'.json', [
+                'schema_version' => '2.0',
+                'campaign_id' => $campaign,
+                'records' => [
+                    [...$record, 'name' => $campaign.' Open', 'operating_status' => 'open'],
+                    [...$record, 'name' => $campaign.' Unknown', 'operating_status' => 'unconfirmed'],
+                    [...$record, 'name' => $campaign.' Missing'],
+                ],
+            ]);
+            $this->artisan('lakbay:import-research', ['file' => $file])->assertExitCode(0);
+        }
+
+        $this->assertDatabaseHas('destinations', ['official_name' => 'R-initial Open', 'publication_status' => 'published']);
+        $update = $this->writeJson('update.json', [
+            'schema_version' => '2.0',
+            'campaign_id' => 'future',
+            'records' => [[...$record, 'name' => 'R-initial Open', 'address' => 'Unreviewed address, Davao City']],
+        ]);
+        $this->artisan('lakbay:import-research', ['file' => $update])->assertExitCode(0);
+        $this->assertDatabaseHas('destinations', ['official_name' => 'R-initial Open', 'address_line' => 'Davao City']);
+        foreach (['R-initial Unknown', 'R-initial Missing', 'future Open', 'future Unknown', 'future Missing'] as $name) {
+            $this->assertDatabaseHas('destinations', [
+                'official_name' => $name,
+                'publication_status' => 'draft',
+                'verification_status' => 'unverified',
+                'published_at' => null,
+            ]);
+        }
+    }
+
     public function test_dry_run_validates_without_persisting_records(): void
     {
         $file = $this->writeJson('dry-run.json', [
@@ -117,7 +157,7 @@ class ResearchImportAndExportTest extends TestCase
         $reportPath = $this->tempDir.DIRECTORY_SEPARATOR.'report.json';
         $file = $this->writeJson('batch-v2.json', [
             'schema_version' => '2.0',
-            'campaign_id' => 'R01',
+            'campaign_id' => 'R-initial',
             'research_date' => '2026-12-25',
             'records' => [
                 [

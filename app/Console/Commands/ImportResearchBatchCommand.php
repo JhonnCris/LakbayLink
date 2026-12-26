@@ -141,7 +141,10 @@ class ImportResearchBatchCommand extends Command
             'errors' => [],
         ];
 
-        $runner = function () use ($sourceBatches, $cats, $cities, $units, $amenities, &$report, $dryRun): void {
+        $legacyBatch = $report['schema_version'] === 'legacy-1'
+            && preg_match('/^lakbaylink_research_batch(?:0[1-8]|10)\.json$/', basename($path))
+            && realpath($path) === realpath(base_path('research/'.basename($path)));
+        $runner = function () use ($sourceBatches, $cats, $cities, $units, $amenities, &$report, $dryRun, $legacyBatch): void {
             foreach ($sourceBatches['destination_batches'] as $batch) {
                 $batchLabel = $batch['label'];
                 $researchDate = $batch['research_date'];
@@ -165,6 +168,7 @@ class ImportResearchBatchCommand extends Command
 
                     $this->processDestinationRecord(
                         record: $record,
+                        legacyBatch: $legacyBatch,
                         batchLabel: $batchLabel,
                         researchDate: $researchDate,
                         sourceId: $sourceId,
@@ -318,6 +322,7 @@ class ImportResearchBatchCommand extends Command
      * @param  array<string, mixed>  $report
      */
     private function processDestinationRecord(
+        bool $legacyBatch,
         array $record,
         string $batchLabel,
         string $researchDate,
@@ -383,6 +388,15 @@ class ImportResearchBatchCommand extends Command
 
         if (! $isNew) {
             $report['matched_existing']++;
+            if (! $legacyBatch && $report['campaign_id'] !== 'R-initial' && $existing->publication_status !== 'draft') {
+                $report['skipped_leads'][] = [
+                    'name' => $name,
+                    'reason' => 'Existing non-draft listing requires administrative review before changes.',
+                ];
+                $report['discovery_leads_skipped']++;
+
+                return;
+            }
             if ($pubRecommendation !== 'enrich_only' && $pubRecommendation !== 'update_existing' && $pubRecommendation !== 'hold') {
                 $report['duplicates_prevented']++;
             }
@@ -410,15 +424,16 @@ class ImportResearchBatchCommand extends Command
             || str_contains($reviewLower, 'confirm category eligibility')
             || str_contains($reviewLower, 'hold pending');
 
-        if ($isHold || $isEnrichOnly) {
+        if ($isHold || $isEnrichOnly || $requiresCategoryReview || $existing?->publication_status === 'archived') {
             $isEligibleToPublish = false;
-        } elseif (in_array($pubRecommendation, ['eligible', 'eligible_with_access_caveat', 'update_existing'], true) && ! empty($sources)) {
-            $isEligibleToPublish = true;
+        } elseif (! $legacyBatch) {
+            $isEligibleToPublish = $report['campaign_id'] === 'R-initial'
+                && $operatingStatusInput === 'open'
+                && in_array($pubRecommendation, ['eligible', 'eligible_with_access_caveat', 'update_existing'], true);
         } else {
-            $isEligibleToPublish = $operatingStatusInput !== 'unconfirmed'
-                && ! $requiresCategoryReview
-                && in_array($evidenceLevel, ['operator website', 'official website', 'direct verification'], true)
-                && ! empty($sources);
+            $isEligibleToPublish = in_array($operatingStatusInput, ['', 'open'], true)
+                && (in_array($pubRecommendation, ['eligible', 'eligible_with_access_caveat', 'update_existing'], true)
+                    || in_array($evidenceLevel, ['operator website', 'official website', 'direct verification'], true));
         }
 
         $primarySourceUrl = $sources[0] ?? null;
