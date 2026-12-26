@@ -1,5 +1,11 @@
 # Production readiness
 
+## C21 guest release on the LakbayLink domain · 27 December 2026
+
+**Live for guest tourism and local trip planning.** Render confirmed `f5c9a58` on https://lakbaylink.ddnsfree.com. One existing free service, the dedicated Neon database and a Dynu hostname retain ₱0 mandatory monthly cost. The new domain uses Render TLS. Free hosting may sleep between visits. See [acceptance results](FINAL_ACCEPTANCE_REPORT.md).
+
+**Account release remains blocked.** Keep browse mode and staff MFA. The previous Gmail rejection remains unresolved. No new delivery attempts were made. Require reliable verification, reset and vendor notifications before opening account features. Sunday collection, a fresh automatic daily cycle and physical Android testing are pending. The owner deferred backup and recovery, leaving a data loss risk.
+
 ## C21 public browsing release 180fea7
 
 Public browsing is live on the existing Render Free service. Guest discovery and device-local trips work. Full account service is on hold. The owner deferred email remediation after Gmail rejected the authenticated sender. Do not enable tourist or business accounts on the strength of prior staging tests. Recheck verification, resend, reset, approval, rejection and revision messages with actual inbox evidence first.

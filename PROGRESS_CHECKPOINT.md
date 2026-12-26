@@ -1,5 +1,11 @@
 # LakbayLink — Progress Checkpoint
 
+## C21 guest release on the LakbayLink domain · 27 December 2026
+
+Render confirmed `f5c9a58` live at https://lakbaylink.ddnsfree.com after [CI 51966347201](https://github.com/JhonnCris/LakbayLink/actions/runs/51966347201). This is a guest release with staff MFA. The former homepage redirects here. Keep other old paths reachable for trips stored on the original browser origin.
+
+Neon retained all 156 IDs, slugs and statuses (127 published, 27 draft, 2 archived). Reviewed photography now covers 21 places with 33 credited photos. The remaining 106 have review notes. The guest landing page uses published records even when there are no curated collections. See the acceptance report for actual tests. [The scheduled run](https://github.com/JhonnCris/LakbayLink/actions/runs/51972189830) succeeded after the daily tasks had already finished. Verify the next fresh UTC day and Sunday source work against Operations. Account delivery and device testing remain open. Backup and recovery remain deferred.
+
 ## C21 public browsing release 180fea7
 
 The owner authorized a public launch with browsing only while email is unreliable. The existing Render service at https://lakbaylink-staging-c21.onrender.com serves guests without Basic authentication. The service name is historical. Render activated `LAKBAY_ACCESS=browse` on 8986545. Render then deployed 180fea7 after CI 51951494457 passed. Touch and desktop pagination and filter checks passed on the live site. A clean browser verified anonymous access, private route restrictions and sitemap coverage. Preserve the 127 published, 27 draft and 2 archived destinations. The status group checksums matched. This entry supersedes prior instructions to wait for launch approval.

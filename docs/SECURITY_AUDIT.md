@@ -1,5 +1,11 @@
 # LakbayLink — Security Audit Summary (Batch 6)
 
+## C21 guest release on the LakbayLink domain · 27 December 2026
+
+Render reported `f5c9a58` live. Its startup package-list and Expat SHA-256 fingerprints matched the local release image (prefixes `1a64e0c62771` and `af8841f93ddf`). Docker Scout reported zero Critical and High findings locally. The exact hosted OCI digest was unavailable, so this is component and source evidence only. Gitleaks checked the staged diff, built public assets and release commits. A separate protected-value check found no matches in the staged text or built JS and CSS.
+
+Production HTTPS, HSTS, secure HttpOnly SameSite Lax session, staff MFA challenge, role gating, logout, private noindex and unpublished detail checks passed. The release container rejects debug mode. Registration and recovery stay paused. The image publication transaction checked the catalog fingerprint before and after writing, and the reviewed files matched deployed hashes. No new account-enabled security claim is made.
+
 ## C21 public browsing release 180fea7
 
 The public release permits guest routes and staff sign-in. A separate Secure, HttpOnly, SameSite=Lax session cookie isolates browsing sessions from the restricted deployment. Clean browser checks confirmed HSTS, staff redirects on admin and business routes, MFA before the review queue, and a login redirect after logout. Registration and password recovery returned 503. Draft and archive probes returned 404. No verification evidence remained on decided requests in the database check.

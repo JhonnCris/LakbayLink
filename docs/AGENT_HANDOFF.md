@@ -1,5 +1,11 @@
 # LakbayLink development handoff
 
+## C21 guest release on the LakbayLink domain · 27 December 2026
+
+Use https://lakbaylink.ddnsfree.com and staff-only /login. Render serves `f5c9a58` in browse mode. Never import the catalog again to update the photos. The hosted review manifest has already been applied. Keep credited assets in any rollback build. Check the 106 photo notes in Admin → Photography. Match destination identity and reuse terms independently. Do not replace the disputed Pearl Farm information with editorial copy.
+
+The schedule fired automatically on Saturday, 26 December UTC. Same-day completion markers prevented duplicate task entries. Check Sunday after 09:57 UTC for the four daily completions plus collect-sources, correlating the GitHub event with Operations. Leave proposals pending review. Keep public account features paused pending reliable delivery and account acceptance. Device testing is pending and backups remain owner-deferred.
+
 ## C21 public browsing release 180fea7
 
 The existing Render service is public for browsing only. The older staging instructions below are historical. Keep `LAKBAY_ACCESS=browse`, HTTPS, the dedicated secure session cookie and staff MFA. Do not use unrestricted accounts until email and account acceptance pass. Keep the test administrator separate from permanent production staff. Never import test accounts into another service.

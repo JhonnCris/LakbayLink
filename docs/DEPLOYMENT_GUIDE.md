@@ -1,5 +1,11 @@
 # LakbayLink deployment and recovery
 
+## C21 guest release on the LakbayLink domain · 27 December 2026
+
+The existing Render Free Docker service serves https://lakbaylink.ddnsfree.com. Staff use /login with MFA. Dynu points the dedicated hostname at Render with an A record. Mail TXT records stayed unchanged. Keep `LAKBAY_ACCESS=browse`, production mode, debug disabled, HTTPS and /_health. Set `APP_URL` to the canonical origin on any new configuration. The container maps the historical Render URL to this origin in public modes. Only the old homepage redirects so existing device-local trips remain accessible via the original /my-trips.
+
+Deploy a CI-approved commit on the existing service, verify TLS and health, then compare deployed WebP hashes to the reviewed manifest before attaching new photos. The current manifest is already applied. Avoid rollback to a build missing the new assets. Retain the same database, key and session settings. Check guest discovery, /robots.txt, /sitemap.xml, staff MFA and Operations after deploy. No backup or recovery infrastructure was introduced.
+
 ## C21 public browsing release 180fea7
 
 The active service is https://lakbaylink-staging-c21.onrender.com in Cris's workspace. Keep the current origin for `APP_URL` and canonical URLs. Render uses the Git-backed Docker build and manual deployment. Check the exact main revision and CI before deploying. Keep production mode, debugging off, PostgreSQL verify-full and `LAKBAY_ACCESS=browse`. The entrypoint unsets the staging password for Apache in this mode. Leave the secret in Render so `restricted` can be restored. Do not use `public` while email remains blocked.
