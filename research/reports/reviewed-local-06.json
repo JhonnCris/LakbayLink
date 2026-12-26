@@ -1,0 +1,209 @@
+{
+  "schema_version": "2.0",
+  "dataset_id": "reviewed-local-06",
+  "campaign_id": "R-initial",
+  "research_date": "2026-12-26",
+  "records": [
+    {
+      "name": "Arena Athletics",
+      "category": "recreation",
+      "address": "C.P. Garcia Highway, Matina Crossing, Talomo, Davao City",
+      "city": "davao-city",
+      "sources": [
+        "https://arenadavao.com/book-a-court"
+      ],
+      "description": "Indoor sports venue on Diversion Road with 11 pickleball courts and four badminton courts.",
+      "review": "The operator provides separate reservations for each sport. Check court availability before travel.",
+      "publication_recommendation": "eligible",
+      "operating_status": "open",
+      "evidence_level": "operator website",
+      "contact": {
+        "email": "admin@arenadavao.com"
+      }
+    },
+    {
+      "name": "Pickle Avenue",
+      "category": "recreation",
+      "address": "LCI Building III, C.P. Garcia Highway, Buhangin, Davao City",
+      "city": "davao-city",
+      "sources": [
+        "https://pickleavenuedavao.com/"
+      ],
+      "description": "Pickleball venue with two regular courts, three VIP courts and an on-site café.",
+      "review": "The reservation page shows individual court bookings and dated open-play sessions. Prices depend on the session.",
+      "publication_recommendation": "eligible",
+      "operating_status": "open",
+      "evidence_level": "operator website",
+      "contact": {
+        "email": "info@pickleavenuedavao.com"
+      }
+    },
+    {
+      "name": "Casa Leticia Boutique Hotel",
+      "category": "hotels",
+      "address": "J. Camus Street, Davao City",
+      "city": "davao-city",
+      "sources": [
+        "https://casaleticiadavao.com/contact/"
+      ],
+      "description": "Boutique hotel on J. Camus Street with direct room reservations.",
+      "review": "The operator lists a booking form, street address and local reservation numbers.",
+      "contact": {
+        "phone": "+639171671027"
+      },
+      "publication_recommendation": "eligible",
+      "operating_status": "open",
+      "evidence_level": "operator website"
+    },
+    {
+      "name": "HOP INN Davao",
+      "category": "hotels",
+      "address": "Beside Southern Philippines Medical Center, Davao City",
+      "city": "davao-city",
+      "sources": [
+        "https://www.hopinnhotel.com/our-hotels/hop-inn-davao"
+      ],
+      "description": "Budget hotel next to Southern Philippines Medical Center. The operator offers double and triple rooms with Wi-Fi and air conditioning.",
+      "review": "Property page confirms the landmark, room types and amenities. Exact entrance coordinates unverified.",
+      "publication_recommendation": "eligible",
+      "operating_status": "open",
+      "evidence_level": "operator website",
+      "amenities": [
+        "wifi",
+        "aircon"
+      ]
+    },
+    {
+      "name": "RedDoorz Plus @ Roxas Street Davao",
+      "category": "hotels",
+      "address": "100 Roxas Avenue, Poblacion District, Davao City",
+      "city": "davao-city",
+      "sources": [
+        "https://www.reddoorz.com/en-ph/hotel/philippines/davao-del-sur/davao-city/poblacion-district/reddoorz-plus-roxas-street-davao"
+      ],
+      "description": "Hotel on Roxas Avenue with Wi-Fi, near the night market.",
+      "review": "The branded booking page lists the property address and guest reviews from December 2026.",
+      "publication_recommendation": "eligible",
+      "operating_status": "open",
+      "evidence_level": "operator website",
+      "amenities": [
+        "wifi"
+      ]
+    },
+    {
+      "name": "RedDoorz Plus near Bangko Sentral ng Pilipinas Davao",
+      "category": "hotels",
+      "address": "The Junction Suites, Emilio Jacinto Extension, Poblacion District, Davao City",
+      "city": "davao-city",
+      "sources": [
+        "https://www.reddoorz.com/en-ph/hotel/philippines/davao-del-sur/davao-city/poblacion-district/reddoorz-plus-near-bangko-sentral-ng-pilipinas-davao"
+      ],
+      "description": "Rooms at The Junction Suites on Emilio Jacinto Extension. The operator lists twin beds and Wi-Fi.",
+      "review": "Brand reservation listing includes December 2026 reviews. Do not count The Junction Suites separately.",
+      "publication_recommendation": "eligible",
+      "operating_status": "open",
+      "evidence_level": "operator website",
+      "amenities": [
+        "wifi"
+      ],
+      "aliases": [
+        "The Junction Suites"
+      ]
+    },
+    {
+      "name": "CitiStyle Inn",
+      "category": "hotels",
+      "address": "Jasmin Street, Barangay Ubalde, Davao City",
+      "city": "davao-city",
+      "sources": [
+        "https://citistyleinn.com/"
+      ],
+      "description": "Budget hotel in Barangay Ubalde with family rooms.",
+      "review": "Operator identifies the property as a budget hotel and lists rooms for direct booking. Confirm breakfast inclusions.",
+      "publication_recommendation": "eligible",
+      "operating_status": "open",
+      "evidence_level": "operator website"
+    },
+    {
+      "name": "Mang Inasal - Gmall Toril",
+      "category": "dining",
+      "address": "Upper ground floor, Gmall Toril, Lim Street, Toril, Davao City",
+      "city": "davao-city",
+      "sources": [
+        "https://www.manginasal.ph/locations"
+      ],
+      "description": "Grilled chicken restaurant on the upper ground floor of Gmall Toril. Dine-in and takeaway are available.",
+      "review": "The operator’s branch locator and separate service listing give different closing times. Call before an evening visit.",
+      "contact": {
+        "phone": "09338283782"
+      },
+      "publication_recommendation": "eligible",
+      "operating_status": "open",
+      "evidence_level": "operator website"
+    },
+    {
+      "name": "Mang Inasal - Gaisano Buhangin",
+      "category": "dining",
+      "address": "Upper ground floor, Gaisano Grand, Buhangin Road, Davao City",
+      "city": "davao-city",
+      "sources": [
+        "https://www.manginasal.ph/locations"
+      ],
+      "description": "Restaurant on the upper ground floor of Gaisano Grand with dine-in and takeaway service.",
+      "review": "Operator lists this unit separately from its other Davao branches. Contact numbers differ by service.",
+      "opening_hours": "10:00 to 20:00",
+      "publication_recommendation": "eligible",
+      "operating_status": "open",
+      "evidence_level": "operator website"
+    },
+    {
+      "name": "Italianni's - Abreeza Mall",
+      "category": "dining",
+      "address": "Space 1094, Ground Floor, Abreeza Mall, J.P. Laurel Avenue, Bajada, Davao City",
+      "city": "davao-city",
+      "sources": [
+        "https://www.italiannis.com.ph/about-us"
+      ],
+      "description": "Italian restaurant on the ground floor of Abreeza Mall. Friday through Sunday service starts an hour earlier.",
+      "review": "Operator lists the unit, opening hours and contact number.",
+      "opening_hours": "Mon-Thu 11:00-21:00, Fri-Sun 10:00-21:00",
+      "contact": {
+        "phone": "09272408121"
+      },
+      "publication_recommendation": "eligible",
+      "operating_status": "open",
+      "evidence_level": "operator website"
+    },
+    {
+      "name": "Tong Yang - SM City Davao",
+      "category": "dining",
+      "address": "Ground floor, SM City Annex, Ecoland, Matina, Davao City",
+      "city": "davao-city",
+      "sources": [
+        "https://www.vikings.ph/tongyang"
+      ],
+      "description": "Buffet restaurant in the Ecoland annex of SM City Davao. Table reservations are available.",
+      "review": "Operator lists a branch reservation link and phone number.",
+      "contact": {
+        "phone": "09177166888"
+      },
+      "publication_recommendation": "eligible",
+      "operating_status": "open",
+      "evidence_level": "operator website"
+    },
+    {
+      "name": "Panda Shabu-Shabu - SM Lanang",
+      "category": "dining",
+      "address": "Second floor food court, SM Lanang Premier, Lanang, Davao City",
+      "city": "davao-city",
+      "sources": [
+        "https://www.vikings.ph/panda-shabu-shabu"
+      ],
+      "description": "Shabu-shabu counter in the second-floor food court at SM Lanang Premier.",
+      "review": "Operator identifies the Lanang unit separately from the Ecoland restaurant. No mall-wide schedule assumed.",
+      "publication_recommendation": "eligible",
+      "operating_status": "open",
+      "evidence_level": "operator website"
+    }
+  ]
+}

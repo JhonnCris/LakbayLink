@@ -1,10 +1,10 @@
 {
     "export_type": "catalog_snapshot",
     "schema_version": "2.0",
-    "generated_at": "2026-12-25T06:40:34+00:00",
+    "generated_at": "2026-12-26T02:38:19+00:00",
     "excludes_sample_data": true,
     "excludes_private_user_data": true,
-    "total_real_destinations": 92,
+    "total_real_destinations": 155,
     "destinations": [
         {
             "id": 13,
@@ -307,16 +307,18 @@
             "official_name": "Isla Reta Beach Resort",
             "category": "beaches",
             "city": "samal-island",
-            "address": "Talikud Island, Island Garden City of Samal, Davao Region",
+            "address": "Barangay Sta. Cruz, Talikud Island, Island Garden City of Samal",
             "coordinates": null,
-            "publication_status": "draft",
+            "publication_status": "published",
             "operating_status": "open",
-            "verification_status": "unverified",
+            "verification_status": "verified",
             "official_website_url": "https://turismo.samalcity.gov.ph",
             "existing_source_urls": [
                 "https://turismo.samalcity.gov.ph",
                 "https://turismo.samalcity.gov.ph/beach_resorts",
-                "https://www.glotels.com/PH/Samal/423653274359208/Isla-Reta-Beach-Resort-%28Official%29"
+                "https://www.glotels.com/PH/Samal/423653274359208/Isla-Reta-Beach-Resort-%28Official%29",
+                "https://cebudavao.com/travel/tips/how-to-go-to-isla-reta-beach-resort/",
+                "https://davaocrocodilepark.com/around-davao/isla-reta"
             ]
         },
         {
@@ -1595,6 +1597,1055 @@
             "official_website_url": "https://www.dusit.com/dusitthani-residencedavao/dining/",
             "existing_source_urls": [
                 "https://www.dusit.com/dusitthani-residencedavao/dining/"
+            ]
+        },
+        {
+            "id": 105,
+            "slug": "dusitd2-davao-161580",
+            "official_name": "dusitD2 Davao",
+            "category": "hotels",
+            "city": "davao-city",
+            "address": "Stella Hizon Reyes Drive, Bo. Pampanga, Davao City, Philippines",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://www.dusit.com/dusitd2-davao/",
+            "existing_source_urls": [
+                "https://www.dusit.com/dusitd2-davao/",
+                "https://www.dusit.com/dusitd2-davao/contact-us/"
+            ]
+        },
+        {
+            "id": 106,
+            "slug": "martin-asian-cuisine-735406",
+            "official_name": "Martin Asian Cuisine",
+            "category": "dining",
+            "city": "davao-city",
+            "address": "Corner Walnut Street and Ecoland Drive, Phase 7, Davao City, Philippines",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://martinasiancuisine.com/",
+            "existing_source_urls": [
+                "https://martinasiancuisine.com/"
+            ]
+        },
+        {
+            "id": 107,
+            "slug": "benjarong-bar-and-restaurant-5c5bf7",
+            "official_name": "Benjarong Bar and Restaurant",
+            "category": "dining",
+            "city": "davao-city",
+            "address": "Stella Hizon Reyes Drive, Bo Pampanga, Davao City, Philippines",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://www.dusit.com/dusitthani-residencedavao/dining/benjarong-bar-and-restaurant/",
+            "existing_source_urls": [
+                "https://www.dusit.com/dusitthani-residencedavao/dining/benjarong-bar-and-restaurant/"
+            ]
+        },
+        {
+            "id": 108,
+            "slug": "siam-lounge-bfefea",
+            "official_name": "Siam Lounge",
+            "category": "dining",
+            "city": "davao-city",
+            "address": "Stella Hizon Reyes Drive, Bo Pampanga, Davao City, Philippines",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://www.dusit.com/dusitd2-davao/dining/siam-lounge/",
+            "existing_source_urls": [
+                "https://www.dusit.com/dusitd2-davao/dining/siam-lounge/"
+            ]
+        },
+        {
+            "id": 109,
+            "slug": "blue-lotus-hotel-c4af51",
+            "official_name": "Blue Lotus Hotel",
+            "category": "hotels",
+            "city": "davao-city",
+            "address": "Quimpo Boulevard, Ecoland, Barangay 76-A Bucana, Talomo District, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://www.bluelotushotel.com/contact/",
+            "existing_source_urls": [
+                "https://www.bluelotushotel.com/contact/",
+                "https://www.bluelotushotel.com/room-type/rooms/"
+            ]
+        },
+        {
+            "id": 110,
+            "slug": "the-pinnacle-hotel-and-suites-ce04b7",
+            "official_name": "The Pinnacle Hotel and Suites",
+            "category": "hotels",
+            "city": "davao-city",
+            "address": "Sta. Ana Avenue, Poblacion District, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://thepinnaclehotel.com/",
+            "existing_source_urls": [
+                "https://thepinnaclehotel.com/"
+            ]
+        },
+        {
+            "id": 111,
+            "slug": "punta-de-gloria-villas-a01925",
+            "official_name": "Punta de Gloria Villas",
+            "category": "stays",
+            "city": "samal-island",
+            "address": "Sitio Ilihan, Barangay Camudmud, Babak, Samal Island, Philippines",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://puntadegloria.com/",
+            "existing_source_urls": [
+                "https://puntadegloria.com/"
+            ]
+        },
+        {
+            "id": 112,
+            "slug": "cafe-de-vivre-11d1e3",
+            "official_name": "Cafe De Vivre",
+            "category": "cafes",
+            "city": "davao-city",
+            "address": "3rd Floor Expansion Wing, Abreeza Mall, J.P. Laurel Avenue, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://cafedevivre.cococart.co/",
+            "existing_source_urls": [
+                "https://cafedevivre.cococart.co/"
+            ]
+        },
+        {
+            "id": 113,
+            "slug": "the-bourke-hotel-55e19a",
+            "official_name": "The Bourke Hotel",
+            "category": "hotels",
+            "city": "davao-city",
+            "address": "115 P. Pelayo Street, Poblacion District, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://thebourke.com/contact",
+            "existing_source_urls": [
+                "https://thebourke.com/contact"
+            ]
+        },
+        {
+            "id": 114,
+            "slug": "red-planet-davao-6bb1a2",
+            "official_name": "Red Planet Davao",
+            "category": "hotels",
+            "city": "davao-city",
+            "address": "J.P. Laurel Avenue, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://www.redplanethotels.com/hotels/red-planet-davao",
+            "existing_source_urls": [
+                "https://www.redplanethotels.com/hotels/red-planet-davao",
+                "https://bookingengine.redplanethotels.com/875/"
+            ]
+        },
+        {
+            "id": 115,
+            "slug": "costa-marina-beach-resort-93fb80",
+            "official_name": "Costa Marina Beach Resort",
+            "category": "beaches",
+            "city": "samal-island",
+            "address": "Barangay Limao, Babak District, Samal Island, Davao del Norte",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://costamarinabeachresort.ph/",
+            "existing_source_urls": [
+                "https://costamarinabeachresort.ph/",
+                "https://tourism.davaocity.gov.ph/explore-the-city/please-see-more/travel-tours/booking-office/costa-marina-beach-resort/"
+            ]
+        },
+        {
+            "id": 116,
+            "slug": "vikings-luxury-buffet-sm-lanang-661cb9",
+            "official_name": "Vikings Luxury Buffet - SM Lanang",
+            "category": "dining",
+            "city": "davao-city",
+            "address": "Upper Ground Level, SM Lanang Premier, J.P. Laurel Avenue, Davao City, Philippines",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://www.vikings.ph/vikingsph",
+            "existing_source_urls": [
+                "https://www.vikings.ph/vikingsph",
+                "https://www.klook.com/en-US/activity/163206-vikings-luxury-buffet-in-sm-lanang-premier/"
+            ]
+        },
+        {
+            "id": 117,
+            "slug": "rizal-park-c0fd9f",
+            "official_name": "Rizal Park",
+            "category": "culture",
+            "city": "davao-city",
+            "address": "San Pedro Street corner Bolton Street, Poblacion District, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": null,
+            "existing_source_urls": [
+                "https://davaocity.gov.ph/tourism/heritage-tour-brings-davaos-history-closer-to-dabawenyos/",
+                "https://cpdoapps.davaocity.gov.ph/requirements/download/RSD/CDP%20-%20Extended%20Ecological%20Profile.pdf#page=139",
+                "https://davaocity.gov.ph/tourism/pasko-fiesta-2026-opens-celebrates-love-and-unity-among-dabawenyos/"
+            ]
+        },
+        {
+            "id": 118,
+            "slug": "quezon-park-3e8f73",
+            "official_name": "Quezon Park",
+            "category": "culture",
+            "city": "davao-city",
+            "address": "City Hall Drive, Poblacion District, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": null,
+            "existing_source_urls": [
+                "https://davaocity.gov.ph/tourism/heritage-tour-brings-davaos-history-closer-to-dabawenyos/",
+                "https://cpdoapps.davaocity.gov.ph/requirements/download/RSD/CDP%20-%20Extended%20Ecological%20Profile.pdf#page=139",
+                "https://davaocity.gov.ph/local-government/one-hundred-years-of-city-hall-one-hundred-years-of-service-resilience-and-development/"
+            ]
+        },
+        {
+            "id": 119,
+            "slug": "osmena-park-2c9cfb",
+            "official_name": "Osmeña Park",
+            "category": "culture",
+            "city": "davao-city",
+            "address": "A. Pichon Street corner C.M. Recto Street, Poblacion District, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": null,
+            "existing_source_urls": [
+                "https://davaocity.gov.ph/tourism/heritage-tour-brings-davaos-history-closer-to-dabawenyos/",
+                "https://cpdoapps.davaocity.gov.ph/requirements/download/RSD/CDP%20-%20Extended%20Ecological%20Profile.pdf#page=139"
+            ]
+        },
+        {
+            "id": 120,
+            "slug": "chinatown-unity-arch-938447",
+            "official_name": "Chinatown Unity Arch",
+            "category": "culture",
+            "city": "davao-city",
+            "address": "Ramon Magsaysay Avenue facing Quezon Boulevard, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": null,
+            "existing_source_urls": [
+                "https://davaocity.gov.ph/tourism/bound-to-the-friendship-arch-davao-city-chinatown-walk-boosts-tourism-and-cultural-heritage/",
+                "https://pia.gov.ph/news/mindanao/dr/bustling-chinatown-reflects-davaos-deep-ties-to-china/",
+                "https://davaocity.gov.ph/local-government/city-govt-continues-phase-2-of-underground-cabling/"
+            ]
+        },
+        {
+            "id": 121,
+            "slug": "chinatown-friendship-arch-a75839",
+            "official_name": "Chinatown Friendship Arch",
+            "category": "culture",
+            "city": "davao-city",
+            "address": "Ramon Magsaysay Avenue near Emilio Jacinto Street, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": null,
+            "existing_source_urls": [
+                "https://davaocity.gov.ph/tourism/bound-to-the-friendship-arch-davao-city-chinatown-walk-boosts-tourism-and-cultural-heritage/",
+                "https://pia.gov.ph/news/mindanao/dr/bustling-chinatown-reflects-davaos-deep-ties-to-china/"
+            ]
+        },
+        {
+            "id": 122,
+            "slug": "ramon-magsaysay-park-d8765b",
+            "official_name": "Ramon Magsaysay Park",
+            "category": "recreation",
+            "city": "davao-city",
+            "address": "Magsaysay Avenue, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": null,
+            "existing_source_urls": [
+                "https://davaocity.gov.ph/economy/holiday-bazaar-opens-in-magsaysay-park/",
+                "https://davaocity.gov.ph/departments/infrastructure/axillary-services-unit/",
+                "https://davaocity.gov.ph/tourism/pasko-fiesta-2026-opens-celebrates-love-and-unity-among-dabawenyos/"
+            ]
+        },
+        {
+            "id": 123,
+            "slug": "marfori-community-organic-garden-c1bbb5",
+            "official_name": "Marfori Community Organic Garden",
+            "category": "nature",
+            "city": "davao-city",
+            "address": "Marfori Subdivision, beside the Davao City Botanical Garden, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": null,
+            "existing_source_urls": [
+                "https://davaocity.gov.ph/agriculture/cagro-invites-dabawenyos-to-experience-organic-urban-farming/",
+                "https://pia.gov.ph/news/davao-city-agri-office-pushes-for-urban-gardening/"
+            ]
+        },
+        {
+            "id": 124,
+            "slug": "twelve-coffee-ecoland-d7436d",
+            "official_name": "Twelve Coffee - Ecoland",
+            "category": "cafes",
+            "city": "davao-city",
+            "address": "Unit 3, R8 Building, 226 Eagle Street, Ecoland, Talomo, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://twelvecoffee.ph/store-location/davao-ecoland/",
+            "existing_source_urls": [
+                "https://twelvecoffee.ph/store-location/davao-ecoland/"
+            ]
+        },
+        {
+            "id": 125,
+            "slug": "knto-cinco-lapu-lapu-490614",
+            "official_name": "Knto Cinco - Lapu-Lapu",
+            "category": "cafes",
+            "city": "davao-city",
+            "address": "Crossroads Building, Porras corner Lapu-Lapu Street, Obrero, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://kntocinco.com/",
+            "existing_source_urls": [
+                "https://kntocinco.com/",
+                "https://kntocinco.com/blogs/a-coffee-shop-in-lapu-lapu-obrero-davao-coffee-and-food-made-in-house/a-coffee-shop-in-lapu-lapu-obrero-davao-coffee-and-food-made-in-house"
+            ]
+        },
+        {
+            "id": 126,
+            "slug": "knto-cinco-puan-4b1374",
+            "official_name": "Knto Cinco - Puan",
+            "category": "cafes",
+            "city": "davao-city",
+            "address": "Block 5 Lot 9 Genesis Street, Carmelo Homes Subdivision, Puan, Talomo, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://kntocinco.com/",
+            "existing_source_urls": [
+                "https://kntocinco.com/",
+                "https://kntocinco.com/blogs/a-coffee-shop-in-lapu-lapu-obrero-davao-coffee-and-food-made-in-house/a-coffee-shop-in-lapu-lapu-obrero-davao-coffee-and-food-made-in-house"
+            ]
+        },
+        {
+            "id": 127,
+            "slug": "green-coffee-lanang-cc3cd5",
+            "official_name": "Green Coffee (Lanang)",
+            "category": "cafes",
+            "city": "davao-city",
+            "address": "J.P. Laurel Avenue corner N. Arroyo, Lanang, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://www.thegreencoffee.com/stores",
+            "existing_source_urls": [
+                "https://www.thegreencoffee.com/stores"
+            ]
+        },
+        {
+            "id": 128,
+            "slug": "green-coffee-diversion-e3b9e1",
+            "official_name": "Green Coffee (Diversion)",
+            "category": "cafes",
+            "city": "davao-city",
+            "address": "Diversion Road, Matina Balusong, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://www.thegreencoffee.com/stores",
+            "existing_source_urls": [
+                "https://www.thegreencoffee.com/stores"
+            ]
+        },
+        {
+            "id": 129,
+            "slug": "starbucks-damosa-it-park-drive-thru-680f6a",
+            "official_name": "Starbucks - Damosa IT Park Drive-Thru",
+            "category": "cafes",
+            "city": "davao-city",
+            "address": "Damosa Complex, Mamay Road, Barangay Angliongto, Lanang, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://www.starbucks.ph/stores",
+            "existing_source_urls": [
+                "https://www.starbucks.ph/stores"
+            ]
+        },
+        {
+            "id": 130,
+            "slug": "the-coffee-bean-tea-leaf-abreeza-242d9a",
+            "official_name": "The Coffee Bean & Tea Leaf - Abreeza",
+            "category": "cafes",
+            "city": "davao-city",
+            "address": "Abreeza Mall, J.P. Laurel Avenue, Bajada, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://www.coffeebean.com.ph/holidayhours2026/",
+            "existing_source_urls": [
+                "https://www.coffeebean.com.ph/holidayhours2026/"
+            ]
+        },
+        {
+            "id": 131,
+            "slug": "kuya-j-sm-ecoland-952bd4",
+            "official_name": "Kuya J - SM Ecoland",
+            "category": "dining",
+            "city": "davao-city",
+            "address": "EA 148-149A, SM Annex Building, Quimpo Boulevard, Ecoland, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://kuyaj.ph/branches/sm-ecoland/",
+            "existing_source_urls": [
+                "https://kuyaj.ph/branches/sm-ecoland/"
+            ]
+        },
+        {
+            "id": 132,
+            "slug": "waling-waling-cafe-1d9a97",
+            "official_name": "Waling Waling Cafe",
+            "category": "dining",
+            "city": "davao-city",
+            "address": "Ground floor, Acacia Hotel Davao, J.P. Laurel Avenue, Lanang, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://acaciahotelsdavao.com/dining/",
+            "existing_source_urls": [
+                "https://acaciahotelsdavao.com/dining/",
+                "https://acaciahotelsdavao.com/contact-us/"
+            ]
+        },
+        {
+            "id": 133,
+            "slug": "luk-foo-palace-6396db",
+            "official_name": "Luk Foo Palace",
+            "category": "dining",
+            "city": "davao-city",
+            "address": "Third floor, Acacia Hotel Davao, J.P. Laurel Avenue, Lanang, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://acaciahotelsdavao.com/dining/",
+            "existing_source_urls": [
+                "https://acaciahotelsdavao.com/dining/",
+                "https://acaciahotelsdavao.com/contact-us/"
+            ]
+        },
+        {
+            "id": 134,
+            "slug": "cafe-uno-waterfront-insular-hotel-davao-bd7dfc",
+            "official_name": "Cafe Uno - Waterfront Insular Hotel Davao",
+            "category": "dining",
+            "city": "davao-city",
+            "address": "Lobby level, Waterfront Insular Hotel Davao, Lanang, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://www.waterfronthotels.com.ph/waterfront-insular-hotel-davao/wihd-dining-fb/cafe-uno/",
+            "existing_source_urls": [
+                "https://www.waterfronthotels.com.ph/waterfront-insular-hotel-davao/wihd-dining-fb/cafe-uno/",
+                "https://www.waterfronthotels.com.ph/wihd_contact/"
+            ]
+        },
+        {
+            "id": 135,
+            "slug": "vanda-park-inn-by-radisson-davao-2dea4f",
+            "official_name": "VANDA - Park Inn by Radisson Davao",
+            "category": "dining",
+            "city": "davao-city",
+            "address": "Park Inn by Radisson Davao, S.P. Dacudao Loop, Lanang, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://www.radissonhotels.com/en-us/hotels/park-inn-davao/dining",
+            "existing_source_urls": [
+                "https://www.radissonhotels.com/en-us/hotels/park-inn-davao/dining",
+                "https://www.radissonhotels.com/en-us/hotels/park-inn-davao/contact"
+            ]
+        },
+        {
+            "id": 136,
+            "slug": "vales-beach-resort-complex-hotel-7b3804",
+            "official_name": "Vales Beach Resort Complex & Hotel",
+            "category": "beaches",
+            "city": "davao-city",
+            "address": "Daliao-Lipadas, Toril, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://valescomplex.com/cottages.php",
+            "existing_source_urls": [
+                "https://valescomplex.com/cottages.php"
+            ]
+        },
+        {
+            "id": 137,
+            "slug": "davao-hub-bed-breakfast-0bde72",
+            "official_name": "Davao Hub Bed & Breakfast",
+            "category": "stays",
+            "city": "davao-city",
+            "address": "482 General Luna Street, Poblacion District, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://davaohubbnb.com/",
+            "existing_source_urls": [
+                "https://davaohubbnb.com/"
+            ]
+        },
+        {
+            "id": 138,
+            "slug": "hotel-emilia-b02519",
+            "official_name": "Hotel Emilia",
+            "category": "hotels",
+            "city": "davao-city",
+            "address": "F. Torres Street, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://www.hotelemilia.ph/",
+            "existing_source_urls": [
+                "https://www.hotelemilia.ph/"
+            ]
+        },
+        {
+            "id": 139,
+            "slug": "hotel-sogo-davao-005c18",
+            "official_name": "Hotel Sogo - Davao",
+            "category": "hotels",
+            "city": "davao-city",
+            "address": "Km 4 J.P. Laurel Avenue, Buhangin, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://www.hotelsogo.com/branches/davao",
+            "existing_source_urls": [
+                "https://www.hotelsogo.com/branches/davao"
+            ]
+        },
+        {
+            "id": 140,
+            "slug": "greenwindows-dorm-and-hotel-dd1be7",
+            "official_name": "GreenWindows Dorm and Hotel",
+            "category": "stays",
+            "city": "davao-city",
+            "address": "1034 Mt. Apo Street, Poblacion District, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://greenwindowsdormitel.com/en/",
+            "existing_source_urls": [
+                "https://greenwindowsdormitel.com/en/"
+            ]
+        },
+        {
+            "id": 141,
+            "slug": "la-parilla-waterfront-insular-hotel-davao-6bcb4d",
+            "official_name": "La Parilla - Waterfront Insular Hotel Davao",
+            "category": "dining",
+            "city": "davao-city",
+            "address": "Garden, Waterfront Insular Hotel Davao, Lanang, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://www.waterfronthotels.com.ph/waterfront-insular-hotel-davao/wihd-dining-fb/la-parilla/",
+            "existing_source_urls": [
+                "https://www.waterfronthotels.com.ph/waterfront-insular-hotel-davao/wihd-dining-fb/la-parilla/",
+                "https://www.waterfronthotels.com.ph/wihd_contact/"
+            ]
+        },
+        {
+            "id": 142,
+            "slug": "pizzaiolo-waterfront-insular-hotel-davao-649c32",
+            "official_name": "Pizzaiolo - Waterfront Insular Hotel Davao",
+            "category": "dining",
+            "city": "davao-city",
+            "address": "Lobby level, Waterfront Insular Hotel Davao, Lanang, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://www.waterfronthotels.com.ph/waterfront-insular-hotel-davao/wihd-dining-fb/pizzaiolo/",
+            "existing_source_urls": [
+                "https://www.waterfronthotels.com.ph/waterfront-insular-hotel-davao/wihd-dining-fb/pizzaiolo/",
+                "https://www.waterfronthotels.com.ph/wihd_contact/"
+            ]
+        },
+        {
+            "id": 143,
+            "slug": "kembali-vista-villa-51be88",
+            "official_name": "Kembali Vista Villa",
+            "category": "stays",
+            "city": "samal-island",
+            "address": "Kembali Coast Residential Resort, Kaputian, Samal Island",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://kembalivistavilla.com/",
+            "existing_source_urls": [
+                "https://kembalivistavilla.com/",
+                "https://kembalivistavilla.com/en/map",
+                "https://kembalivistavilla.com/en/contact"
+            ]
+        },
+        {
+            "id": 144,
+            "slug": "hayahay-beach-resort-8b28f3",
+            "official_name": "Hayahay Beach Resort",
+            "category": "beaches",
+            "city": "samal-island",
+            "address": "Barangay Aundanao, Samal Island, Davao del Norte",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://hayahayresortsamal.com/",
+            "existing_source_urls": [
+                "https://hayahayresortsamal.com/"
+            ]
+        },
+        {
+            "id": 145,
+            "slug": "arena-athletics-b1d43b",
+            "official_name": "Arena Athletics",
+            "category": "recreation",
+            "city": "davao-city",
+            "address": "C.P. Garcia Highway, Matina Crossing, Talomo, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://arenadavao.com/book-a-court",
+            "existing_source_urls": [
+                "https://arenadavao.com/book-a-court"
+            ]
+        },
+        {
+            "id": 146,
+            "slug": "pickle-avenue-bcec6f",
+            "official_name": "Pickle Avenue",
+            "category": "recreation",
+            "city": "davao-city",
+            "address": "LCI Building III, C.P. Garcia Highway, Buhangin, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://pickleavenuedavao.com/",
+            "existing_source_urls": [
+                "https://pickleavenuedavao.com/"
+            ]
+        },
+        {
+            "id": 147,
+            "slug": "casa-leticia-boutique-hotel-8ee25b",
+            "official_name": "Casa Leticia Boutique Hotel",
+            "category": "hotels",
+            "city": "davao-city",
+            "address": "J. Camus Street, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://casaleticiadavao.com/contact/",
+            "existing_source_urls": [
+                "https://casaleticiadavao.com/contact/"
+            ]
+        },
+        {
+            "id": 148,
+            "slug": "hop-inn-davao-a95bde",
+            "official_name": "HOP INN Davao",
+            "category": "hotels",
+            "city": "davao-city",
+            "address": "Beside Southern Philippines Medical Center, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://www.hopinnhotel.com/our-hotels/hop-inn-davao",
+            "existing_source_urls": [
+                "https://www.hopinnhotel.com/our-hotels/hop-inn-davao"
+            ]
+        },
+        {
+            "id": 149,
+            "slug": "reddoorz-plus-at-roxas-street-davao-02ea09",
+            "official_name": "RedDoorz Plus @ Roxas Street Davao",
+            "category": "hotels",
+            "city": "davao-city",
+            "address": "100 Roxas Avenue, Poblacion District, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://www.reddoorz.com/en-ph/hotel/philippines/davao-del-sur/davao-city/poblacion-district/reddoorz-plus-roxas-street-davao",
+            "existing_source_urls": [
+                "https://www.reddoorz.com/en-ph/hotel/philippines/davao-del-sur/davao-city/poblacion-district/reddoorz-plus-roxas-street-davao"
+            ]
+        },
+        {
+            "id": 150,
+            "slug": "reddoorz-plus-near-bangko-sentral-ng-pilipinas-davao-fc0478",
+            "official_name": "RedDoorz Plus near Bangko Sentral ng Pilipinas Davao",
+            "category": "hotels",
+            "city": "davao-city",
+            "address": "The Junction Suites, Emilio Jacinto Extension, Poblacion District, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://www.reddoorz.com/en-ph/hotel/philippines/davao-del-sur/davao-city/poblacion-district/reddoorz-plus-near-bangko-sentral-ng-pilipinas-davao",
+            "existing_source_urls": [
+                "https://www.reddoorz.com/en-ph/hotel/philippines/davao-del-sur/davao-city/poblacion-district/reddoorz-plus-near-bangko-sentral-ng-pilipinas-davao"
+            ]
+        },
+        {
+            "id": 151,
+            "slug": "citistyle-inn-b7ddeb",
+            "official_name": "CitiStyle Inn",
+            "category": "hotels",
+            "city": "davao-city",
+            "address": "Jasmin Street, Barangay Ubalde, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://citistyleinn.com/",
+            "existing_source_urls": [
+                "https://citistyleinn.com/"
+            ]
+        },
+        {
+            "id": 152,
+            "slug": "mang-inasal-gmall-toril-f46743",
+            "official_name": "Mang Inasal - Gmall Toril",
+            "category": "dining",
+            "city": "davao-city",
+            "address": "Upper ground floor, Gmall Toril, Lim Street, Toril, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://www.manginasal.ph/locations",
+            "existing_source_urls": [
+                "https://www.manginasal.ph/locations"
+            ]
+        },
+        {
+            "id": 153,
+            "slug": "mang-inasal-gaisano-buhangin-2a64db",
+            "official_name": "Mang Inasal - Gaisano Buhangin",
+            "category": "dining",
+            "city": "davao-city",
+            "address": "Upper ground floor, Gaisano Grand, Buhangin Road, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://www.manginasal.ph/locations",
+            "existing_source_urls": [
+                "https://www.manginasal.ph/locations"
+            ]
+        },
+        {
+            "id": 154,
+            "slug": "italiannis-abreeza-mall-40a36d",
+            "official_name": "Italianni's - Abreeza Mall",
+            "category": "dining",
+            "city": "davao-city",
+            "address": "Space 1094, Ground Floor, Abreeza Mall, J.P. Laurel Avenue, Bajada, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://www.italiannis.com.ph/about-us",
+            "existing_source_urls": [
+                "https://www.italiannis.com.ph/about-us"
+            ]
+        },
+        {
+            "id": 155,
+            "slug": "tong-yang-sm-city-davao-f949d7",
+            "official_name": "Tong Yang - SM City Davao",
+            "category": "dining",
+            "city": "davao-city",
+            "address": "Ground floor, SM City Annex, Ecoland, Matina, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://www.vikings.ph/tongyang",
+            "existing_source_urls": [
+                "https://www.vikings.ph/tongyang"
+            ]
+        },
+        {
+            "id": 156,
+            "slug": "panda-shabu-shabu-sm-lanang-1bc576",
+            "official_name": "Panda Shabu-Shabu - SM Lanang",
+            "category": "dining",
+            "city": "davao-city",
+            "address": "Second floor food court, SM Lanang Premier, Lanang, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://www.vikings.ph/panda-shabu-shabu",
+            "existing_source_urls": [
+                "https://www.vikings.ph/panda-shabu-shabu"
+            ]
+        },
+        {
+            "id": 157,
+            "slug": "camp-holiday-resort-recreation-area-feacd5",
+            "official_name": "Camp Holiday Resort & Recreation Area",
+            "category": "beaches",
+            "city": "samal-island",
+            "address": "Kinawitnon, Babak District, Samal Island",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": null,
+            "existing_source_urls": [
+                "https://turismo.samalcity.gov.ph/beach_resorts",
+                "https://www.glotels.com/PH/Samal/152465284809298/Camp-Holiday-Resort-and-Recreation-Area",
+                "https://www.agoda.com/camp-holiday-resort-recreation-area/reviews/davao-city-ph.html"
+            ]
+        },
+        {
+            "id": 158,
+            "slug": "secdea-resort-residences-72972a",
+            "official_name": "Secdea Resort & Residences",
+            "category": "beaches",
+            "city": "samal-island",
+            "address": "Barangay San Isidro, Babak District, Samal Island",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": null,
+            "existing_source_urls": [
+                "https://turismo.samalcity.gov.ph/beach_resorts",
+                "https://www.tripadvisor.com.ph/Hotel_Review-g1600277-d5420416-Reviews-Secdea_Beach_Resort-Samal_Island_Davao_del_Norte_Province_Mindanao.html"
+            ]
+        },
+        {
+            "id": 159,
+            "slug": "manawari-beach-resort-5161e9",
+            "official_name": "Manawari Beach Resort",
+            "category": "beaches",
+            "city": "samal-island",
+            "address": "Barangay Kinawitnon, Babak District, Samal Island",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": null,
+            "existing_source_urls": [
+                "https://turismo.samalcity.gov.ph/beach_resorts",
+                "https://www.glotels.com/PH/Samal/430893616766970/Manawari",
+                "https://www.booking.com/hotel/ph/manawari-beach-resort.html"
+            ]
+        },
+        {
+            "id": 160,
+            "slug": "olivia-sands-beach-and-nature-resort-2f44ab",
+            "official_name": "Olivia Sands Beach and Nature Resort",
+            "category": "beaches",
+            "city": "samal-island",
+            "address": "Barangay Adecor, Kaputian District, Samal Island",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": null,
+            "existing_source_urls": [
+                "https://turismo.samalcity.gov.ph/beach_resorts",
+                "https://www.glotels.com/PH/Samal/450379265410999/Uraya-Beach-Resort----Olivia-Sands",
+                "https://samalguide.com/resort/uraya-beach-resort/"
+            ]
+        },
+        {
+            "id": 161,
+            "slug": "canibad-ox-bay-resort-b86834",
+            "official_name": "Canibad Ox Bay Resort",
+            "category": "beaches",
+            "city": "samal-island",
+            "address": "Canibad, Barangay Aundanao, Samal Island",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": null,
+            "existing_source_urls": [
+                "https://turismo.samalcity.gov.ph/beach_resorts",
+                "https://www.glotels.com/PH/Samal/288396504351437/Canibad-OX-Bay-Resort"
+            ]
+        },
+        {
+            "id": 162,
+            "slug": "punta-del-sol-araceli-beach-resort-9bb4dc",
+            "official_name": "Punta del Sol Araceli Beach Resort",
+            "category": "beaches",
+            "city": "samal-island",
+            "address": "Purok 4, Barangay Catagman, Samal Island",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": null,
+            "existing_source_urls": [
+                "https://turismo.samalcity.gov.ph/beach_resorts",
+                "https://www.glotels.com/PH/Samal/169032063223077/%F0%9D%91%B7%F0%9D%92%96%F0%9D%92%8F%F0%9D%92%95%F0%9D%92%82-%F0%9D%92%85%F0%9D%92%86%F0%9D%92%8D-%F0%9D%91%BA%F0%9D%92%90%F0%9D%92%8D-%F0%9D%91%BA%F0%9D%92%82%F0%9D%92%8E%F0%9D%92%82%F0%9D%92%8D-%F0%9D%91%B0%F0%9D%92%94%F0%9D%92%8D%F0%9D%92%82%F0%9D%92%8F%F0%9D%92%85-%F0%9D%91%A9%F0%9D%92%86%F0%9D%92%82%F0%9D%92%84%F0%9D%92%89-%F0%9D%91%B9%F0%9D%92%86%F0%9D%92%94%F0%9D%92%90%F0%9D%92%93%F0%9D%92%95"
+            ]
+        },
+        {
+            "id": 163,
+            "slug": "island-garden-beach-resort-dec940",
+            "official_name": "Island Garden Beach Resort",
+            "category": "beaches",
+            "city": "samal-island",
+            "address": "Purok 4, Barangay Pangubatan, Kaputian District, Samal Island",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": null,
+            "existing_source_urls": [
+                "https://turismo.samalcity.gov.ph/beach_resorts",
+                "https://www.booking.com/hotel/ph/island-garden-beach-resort-samal.html"
+            ]
+        },
+        {
+            "id": 164,
+            "slug": "mergrande-ocean-resort-fceb61",
+            "official_name": "Mergrande Ocean Resort",
+            "category": "beaches",
+            "city": "davao-city",
+            "address": "Purok 17, Bliss, Barangay Bago Aplaya, Talomo, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": null,
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph/explore-the-city/nightlife/resorts/mergrande-ocean-resort/",
+                "https://www.glotels.com/PH/Davao-City/463403313821948/Mergrande-Ocean-Resort-Official"
+            ]
+        },
+        {
+            "id": 165,
+            "slug": "felisas-guesthouse-0a3d3b",
+            "official_name": "Felisa's Guesthouse",
+            "category": "stays",
+            "city": "davao-city",
+            "address": "36 Vermillion Street, Spring Village, Ma-a, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": "https://felisas-guesthouse.com/",
+            "existing_source_urls": [
+                "https://felisas-guesthouse.com/",
+                "https://felisas-guesthouse.com/contact"
+            ]
+        },
+        {
+            "id": 166,
+            "slug": "homitori-davao-69c2f0",
+            "official_name": "Homitori Davao",
+            "category": "stays",
+            "city": "davao-city",
+            "address": "F. Bangoy Street corner Sta. Ana Avenue, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": null,
+            "existing_source_urls": [
+                "https://tourism.davaocity.gov.ph/explore-the-city/nightlife/dormitels/homitori-boys/",
+                "https://www.glotels.com/PH/Davao-City/218667091495563/Homitori-Davao",
+                "https://www.agoda.com/en-nz/homitori-dormitel-h27364211/hotel/davao-city-ph.html"
+            ]
+        },
+        {
+            "id": 167,
+            "slug": "apartelle-d-oasis-dfb673",
+            "official_name": "Apartelle D' Oasis",
+            "category": "stays",
+            "city": "davao-city",
+            "address": "Building 6, One Oasis, Ecoland Drive, Davao City",
+            "coordinates": null,
+            "publication_status": "published",
+            "operating_status": "open",
+            "verification_status": "verified",
+            "official_website_url": null,
+            "existing_source_urls": [
+                "https://www.booking.com/hotel/ph/apartments-phars.html",
+                "https://www.trip.com/hotels/davao-hotel-detail-21857041/1-bedroom-deluxe-condo-at-apartelle-d-oasis/review.html"
             ]
         }
     ]

@@ -6,7 +6,7 @@
 
 1. Verify the local baseline. Completed at fe85b20.
 2. Discovery and import safeguards tested. The first Wikidata pass covered 16 city/type combinations. Reconciliation continues alongside source review.
-3. Verify sources and integrate the Davao City and Samal catalog. PostgreSQL confirmed 74 published after two reviewed subsets. See the checkpoint for remaining gaps.
+3. PostgreSQL confirmed 126 published after seven reviewed subsets. All category minimums met. Field enrichment, media rights checks and unresolved candidates remain ongoing.
 4. Audit architecture, database and file organization. Refactor verified problems.
 5. Finish product workflows and responsive interfaces.
 6. Run comprehensive regression, accessibility, security and performance checks.

@@ -1,0 +1,121 @@
+{
+  "schema_version": "2.0",
+  "dataset_id": "reviewed-local-03",
+  "campaign_id": "R-initial",
+  "research_date": "2026-12-26",
+  "records": [
+    {
+      "name": "Rizal Park",
+      "address": "San Pedro Street corner Bolton Street, Poblacion District, Davao City",
+      "sources": [
+        "https://davaocity.gov.ph/tourism/heritage-tour-brings-davaos-history-closer-to-dabawenyos/",
+        "https://cpdoapps.davaocity.gov.ph/requirements/download/RSD/CDP%20-%20Extended%20Ecological%20Profile.pdf#page=139",
+        "https://davaocity.gov.ph/tourism/pasko-fiesta-2026-opens-celebrates-love-and-unity-among-dabawenyos/"
+      ],
+      "description": "Civic park at San Pedro and Bolton streets. Davao’s heritage walk passes through the grounds, which also host public events.",
+      "city": "davao-city",
+      "category": "culture",
+      "evidence_level": "government tourism profile and public agency reporting",
+      "publication_recommendation": "eligible_with_access_caveat",
+      "operating_status": "open",
+      "review": "The municipal inventory identifies the site and street address. The March 2026 city walk documents public outdoor use. No event or interior access implied."
+    },
+    {
+      "name": "Quezon Park",
+      "address": "City Hall Drive, Poblacion District, Davao City",
+      "sources": [
+        "https://davaocity.gov.ph/tourism/heritage-tour-brings-davaos-history-closer-to-dabawenyos/",
+        "https://cpdoapps.davaocity.gov.ph/requirements/download/RSD/CDP%20-%20Extended%20Ecological%20Profile.pdf#page=139",
+        "https://davaocity.gov.ph/local-government/one-hundred-years-of-city-hall-one-hundred-years-of-service-resilience-and-development/"
+      ],
+      "description": "Public park in front of Davao City Hall. The city includes the grounds on its downtown heritage walk.",
+      "city": "davao-city",
+      "category": "culture",
+      "evidence_level": "government tourism profile and public agency reporting",
+      "publication_recommendation": "eligible_with_access_caveat",
+      "operating_status": "open",
+      "review": "The municipal inventory identifies the site and street address. The March 2026 city walk documents public outdoor use. No event or interior access implied."
+    },
+    {
+      "name": "Osmeña Park",
+      "address": "A. Pichon Street corner C.M. Recto Street, Poblacion District, Davao City",
+      "sources": [
+        "https://davaocity.gov.ph/tourism/heritage-tour-brings-davaos-history-closer-to-dabawenyos/",
+        "https://cpdoapps.davaocity.gov.ph/requirements/download/RSD/CDP%20-%20Extended%20Ecological%20Profile.pdf#page=139"
+      ],
+      "description": "A stop on Davao’s heritage walk at the site of the city’s first Spanish settlement.",
+      "city": "davao-city",
+      "category": "culture",
+      "evidence_level": "government tourism profile and public agency reporting",
+      "publication_recommendation": "eligible_with_access_caveat",
+      "operating_status": "open",
+      "aliases": [
+        "Osmena Park"
+      ],
+      "review": "The municipal inventory identifies the site and street address. The March 2026 city walk documents public outdoor use. No event or interior access implied."
+    },
+    {
+      "name": "Chinatown Unity Arch",
+      "address": "Ramon Magsaysay Avenue facing Quezon Boulevard, Davao City",
+      "sources": [
+        "https://davaocity.gov.ph/tourism/bound-to-the-friendship-arch-davao-city-chinatown-walk-boosts-tourism-and-cultural-heritage/",
+        "https://pia.gov.ph/news/mindanao/dr/bustling-chinatown-reflects-davaos-deep-ties-to-china/",
+        "https://davaocity.gov.ph/local-government/city-govt-continues-phase-2-of-underground-cabling/"
+      ],
+      "description": "Street arch facing Magsaysay Park on the Chinatown walking route from Sta. Ana Port.",
+      "city": "davao-city",
+      "category": "culture",
+      "evidence_level": "government tourism profile and public agency reporting",
+      "publication_recommendation": "eligible_with_access_caveat",
+      "operating_status": "open",
+      "review": "The city walk and PIA identify separate arch locations. Outdoor viewing only. No organized tour schedule assumed."
+    },
+    {
+      "name": "Chinatown Friendship Arch",
+      "address": "Ramon Magsaysay Avenue near Emilio Jacinto Street, Davao City",
+      "sources": [
+        "https://davaocity.gov.ph/tourism/bound-to-the-friendship-arch-davao-city-chinatown-walk-boosts-tourism-and-cultural-heritage/",
+        "https://pia.gov.ph/news/mindanao/dr/bustling-chinatown-reflects-davaos-deep-ties-to-china/"
+      ],
+      "description": "The city’s Chinatown walking tour ends at this arch near Emilio Jacinto Street.",
+      "city": "davao-city",
+      "category": "culture",
+      "evidence_level": "government tourism profile and public agency reporting",
+      "publication_recommendation": "eligible_with_access_caveat",
+      "operating_status": "open",
+      "review": "The city walk and PIA identify separate arch locations. Outdoor viewing only. No organized tour schedule assumed."
+    },
+    {
+      "name": "Ramon Magsaysay Park",
+      "address": "Magsaysay Avenue, Davao City",
+      "sources": [
+        "https://davaocity.gov.ph/economy/holiday-bazaar-opens-in-magsaysay-park/",
+        "https://davaocity.gov.ph/departments/infrastructure/axillary-services-unit/",
+        "https://davaocity.gov.ph/tourism/pasko-fiesta-2026-opens-celebrates-love-and-unity-among-dabawenyos/"
+      ],
+      "description": "Public park on Magsaysay Avenue with grounds for community events. The Kadayawan Cultural Village is a separate attraction within the park.",
+      "city": "davao-city",
+      "category": "recreation",
+      "evidence_level": "government tourism profile and public agency reporting",
+      "publication_recommendation": "eligible_with_access_caveat",
+      "operating_status": "open",
+      "review": "City event notices confirm public use in December 2026. The bazaar dates are not regular opening hours."
+    },
+    {
+      "name": "Marfori Community Organic Garden",
+      "address": "Marfori Subdivision, beside the Davao City Botanical Garden, Davao City",
+      "sources": [
+        "https://davaocity.gov.ph/agriculture/cagro-invites-dabawenyos-to-experience-organic-urban-farming/",
+        "https://pia.gov.ph/news/davao-city-agri-office-pushes-for-urban-gardening/"
+      ],
+      "description": "The city’s demonstration garden grows vegetables and herbs. Contact the City Agriculturist’s Office ahead of a visit if you want staff to guide an activity.",
+      "city": "davao-city",
+      "category": "nature",
+      "evidence_level": "government tourism profile and public agency reporting",
+      "publication_recommendation": "eligible_with_access_caveat",
+      "operating_status": "open",
+      "opening_hours": "Monday-Friday 08:00-17:00",
+      "review": "City Agriculturist's Office published weekday visitor hours in June 2026. The garden is adjacent to Marfori Park."
+    }
+  ]
+}

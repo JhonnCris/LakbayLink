@@ -171,7 +171,7 @@ class AdminController extends Controller
     {
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:160'],
-            'source_type' => ['required', 'in:official_tourism,lgu,official_website,licensed_dataset,admin_submission'],
+            'source_type' => ['required', 'in:official_tourism,lgu,official_website,licensed_dataset,admin_submission,secondary'],
             'base_url' => ['required', 'string', 'max:500'],
             'reliability_tier' => ['required', 'in:authoritative,high,standard,low'],
         ]);

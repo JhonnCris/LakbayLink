@@ -1,0 +1,251 @@
+{
+  "schema_version": "2.0",
+  "dataset_id": "reviewed-local-07",
+  "campaign_id": "R-initial",
+  "research_date": "2026-12-26",
+  "records": [
+    {
+      "operating_status": "open",
+      "publication_recommendation": "eligible_with_access_caveat",
+      "evidence_level": "government directory and recent visitor or operator evidence",
+      "name": "Camp Holiday Resort & Recreation Area",
+      "category": "beaches",
+      "city": "samal-island",
+      "address": "Kinawitnon, Babak District, Samal Island",
+      "sources": [
+        "https://turismo.samalcity.gov.ph/beach_resorts",
+        "https://www.glotels.com/PH/Samal/152465284809298/Camp-Holiday-Resort-and-Recreation-Area",
+        "https://www.agoda.com/camp-holiday-resort-recreation-area/reviews/davao-city-ph.html"
+      ],
+      "description": "Resort in Kinawitnon with overnight accommodation and access to the shore. Check day entry separately from room reservations.",
+      "review": "October 2026 entertainment announcements and guest listings corroborate the municipal entry. Published room counts differ. Confirm rates and availability directly.",
+      "contact": {
+        "phone": [
+          "09171028835",
+          "09333096370"
+        ]
+      }
+    },
+    {
+      "operating_status": "open",
+      "publication_recommendation": "eligible_with_access_caveat",
+      "evidence_level": "government directory and recent visitor or operator evidence",
+      "name": "Secdea Resort & Residences",
+      "category": "beaches",
+      "city": "samal-island",
+      "address": "Barangay San Isidro, Babak District, Samal Island",
+      "sources": [
+        "https://turismo.samalcity.gov.ph/beach_resorts",
+        "https://www.tripadvisor.com.ph/Hotel_Review-g1600277-d5420416-Reviews-Secdea_Beach_Resort-Samal_Island_Davao_del_Norte_Province_Mindanao.html"
+      ],
+      "description": "Beach resort in San Isidro with accommodation for overnight guests. Ask the resort about access before making a day trip.",
+      "review": "The city lists the operator in San Isidro. Guest reports under Secdea Beach Resort include a November 2026 stay. No day-use rate assumed.",
+      "contact": {
+        "phone": [
+          "09258926072",
+          "09328680887"
+        ],
+        "email": "secdeabeachresort@gmail.com"
+      },
+      "aliases": [
+        "Secdea Beach Resort"
+      ]
+    },
+    {
+      "operating_status": "open",
+      "publication_recommendation": "eligible_with_access_caveat",
+      "evidence_level": "government directory and recent visitor or operator evidence",
+      "name": "Isla Reta Beach Resort",
+      "category": "beaches",
+      "city": "samal-island",
+      "address": "Barangay Sta. Cruz, Talikud Island, Island Garden City of Samal",
+      "sources": [
+        "https://turismo.samalcity.gov.ph/beach_resorts",
+        "https://cebudavao.com/travel/tips/how-to-go-to-isla-reta-beach-resort/",
+        "https://davaocrocodilepark.com/around-davao/isla-reta"
+      ],
+      "description": "Beach on Talikud Island with day visits and overnight camping. Check the return boat from Santa Cruz before leaving for the island.",
+      "review": "The city lists the resort at Sta. Cruz. The October 2026 guide and local visitor information corroborate access. No third-party booking page endorsed.",
+      "contact": {
+        "phone": [
+          "09989916690",
+          "09282141487"
+        ],
+        "email": "islareta@gmail.com"
+      }
+    },
+    {
+      "operating_status": "open",
+      "publication_recommendation": "eligible_with_access_caveat",
+      "evidence_level": "government directory and recent visitor or operator evidence",
+      "name": "Manawari Beach Resort",
+      "category": "beaches",
+      "city": "samal-island",
+      "address": "Barangay Kinawitnon, Babak District, Samal Island",
+      "sources": [
+        "https://turismo.samalcity.gov.ph/beach_resorts",
+        "https://www.glotels.com/PH/Samal/430893616766970/Manawari",
+        "https://www.booking.com/hotel/ph/manawari-beach-resort.html"
+      ],
+      "description": "Seaside accommodation in Babak. Ask the resort about day access and event dates before visiting.",
+      "review": "City and November 2026 event posts agree on Kinawitnon and the reservation number. A booking platform labels the area Caliclic. Use the operator and city address and confirm the entrance directly.",
+      "contact": {
+        "phone": "09102244968",
+        "email": "manawari.reservations@gmail.com"
+      }
+    },
+    {
+      "operating_status": "open",
+      "publication_recommendation": "eligible_with_access_caveat",
+      "evidence_level": "government directory and recent visitor or operator evidence",
+      "name": "Olivia Sands Beach and Nature Resort",
+      "category": "beaches",
+      "city": "samal-island",
+      "address": "Barangay Adecor, Kaputian District, Samal Island",
+      "sources": [
+        "https://turismo.samalcity.gov.ph/beach_resorts",
+        "https://www.glotels.com/PH/Samal/450379265410999/Uraya-Beach-Resort----Olivia-Sands",
+        "https://samalguide.com/resort/uraya-beach-resort/"
+      ],
+      "description": "Beach resort in Adecor, also known as Uraya Beach Resort. Contact the property for day or overnight arrangements.",
+      "review": "The city directory and August 2026 visitor posts agree on the Adecor resort. Treat Uraya and Olivia Sands as one property.",
+      "contact": {
+        "phone": "09177083765",
+        "email": "resortsupervisor.oliviasands@gmail.com"
+      },
+      "aliases": [
+        "Uraya Beach Resort"
+      ]
+    },
+    {
+      "operating_status": "open",
+      "publication_recommendation": "eligible_with_access_caveat",
+      "evidence_level": "government directory and recent visitor or operator evidence",
+      "name": "Canibad Ox Bay Resort",
+      "category": "beaches",
+      "city": "samal-island",
+      "address": "Canibad, Barangay Aundanao, Samal Island",
+      "sources": [
+        "https://turismo.samalcity.gov.ph/beach_resorts",
+        "https://www.glotels.com/PH/Samal/288396504351437/Canibad-OX-Bay-Resort"
+      ],
+      "description": "Beach resort in Canibad with day visits and rooms for groups. Ask how many guests the room rate covers.",
+      "review": "Municipal registration under OXBay and the July 2026 rate sheet identify the Aundanao property. No prices assumed current.",
+      "contact": {
+        "phone": "09258180608",
+        "email": "oxbayresortcanibadsamal@gmail.com"
+      },
+      "aliases": [
+        "Oxbay Resort"
+      ]
+    },
+    {
+      "operating_status": "open",
+      "publication_recommendation": "eligible_with_access_caveat",
+      "evidence_level": "government directory and recent visitor or operator evidence",
+      "name": "Punta del Sol Araceli Beach Resort",
+      "category": "beaches",
+      "city": "samal-island",
+      "address": "Purok 4, Barangay Catagman, Samal Island",
+      "sources": [
+        "https://turismo.samalcity.gov.ph/beach_resorts",
+        "https://www.glotels.com/PH/Samal/169032063223077/%F0%9D%91%B7%F0%9D%92%96%F0%9D%92%8F%F0%9D%92%95%F0%9D%92%82-%F0%9D%92%85%F0%9D%92%86%F0%9D%92%8D-%F0%9D%91%BA%F0%9D%92%90%F0%9D%92%8D-%F0%9D%91%BA%F0%9D%92%82%F0%9D%92%8E%F0%9D%92%82%F0%9D%92%8D-%F0%9D%91%B0%F0%9D%92%94%F0%9D%92%8D%F0%9D%92%82%F0%9D%92%8F%F0%9D%92%85-%F0%9D%91%A9%F0%9D%92%86%F0%9D%92%82%F0%9D%92%84%F0%9D%92%89-%F0%9D%91%B9%F0%9D%92%86%F0%9D%92%94%F0%9D%92%90%F0%9D%92%93%F0%9D%92%95"
+      ],
+      "description": "Beach resort in Catagman offering day visits and overnight stays. Confirm arrival arrangements with the Davao office.",
+      "review": "The municipal entry and July 2026 resort information agree on Catagman and the office number. Reconfirm day access.",
+      "contact": {
+        "phone": "09778256393",
+        "email": "puntadeelsol_samal@yahoo.com"
+      },
+      "aliases": [
+        "Punta del Sol Beach Resort"
+      ]
+    },
+    {
+      "operating_status": "open",
+      "publication_recommendation": "eligible_with_access_caveat",
+      "evidence_level": "government directory and recent visitor or operator evidence",
+      "name": "Island Garden Beach Resort",
+      "category": "beaches",
+      "city": "samal-island",
+      "address": "Purok 4, Barangay Pangubatan, Kaputian District, Samal Island",
+      "sources": [
+        "https://turismo.samalcity.gov.ph/beach_resorts",
+        "https://www.booking.com/hotel/ph/island-garden-beach-resort-samal.html"
+      ],
+      "description": "Beach accommodation in Pangubatan with a restaurant and air-conditioned rooms. Check whether day visitors can enter before travelling.",
+      "review": "Municipal directory and property reservation page identify the same barangay. Confirm room amenities for the selected rate.",
+      "contact": {
+        "phone": [
+          "09675323089",
+          "09987720675"
+        ],
+        "email": "islandgetaway19@gmail.com"
+      }
+    },
+    {
+      "operating_status": "open",
+      "publication_recommendation": "eligible_with_access_caveat",
+      "evidence_level": "government directory and recent visitor or operator evidence",
+      "name": "Mergrande Ocean Resort",
+      "category": "beaches",
+      "city": "davao-city",
+      "address": "Purok 17, Bliss, Barangay Bago Aplaya, Talomo, Davao City",
+      "sources": [
+        "https://tourism.davaocity.gov.ph/explore-the-city/nightlife/resorts/mergrande-ocean-resort/",
+        "https://www.glotels.com/PH/Davao-City/463403313821948/Mergrande-Ocean-Resort-Official"
+      ],
+      "description": "Coastal resort in Bago Aplaya with a pool and slides. Check which swimming areas are available on your visit.",
+      "review": "City listing and October and November 2026 resort posts confirm the location and pool activities. Phone numbers differ. No sea swimming or unrestricted access assumed."
+    },
+    {
+      "operating_status": "open",
+      "publication_recommendation": "eligible_with_access_caveat",
+      "evidence_level": "operator website",
+      "name": "Felisa's Guesthouse",
+      "category": "stays",
+      "city": "davao-city",
+      "address": "36 Vermillion Street, Spring Village, Ma-a, Davao City",
+      "sources": [
+        "https://felisas-guesthouse.com/",
+        "https://felisas-guesthouse.com/contact"
+      ],
+      "description": "Guesthouse in Ma-a with two accommodation options. The Guesthouse and Garden House can be reserved together or separately.",
+      "review": "Operator publishes a booking form and location. Count both units as one property."
+    },
+    {
+      "operating_status": "open",
+      "publication_recommendation": "eligible_with_access_caveat",
+      "evidence_level": "government directory and recent visitor or operator evidence",
+      "name": "Homitori Davao",
+      "category": "stays",
+      "city": "davao-city",
+      "address": "F. Bangoy Street corner Sta. Ana Avenue, Davao City",
+      "sources": [
+        "https://tourism.davaocity.gov.ph/explore-the-city/nightlife/dormitels/homitori-boys/",
+        "https://www.glotels.com/PH/Davao-City/218667091495563/Homitori-Davao",
+        "https://www.agoda.com/en-nz/homitori-dormitel-h27364211/hotel/davao-city-ph.html"
+      ],
+      "description": "Dormitory accommodation near Sta. Ana Avenue with short and longer stays. Ask about room assignments and eligibility before booking.",
+      "review": "Davao tourism lists the boys’ section. November 2026 notices advertise daily stays. Room availability and section restrictions require confirmation.",
+      "aliases": [
+        "Homitori Dormitel"
+      ]
+    },
+    {
+      "operating_status": "open",
+      "publication_recommendation": "eligible_with_access_caveat",
+      "evidence_level": "booking platforms and dated guest stays",
+      "name": "Apartelle D' Oasis",
+      "category": "stays",
+      "city": "davao-city",
+      "address": "Building 6, One Oasis, Ecoland Drive, Davao City",
+      "sources": [
+        "https://www.booking.com/hotel/ph/apartments-phars.html",
+        "https://www.trip.com/hotels/davao-hotel-detail-21857041/1-bedroom-deluxe-condo-at-apartelle-d-oasis/review.html"
+      ],
+      "description": "A short-stay apartment in Building 6 at One Oasis in Ecoland. Coordinate check-in with the host before arrival.",
+      "review": "Two accommodation platforms match the building and property name. Guest feedback includes an August 2026 stay. No general access to private condominium amenities assumed."
+    }
+  ]
+}

@@ -148,7 +148,6 @@ class ImportResearchBatchCommand extends Command
             foreach ($sourceBatches['destination_batches'] as $batch) {
                 $batchLabel = $batch['label'];
                 $researchDate = $batch['research_date'];
-                $sourceId = $dryRun ? 0 : $this->ensureInformationSource($batchLabel);
 
                 foreach ($batch['records'] as $index => $record) {
                     if (! is_array($record)) {
@@ -171,7 +170,6 @@ class ImportResearchBatchCommand extends Command
                         legacyBatch: $legacyBatch,
                         batchLabel: $batchLabel,
                         researchDate: $researchDate,
-                        sourceId: $sourceId,
                         cats: $cats,
                         cities: $cities,
                         units: $units,
@@ -326,7 +324,6 @@ class ImportResearchBatchCommand extends Command
         array $record,
         string $batchLabel,
         string $researchDate,
-        int $sourceId,
         $cats,
         $cities,
         $units,
@@ -436,7 +433,8 @@ class ImportResearchBatchCommand extends Command
                     || in_array($evidenceLevel, ['operator website', 'official website', 'direct verification'], true));
         }
 
-        $primarySourceUrl = $sources[0] ?? null;
+        $operatorEvidence = $legacyBatch || in_array($evidenceLevel, ['operator website', 'official website'], true);
+        $primarySourceUrl = $operatorEvidence && ! $this->isGovernmentSource($sources[0]) ? $sources[0] : null;
         $rawPhone = $record['contact']['phone'] ?? ($record['phone'] ?? null);
         $phoneList = is_array($rawPhone)
             ? array_values(array_filter(array_map('trim', array_map('strval', $rawPhone))))
@@ -689,7 +687,7 @@ class ImportResearchBatchCommand extends Command
                         }
                     }
                     $report['hours_upserted'] += 7;
-                } elseif (preg_match_all('/(\d{2}:\d{2})-(\d{2}:\d{2})/', $hoursText, $ms) && str_contains(mb_strtolower($hoursText), 'daily')) {
+                } elseif ($legacyBatch && preg_match_all('/(\d{2}:\d{2})-(\d{2}:\d{2})/', $hoursText, $ms) && str_contains(mb_strtolower($hoursText), 'daily')) {
                     $firstOpen = $ms[1][0].':00';
                     $lastClose = $ms[2][count($ms[2]) - 1].':00';
                     if (! $dryRun && $destId !== null) {
@@ -742,7 +740,7 @@ class ImportResearchBatchCommand extends Command
 
             if (! $dryRun && $destId !== null) {
                 DB::table('source_observations')->insert([
-                    'information_source_id' => $sourceId,
+                    'information_source_id' => $this->ensureInformationSource($batchLabel, $url, $primarySourceUrl),
                     'destination_id' => $destId,
                     'source_url' => $url,
                     'extracted_payload' => json_encode($record, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
@@ -775,11 +773,12 @@ class ImportResearchBatchCommand extends Command
             $items = [];
             foreach ($record['pricing_observations'] as $po) {
                 if (is_array($po) && isset($po['item'], $po['amount_php'])) {
-                    $items[] = "{$po['item']}: PHP {$po['amount_php']}";
+                    $unit = is_string($po['unit'] ?? null) ? trim($po['unit']) : '';
+                    $items[] = trim("{$po['item']}: PHP {$po['amount_php']} {$unit}");
                 }
             }
             if (! empty($items)) {
-                $noteParts[] = 'Reported menu items (effective date unspecified, not a per-person budget range): '.implode(', ', $items).'.';
+                $noteParts[] = 'Reported prices (effective date unspecified, not a per-person budget range): '.implode(', ', $items).'.';
             }
         }
         if (! empty($unmappedAmenities)) {
@@ -876,9 +875,19 @@ class ImportResearchBatchCommand extends Command
         return array_values(array_unique($clean));
     }
 
-    private function ensureInformationSource(string $label): int
+    private function isGovernmentSource(string $url): bool
     {
-        $name = Str::limit("External Research Batch ({$label})", 155, '');
+        return str_ends_with(strtolower((string) parse_url($url, PHP_URL_HOST)), '.gov.ph');
+    }
+
+    private function ensureInformationSource(string $label, string $url, ?string $operatorUrl): int
+    {
+        [$prefix, $type] = match (true) {
+            $this->isGovernmentSource($url) => ['Government Research', 'official_tourism'],
+            $operatorUrl !== null && parse_url($operatorUrl, PHP_URL_HOST) === parse_url($url, PHP_URL_HOST) => ['External Research', 'official_website'],
+            default => ['Secondary Research', 'secondary'],
+        };
+        $name = Str::limit("{$prefix} Batch ({$label})", 155, '');
         $existing = DB::table('information_sources')->where('name', $name)->value('id');
         if ($existing) {
             return (int) $existing;
@@ -886,9 +895,9 @@ class ImportResearchBatchCommand extends Command
 
         return (int) DB::table('information_sources')->insertGetId([
             'name' => $name,
-            'source_type' => 'official_website',
+            'source_type' => $type,
             'base_url' => null,
-            'reliability_tier' => 'high',
+            'reliability_tier' => $type === 'secondary' ? 'standard' : 'high',
             'is_active' => true,
             'created_at' => now(),
             'updated_at' => now(),

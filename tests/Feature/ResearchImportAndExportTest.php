@@ -108,6 +108,34 @@ class ResearchImportAndExportTest extends TestCase
         }
     }
 
+    public function test_government_evidence_is_not_an_establishment_website(): void
+    {
+        $file = $this->writeJson('park.json', [
+            'schema_version' => '2.0',
+            'campaign_id' => 'R-initial',
+            'records' => [[
+                'name' => 'Example public garden',
+                'category' => 'nature',
+                'address' => 'Davao City',
+                'sources' => ['https://example.com/travel', 'https://davaocity.gov.ph/example'],
+                'evidence_level' => 'government directory and booking partner',
+                'publication_recommendation' => 'eligible',
+                'operating_status' => 'open',
+            ]],
+        ]);
+        $this->artisan('lakbay:import-research', ['file' => $file])->assertExitCode(0);
+        $this->assertDatabaseHas('destinations', ['official_name' => 'Example public garden', 'official_website_url' => null]);
+        $this->assertDatabaseHas('information_sources', [
+            'name' => 'Secondary Research Batch (park.json)',
+            'source_type' => 'secondary',
+            'reliability_tier' => 'standard',
+        ]);
+        $this->assertDatabaseHas('source_observations', [
+            'source_url' => 'https://davaocity.gov.ph/example',
+            'information_source_id' => DB::table('information_sources')->where('name', 'Government Research Batch (park.json)')->value('id'),
+        ]);
+    }
+
     public function test_dry_run_validates_without_persisting_records(): void
     {
         $file = $this->writeJson('dry-run.json', [
@@ -239,6 +267,11 @@ class ResearchImportAndExportTest extends TestCase
 
         $cafeId = DB::table('destinations')->where('official_name', 'Menu Observation Cafe')->value('id');
         $this->assertNotNull($cafeId);
+        $this->assertDatabaseMissing('operating_hours', ['destination_id' => $cafeId]);
+        $this->assertStringContainsString('morning: 07:00-11:00',
+            DB::table('verification_records')->where('destination_id', $cafeId)->value('evidence_notes'));
+        $this->assertStringContainsString('Americano: PHP 95 per menu item',
+            DB::table('verification_records')->where('destination_id', $cafeId)->value('evidence_notes'));
         $this->assertSame(0, DB::table('destination_prices')->where('destination_id', $cafeId)->count());
         $this->assertSame(2, DB::table('destination_amenities')->where('destination_id', $cafeId)->count());
 
@@ -260,6 +293,28 @@ class ResearchImportAndExportTest extends TestCase
         $this->assertSame(0, $secondReport['inserted']);
         $this->assertSame(0, $secondReport['published']);
         $this->assertSame(0, $secondReport['observations_added']);
+    }
+
+    public function test_split_service_is_not_reported_as_continuous_opening_hours(): void
+    {
+        $schedule = '11:00-14:00 and 17:00-21:00 daily';
+        $file = $this->writeJson('split.json', [
+            'schema_version' => '2.0',
+            'campaign_id' => 'R-initial',
+            'records' => [[
+                'name' => 'Split Service',
+                'category' => 'dining',
+                'address' => 'Davao City',
+                'sources' => ['https://example.com/split'],
+                'publication_recommendation' => 'eligible',
+                'operating_status' => 'open',
+                'opening_hours' => $schedule,
+            ]],
+        ]);
+        $this->artisan('lakbay:import-research', ['file' => $file])->assertExitCode(0);
+        $id = DB::table('destinations')->where('official_name', 'Split Service')->value('id');
+        $this->assertDatabaseMissing('operating_hours', ['destination_id' => $id]);
+        $this->assertStringContainsString($schedule, DB::table('verification_records')->where('destination_id', $id)->value('evidence_notes'));
     }
 
     public function test_lookalike_domain_hold_preserves_existing_published_destination(): void

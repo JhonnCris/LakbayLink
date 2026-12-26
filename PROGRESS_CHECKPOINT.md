@@ -1,5 +1,13 @@
 # LakbayLink — Progress Checkpoint
 
+## Finalization C2 | Codex | 2026-12-26
+
+After 13d71d5, imported reviewed subsets 03–07. Across all seven imports PostgreSQL gained 63 new destinations and one existing draft became public (Isla Reta). Confirmed 126 published, 27 drafts, two archived, 155 real total. All 64 publications have accepted observations (106). Each subset passed JSON Schema validation. Repeat previews matched 64 without new listings, destination updates, publications, observations or invalid records. Hours and amenity upserts can still replay. No external publication.
+
+Reconciled the local master (143 distinct normalized names) with reviewed subsets. Preserved prior observations and held pending recommendations. The master includes pre-existing owner edits. Refreshed research/exports. Importer distinguishes government and secondary evidence, retains price units and avoids treating split service as continuous hours in v2. Admin source types updated. Pint and 18 targeted tests passed (174 assertions before secondary-source classification, 175 after).
+
+Both full suites passed 99 tests and 673 assertions each (SQLite in memory and isolated PostgreSQL lakbaylink_test). Next, audit architecture and remaining workflows. Investigate missing geodata, photos, access and transport details. Verify fallback behavior for unknown fields. See docs/REAL_DESTINATION_CATALOG_REPORT.md. Keep all staging and production restrictions in effect.
+
 ## Finalization C1 | Codex | 2026-12-26
 
 Reviewed-local-02 added four listings and seven observations. PostgreSQL now has 74 published, 28 draft and two archived real listings. The 12 new publications across both reviewed subsets have accepted observations. Second preview returned four matches and no inserts, destination updates, new observations or publications. All 16 limited Wikidata searches completed. Two matches and one hold, no API publications. See docs/RESEARCH_API_EVALUATION.md.

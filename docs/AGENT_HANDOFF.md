@@ -1,6 +1,6 @@
 # LakbayLink development handoff
 
-Resume from [the latest checkpoint](../PROGRESS_CHECKPOINT.md). Reviewed subsets 01 and 02 are already in PostgreSQL. Keep the master and verified import evidence separate. Follow [the production gates](finalization/04_ACCEPTANCE.md) for Batches 8 and 9.
+Resume from [the latest checkpoint](../PROGRESS_CHECKPOINT.md). Reviewed subsets 01–07 are already in PostgreSQL. Keep the master and verified import evidence separate. Follow [the production gates](finalization/04_ACCEPTANCE.md) for Batches 8 and 9.
 
 Research imports require independent source review. Follow [the schema rules](../research/schema/README.md) before using the master file. Its publication recommendations include unresolved operating status.
 

@@ -1,0 +1,197 @@
+{
+  "schema_version": "2.0",
+  "dataset_id": "reviewed-local-04",
+  "campaign_id": "R-initial",
+  "research_date": "2026-12-26",
+  "records": [
+    {
+      "name": "Twelve Coffee - Ecoland",
+      "category": "cafes",
+      "address": "Unit 3, R8 Building, 226 Eagle Street, Ecoland, Talomo, Davao City",
+      "city": "davao-city",
+      "sources": [
+        "https://twelvecoffee.ph/store-location/davao-ecoland/"
+      ],
+      "description": "The Kidapawan roastery’s Davao coffee shop is on Eagle Street. It opens later on Sundays.",
+      "review": "The operator identifies the Ecoland unit and gives hours for each day.",
+      "opening_hours": "Mon-Thu 10:00-22:00, Fri-Sat 10:00-midnight, Sun 13:00-21:00",
+      "publication_recommendation": "eligible",
+      "operating_status": "open",
+      "evidence_level": "operator website"
+    },
+    {
+      "name": "Knto Cinco - Lapu-Lapu",
+      "category": "cafes",
+      "address": "Crossroads Building, Porras corner Lapu-Lapu Street, Obrero, Davao City",
+      "city": "davao-city",
+      "sources": [
+        "https://kntocinco.com/",
+        "https://kntocinco.com/blogs/a-coffee-shop-in-lapu-lapu-obrero-davao-coffee-and-food-made-in-house/a-coffee-shop-in-lapu-lapu-obrero-davao-coffee-and-food-made-in-house"
+      ],
+      "description": "Specialty coffee and meals in the Crossroads Building in Obrero. The café shares a building with Ta-Cow.",
+      "review": "Operator lists two branches with different hours. No generic parent listing.",
+      "opening_hours": "Mon-Tue noon-midnight, Wed-Sun 08:00-midnight",
+      "publication_recommendation": "eligible",
+      "operating_status": "open",
+      "evidence_level": "operator website"
+    },
+    {
+      "name": "Knto Cinco - Puan",
+      "category": "cafes",
+      "address": "Block 5 Lot 9 Genesis Street, Carmelo Homes Subdivision, Puan, Talomo, Davao City",
+      "city": "davao-city",
+      "sources": [
+        "https://kntocinco.com/",
+        "https://kntocinco.com/blogs/a-coffee-shop-in-lapu-lapu-obrero-davao-coffee-and-food-made-in-house/a-coffee-shop-in-lapu-lapu-obrero-davao-coffee-and-food-made-in-house"
+      ],
+      "description": "The Puan coffee shop is inside Carmelo Homes, off the road beside Phoenix Puan.",
+      "review": "The operator lists the house address and hours separately from Lapu-Lapu.",
+      "opening_hours": "Mon-Tue noon-midnight, Wed-Sun 10:00-midnight",
+      "publication_recommendation": "eligible",
+      "operating_status": "open",
+      "evidence_level": "operator website"
+    },
+    {
+      "name": "Green Coffee (Lanang)",
+      "category": "cafes",
+      "address": "J.P. Laurel Avenue corner N. Arroyo, Lanang, Davao City",
+      "city": "davao-city",
+      "sources": [
+        "https://www.thegreencoffee.com/stores"
+      ],
+      "description": "Late-night coffee shop at the N. Arroyo intersection in Lanang.",
+      "review": "Operator lists Lanang separately from the Marfori branch. Closing time is the following morning.",
+      "opening_hours": "07:00 to 04:00 the next day",
+      "publication_recommendation": "eligible",
+      "operating_status": "open",
+      "evidence_level": "operator website"
+    },
+    {
+      "name": "Green Coffee (Diversion)",
+      "category": "cafes",
+      "address": "Diversion Road, Matina Balusong, Davao City",
+      "city": "davao-city",
+      "sources": [
+        "https://www.thegreencoffee.com/stores"
+      ],
+      "description": "Green Coffee’s Matina Balusong branch serves customers on Diversion Road into the early morning.",
+      "review": "Operator lists this separately from Ecoland and Marfori.",
+      "opening_hours": "07:00 to 04:00 the next day",
+      "publication_recommendation": "eligible",
+      "operating_status": "open",
+      "evidence_level": "operator website"
+    },
+    {
+      "name": "Starbucks - Damosa IT Park Drive-Thru",
+      "category": "cafes",
+      "address": "Damosa Complex, Mamay Road, Barangay Angliongto, Lanang, Davao City",
+      "city": "davao-city",
+      "sources": [
+        "https://www.starbucks.ph/stores"
+      ],
+      "description": "Coffee stop with drive-through service in the Damosa complex on Mamay Road.",
+      "review": "Operator store finder confirms the drive-through branch. No chain-wide hours applied.",
+      "publication_recommendation": "eligible",
+      "operating_status": "open",
+      "evidence_level": "operator website"
+    },
+    {
+      "name": "The Coffee Bean & Tea Leaf - Abreeza",
+      "category": "cafes",
+      "address": "Abreeza Mall, J.P. Laurel Avenue, Bajada, Davao City",
+      "city": "davao-city",
+      "sources": [
+        "https://www.coffeebean.com.ph/holidayhours2026/"
+      ],
+      "description": "Coffee and tea shop at Abreeza Mall on J.P. Laurel Avenue.",
+      "review": "Operator lists Abreeza under Davao in its December 2026 holiday schedule. Holiday hours do not establish regular hours.",
+      "publication_recommendation": "eligible",
+      "operating_status": "open",
+      "evidence_level": "operator website"
+    },
+    {
+      "name": "Kuya J - SM Ecoland",
+      "category": "dining",
+      "address": "EA 148-149A, SM Annex Building, Quimpo Boulevard, Ecoland, Davao City",
+      "city": "davao-city",
+      "sources": [
+        "https://kuyaj.ph/branches/sm-ecoland/"
+      ],
+      "description": "Filipino restaurant in the SM Ecoland annex with a function room.",
+      "review": "Official branch listing gives the unit numbers and branch phone. Confirm group availability directly.",
+      "contact": {
+        "phone": "09199112089"
+      },
+      "publication_recommendation": "eligible",
+      "operating_status": "open",
+      "evidence_level": "operator website"
+    },
+    {
+      "name": "Waling Waling Cafe",
+      "category": "dining",
+      "address": "Ground floor, Acacia Hotel Davao, J.P. Laurel Avenue, Lanang, Davao City",
+      "city": "davao-city",
+      "sources": [
+        "https://acaciahotelsdavao.com/dining/",
+        "https://acaciahotelsdavao.com/contact-us/"
+      ],
+      "description": "All-day restaurant serving local and regional dishes on the ground floor of Acacia Hotel Davao.",
+      "review": "Hotel confirms daily service and floor. Check hotel visitor policies.",
+      "opening_hours": "06:00-22:00 daily",
+      "publication_recommendation": "eligible",
+      "operating_status": "open",
+      "evidence_level": "operator website"
+    },
+    {
+      "name": "Luk Foo Palace",
+      "category": "dining",
+      "address": "Third floor, Acacia Hotel Davao, J.P. Laurel Avenue, Lanang, Davao City",
+      "city": "davao-city",
+      "sources": [
+        "https://acaciahotelsdavao.com/dining/",
+        "https://acaciahotelsdavao.com/contact-us/"
+      ],
+      "description": "Cantonese restaurant on the third floor of Acacia Hotel Davao.",
+      "review": "The operator lists this restaurant separately from the ground-floor café. Confirm nonresident access.",
+      "opening_hours": "11:00 to 22:00",
+      "publication_recommendation": "eligible",
+      "operating_status": "open",
+      "evidence_level": "operator website"
+    },
+    {
+      "name": "Cafe Uno - Waterfront Insular Hotel Davao",
+      "category": "dining",
+      "address": "Lobby level, Waterfront Insular Hotel Davao, Lanang, Davao City",
+      "city": "davao-city",
+      "sources": [
+        "https://www.waterfronthotels.com.ph/waterfront-insular-hotel-davao/wihd-dining-fb/cafe-uno/",
+        "https://www.waterfronthotels.com.ph/wihd_contact/"
+      ],
+      "description": "Lobby restaurant serving local and international dishes. Breakfast and à la carte service are available every day.",
+      "review": "Hotel lists separate weekend meal services. Check reservations before visiting.",
+      "opening_hours": "Breakfast 06:00-10:00, à la carte 10:00-21:00 daily. Fri-Sun lunch 11:30-14:30 and dinner 17:30-21:30.",
+      "contact": {
+        "phone": "09397688178"
+      },
+      "publication_recommendation": "eligible",
+      "operating_status": "open",
+      "evidence_level": "operator website"
+    },
+    {
+      "name": "VANDA - Park Inn by Radisson Davao",
+      "category": "dining",
+      "address": "Park Inn by Radisson Davao, S.P. Dacudao Loop, Lanang, Davao City",
+      "city": "davao-city",
+      "sources": [
+        "https://www.radissonhotels.com/en-us/hotels/park-inn-davao/dining",
+        "https://www.radissonhotels.com/en-us/hotels/park-inn-davao/contact"
+      ],
+      "description": "Walk-in restaurant at Park Inn serving a breakfast buffet and à la carte meals. Vegetarian and vegan options are available.",
+      "review": "Hotel confirms walk-in service. General hotel breakfast hours differ from the restaurant listing. Confirm the buffet cutoff with staff.",
+      "opening_hours": "À la carte 06:00 to 23:00",
+      "publication_recommendation": "eligible",
+      "operating_status": "open",
+      "evidence_level": "operator website"
+    }
+  ]
+}

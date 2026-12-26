@@ -1,19 +1,19 @@
 {
     "export_type": "coverage_gaps",
     "schema_version": "2.0",
-    "generated_at": "2026-12-25T06:40:34+00:00",
+    "generated_at": "2026-12-26T02:38:19+00:00",
     "completeness_summary": {
-        "total_real": 92,
-        "published": 62,
-        "draft": 28,
+        "total_real": 155,
+        "published": 126,
+        "draft": 27,
         "archived": 2,
         "verified_coordinates": 20,
         "confirmed_pricing": 26,
-        "confirmed_hours": 25,
-        "official_website": 78,
-        "contact_phone": 29,
-        "contact_email": 13,
-        "amenities_mapped": 19,
+        "confirmed_hours": 28,
+        "official_website": 124,
+        "contact_phone": 56,
+        "contact_email": 32,
+        "amenities_mapped": 24,
         "accessibility_notes": 0,
         "visitor_policies": 3,
         "transportation_guidance": 0,
@@ -26,87 +26,87 @@
             "category": "dining",
             "campaign_id": "R01",
             "planning_target": 25,
-            "published": 9,
+            "published": 25,
             "draft": 7,
             "archived": 0,
-            "gap_to_target": 16
+            "gap_to_target": 0
         },
         {
             "category": "cafes",
             "campaign_id": "R02",
             "planning_target": 20,
-            "published": 12,
+            "published": 20,
             "draft": 4,
             "archived": 0,
-            "gap_to_target": 8
+            "gap_to_target": 0
         },
         {
             "category": "beaches",
             "campaign_id": "R03",
             "planning_target": 20,
-            "published": 8,
-            "draft": 7,
+            "published": 20,
+            "draft": 6,
             "archived": 1,
-            "gap_to_target": 12
+            "gap_to_target": 0
         },
         {
             "category": "hotels",
             "campaign_id": "R04",
             "planning_target": 20,
-            "published": 8,
+            "published": 20,
             "draft": 1,
             "archived": 1,
-            "gap_to_target": 12
+            "gap_to_target": 0
         },
         {
             "category": "stays",
             "campaign_id": "R05",
             "planning_target": 10,
-            "published": 3,
+            "published": 10,
             "draft": 0,
             "archived": 0,
-            "gap_to_target": 7
+            "gap_to_target": 0
         },
         {
             "category": "nature",
             "campaign_id": "R06",
             "planning_target": 10,
-            "published": 9,
+            "published": 10,
             "draft": 1,
             "archived": 0,
-            "gap_to_target": 1
+            "gap_to_target": 0
         },
         {
             "category": "culture",
             "campaign_id": "R07",
             "planning_target": 10,
-            "published": 6,
+            "published": 11,
             "draft": 3,
             "archived": 0,
-            "gap_to_target": 4
+            "gap_to_target": 0
         },
         {
             "category": "recreation",
             "campaign_id": "R08",
             "planning_target": 10,
-            "published": 7,
+            "published": 10,
             "draft": 5,
             "archived": 0,
-            "gap_to_target": 3
+            "gap_to_target": 0
         }
     ],
     "geographic_distribution": [
         {
             "city": "davao-city",
-            "published": 45,
+            "published": 97,
             "draft": 19
         },
         {
             "city": "samal-island",
-            "published": 17,
-            "draft": 9
+            "published": 29,
+            "draft": 8
         }
     ],
-    "total_published": 62,
+    "total_published": 126,
     "total_planning_target": 125
 }

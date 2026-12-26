@@ -1,0 +1,185 @@
+{
+  "schema_version": "2.0",
+  "dataset_id": "reviewed-local-05",
+  "campaign_id": "R-initial",
+  "research_date": "2026-12-26",
+  "records": [
+    {
+      "name": "Vales Beach Resort Complex & Hotel",
+      "category": "beaches",
+      "address": "Daliao-Lipadas, Toril, Davao City",
+      "city": "davao-city",
+      "sources": [
+        "https://valescomplex.com/cottages.php"
+      ],
+      "description": "Black-sand beach in Toril with shaded cottages for day visits and overnight sessions.",
+      "review": "The operator provides separate cottage sessions and a booking calendar. Hotel room check-in times differ from cottage hours.",
+      "opening_hours": "Cottage day session 06:00-17:00, overnight 18:00-05:00",
+      "contact": {
+        "phone": [
+          "+639175582013",
+          "+639456497690"
+        ],
+        "email": "inquiry@valescomplex.com"
+      },
+      "publication_recommendation": "eligible",
+      "operating_status": "open",
+      "evidence_level": "operator website"
+    },
+    {
+      "name": "Davao Hub Bed & Breakfast",
+      "category": "stays",
+      "address": "482 General Luna Street, Poblacion District, Davao City",
+      "city": "davao-city",
+      "sources": [
+        "https://davaohubbnb.com/"
+      ],
+      "description": "Bed and breakfast on General Luna Street in central Davao.",
+      "review": "The property lists its full address and accepts direct booking requests. Confirm meal inclusions before reserving.",
+      "contact": {
+        "phone": "+639687213080",
+        "email": "davaohub1@gmail.com"
+      },
+      "publication_recommendation": "eligible",
+      "operating_status": "open",
+      "evidence_level": "operator website"
+    },
+    {
+      "name": "Hotel Emilia",
+      "category": "hotels",
+      "address": "F. Torres Street, Davao City",
+      "city": "davao-city",
+      "sources": [
+        "https://www.hotelemilia.ph/"
+      ],
+      "description": "Boutique hotel on F. Torres Street with rooms and suites for families.",
+      "review": "The operator also identifies the property as Hotel Vicente Davao. Treat the names as one property.",
+      "contact": {
+        "phone": "09171189420"
+      },
+      "publication_recommendation": "eligible",
+      "operating_status": "open",
+      "evidence_level": "operator website",
+      "aliases": [
+        "Hotel Vicente Davao"
+      ]
+    },
+    {
+      "name": "Hotel Sogo - Davao",
+      "category": "hotels",
+      "address": "Km 4 J.P. Laurel Avenue, Buhangin, Davao City",
+      "city": "davao-city",
+      "sources": [
+        "https://www.hotelsogo.com/branches/davao"
+      ],
+      "description": "Hotel with 12-hour and 24-hour room options on J.P. Laurel Avenue.",
+      "review": "Operator lists different weekday and weekend rates. Check the stay duration before comparing prices.",
+      "contact": {
+        "phone": "09685354157"
+      },
+      "publication_recommendation": "eligible",
+      "operating_status": "open",
+      "evidence_level": "operator website"
+    },
+    {
+      "name": "GreenWindows Dorm and Hotel",
+      "category": "stays",
+      "address": "1034 Mt. Apo Street, Poblacion District, Davao City",
+      "city": "davao-city",
+      "sources": [
+        "https://greenwindowsdormitel.com/en/"
+      ],
+      "description": "Lodging on Mt. Apo Street with a mix of rooms and suites. Bring a valid ID for check-in.",
+      "review": "Operator lists check-in from 14:00 and checkout by noon. Its activity facilities at other addresses are not part of this listing.",
+      "publication_recommendation": "eligible",
+      "operating_status": "open",
+      "evidence_level": "operator website",
+      "contact": {
+        "email": "greenwindowsdormitel@gmail.com"
+      }
+    },
+    {
+      "name": "La Parilla - Waterfront Insular Hotel Davao",
+      "category": "dining",
+      "address": "Garden, Waterfront Insular Hotel Davao, Lanang, Davao City",
+      "city": "davao-city",
+      "sources": [
+        "https://www.waterfronthotels.com.ph/waterfront-insular-hotel-davao/wihd-dining-fb/la-parilla/",
+        "https://www.waterfronthotels.com.ph/wihd_contact/"
+      ],
+      "description": "Outdoor restaurant serving grilled seafood in the hotel garden.",
+      "review": "Operator lists dinner service. Confirm table availability and guest access.",
+      "opening_hours": "18:00 to 22:00",
+      "contact": {
+        "phone": "09397688178"
+      },
+      "publication_recommendation": "eligible",
+      "operating_status": "open",
+      "evidence_level": "operator website"
+    },
+    {
+      "name": "Pizzaiolo - Waterfront Insular Hotel Davao",
+      "category": "dining",
+      "address": "Lobby level, Waterfront Insular Hotel Davao, Lanang, Davao City",
+      "city": "davao-city",
+      "sources": [
+        "https://www.waterfronthotels.com.ph/waterfront-insular-hotel-davao/wihd-dining-fb/pizzaiolo/",
+        "https://www.waterfronthotels.com.ph/wihd_contact/"
+      ],
+      "description": "Lobby-level dining venue overlooking the hotel grounds.",
+      "review": "Hotel confirms the outlet and its daily service. Confirm reservations directly.",
+      "opening_hours": "10:00-22:00 daily",
+      "contact": {
+        "phone": "09397688178"
+      },
+      "publication_recommendation": "eligible",
+      "operating_status": "open",
+      "evidence_level": "operator website"
+    },
+    {
+      "name": "Kembali Vista Villa",
+      "category": "stays",
+      "city": "samal-island",
+      "address": "Kembali Coast Residential Resort, Kaputian, Samal Island",
+      "sources": [
+        "https://kembalivistavilla.com/",
+        "https://kembalivistavilla.com/en/map",
+        "https://kembalivistavilla.com/en/contact"
+      ],
+      "contact": {
+        "phone": "+639455118598"
+      },
+      "description": "Group villa inside Kembali Coast in Kaputian. From Babak, follow the main road through Peñaplata toward Kaputian.",
+      "operating_status": "open",
+      "publication_recommendation": "eligible_with_access_caveat",
+      "evidence_level": "operator website",
+      "review": "Operator provides bookings and directions. This is a residential resort. Arrange gate access with the host before arrival."
+    },
+    {
+      "name": "Hayahay Beach Resort",
+      "category": "beaches",
+      "city": "samal-island",
+      "address": "Barangay Aundanao, Samal Island, Davao del Norte",
+      "sources": [
+        "https://hayahayresortsamal.com/"
+      ],
+      "description": "Beach resort with group cabanas and overnight packages. Bring food because the resort has no restaurant. Part of the access road is unpaved.",
+      "operating_status": "open",
+      "publication_recommendation": "eligible_with_access_caveat",
+      "evidence_level": "operator website",
+      "review": "The operator lists a Taklobo day package for up to 15 people, 08:00 to 17:00. Confirm rates and transport directly. A booking requires confirmation.",
+      "pricing_observations": [
+        {
+          "item": "Taklobo weekday day package",
+          "amount_php": 4000,
+          "unit": "per group"
+        },
+        {
+          "item": "Taklobo weekend day package",
+          "amount_php": 5000,
+          "unit": "per group"
+        }
+      ]
+    }
+  ]
+}

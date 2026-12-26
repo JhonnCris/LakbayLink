@@ -19,6 +19,7 @@
                 <option value="lgu">LGU tourism office</option>
                 <option value="official_website">Official website</option>
                 <option value="licensed_dataset">Licensed dataset</option>
+                <option value="secondary">Secondary source</option>
                 <option value="admin_submission">Admin submission</option>
             </select>
             <select name="reliability_tier" class="min-h-10 rounded-md border border-border-subtle bg-canvas px-2 text-xs">
