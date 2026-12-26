@@ -215,7 +215,7 @@ export default function destinationMap() {
         },
         draw(center = false) {
             if (!map) return;
-            const points = this.filtered;
+            const points = line ? this.filtered.filter(p => p.slug === this.selected) : this.filtered;
             const focus = points.find(p => p.slug === this.selected);
             if (center) {
                 if (focus) map.setView([focus.lat,focus.lng], 16, { animate:false });
@@ -258,8 +258,11 @@ export default function destinationMap() {
         resetRoute(clearStart = false) {
             requestId++;
             clearTimeout(timer);
-            line?.remove();
-            line = null;
+            if (line) {
+                line.remove();
+                line = null;
+                if (session) this.draw();
+            }
             this.plan = null;
             this.routeStatus = '';
             this.picking = this.locating = this.locationError = false;
@@ -351,6 +354,7 @@ export default function destinationMap() {
                     userDot.bringToFront();
                     this.plan = plan;
                     this.routeStatus = 'ready';
+                    this.draw();
                     this.recenter();
                 };
                 timer = setTimeout(fail, 20000);

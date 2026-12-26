@@ -2,6 +2,8 @@
 
 ## On-device route guidance · 27 December 2026
 
+Render confirmed `4d3d58a` after [CI 52015176608](https://github.com/JhonnCris/LakbayLink/actions/runs/52015176608). Production matched all 98 pins and all 156 database IDs, slugs and statuses (127 published, 27 draft, 2 archived). Chrome at 390 and 1366 px verified road and walking guidance from a simulated origin, gallery position, Back, search, pagination and guest trips. A follow-up hides nearby clusters during guidance because they covered the starting point on mobile. Closing directions restores markers and clears the origin.
+
 The route preview uses a local road graph and an on-demand browser worker. Driving and walking follow mapped roads between nearby access points. Travel times exclude live traffic, stops and ferries. Manual pins work without location permission. Google navigation, area exploration and photo or review searches open separately. No account, database or paid service changes.
 
 The 127 published places include 9 mapped entrances, 29 point features, 45 approximate areas, 15 surrounding venues and 29 without reliable pins. Map evidence comes from OpenStreetMap, not on-site inspection. The previous external-only route guidance is superseded.

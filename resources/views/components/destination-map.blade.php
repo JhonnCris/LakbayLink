@@ -66,8 +66,9 @@
                         </div>
                         <div class="space-y-2" x-show="place.point && !failedMap && !loadingMap && points.length">
                             <div class="flex flex-wrap gap-1.5">
-                                <button type="button" class="map-action grow" @click="routing = !routing" :aria-expanded="routing.toString()">
-                                    <i class="ph ph-path" aria-hidden="true"></i>{{ __('lakbay.detail.directions') }}
+                                <button type="button" class="map-action grow" @click="if (routing) resetRoute(true); routing = !routing" :aria-expanded="routing.toString()">
+                                    <i class="ph ph-path" aria-hidden="true"></i>
+                                    <span x-text="routing ? @js(__('lakbay.map.close_directions')) : @js(__('lakbay.detail.directions'))"></span>
                                 </button>
                                 <button type="button" class="inline-flex min-h-11 grow items-center justify-center gap-1 rounded-lg bg-forest px-3 font-semibold text-white hover:bg-forest-hover"
                                         @click="locate()" :disabled="locating" aria-describedby="location-privacy">
@@ -106,7 +107,7 @@
                                             <ol class="list-decimal space-y-2 pl-5">
                                                 <template x-for="(item,index) in plan.steps" :key="index">
                                                     <li>
-                                                        <strong x-text="turns[item.action]"></strong>
+                                                        <strong x-text="turns[item.action]"></strong> ·
                                                         <span x-text="item.stairs ? @js(__('lakbay.map.stairs')) : item.name || @js(__('lakbay.map.road'))"></span>
                                                         · <span x-text="distance(item.meters)"></span>
                                                     </li>

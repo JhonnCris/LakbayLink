@@ -2,6 +2,7 @@
 
 return [
     'map' => [
+        'close_directions' => 'Close directions',
         'reviews' => 'View photos and reviews on Google Maps',
         'around' => 'Explore in Google Maps',
         'show' => 'Show details',

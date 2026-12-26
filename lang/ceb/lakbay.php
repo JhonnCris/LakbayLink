@@ -2,6 +2,7 @@
 
 return [
     'map' => [
+        'close_directions' => 'Isira ang ruta',
         'reviews' => 'Mga litrato ug review sa Google Maps',
         'around' => 'Tan-awa ang palibot sa Google Maps',
         'show' => 'Ipakita ang detalye',
