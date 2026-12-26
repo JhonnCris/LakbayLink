@@ -167,7 +167,7 @@
     <!-- Unified Responsive Search & Contextual Filter Toolbar -->
     <section class="relative overflow-x-clip border-b border-border-subtle bg-canvas py-5" aria-label="Search and refine">
         <x-cartographic-bg variant="heading" />
-        <div class="lakbay-container relative z-10 space-y-3">
+        <div class="lakbay-container relative space-y-3">
             <div class="flex flex-wrap items-stretch gap-2.5">
                 <form
                     action="{{ route('explore') }}"
@@ -319,7 +319,7 @@
     </section>
 
     <!-- Results + Optional Map Split -->
-    <div class="lakbay-container py-7">
+    <div class="lakbay-container isolate py-7">
         <div class="mb-5 flex flex-wrap items-baseline justify-between gap-3">
             <h1 class="font-serif text-[clamp(1.65rem,2.6vw,2.1rem)] font-medium text-ink" x-text="headingText">
                 Places in {{ in_array($activeFilters['area'], ['samal', 'samal-island'], true) ? 'Samal Island' : (in_array($activeFilters['area'], ['davao', 'davao-city'], true) ? 'Davao City' : 'Davao & Samal') }}

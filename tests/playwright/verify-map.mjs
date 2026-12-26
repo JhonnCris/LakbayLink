@@ -131,6 +131,13 @@ try {
                 assert.equal(color, 'rgb(145, 76, 46)');
             }
             assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), path + ' overflow at ' + width);
+            if (path === '/explore') {
+                await page.locator('[aria-controls="contextual-filters"]').click();
+                await page.locator('#filter-area').selectOption('samal-island');
+                await page.locator('#contextual-filters button[type="submit"]').click();
+                await page.waitForURL(url => url.pathname === '/explore' && url.searchParams.get('area') === 'samal-island');
+                assert.equal(await page.locator('#filter-area').inputValue(), 'samal-island');
+            }
         }
     }
 
