@@ -1,5 +1,9 @@
 # LakbayLink — Progress Checkpoint
 
+## C21 restricted release 6399074
+
+Render confirmed 6399074 live on restricted Free staging after CI 51931747812 passed. HTTPS health 200, anonymous root 401, gated Explore 200. Neon status-group digests unchanged for 127 published, 27 draft and 2 archived. Admin MFA, four maintenance completions and logout verified. The daily timer was enabled, but no schedule event appeared by 10:07 UTC for the 09:57 slot. Hosted dispatch 51930820424 passed.
+
 ## C21 maintenance and release evidence
 
 CI passed for 1ebed0b. Four daily maintenance tasks ran against Neon with a separate limited role. GitHub dispatch 51930820424 confirmed all four replay skips. The daily 09:57 UTC timer still needs independent event evidence. All catalog digests still match. Render last confirmed 18b2794. No public launch.

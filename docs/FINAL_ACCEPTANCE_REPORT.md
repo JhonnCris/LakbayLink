@@ -1,5 +1,9 @@
 # LakbayLink — Final Acceptance Report
 
+## C21 restricted release 6399074
+
+CI 51931747812 passed. Render reported 6399074 live. Anonymous requests received 401. Gated Explore and health returned 200. No catalog digest changed and zero decided submissions retained proof. Playwright confirmed MFA, four completed maintenance events at 390 and 1366 pixels, and logout redirect. Isolated guest search returned 200 with the Explore canonical and no browser challenge. Titles, descriptions, Open Graph image and URLs passed. Warm health, login and Explore samples before and after rollout were 277/258 ms, 4127/3280 ms and 4574/3772 ms respectively. The initial idle health request took 23.7 seconds. Single samples cannot establish a speedup. The daily timer was enabled, but no schedule event appeared by 10:07 UTC for the 09:57 slot. Hosted dispatch 51930820424 passed.
+
 ## C21 maintenance and release evidence
 
 PostgreSQL passed 139 tests with 1,255 assertions. SQLite passed 136 with three skips and 1,229 assertions. Pint and isolated level 5 Larastan passed. The isolated vendor test preserved decision history across revision, resubmission, rejection and approval. Only the final decision published one fixture. Notification assertions used fakes. Mailjet independently reported an active staging sender and eight sent messages (two verification, one password, five business). Prior Gmail tests confirmed Spam placement. No claim of inbox placement or hosted approval delivery. Public Docker Chromium passed guest access, draft 404, protected redirects, noindex, canonicals, Open Graph titles, robots and sitemap. No ADB device was connected.

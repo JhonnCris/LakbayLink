@@ -1,5 +1,9 @@
 # Production readiness
 
+## C21 restricted release 6399074
+
+Restricted release 6399074 passed CI and hosted smoke checks. Mandatory cost remains ₱0 per month. The daily timer was enabled, but no schedule event appeared by 10:07 UTC for the 09:57 slot. Hosted dispatch 51930820424 passed. The 13 local image advisories, mail placement, weekly source readiness, physical Android checks and separate launch authorization remain open. The local Scout scan does not attest to the exact hosted image. Backup and recovery are owner-deferred.
+
 ## C21 maintenance and release evidence
 
 The daily runner is enabled on a standard public-repository GitHub runner with a 12-minute timeout. The daily 09:57 UTC timer still needs independent event evidence. Weekly collection still needs source eligibility and retry validation. Docker Scout flagged 2 Critical and 33 High on Bookworm. The patched PHP 8.4 Apache Trixie build passed both Docker modes and reduced this to 2 Critical and 11 High with no listed fix. CVE-2026-151128 and CVE-2026-151129 affect Perl Module::Load. No direct application use found. A simulated Perl removal would also remove Apache. Keep the release gate closed. No public launch. Gmail inbox placement, sender-domain control, physical Android and final hosted release verification remain open. Backup and recovery are owner-deferred.

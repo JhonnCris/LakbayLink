@@ -1,5 +1,9 @@
 # LakbayLink development handoff
 
+## C21 restricted release 6399074
+
+Keep 6399074 restricted. Verify the next schedule event in Actions and match its UTC completion with Operations. The daily timer was enabled, but no schedule event appeared by 10:07 UTC for the 09:57 slot. Hosted dispatch 51930820424 passed. Do not count dispatch as cron. Keep collection disabled until there is a suitable feed and a separately reviewed authorization path. Recheck package advisories before release. Physical Android unavailable. No restore exercise or public activation authorized.
+
 ## C21 maintenance and release evidence
 
 Keep staging restricted. GitHub environment staging-maintenance accepts main only. Disable the daily job by setting the repository variable LAKBAY_MAINTENANCE to disabled. Do not rerun the native scheduler in parallel. The initial manual snapshot included runner log size, which must be excluded from Render reporting. 1ebed0b excludes that measurement. Weekly collection remains disabled. The single configured source homepage returned HTTP 200 with CollectionPage and site navigation metadata. No destination items were evident in the structured data. The maintenance role has no source write permissions. Do not repeat the synthetic approval against live catalog data.
