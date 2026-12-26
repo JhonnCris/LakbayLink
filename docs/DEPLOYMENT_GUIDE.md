@@ -4,11 +4,15 @@
 
 Use only Cris's workspace and lakbaylink-staging-c21 in Singapore. The existing public Git connection uses main, Docker, manual deployment and /_health. Verify the live revision before making changes. Apache requires user review and STAGING_PASSWORD for pages and assets. The health alias checks Apache only. Test /up and /explore separately through the gate. Never roll back to a pre-gate Dockerfile.
 
-Local .env.c21.render contains the generated runtime settings, .env.c21.local the staging database owner connection and .env.c21.mail the dedicated sender credentials. All three are Git-ignored. Never print or commit them. Do not upload the owner connection or test recipient to Render. Preserve APP_KEY. The runtime uses DB_SSLMODE=verify-full, encrypted secure database sessions, database cache and synchronous queues. Keep MAIL_MAILER=array until the secondary sender is verified. Then use mailjet with the separate credentials and verify delivery.
+Local .env.c21.render contains the generated runtime settings, .env.c21.local the staging database owner connection and .env.c21.mail the dedicated sender credentials. All three are Git-ignored. Never print or commit them. Do not upload the owner connection or test recipient to Render. Preserve APP_KEY. The runtime uses DB_SSLMODE=verify-full, encrypted secure database sessions, database cache and synchronous queues. Render uses the verified staging Mailjet sender. The original local runtime file still specifies array. Restore the dedicated delivery settings separately. Gmail placed the test messages in Spam.
 
 The Windows user-protected backup under %LOCALAPPDATA%/LakbayLink/c21-20261226134225 contains catalog.dpapi and runtime.dpapi. Decrypt using ProtectedData.Unprotect with CurrentUser on the same Windows profile. Pipe the custom archive into pg_restore -e --no-owner --no-acl against a new isolated database only. Recreate runtime grants separately. Compare digests before switching. This local backup depends on the Windows profile. No off-device or automatic backup yet.
 
-The five Laravel schedules still need an external runner. Four are daily and source collection is weekly. Do not rely on a sleeping web instance or use keep-alives. Validate durable duplicate prevention, failed runs and source eligibility before enabling automatic collection.
+### External maintenance (not activated)
+
+Run `php artisan lakbay:maintenance` once daily in UTC from a trusted CLI runner with a job timeout shorter than the 30-minute lock. Use this instead of running the native schedule alongside it. The four daily tasks check stale listings, prune analytics, snapshot resources and expire evidence. Use the same database for cache and application writes. Completion keys last 48 hours. Clearing cache removes replay protection. Retry failed jobs the same UTC day and review missed runs manually.
+
+The optional `--include-collection` flag allows Sunday collection. Leave it off until source permissions and retries across multiple sources are verified. Successful source work can repeat after a partial failure. No web endpoint, external secrets or keep-alive job was added. Require isolated credentials, protected execution, failure alerts and live timing evidence before sign-off.
 
 ## C20 restricted staging only
 

@@ -1,5 +1,9 @@
 # LakbayLink — Progress Checkpoint
 
+## C21 restricted rollout and maintenance rehearsal
+
+Render confirmed ae54bbc live in restricted staging. Application code matches 6357e5d. Before and after deployment HTTPS health returned 200, anonymous root 401 and gated Explore 200. All three Neon digests matched (127 published, 27 draft, 2 archived). The maintenance CLI passed isolated checks. Hosted scheduling remains disabled.
+
 ## C21 safe pause after 6357e5d
 
 GitHub application revision 6357e5d passed isolated Larastan level 5, PostgreSQL (133 tests), SQLite (130 passed, 3 skipped), Pint, Vite and Playwright with axe. The production Docker image from that commit passed local checks for health (200), restricted root (401), gated login (200) and noindex. Render last confirmed 5c7dc09. No rollout of 6357e5d yet. Catalog digests unchanged across 127 published, 27 draft and 2 archived records.

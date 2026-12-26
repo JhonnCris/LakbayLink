@@ -1,5 +1,9 @@
 # LakbayLink development handoff
 
+## C21 restricted rollout and maintenance rehearsal
+
+Render runs ae54bbc. Do not repeat that rollout. The next commit adds the external maintenance command only. Rehearse a protected trigger with isolated data before granting access to staging. Verify source eligibility and per-source recovery before weekly collection. Continue performance, recovery, inbox placement, hosted approval isolation and security gates. No public launch.
+
 ## C21 safe pause after 6357e5d
 
 GitHub application revision 6357e5d passed isolated Larastan level 5, PostgreSQL (133 tests), SQLite (130 passed, 3 skipped), Pint, Vite and Playwright with axe. The production Docker image from that commit passed local checks for health (200), restricted root (401), gated login (200) and noindex. Render last confirmed 5c7dc09. No rollout of 6357e5d yet. Catalog digests unchanged across 127 published, 27 draft and 2 archived records.

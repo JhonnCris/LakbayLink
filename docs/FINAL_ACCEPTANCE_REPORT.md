@@ -1,5 +1,9 @@
 # LakbayLink — Final Acceptance Report
 
+## C21 restricted rollout and maintenance rehearsal
+
+Render Events confirmed ae54bbc live with matching catalog digests and restricted access. The new maintenance command passed two tests and 18 assertions each on SQLite and PostgreSQL 18. Covered overlap refusal, daily rollover, snapshot deduplication, a rejected local source fixture, retry after disabling that source and no publication. Pint and isolated level 5 analysis passed. No external clock or live source was exercised.
+
 ## C21 reviewer acceptance and analysis
 
 Local level 5 Larastan passed with zero findings. PostgreSQL 18 passed 133 tests and 1,156 assertions. SQLite passed 130 with 1,130 assertions and three skips. Pint, Vite and Playwright with axe passed. On staging the owner dashboard and form returned 200 and admin review returned 403 for that owner. A fresh reviewer session required TOTP. Both synthetic submissions had private PNG proof and photo responses with no-store. Revision feedback, prefilled retry and rejection worked. Reviewer IDs persisted and both requests cleared uploads. Neither created a destination. Mailjet reported both notices sent. Inbox receipt of those notices and hosted approval remain unverified.
