@@ -2,6 +2,7 @@
 
 use App\Domains\Administration\AdminController;
 use App\Domains\Administration\AnalyticsAndResourcesController;
+use App\Domains\Administration\CatalogEditorController;
 use App\Domains\Administration\EnsureAdminRole;
 use App\Domains\Discovery\DiscoveryController;
 use App\Domains\Recommendation\PreferenceInterpreter;
@@ -146,6 +147,8 @@ Route::prefix('admin')
         Route::get('/research', [AdminController::class, 'research'])->name('research');
         Route::post('/research/export', [AdminController::class, 'exportResearchBacklog'])->name('research.export');
         Route::get('/catalog', [AdminController::class, 'catalog'])->name('catalog');
+        Route::get('/catalog/draft/{destination?}', [CatalogEditorController::class, 'edit'])->name('draft.edit');
+        Route::post('/catalog/draft/{destination?}', [CatalogEditorController::class, 'save'])->name('draft.save');
         Route::post('/destinations/{destination}/publication', [AdminController::class, 'transitionPublication'])->name('destinations.publication');
         Route::get('/sources', [AdminController::class, 'sources'])->name('sources');
         Route::post('/sources', [AdminController::class, 'storeSource'])->name('sources.store');

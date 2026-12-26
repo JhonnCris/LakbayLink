@@ -197,6 +197,24 @@ try {
         }
     }
     const draftPath = '/destinations/unpublished-draft-cafe';
+    await page.setViewportSize({ width: 360, height: 820 });
+    await page.goto('/admin/catalog');
+    await page.getByRole('link', { name: 'New destination' }).click();
+    await checkControlNames('/admin/catalog/draft');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'draft form overflow');
+    await page.getByLabel('Official name and branch').fill('Catalog editor fixture');
+    await page.getByLabel('Address including').fill('Lanang, Davao City');
+    await page.getByLabel('Primary category').selectOption({ index: 1 });
+    await page.getByLabel('Source, date').fill('Isolated fixture awaiting review');
+    await page.getByRole('button', { name: 'Save draft' }).click();
+    await page.getByRole('heading', { name: 'Catalog editor fixture' }).waitFor();
+    await page.goto('/admin/catalog?q=Catalog+editor+fixture');
+    await page.getByRole('link', { name: 'Edit', exact: true }).click();
+    await page.getByLabel('Summary (optional)').fill('Edited in the browser');
+    await page.getByLabel('Source, date').fill('Updated fixture with no real visitor access');
+    await page.getByRole('button', { name: 'Save draft' }).click();
+    await page.getByText('Edited in the browser', { exact: true }).waitFor();
+    await page.setViewportSize({ width: 1440, height: 900 });
     assert.equal((await page.goto(draftPath)).status(), 404);
     await page.goto('/admin/queue');
     const review = page.locator('[id^="review-"]').filter({ hasText: 'Unpublished Draft Roaster' });

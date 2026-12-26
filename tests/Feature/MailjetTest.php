@@ -77,6 +77,22 @@ class MailjetTest extends TestCase
         $this->assertDatabaseMissing('analytics_events', ['event_type' => 'email_sent']);
     }
 
+    public function test_recovery_and_resend_handle_transport_failure_without_disclosing_accounts(): void
+    {
+        Http::fake(['*' => Http::response([], 503)]);
+        $user = User::factory()->unverified()->create();
+        foreach ([$user->email, 'missing@example.test', $user->email] as $email) {
+            $this->from('/forgot-password')->post('/forgot-password', compact('email'))
+                ->assertRedirect('/forgot-password')->assertSessionHasNoErrors()
+                ->assertSessionHas('status', __('lakbay.auth.reset_requested'));
+        }
+        Http::assertSentCount(1);
+        $this->actingAs($user)->from('/account')->post('/email/verification-notification')
+            ->assertRedirect('/account')->assertSessionHas('status', __('lakbay.auth.verification_failed'));
+        $this->assertFalse($user->refresh()->hasVerifiedEmail());
+        $this->assertDatabaseMissing('analytics_events', ['event_type' => 'email_sent']);
+    }
+
     public function test_smtp_requires_starttls_for_mailjet(): void
     {
         $this->assertTrue(Mail::mailer('smtp')->getSymfonyTransport()->isTlsRequired());

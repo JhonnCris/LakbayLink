@@ -100,6 +100,34 @@ class AdminVerificationTest extends TestCase
         $this->assertDatabaseHas('audit_logs', ['action' => 'source.created']);
     }
 
+    public function test_draft_editor_enforces_review_scope_and_preserves_the_route(): void
+    {
+        $url = '/admin/catalog/draft';
+        $data = [
+            'official_name' => 'Fixture Coffee North', 'address_line' => 'Lanang, Davao City',
+            'primary_category_id' => DB::table('destination_categories')->where('slug', 'cafes')->value('id'),
+            'evidence' => 'Fixture source awaiting confirmation', 'publication_status' => 'published',
+        ];
+        $this->actingAs(User::factory()->create())->post($url, $data)->assertForbidden();
+        $this->actingAs($this->makeAdmin())->get($url)->assertOk();
+        $this->post($url, [...$data, 'address_line' => 'Outside the catalog'])->assertSessionHasErrors('address_line');
+        $this->post($url, $data)->assertRedirect();
+        $place = Destination::where('official_name', $data['official_name'])->sole();
+        $this->assertSame('draft', $place->publication_status);
+        $this->get('/destinations/'.$place->slug)->assertNotFound();
+        $this->post($url, $data)->assertSessionHasErrors('official_name');
+        $edit = $url.'/'.$place->id;
+        $version = $this->get($edit)->assertOk()->viewData('version');
+        $updated = [...$data, 'version' => $version, 'summary' => 'New fixture summary'];
+        $this->post($edit, $updated)->assertSessionHas('status', 'Draft saved for review.');
+        $this->post($edit, $updated)->assertStatus(409);
+        $this->assertDatabaseHas('destinations', ['slug' => $place->slug, 'summary' => $updated['summary']]);
+        $this->assertDatabaseHas('audit_logs', ['action' => 'draft.updated', 'entity_id' => $place->id]);
+        $this->assertDatabaseHas('verification_records', ['destination_id' => $place->id, 'status' => 'needs_update']);
+        $place->update(['publication_status' => 'published']);
+        $this->post($edit, $updated)->assertStatus(409);
+    }
+
     public function test_publication_workflow_immediately_exposes_and_hides_destination(): void
     {
         $admin = $this->makeAdmin();

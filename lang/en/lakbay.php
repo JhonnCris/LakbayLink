@@ -194,6 +194,8 @@ return [
         'empty_body' => 'Create your first itinerary above — a trip name is all you need to start.',
     ],
     'auth' => [
+        'reset_requested' => 'If you have an account, check your inbox and spam folder for a reset link. If it does not arrive, try again in a few minutes.',
+        'verification_failed' => 'We could not send the verification email. Please try again in a few minutes.',
         'sign_in_title' => 'Sign in to LakbayLink',
         'sign_in_subtitle' => 'Access your saved places and private trip itineraries.',
         'email' => 'Email',

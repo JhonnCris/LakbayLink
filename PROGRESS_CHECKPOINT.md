@@ -1,5 +1,9 @@
 # LakbayLink — Progress Checkpoint
 
+## Finalization C12 | 2026-12-26
+
+Added an audited draft editor with stale edit protection. Chromium passed the mobile create and edit flow. Mailjet failure tests cover password reset privacy and resend errors with simulated responses. Live delivery remains untested. Pint and Vite passed. PostgreSQL passed 115 tests (845 assertions), SQLite passed 114 (835 assertions) with one PostgreSQL-only skip. Next finish admin dataset intake and photography review. No catalog or deployment changes.
+
 ## Finalization C11 | 2026-12-26
 
 After 5c6eedd, moved the duplicate-title check inside the trip import transaction with an account lock. Chromium verified draft retention after a blocked request and successful retry. DevTools accessibility checks initially found four unnamed controls. Fixed mobile search, guest stop selection and both source selectors. Chromium rerun passed for the sampled roles and routes. This does not certify screen reader or physical device behavior.

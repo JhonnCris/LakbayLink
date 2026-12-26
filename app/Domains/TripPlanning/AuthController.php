@@ -11,6 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Password as PasswordBroker;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
@@ -125,11 +126,13 @@ class AuthController extends Controller
     public function sendResetLink(Request $request): RedirectResponse
     {
         $request->validate(['email' => ['required', 'email']]);
-        $status = PasswordBroker::sendResetLink($request->only('email'));
+        try {
+            PasswordBroker::sendResetLink($request->only('email'));
+        } catch (TransportExceptionInterface) {
+            Log::warning('Password recovery email submission failed.');
+        }
 
-        return $status === PasswordBroker::RESET_LINK_SENT
-            ? back()->with('status', __($status))
-            : back()->withErrors(['email' => __($status)]);
+        return back()->with('status', __('lakbay.auth.reset_requested'));
     }
 
     public function showResetPassword(string $token, Request $request): View
@@ -169,7 +172,13 @@ class AuthController extends Controller
             return redirect()->route('account');
         }
 
-        $request->user()->sendEmailVerificationNotification();
+        try {
+            $request->user()->sendEmailVerificationNotification();
+        } catch (TransportExceptionInterface) {
+            Log::warning('Account verification email submission failed.');
+
+            return back()->with('status', __('lakbay.auth.verification_failed'));
+        }
 
         return back()->with('status', 'Verification link sent.');
     }
