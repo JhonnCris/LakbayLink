@@ -34,7 +34,11 @@ class CurrencyFormatter
      */
     public static function referenceRates(): ?array
     {
-        return Cache::remember('lakbay_fx_php_rates_v1', now()->addHours(12), function (): ?array {
+        $key = 'lakbay_fx_php_rates_v2';
+        if (Cache::has($key.'_unavailable')) {
+            return null;
+        }
+        $bundle = Cache::remember($key, now()->addHours(12), function (): ?array {
             try {
                 $response = Http::timeout(3)
                     ->acceptJson()
@@ -48,18 +52,23 @@ class CurrencyFormatter
                 }
 
                 $data = $response->json();
-                if (! is_array($data) || empty($data['rates']) || ! is_array($data['rates'])) {
+                if (! is_array($data) || ($data['base'] ?? null) !== 'PHP' || ! is_array($data['rates'] ?? null)
+                    || ! is_string($data['date'] ?? null) || ! preg_match('/^\d{4}-\d{2}-\d{2}$/D', $data['date'])) {
                     return null;
                 }
 
-                return [
-                    'rates' => array_map('floatval', $data['rates']),
-                    'date' => (string) ($data['date'] ?? now()->toDateString()),
-                ];
+                $rates = array_filter($data['rates'], fn ($rate) => is_numeric($rate) && is_finite((float) $rate) && $rate > 0);
+
+                return $rates ? ['rates' => array_map('floatval', $rates), 'date' => $data['date']] : null;
             } catch (\Throwable) {
                 return null;
             }
         });
+        if ($bundle === null) {
+            Cache::put($key.'_unavailable', true, now()->addMinutes(5));
+        }
+
+        return $bundle;
     }
 
     /**

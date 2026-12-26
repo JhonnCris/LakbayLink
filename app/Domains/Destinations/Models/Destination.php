@@ -108,7 +108,8 @@ class Destination extends Model
     public function getPrimaryImageAttribute(): ?string
     {
         $media = $this->media->first();
-        return $media ? asset($media->file_path) : null;
+
+        return $media?->displayUrl();
     }
 
     public function getPrimaryPriceAttribute(): ?DestinationPrice
@@ -141,6 +142,7 @@ class Destination extends Model
             return null;
         }
         $scheme = parse_url($url, PHP_URL_SCHEME);
+
         return in_array(strtolower((string) $scheme), ['https', 'http'], true) ? $url : null;
     }
 }

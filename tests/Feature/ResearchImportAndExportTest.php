@@ -40,7 +40,9 @@ class ResearchImportAndExportTest extends TestCase
         $this->assertSame(2, DB::table('destination_media')->where('destination_id', $city->id)->count());
         $this->assertSame([1, 2, 3, 4, 5, 6], DB::table('operating_hours')->where('destination_id', $city->id)->orderBy('day_of_week')->pluck('day_of_week')->all());
         $this->get('/destinations/'.$slug)->assertOk()->assertDontSee('Herbertkikoy');
-        $this->get('/destinations/'.$city->slug)->assertOk()->assertSee('Herbertkikoy')->assertSee('https://creativecommons.org/licenses/by-sa/4.0/')->assertSee('Museo_Dabawenyo,_Exhibits');
+        $this->get('/destinations/'.$city->slug)->assertOk()->assertSee('Herbertkikoy')->assertSee('https://creativecommons.org/licenses/by-sa/4.0/')->assertSee('Museo_Dabawenyo,_Exhibits')
+            ->assertSee('national-museum-davao-1.details.webp')->assertSee('Display copies resized');
+        $this->get('/explore?q=Museo+Dabawenyo')->assertSee('national-museum-davao-1.cards.webp');
     }
 
     protected function setUp(): void

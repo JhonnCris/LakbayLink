@@ -1,5 +1,11 @@
 # LakbayLink — Progress Checkpoint
 
+## Finalization C7 | Codex | 2026-12-26
+
+After 60a4417, built 34 licensed WebP display copies from 17 checksum-matched originals. The [catalog report](docs/REAL_DESTINATION_CATALOG_REPORT.md) records sizes and regeneration. Chromium confirmed WebP card/detail requests without original JPEG downloads and a localized error when blocked. Corrected foreign estimates to use actual PHP amounts. Failed rate lookups back off for five minutes. Marked historical readiness reports explicitly.
+
+An initial Blade error directive conflicted with Alpine. Switched to x-on:error and reran the four targeted cases (44 assertions). Pint, Vite, Chromium and SQLite/PostgreSQL passed (107 tests, 765 assertions per database). FX responses were simulated. Next review importer file boundaries, remaining source discrepancies and acceptance evidence. No deployment.
+
 ## Finalization C6 | Codex | 2026-12-26
 
 After fc8cd3d, routed catalog publication through review, recorded reviewer evidence atomically, blocked disputed, closed and pending duplicate cases, and kept newly collected operating status unconfirmed. Corrected the queue price and removed links to hidden drafts. Batched duplicate lookups. Added a database guard before test setup. Updated README, administration guidance and the local AGENTS.md introduction while preserving owner edits.

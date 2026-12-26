@@ -21,6 +21,8 @@ The [National Museum](https://www.nationalmuseum.gov.ph/nmp-davao/) describes a 
 
 The [Commons audit](../research/reports/commons-media-audit.json) records source pages, original URLs, creators, licenses and checksums. All 17 local originals matched Commons imageinfo checksums and license identifiers. Sixteen use CC BY-SA 4.0 and one uses CC0. Keep attribution, source and license links with the photos. Document changes and retain the applicable share-alike terms on adaptations. This check does not certify every caption or every image's precise location.
 
+The 17 reviewed JPEG originals total 77,240,646 bytes. The corresponding WebP sets total 941,722 bytes for cards and 3,349,940 bytes for details. These are aggregate file sizes. The offline command `node scripts/build-photo-variants.mjs` checks each original against the manifest, scales the longest side to at most 640 or 1440 pixels and converts to WebP. The two display versions retain each source photo's license. Keep the original file and credit record alongside the display copies.
+
 Retain holds on unresolved branches and access, including Cavanico, Tala Cafe and Swiss Deli Matina. Confirm current operation before reconsidering Luna de Samal, whose website described a planned opening. Do not use the master as a blind production import.
 
 ## Historical baseline on 2026-12-24

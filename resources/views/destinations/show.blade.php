@@ -33,7 +33,7 @@
     <!-- Responsive Shared Photo Gallery -->
     @php
         $detailGallery = $destination->media->map(fn ($m) => [
-            'src' => asset($m->file_path),
+            'src' => $m->displayUrl(detail: true),
             'alt' => $m->alt_text ?: $destination->official_name,
         ])->values()->all();
         if ($detailGallery === []) {
@@ -45,6 +45,9 @@
         @if ($destination->media->isNotEmpty())
             <details class="mt-2 text-xs leading-relaxed text-ink-muted">
                 <summary class="cursor-pointer py-2 font-medium text-forest">{{ __('lakbay.detail.photo_credits') }}</summary>
+                @if ($destination->media->contains(fn ($photo) => str_ends_with($photo->displayUrl(true), '.details.webp')))
+                    <p>{{ __('lakbay.detail.photo_resized') }}</p>
+                @endif
                 <ol class="list-decimal space-y-2 ps-5 wrap-anywhere">
                     @foreach ($destination->media as $photo)
                         @php($license = $licenses->get($photo->media_license_id))

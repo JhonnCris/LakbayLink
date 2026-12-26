@@ -1,5 +1,9 @@
 # LakbayLink — Production Readiness & Deployment Guide
 
+Production readiness remains unverified. The infrastructure notes below describe earlier work. Recheck provider availability, isolation, backup recovery and the ₱0 monthly limit under [Batches 8 and 9](finalization/04_ACCEPTANCE.md) before relying on these arrangements.
+
+## Historical assessment
+
 > **Status:** Neon DB Initialized & Verified · Ready for Restricted Render Staging — **Public activation NOT authorized yet.**
 
 ## 1. Zero-Cost / Low-Cost Hosting Considerations

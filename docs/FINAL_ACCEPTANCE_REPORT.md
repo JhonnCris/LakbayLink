@@ -1,5 +1,9 @@
 # LakbayLink — Final Acceptance Report
 
+Current local acceptance remains open. See the [checkpoint](../PROGRESS_CHECKPOINT.md) for test evidence and [acceptance requirements](finalization/04_ACCEPTANCE.md) for production gates. No live launch or current production verification is recorded.
+
+## Historical assessment
+
 > **Date:** 2026-12-24
 > **Status:** Ready for Local Cutover & Owner Authorization (Public production activation **NOT** yet performed)
 > **Repository:** `https://github.com/JhonnCris/LakbayLink.git`

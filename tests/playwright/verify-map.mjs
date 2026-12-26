@@ -130,6 +130,26 @@ try {
         }
     }
     assert.equal((await page.goto('/admin/queue')).status(), 403);
+    execFileSync('php', ['-r', `
+        $db = new PDO('sqlite:'.$argv[1]);
+        $db->exec("UPDATE destination_media SET file_path = 'images/destinations/national-museum-davao-1.jpg'
+            WHERE destination_id = (SELECT id FROM destinations WHERE slug = 'davao-heritage-museum-demo')");
+    `, database]);
+    const photoRequests = [];
+    page.on('request', request => {
+        if (request.url().includes('/images/destinations/national-museum-davao-1.')) photoRequests.push(request.url());
+    });
+    await page.goto('/explore?q=Museo+Dabawenyo');
+    await page.locator('img[src$=".cards.webp"]').first().scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('img[src$=".cards.webp"]')?.naturalWidth > 0);
+    await page.goto('/destinations/davao-heritage-museum-demo');
+    await page.waitForFunction(() => document.querySelector('img[src$=".details.webp"]')?.naturalWidth > 0);
+    assert.ok(photoRequests.some(url => url.endsWith('.cards.webp')));
+    assert.ok(photoRequests.some(url => url.endsWith('.details.webp')));
+    assert.ok(!photoRequests.some(url => url.endsWith('.jpg')));
+    await page.route('**/national-museum-davao-1.details.webp', route => route.abort());
+    await page.reload();
+    await page.getByText('Photo could not load.', { exact: true }).first().waitFor();
     // Grant the isolated fixture a review role only after testing the traveler boundary.
     execFileSync('php', ['-r', `
         $db = new PDO('sqlite:'.$argv[1]);

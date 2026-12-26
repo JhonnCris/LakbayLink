@@ -7,6 +7,7 @@ use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 class UiRefinementAndPreferencesTest extends TestCase
@@ -21,6 +22,7 @@ class UiRefinementAndPreferencesTest extends TestCase
 
     public function test_currency_and_language_preferences_persist_and_reject_unsupported_values(): void
     {
+        Http::fake(['*' => Http::response([], 503)]);
         $this->from('/')
             ->post('/preferences', ['currency' => 'USD', 'locale' => 'fil'])
             ->assertRedirect('/')
@@ -50,6 +52,22 @@ class UiRefinementAndPreferencesTest extends TestCase
         // Unsupported locale/currency rejected with localized validation message in active ceb locale
         $this->post('/preferences', ['currency' => 'XYZ', 'locale' => 'fr'])
             ->assertSessionHasErrors(['currency', 'locale']);
+    }
+
+    public function test_explore_uses_both_peso_amounts_for_estimated_conversion(): void
+    {
+        Http::fake(['*' => Http::response(['base' => 'PHP', 'date' => '2026-12-22', 'rates' => ['USD' => 0.02]])]);
+        $this->withSession(['lakbay_currency' => 'USD'])->get('/explore?cat=cafes')
+            ->assertOk()->assertSee('₱180–₱380')->assertSee('Est. ≈ $4–$8 (ECB 2026-12-22)');
+        Http::assertSentCount(1);
+    }
+
+    public function test_rate_failure_keeps_peso_prices_and_does_not_retry_for_every_card(): void
+    {
+        Http::fake(['*' => Http::response([], 503)]);
+        $this->withSession(['lakbay_currency' => 'USD'])->get('/explore?cat=cafes')
+            ->assertOk()->assertSee('₱180–₱380')->assertDontSee('Est. ≈');
+        Http::assertSentCount(1);
     }
 
     public function test_localized_ajax_partial_and_multilingual_search_independence(): void

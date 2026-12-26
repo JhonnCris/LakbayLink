@@ -23,6 +23,7 @@
     x-data="{
         images: @js($normalized),
         idx: 0,
+        failed: {},
         timer: null,
         touchStartX: null,
         prefersReduced: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -77,11 +78,16 @@
     class="relative overflow-hidden bg-surface-warm {{ $aspectClass }} {{ $roundedClass }}"
 >
     <img
+        x-show="!failed[idx]"
+        x-on:error="failed[idx] = true"
         :src="images[idx].src"
         :alt="images[idx].alt"
         loading="{{ $eager ? 'eager' : 'lazy' }}"
         class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
     >
+    <p x-cloak x-show="failed[idx]" role="status" class="flex h-full items-center justify-center px-10 text-center text-xs text-ink-muted">
+        {{ __('lakbay.detail.photo_failed') }}
+    </p>
 
     @if ($count > 1)
         <div class="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-ink/40 to-transparent"></div>

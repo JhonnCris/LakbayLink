@@ -28,12 +28,12 @@
         @foreach ($destinations as $dest)
             @php
                 $galleryImages = $dest->media->map(fn ($m) => [
-                    'src' => asset($m->file_path),
+                    'src' => $m->displayUrl(),
                     'alt' => $m->alt_text ?: $dest->official_name,
                 ])->values()->all();
                 $primaryPrice = $dest->prices->first();
                 $fxHint = ($activeCurrency !== 'PHP' && $primaryPrice)
-                    ? \App\Domains\Shared\Support\CurrencyFormatter::estimatedConversion((float) $primaryPrice->min_amount, $primaryPrice->max_amount ? (float) $primaryPrice->max_amount : null, $activeCurrency)
+                    ? \App\Domains\Shared\Support\CurrencyFormatter::estimatedConversion($primaryPrice->amount_min_php, $primaryPrice->amount_max_php, $activeCurrency)
                     : null;
                 $isSavedInitial = auth()->check() ? in_array($dest->id, $savedSlugs, true) : false;
             @endphp

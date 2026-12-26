@@ -1,5 +1,16 @@
 # LakbayLink — Requirements Traceability Matrix (RTM)
 
+See the [current checkpoint](../PROGRESS_CHECKPOINT.md) and [acceptance requirements](finalization/04_ACCEPTANCE.md) for finalization. The earlier results below reflect their original test scope.
+
+| Workflow | Current evidence | Remaining checks |
+| --- | --- | --- |
+| Guest trip import | TripPlanningTest and isolated Chromium confirm explicit saving and retention of unselected drafts | Recovery after interrupted requests |
+| Public discovery | DiscoveryTest and Chromium cover name filters, language switching, map failures and bookmark persistence | Live tile delivery and broader accessibility checks |
+| Review | AdminVerificationTest and Chromium cover publication and withdrawal. SourceCollectionAndMfaTest covers production-mode enrollment locally | Operational verification after approval |
+| Research | [Catalog report](REAL_DESTINATION_CATALOG_REPORT.md) records actual imports, rights evidence and gaps | Further source and photo identity review |
+
+## Historical results
+
 | Req ID | Requirement Summary | Target Module / Artifact | Batch | Status | Verification Evidence |
 |---|---|---|---|---|---|
 | **R-01** | Search-first adaptive discovery without mandatory registration | `home.blade.php`, `explore.blade.php` | B1–B6 | **Passed** | Playwright guest flow + `49/49` PHPUnit |
