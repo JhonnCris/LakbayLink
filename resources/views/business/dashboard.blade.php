@@ -3,6 +3,7 @@
 @section('content')
 <div class="lakbay-container space-y-7 py-8 text-ink">
     <h1 class="font-serif text-3xl">{{ __('business.title') }}</h1>
+    <x-email-notice />
     @if($errors->any())<p role="alert" class="text-red-800">{{ $errors->first() }}</p>@endif
     <details class="border-y border-border-subtle py-4">
         <summary class="cursor-pointer font-semibold">{{ __('business.profile') }} · {{ $user->name }}</summary>

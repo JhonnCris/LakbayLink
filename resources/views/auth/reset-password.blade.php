@@ -32,6 +32,7 @@
                 Reset password
             </button>
         </form>
+        <x-email-notice />
     </div>
 </div>
 @endsection

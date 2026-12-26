@@ -1,3 +1,4 @@
+import './notifications';
 import Alpine from 'alpinejs';
 import destinationMap from './destination-map';
 
@@ -307,6 +308,10 @@ Alpine.data('savePlace', (slug, isAuth = false, initialSaved = false) => ({
                     'X-CSRF-TOKEN': token,
                 },
             });
+            if (res.status === 403) {
+                window.location.assign('/account');
+                return;
+            }
             if (res.ok) {
                 const data = await res.json();
                 this.saved = Boolean(data.saved);

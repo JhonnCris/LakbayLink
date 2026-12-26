@@ -17,11 +17,14 @@
                     <dd class="text-ink">{{ $user->email }}</dd>
                 </div>
             </dl>
+            <a href="{{ route('notifications.index') }}" class="inline-flex min-h-11 items-center text-sm text-forest underline">Notifications and preferences</a>
             @unless ($user->hasVerifiedEmail())
+                <p class="mt-3 text-sm">Verify your email to use saved places, private trips and business tools. You can still browse destinations.</p>
                 <form method="post" action="{{ route('verification.send') }}" class="mt-4">
                     @csrf
                     <button type="submit" class="min-h-11 text-forest underline">{{ __('lakbay.auth.resend_verification') }}</button>
                 </form>
+                <x-email-notice />
             @endunless
             <div class="mt-5 flex flex-wrap gap-3">
                 <a href="{{ route('trips.index') }}" class="inline-flex min-h-10 items-center rounded-md border border-border-strong px-4 text-sm font-medium text-ink hover:border-forest">My trips</a>

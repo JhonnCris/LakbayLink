@@ -1,5 +1,17 @@
 # LakbayLink — Final Acceptance Report
 
+## Email and account acceptance · 27 December 2026 Manila
+
+**Production account activation remains blocked.** The eight isolated Mailjet tests used one authorized mailbox, QA subject lines and temporary account data. The provider reported sent for registration, verification resend, password recovery, business submission, revision, approval, rejection and admin review. The recipient confirmed registration in Gmail Spam. Other folder placements remain unconfirmed. The three previous 550 5.7.1 policy rejections were blocked as likely unsolicited mail and were not retried. The current sender configuration and one mailbox cannot establish delivery to all recipients.
+
+Delivery tests used isolated credentials and the application's notification classes. Links in those messages cannot complete production actions. Separate local Chromium tests completed signed verification, reset, login and account deletion using captured links. An email text header replaces the broken framework image observed in the registration screenshot. Verified template rendering locally without another delivery.
+
+The account inbox derives recent events from existing records with one read timestamp per user. It includes account changes, trip link revocation, saved place publication changes, business reviews and staff queues. Mailjet submission failures remain independent of business decisions. Unverified users retain discovery, account and resend access. Private trips and account bookmarks require verification. The production browsing gate remains in place.
+
+Device alerts are opt-in, per browser and account, with a generic message and a visible-page check every two minutes. No remote push service or background subscription. Denied permission tested directly. The granted path used a real service worker with simulated permission and display, including duplicate suppression and disabling. Native desktop display and physical Android remain unverified.
+
+SQLite 153 passed, three platform skips. PostgreSQL 39 passed including platform cases. Browser vendor, review and publication workflows passed. Axe reported no tested WCAG violations on registration, recovery, account or the mobile and desktop inbox. Vite and Pint passed. QA accounts were confined to disposable stores. Local PostgreSQL test users, applications and destinations ended at zero. No production accounts, data or access changes. No new operating cost.
+
 ## Independent acceptance · 27 December 2026 Manila, before Sunday collection
 
 **Keep browsing access unchanged. Full account release blocked.** Tested from main at 6dcf493 with existing local edits. GitHub CI succeeded for that commit and 4199902. Only documentation differs between these commits. Render inventory did not show this service. Last recorded deployment was 4199902. Live JS, worker and graph asset names matched the local manifest, CSS differed. Exact deployed revision remains unconfirmed.

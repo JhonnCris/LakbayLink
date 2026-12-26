@@ -51,6 +51,8 @@ class MailjetTest extends TestCase
         $this->assertSame('LakbayLink', $message['From']['Name']);
         $this->assertSame($email, $message['To'][0]['Email']);
         $this->assertSame(1, preg_match('~https?://[^\s<>"]+/email/verify/[^\s<>"]+~', $message['TextPart'], $match));
+        $this->assertStringContainsString('LakbayLink</a>', $message['HTMLPart']);
+        $this->assertStringNotContainsString('Laravel Logo', $message['HTMLPart']);
         $link = $match[0];
         $this->assertStringStartsWith(url('/email/verify').'/', $link);
         $this->get($link.'x')->assertForbidden();

@@ -11,6 +11,9 @@
         <h1 class="font-serif text-2xl font-medium text-ink">{{ __('lakbay.auth.sign_in_title') }}</h1>
         <p class="mt-1 text-sm text-ink-muted">{{ config('app.browse_only') ? 'Staff sign-in only.' : 'Sign in to keep saved places and trips across devices. You can explore without an account.' }}</p>
 
+        @if (session('status') === __('lakbay.auth.registration_received'))
+            <x-email-notice />
+        @endif
         @if ($errors->any())
             <div class="mt-4 rounded-md border border-red-300 bg-red-50 p-3 text-xs text-red-800" role="alert">
                 {{ $errors->first() }}

@@ -44,6 +44,7 @@
                 {{ __('lakbay.auth.create_account') }}
             </button>
         </form>
+        <x-email-notice />
 
         <p class="mt-5 text-center text-xs text-ink-muted">
             {{ __('lakbay.auth.already_have_account') }} <a href="{{ route('login') }}" class="font-semibold text-forest hover:underline">{{ __('lakbay.auth.sign_in_btn') }}</a>

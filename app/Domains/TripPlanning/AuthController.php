@@ -2,6 +2,7 @@
 
 namespace App\Domains\TripPlanning;
 
+use App\Domains\Administration\AuditLogger;
 use App\Domains\Business\BusinessAccess;
 use App\Http\Controllers\Controller;
 use App\Models\User;
@@ -185,6 +186,7 @@ class AuthController extends Controller
                         'password' => Hash::make($password),
                         'remember_token' => Str::random(60),
                     ])->save();
+                    app(AuditLogger::class)->log('account.password_reset', 'user', $user->id, actorId: $user->id, actorRole: 'user');
                     if (config('session.driver') === 'database') {
                         DB::connection(config('session.connection'))->table(config('session.table', 'sessions'))->where('user_id', $user->id)->delete();
                     }
@@ -211,7 +213,7 @@ class AuthController extends Controller
             return back()->with('status', __('lakbay.auth.verification_failed'));
         }
 
-        return back()->with('status', 'Verification link sent.');
+        return back()->with('status', 'Verification email requested. Check your email for the link.');
     }
 
     public function verifyEmail(EmailVerificationRequest $request): RedirectResponse

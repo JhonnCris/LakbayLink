@@ -457,6 +457,11 @@ try {
     await ownerPage.getByLabel('I am authorized').check();
     await ownerPage.getByRole('button',{name:'Submit for review'}).click();
     await ownerPage.getByText('Submitted for administrative review.').waitFor();
+    await ownerPage.goto('/notifications');
+    await ownerPage.getByText('Submission received',{exact:true}).waitFor();
+    await checkAxe(ownerPage, 'business notifications');
+    await page.goto('/notifications');
+    await page.getByText('Business review needed',{exact:true}).first().waitFor();
     for (const width of [360,1440]){
         await page.setViewportSize({width,height:900});
         for (const path of ['/admin','/admin/accounts','/admin/operations']) {
@@ -499,6 +504,8 @@ try {
     await visitor.locator('a[href*="/destinations/"]').filter({hasText:'Browser owner tours'}).first().click();
     await visitor.getByText('Guided tours fixture', {exact:true}).first().waitFor();
     await checkAxe(visitor, 'published business');
+    await ownerPage.goto('/notifications');
+    await ownerPage.getByText('Submission approved',{exact:true}).waitFor();
     await ownerPage.goto('/business');
     await ownerPage.getByRole('link',{name:'Propose changes'}).click();
     await ownerPage.locator('[name=description]').fill('Owner revision fixture');
@@ -515,6 +522,8 @@ try {
         await page.getByText('Review recorded.').waitFor();
     }
     await decideRevision('revise');
+    await ownerPage.goto('/notifications');
+    await ownerPage.getByText('Revision requested',{exact:true}).waitFor();
     await visitor.reload();
     assert.ok(!(await visitor.locator('body').innerText()).includes('Owner revision fixture'));
     await ownerPage.goto('/business');

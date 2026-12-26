@@ -1,0 +1,1 @@
+<p class="mt-3 text-xs leading-relaxed text-ink-muted">Didn't receive an email? Please check your Spam or Junk folder. If you find our message there, mark it as Not Spam to help future emails reach your inbox.</p>

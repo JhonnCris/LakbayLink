@@ -35,6 +35,9 @@ class GuestDiscoveryTest extends TestCase
         $this->actingAs(User::factory()->unverified()->create());
         $this->get('/explore')->assertOk();
         $this->get('/destinations/kapewenos-roastery-demo')->assertOk();
+        $this->postJson('/api/saved/kapewenos-roastery-demo/toggle')->assertForbidden();
+        $this->assertDatabaseCount('saved_destinations', 0);
+        $this->actingAs(User::factory()->create());
         $this->postJson('/api/saved/kapewenos-roastery-demo/toggle')->assertOk();
         Mail::assertNothingSent();
     }

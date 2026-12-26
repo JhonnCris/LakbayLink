@@ -6,7 +6,7 @@
 <div class="lakbay-container py-12">
     <div class="mx-auto max-w-md rounded-lg border border-border-subtle bg-surface p-6 sm:p-8">
         <h1 class="font-serif text-2xl font-medium text-ink">Forgot your password?</h1>
-        <p class="mt-1 text-sm text-ink-muted">Enter your email and we will send a password reset link.</p>
+        <p class="mt-1 text-sm text-ink-muted">Enter your account email to request a password reset link.</p>
 
         @if ($errors->any())
             <div class="mt-4 rounded-md border border-red-300 bg-red-50 p-3 text-xs text-red-800" role="alert">
@@ -24,6 +24,7 @@
                 Send reset link
             </button>
         </form>
+        <x-email-notice />
     </div>
 </div>
 @endsection

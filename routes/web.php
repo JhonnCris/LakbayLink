@@ -17,6 +17,7 @@ use App\Domains\TripPlanning\AuthController;
 use App\Domains\TripPlanning\SavedDestinationController;
 use App\Domains\TripPlanning\TripController;
 use App\Http\Controllers\AdminAccountsController;
+use App\Http\Controllers\NotificationController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -129,6 +130,8 @@ Route::middleware('guest')->group(function () {
 
 Route::get('/listing-photos/{id}', [BusinessController::class, 'photo'])->whereNumber('id')->name('business.photo');
 Route::middleware('auth')->group(function () {
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::post('/notifications/read', [NotificationController::class, 'read'])->name('notifications.read');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/email/verify/{id}/{hash}', [AuthController::class, 'verifyEmail'])->middleware(['signed', 'throttle:6,1'])->name('verification.verify');
     Route::post('/email/verification-notification', [AuthController::class, 'resendVerification'])->middleware('throttle:6,1')->name('verification.send');
@@ -143,6 +146,9 @@ Route::middleware('auth')->group(function () {
         Route::post('/submit', [BusinessController::class, 'store'])->middleware('throttle:8,1,business-submit-')->name('submit');
     });
 
+});
+
+Route::middleware(['auth', 'verified:account'])->group(function () {
     // Saved places
     Route::get('/saved', [SavedDestinationController::class, 'index'])->name('saved.index');
     Route::post('/api/saved/{slug}/toggle', [SavedDestinationController::class, 'toggle'])->name('saved.toggle');

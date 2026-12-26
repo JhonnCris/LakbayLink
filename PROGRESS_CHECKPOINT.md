@@ -1,5 +1,9 @@
 # LakbayLink — Progress Checkpoint
 
+## Account notices and alerts · 27 December 2026 Manila
+
+Local release candidate tested with isolated databases. See [acceptance report](docs/FINAL_ACCEPTANCE_REPORT.md). All eight QA messages have Mailjet sent status. Registration confirmed in Gmail Spam. Prior 550 failures remain separate. Do not resend. Keep browsing restrictions until actual verification and recovery links work in the intended environment. Apply the new read timestamp migration through the normal release process before enabling the inbox. No production changes.
+
 ## Independent acceptance · 27 December 2026 Manila
 
 See [acceptance evidence](docs/FINAL_ACCEPTANCE_REPORT.md). Keep browsing access unchanged. Live 156 reconciled, 98 pins matched, 29 searches, 27 drafts, two archived. Isolated account, MFA, vendor and publication checks passed. Gmail delivery remains blocked. Check Sunday collection after 09:57 UTC and confirm the Render revision before sign-off. No deployment or production writes by QA operators.

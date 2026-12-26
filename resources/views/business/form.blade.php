@@ -78,6 +78,7 @@
         <label><input type="checkbox" name="declaration" required value="1"> {{ __('business.confirm') }}</label>
         <button class="min-h-11 rounded bg-forest px-6 text-white">{{ __('business.submit') }}</button>
     </form>
+    <x-email-notice />
 </div>
 <script>
 const help = document.getElementById('upload-help');

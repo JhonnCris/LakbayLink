@@ -7,6 +7,7 @@ use App\Domains\Destinations\Models\Destination;
 use App\Http\Requests\BusinessSubmissionRequest;
 use App\Models\User;
 use App\Notifications\BusinessDecision;
+use App\Notifications\BusinessSubmission;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
@@ -91,6 +92,21 @@ class ListingWorkflow
                 'created_at' => now(), 'updated_at' => now(),
             ]);
             $this->audit->log('business.submitted', 'business_request', $id, ['kind' => $kind, 'status' => $status], $request, null, 'business_owner');
+            DB::afterCommit(function () use ($userId, $id): void {
+                $recipients = User::whereNotNull('email_verified_at')->whereNull('suspended_at')
+                    ->where(function ($query) use ($userId) {
+                        $query->whereKey($userId)->orWhereIn('id', DB::table('role_user')
+                            ->join('roles', 'roles.id', '=', 'role_user.role_id')
+                            ->where('roles.name', 'admin')->select('role_user.user_id'));
+                    })->get();
+                foreach ($recipients as $recipient) {
+                    try {
+                        $recipient->notify(new BusinessSubmission($recipient->id !== $userId));
+                    } catch (\Throwable) {
+                        logger()->warning('Business submission email failed', ['request_id' => $id]);
+                    }
+                }
+            });
         }, 3);
     }
 

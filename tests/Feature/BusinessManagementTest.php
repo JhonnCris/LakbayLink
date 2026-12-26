@@ -7,6 +7,7 @@ use App\Domains\Business\ListingWorkflow;
 use App\Domains\Destinations\Models\Destination;
 use App\Models\User;
 use App\Notifications\BusinessDecision;
+use App\Notifications\BusinessSubmission;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Auth\Notifications\VerifyEmail;
@@ -14,6 +15,7 @@ use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\URL;
@@ -100,11 +102,30 @@ class BusinessManagementTest extends TestCase
         $this->assertSame(2, DB::table('role_user')->where('user_id', $tourist->id)->count());
     }
 
+    public function test_rejected_mail_does_not_lose_submissions_or_duplicate_inbox_events(): void
+    {
+        config(['mail.default' => 'mailjet', 'mail.mailers.mailjet.username' => 'dummy', 'mail.mailers.mailjet.password' => 'dummy']);
+        Http::fake(['https://api.mailjet.com/v3.1/send' => Http::response([], 400)]);
+        $id = $this->submit($this->data());
+        $this->assertDatabaseHas('audit_logs', ['action' => 'mailjet.failed']);
+        $this->review($id, 'revise')->assertRedirect();
+        $this->actingAs($this->owner);
+        foreach (range(1, 2) as $visit) {
+            $html = $this->get('/notifications')->assertOk()->assertSee('Revision requested')->getContent();
+            $this->assertSame(1, substr_count($html, "Business request #$id was submitted"));
+        }
+        $this->actingAs(User::factory()->create())->get('/notifications')->assertDontSee("Business request #$id");
+    }
+
     public function test_new_listing_resubmission_requires_a_fresh_decision_and_preserves_history(): void
     {
         Notification::fake();
         $first = $this->submit($this->data());
+        Notification::assertSentTo($this->owner, BusinessSubmission::class);
+        Notification::assertSentTo($this->admin, BusinessSubmission::class);
+        $this->actingAs($this->admin)->get('/notifications')->assertSee("Submission #$first is awaiting review.");
         $this->review($first, 'revise')->assertRedirect();
+        $this->actingAs($this->owner)->get('/notifications')->assertSee('Revision requested');
         $this->assertDatabaseHas('business_requests', ['id' => $first, 'status' => 'changes_requested', 'proof' => null]);
         $this->actingAs($this->owner)->get('/business/listing?retry='.$first)->assertOk()->assertSee('Example tour desk');
         $second = $this->submit(['description' => 'Guided walking visits'] + $this->data());

@@ -157,6 +157,9 @@
                     </div>
                 </div>
 
+                @if(auth()->check() && !config('app.browse_only'))
+                    <x-notification-bell />
+                @endif
                 @if(config('app.browse_only'))
                     @auth
                         <a href="{{ route('admin.overview') }}" class="text-sm underline">Administration</a>

@@ -82,6 +82,9 @@
         </aside>
 
         <main class="min-w-0 p-5 sm:p-8">
+            @unless(config('app.browse_only'))
+                <x-notification-bell />
+            @endunless
             @if(config('app.browse_only'))
                 <form method="post" action="{{ route('logout') }}" class="mb-4 text-right">
                     @csrf
