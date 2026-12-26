@@ -1,5 +1,9 @@
 # LakbayLink development handoff
 
+## C21 operator monitoring and email acceptance 8f3b312
+
+Do not recreate DNS or resend rejected messages. The dedicated Dynu domain remains authenticated in the staging Mailjet subaccount. Gmail rejected all three tests. Prior staging sender restored on Render. Obtain Mailjet deliverability review before further testing. Check for a GitHub schedule event after 09:57 UTC, correlate Operations and verify Sunday source jobs. Leave the three Discovery Samal proposals pending independent review. Do not ingest Malagos under its shorter name without resolving the existing combined listing. Android and exact image digest remain pending. Backup and recovery deferred.
+
 ## C21 research retry checkpoint 24a39ba
 
 Resume with Dynu Control Panel > DDNS Services. Owner supplied signed-in screenshot. Confirm visible browser profile, choose an isolated free hostname with no personal IP published, authenticate only the staging Mailjet sender and retest Gmail. No DNS or sender changes yet. Automatic schedule unverified (manual 51930820424 only). Keep weekly collection disabled until an eligible feed and constrained grants are verified. Discovery Samal repeats Hotel without address. Malagos Resort has Davao City evidence but the name differs from the existing combined resort and museum listing. Resolve identity before ingestion. Android unavailable. Recovery deferred.

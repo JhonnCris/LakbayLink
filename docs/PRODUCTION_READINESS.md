@@ -1,5 +1,9 @@
 # Production readiness
 
+## C21 operator monitoring and email acceptance 8f3b312
+
+Hold release. Mailjet reports Active and SPF/DKIM OK for lakbaylink.ddnsfree.com. Public DNS matched ownership, SPF, DKIM and monitoring-only DMARC. Gmail rejected all three tests before inbox delivery. Recipient DMARC results are unavailable. Restored the previous sender, previously observed in Spam. Weekly operator monitoring enabled with pending-only writes. Broader discovery remains a separate administrative process. Automatic timer, Android, performance and exact image verification remain open.
+
 ## C21 research retry checkpoint 24a39ba
 
 Keep release restricted. Dynu is a candidate pending hostname allocation and Mailjet verification. Gmail placement and hosted approval delivery remain open. Automatic scheduling has no observed schedule event. Maintenance role cannot insert collection jobs or insert or update destinations. No permission expansion. Full Render image equivalence and remaining physical Android checks are pending.

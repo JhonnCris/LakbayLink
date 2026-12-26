@@ -22,7 +22,11 @@ GitHub Actions runs maintenance.yml at 09:57 UTC daily on main. The staging-main
 
 Run `php artisan lakbay:maintenance` once daily in UTC from a trusted CLI runner with a job timeout shorter than the 30-minute lock. Use this instead of running the native schedule alongside it. The four daily tasks check stale listings, prune analytics, snapshot resources and expire evidence. Use the same database for cache and application writes. Completion keys last 48 hours. Clearing cache removes replay protection. Retry failed jobs the same UTC day and review missed runs manually.
 
-The optional `--include-collection` flag allows Sunday collection. Leave it off until source permissions and retries across multiple sources are verified. Maintenance retries skip completed sources started the same UTC day unless the source configuration changed. Direct collection still performs a fresh check. No web endpoint, external secrets or keep-alive job was added. Require isolated credentials, protected execution, failure alerts and live timing evidence before sign-off.
+The workflow passes `--include-collection`. On Sundays UTC the maintenance command invokes `lakbay:collect-sources --existing-only --resume-today`. This selects active official websites and requires a published name match, matching source and listing hosts, an HTTPS evidence URL and substantive evidence. It skips completed sources started the same UTC day unless the source changed. Check the source job counts as well as the Actions result. A manual dispatch cannot prove automatic execution.
+
+On staging the scheduler reads matching catalog columns and can record jobs, observations, pending proposals and audit events. Keep review and decision columns out of its insert and update grants. PostgreSQL supplies pending defaults. Never grant destination creation, publication or ownership changes to this role. Run broader discovery separately with administrative review. To pause only weekly monitoring, remove the collection flag while retaining daily maintenance.
+
+The dedicated Dynu domain has verified Mailjet ownership, SPF and DKIM with monitoring-only DMARC. Gmail rejected three tests with SMTP 550 5.7.1. The prior staging sender was restored. Confirm Mailjet deliverability remediation before changing the sender again. Never enable dynamic IP updates for this mail-only zone.
 
 ## C20 restricted staging only
 

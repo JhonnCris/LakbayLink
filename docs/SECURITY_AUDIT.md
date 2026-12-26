@@ -1,5 +1,9 @@
 # LakbayLink — Security Audit Summary (Batch 6)
 
+## C21 operator monitoring and email acceptance 8f3b312
+
+Local image ff3ba02d4b07 at 8f3b312 had 165 packages, zero Critical and zero High findings. Render startup fingerprints matched sorted package versions and patched Expat, without an independent hosted image digest. The staging scheduler role cannot insert destinations, change publication status, set proposal status on insert or update observation review status. PostgreSQL pending defaults apply. The runner can record evidence, job progress and system audit metadata. No direct ownership edits. DNS registration used a reserved documentation address, never a home IP. Wildcards disabled.
+
 ## C21 Explore release e22921c
 
 Local Scout scan of 7e453b38faf8 covered 165 packages with zero Critical or High findings. Restricted Render startup on e22921c matched both local SHA-256 fingerprints (sorted apk package versions 1a64e0c62771 and libexpat af8841f93ddf, prefixes shown). No hosted manifest digest or downloadable image verified. Do not report an independent hosted scan.

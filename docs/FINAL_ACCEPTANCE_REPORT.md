@@ -1,5 +1,9 @@
 # LakbayLink — Final Acceptance Report
 
+## C21 operator monitoring and email acceptance 8f3b312
+
+CI 51946496158 passed. Local PHP selection 38 passed, 2 skipped, 265 assertions. Pint and level 5 analysis of changed PHP files passed. Manual protected dispatch 51946574354 succeeded. Direct restricted operator run extracted one of two nodes and staged summary, telephone and URL for listing 25. Replay left one completed job. All 127 published, 27 draft and 2 archived records matched prior checksums. Gmail returned 550 5.7.1 suspected unsolicited mail on hosted registration, hosted reset and isolated release-image approval notification. No confirmed inbox receipt or hosted approval. No automatic schedule evidence yet.
+
 ## C21 research retry checkpoint 24a39ba
 
 Reproduced two duplicate proposals on a retry and repeat work after partial source failure. Both regressions now pass. Focused maintenance and collection suite 11 passed, 101 assertions. Broader prior run 36 passed, 2 skipped. Changed files passed level 5 analysis and Pint. Six gated warm Explore requests on e22921c took 3675 to 3874 ms, median 3765.5 ms. No additional optimization based on these samples. Local 24a39ba image 52776edd8781 had 165 packages and zero Critical or High findings. Render matched package and Expat hashes but full image digest remains unconfirmed.

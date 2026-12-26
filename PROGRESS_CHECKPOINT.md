@@ -1,5 +1,9 @@
 # LakbayLink — Progress Checkpoint
 
+## C21 operator monitoring and email acceptance 8f3b312
+
+Restricted staging 8f3b312. CI 51946496158 passed. Discovery Samal operator monitoring queued one observation and three pending proposals, with no extra job on replay. All 156 destination digests matched by status. GitHub manual dispatch 51946574354 skipped four completed tasks. Automatic schedule and Sunday execution remain unverified. No public activation or new paid resources. Health 200, anonymous root 401, authenticated Explore 200 and noindex.
+
 ## C21 research retry checkpoint 24a39ba
 
 Render deployed 24a39ba to restricted staging. CI 51939381240 passed. Health 200, anonymous root 401, gated Explore 200 noindex. All three Neon destination digests unchanged (127 published, 27 draft, 2 archived). Four maintenance completions. Public launch blocked. No paid resources or IskoLink changes.
