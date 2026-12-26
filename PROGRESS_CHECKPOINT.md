@@ -1,6 +1,13 @@
 # LakbayLink — Progress Checkpoint
 
-**Paused by owner. Email and deployment readiness are incomplete.** Read [the agent handoff](docs/AGENT_HANDOFF.md) before resuming. This summary supersedes older completion, SMTP and testing statements below and in prior reports.
+## Finalization A1 | Codex | 2026-12-26
+
+Local development resumed from f883371. External services and production remain deferred. Follow docs/finalization/00_START_HERE.md. Preserve the existing uncommitted tooling and master dataset edits.
+
+- Verified PostgreSQL 18.6, 13 migrations applied, 62 published, 28 draft and 2 archived real records. Baseline SQLite suite passed 85 tests with 613 assertions. Playwright and DevTools responded to tab listings only.
+- ImportResearchBatchCommand now rejects unsupported city slugs and conflicting address or catalog cities. ResearchImportAndExportTest and AdminVerificationTest passed 15 tests with 151 assertions. Pint passed.
+- Master v2 dry run only. Of 100 records, 19 matched, 79 would insert and two lack usable addresses (D’ Bread Maker and KNTO CINCO). No catalog writes. Verify branches, access, sources and publication decisions before importing. The 27 projected publications are unverified.
+- Next B1. Reconcile legacy batches and master identities, separate automated discovery from reviewed publication, evaluate providers under 02_RESEARCH_API.md. Architecture audit and browser QA remain open.
 
 ## Latest verified baseline
 

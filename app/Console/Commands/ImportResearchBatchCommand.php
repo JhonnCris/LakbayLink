@@ -368,6 +368,17 @@ class ImportResearchBatchCommand extends Command
             : null;
 
         $existing = $this->findMatchingDestination($name, $aliases, $existingRefId, $existingRefSlug);
+        $cityId = $this->resolveCityId((string) ($record['address'] ?? ''), $cities);
+        $declaredCity = $record['city'] ?? null;
+        $resolvedCityId = $cityId ?? $existing?->city_id;
+        $invalidCity = $declaredCity !== null && (! in_array($declaredCity, ['davao-city', 'samal-island'], true)
+            || ! isset($cities[$declaredCity]) || ($resolvedCityId !== null && $cities[$declaredCity] !== $resolvedCityId));
+        if ($invalidCity || ($existing && $cityId !== null && $existing->city_id !== $cityId)) {
+            $report['invalid_records']++;
+            $report['errors'][] = "{$batchLabel}: skipped '{$name}' because the city is unsupported or conflicts with the address or catalog.";
+
+            return;
+        }
         $isNew = $existing === null;
 
         if (! $isNew) {
@@ -379,7 +390,6 @@ class ImportResearchBatchCommand extends Command
 
         $categorySlug = (string) ($record['category'] ?? '');
         $categoryId = $cats[$categorySlug] ?? null;
-        $cityId = $this->resolveCityId((string) ($record['address'] ?? ''), $cities);
 
         $isEnrichOnly = $pubRecommendation === 'enrich_only';
         $isHold = $pubRecommendation === 'hold';

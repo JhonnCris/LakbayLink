@@ -33,6 +33,30 @@ class ResearchImportAndExportTest extends TestCase
         parent::tearDown();
     }
 
+    public function test_import_rejects_city_conflicts_before_inserting_or_updating(): void
+    {
+        $record = [
+            'name' => 'City Boundary Cafe',
+            'category' => 'cafes',
+            'address' => 'Davao City',
+            'city' => 'davao-city',
+            'sources' => ['https://example.com/cafe'],
+            'publication_recommendation' => 'hold',
+        ];
+        $file = $this->writeJson('cities.json', ['schema_version' => '2.0', 'records' => [
+            $record,
+            [...$record, 'name' => 'Unsupported', 'city' => 'cebu-city'],
+            [...$record, 'name' => 'Mismatch', 'city' => 'samal-island'],
+            [...$record, 'city' => 'samal-island', 'address' => 'Island Garden City of Samal'],
+        ]]);
+
+        $this->artisan('lakbay:import-research', ['file' => $file])->assertExitCode(0);
+
+        $this->assertDatabaseHas('destinations', ['official_name' => $record['name'], 'address_line' => 'Davao City']);
+        $this->assertDatabaseMissing('destinations', ['official_name' => 'Unsupported']);
+        $this->assertDatabaseMissing('destinations', ['official_name' => 'Mismatch']);
+    }
+
     public function test_dry_run_validates_without_persisting_records(): void
     {
         $file = $this->writeJson('dry-run.json', [

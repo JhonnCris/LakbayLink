@@ -1,6 +1,6 @@
 # LakbayLink — Implementation Roadmap
 
-> **Status:** Batch 0 Active
+> Local finalization is underway. The database baseline and importer city checks are verified. Research reconciliation and the architecture audit remain open. See the [checkpoint](../PROGRESS_CHECKPOINT.md) for evidence and next steps.
 
 ---
 
