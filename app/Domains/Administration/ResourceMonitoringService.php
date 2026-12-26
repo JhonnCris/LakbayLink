@@ -109,6 +109,7 @@ class ResourceMonitoringService
         if ($utilizationPct === null) {
             return 'unavailable';
         }
+
         return match (true) {
             $utilizationPct >= 100.0 => 'limit_reached',
             $utilizationPct >= $critical => 'critical',
@@ -138,9 +139,9 @@ class ResourceMonitoringService
             $sizeRow = DB::selectOne('SELECT pg_database_size(current_database()) AS bytes');
             $dbSizeMb = $sizeRow ? round(((float) $sizeRow->bytes) / 1048576, 2) : null;
             $largestTables = DB::select(
-                "SELECT relname AS table_name, round(pg_total_relation_size(relid) / 1048576.0, 3) AS size_mb
+                'SELECT relname AS table_name, round(pg_total_relation_size(relid) / 1048576.0, 3) AS size_mb
                  FROM pg_catalog.pg_statio_user_tables
-                 ORDER BY pg_total_relation_size(relid) DESC LIMIT 8"
+                 ORDER BY pg_total_relation_size(relid) DESC LIMIT 8'
             );
             $connRow = DB::selectOne('SELECT count(*) AS cnt FROM pg_stat_activity WHERE datname = current_database()');
             $activeConnections = $connRow ? (int) $connRow->cnt : null;
@@ -201,7 +202,7 @@ class ResourceMonitoringService
         $metrics = [
             [
                 'service_key' => 'neon_postgres',
-                'label' => 'Database storage (' . strtoupper($driver) . ')',
+                'label' => 'Database storage ('.strtoupper($driver).')',
                 'used' => $dbSizeMb,
                 'allowance' => $pgAllowance,
                 'unit' => 'MB',
@@ -337,16 +338,19 @@ class ResourceMonitoringService
         ];
     }
 
-    public function recordSnapshot(): int
+    public function recordSnapshot(bool $external = false): int
     {
         $overview = $this->collectOverview();
         $now = now();
         $inserted = 0;
 
         foreach ($overview['metrics'] as $m) {
+            if ($external && $m['service_key'] === 'app_storage') {
+                continue;
+            }
             DB::table('resource_usage_snapshots')->insert([
                 'service_key' => $m['service_key'],
-                'metric_key' => md5($m['service_key'] . ':' . $m['label']),
+                'metric_key' => md5($m['service_key'].':'.$m['label']),
                 'metric_label' => $m['label'],
                 'used_value' => $m['used'],
                 'allowance_value' => $m['allowance'],

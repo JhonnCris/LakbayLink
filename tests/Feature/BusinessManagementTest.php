@@ -100,6 +100,28 @@ class BusinessManagementTest extends TestCase
         $this->assertSame(2, DB::table('role_user')->where('user_id', $tourist->id)->count());
     }
 
+    public function test_new_listing_resubmission_requires_a_fresh_decision_and_preserves_history(): void
+    {
+        Notification::fake();
+        $first = $this->submit($this->data());
+        $this->review($first, 'revise')->assertRedirect();
+        $this->assertDatabaseHas('business_requests', ['id' => $first, 'status' => 'changes_requested', 'proof' => null]);
+        $this->actingAs($this->owner)->get('/business/listing?retry='.$first)->assertOk()->assertSee('Example tour desk');
+        $second = $this->submit(['description' => 'Guided walking visits'] + $this->data());
+        $this->assertNotSame($first, $second);
+        $this->assertDatabaseMissing('destinations', ['official_name' => 'Example tour desk']);
+        $this->review($second, 'reject')->assertRedirect();
+        $this->assertDatabaseHas('business_requests', ['id' => $second, 'status' => 'rejected', 'proof' => null]);
+        $this->assertDatabaseMissing('destinations', ['official_name' => 'Example tour desk']);
+        $third = $this->submit($this->data());
+        $this->review($third)->assertRedirect();
+        $this->assertDatabaseHas('business_requests', ['id' => $third, 'status' => 'approved', 'proof' => null]);
+        $this->assertSame(1, DB::table('destinations')->where('official_name', 'Example tour desk')->where('publication_status', 'published')->count());
+        foreach (['changes_requested', 'rejected', 'approved'] as $status) {
+            Notification::assertSentTo($this->owner, BusinessDecision::class, fn ($notice) => $notice->status === $status);
+        }
+    }
+
     public function test_full_account_suspension_blocks_pending_listing_approval(): void
     {
         $id = $this->submit($this->data());

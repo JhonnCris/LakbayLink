@@ -27,6 +27,7 @@ class ScheduledMaintenanceTest extends TestCase
         $this->assertDatabaseCount('source_collection_jobs', 0);
         $snapshots = DB::table('resource_usage_snapshots')->count();
         $this->assertGreaterThan(0, $snapshots);
+        $this->assertDatabaseMissing('resource_usage_snapshots', ['service_key' => 'app_storage']);
         $this->artisan('lakbay:maintenance --include-collection')->expectsOutput('collect-sources failed')->assertFailed();
         DB::table('information_sources')->where('id', $id)->update(['is_active' => false]);
         $this->artisan('lakbay:maintenance --include-collection')->expectsOutput('collect-sources completed')->assertSuccessful();

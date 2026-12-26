@@ -1,0 +1,52 @@
+name: Staging maintenance
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '57 9 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lakbay-staging-maintenance
+  cancel-in-progress: false
+
+jobs:
+  daily:
+    if: github.repository == 'JhonnCris/LakbayLink' && github.ref == 'refs/heads/main' && vars.LAKBAY_MAINTENANCE == 'enabled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment: staging-maintenance
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a
+        with:
+          php-version: '8.4'
+          extensions: pdo_pgsql, pgsql, intl, mbstring, xml, bcmath
+          coverage: none
+      - run: composer install --no-dev --no-interaction --prefer-dist --no-plugins --no-scripts
+      - name: Run daily tasks with isolated database permissions
+        env:
+          APP_ENV: production
+          APP_DEBUG: 'false'
+          LOG_CHANNEL: 'null'
+          MAIL_MAILER: array
+          DB_CONNECTION: pgsql
+          DB_HOST: ${{ secrets.MAINTENANCE_HOST }}
+          DB_DATABASE: neondb
+          DB_USERNAME: lakbay_maintenance
+          DB_PASSWORD: ${{ secrets.MAINTENANCE_PASSWORD }}
+          DB_SSLMODE: verify-full
+          PGSSLROOTCERT: /etc/ssl/certs/ca-certificates.crt
+          PGCONNECT_TIMEOUT: '15'
+          PGOPTIONS: '-c statement_timeout=60000 -c lock_timeout=5000'
+          DB_CACHE_TABLE: lakbay_scheduler.cache
+          DB_CACHE_LOCK_TABLE: lakbay_scheduler.cache_locks
+        run: |
+          set -eu
+          [[ "$DB_HOST" =~ ^ep-[a-z0-9-]+\.[a-z0-9.-]+\.neon\.tech$ && -n "$DB_PASSWORD" ]] || exit 1
+          export APP_KEY="base64:$(openssl rand -base64 32)"
+          php artisan lakbay:maintenance --no-interaction

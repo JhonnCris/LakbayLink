@@ -77,8 +77,8 @@ Artisan::command('lakbay:prune-analytics {--days=90}', function (VisitorAnalytic
     return 0;
 })->purpose('Delete expired raw analytics records per privacy retention policy');
 
-Artisan::command('lakbay:snapshot-resources', function (ResourceMonitoringService $resources) {
-    $count = $resources->recordSnapshot();
+Artisan::command('lakbay:snapshot-resources {--external : Exclude runner-local file measurements}', function (ResourceMonitoringService $resources) {
+    $count = $resources->recordSnapshot((bool) $this->option('external'));
     $this->info("Captured {$count} resource monitoring snapshot metric(s).");
 
     return 0;
