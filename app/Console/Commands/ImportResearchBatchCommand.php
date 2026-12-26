@@ -195,7 +195,21 @@ class ImportResearchBatchCommand extends Command
         if ($dryRun) {
             $runner();
         } else {
-            DB::transaction($runner);
+            $completed = DB::transaction(function () use ($runner): bool {
+                // The importer matches names across batches before inserting observations.
+                if (DB::connection()->getDriverName() === 'pgsql'
+                    && ! DB::selectOne("select pg_try_advisory_xact_lock(hashtext('lakbaylink'), hashtext('import-research')) as acquired")->acquired) {
+                    return false;
+                }
+                $runner();
+
+                return true;
+            });
+            if (! $completed) {
+                $this->error('Another research import is running. No changes were made. Retry after it finishes.');
+
+                return self::FAILURE;
+            }
         }
 
         $reportJson = json_encode($report, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
@@ -381,7 +395,22 @@ class ImportResearchBatchCommand extends Command
             ? trim($record['existing_slug'])
             : null;
 
-        $existing = $this->findMatchingDestination($name, $aliases, $existingRefId, $existingRefSlug);
+        try {
+            $existing = $this->findMatchingDestination($name, $aliases, $existingRefId, $existingRefSlug);
+        } catch (\UnexpectedValueException $error) {
+            $report['invalid_records']++;
+            $report['errors'][] = "{$batchLabel}: skipped '{$name}'. ".$error->getMessage();
+
+            return;
+        }
+        if ((! $legacyBatch && $pubRecommendation === 'update_existing' && ! $existing)
+            || (isset($record['existing_destination_id']) && (! is_int($record['existing_destination_id']) || $existingRefId !== $existing?->id))
+            || (isset($record['existing_slug']) && (! $existingRefSlug || $existingRefSlug !== $existing?->slug))) {
+            $report['invalid_records']++;
+            $report['errors'][] = "{$batchLabel}: skipped '{$name}' because the catalog references do not match.";
+
+            return;
+        }
         $address = trim((string) ($record['address'] ?? ''));
         $cityId = $cities[ResearchCity::fromAddress($address)] ?? null;
         $declaredCity = $record['city'] ?? null;
@@ -829,7 +858,9 @@ class ImportResearchBatchCommand extends Command
         if (! empty($record['unresolved_fields']) && is_array($record['unresolved_fields'])) {
             $noteParts[] = 'Unresolved fields: '.implode(', ', array_map('strval', $record['unresolved_fields'])).'.';
         }
-        if ($isEnrichOnly) {
+        if ($evidenceOnly && $fromStatus === 'published') {
+            $noteParts[] = 'Existing listing retained. Proposed changes withheld pending review.';
+        } elseif ($isEnrichOnly) {
             $noteParts[] = 'Enrichment only; existing publication status and hours preserved.';
         } elseif (! $isEligibleToPublish) {
             $noteParts[] = $hasUnverifiedLookalikeWarning
@@ -951,20 +982,6 @@ class ImportResearchBatchCommand extends Command
      */
     private function findMatchingDestination(string $name, array $aliases = [], ?int $existingId = null, ?string $existingSlug = null): ?Destination
     {
-        if ($existingId !== null) {
-            $byId = Destination::query()->where('is_sample_data', false)->find($existingId);
-            if ($byId !== null) {
-                return $byId;
-            }
-        }
-
-        if ($existingSlug !== null && $existingSlug !== '') {
-            $bySlug = Destination::query()->where('is_sample_data', false)->where('slug', $existingSlug)->first();
-            if ($bySlug !== null) {
-                return $bySlug;
-            }
-        }
-
         $candidates = array_values(array_unique(array_map(
             fn (string $v): string => mb_strtolower(trim($v)),
             array_merge([$name], $aliases)
@@ -980,10 +997,24 @@ class ImportResearchBatchCommand extends Command
             }
         }
 
-        return Destination::query()
-            ->where('is_sample_data', false)
-            ->get()
-            ->first(fn (Destination $d): bool => in_array(mb_strtolower(trim($d->official_name)), $candidates, true));
+        $query = Destination::query()->where('is_sample_data', false);
+        if ($existingId !== null || $existingSlug !== null) {
+            $match = $existingId !== null ? $query->find($existingId) : $query->where('slug', $existingSlug)->first();
+            if (! $match || ! in_array(mb_strtolower(trim($match->official_name)), $candidates, true)) {
+                throw new \UnexpectedValueException('The catalog reference must match the name or a reviewed alias.');
+            }
+
+            return $match;
+        }
+        if (DB::connection()->getDriverName() === 'pgsql') {
+            $query->whereIn(DB::raw('lower(trim(official_name))'), $candidates)->limit(2);
+        }
+        $matches = $query->get()->filter(fn (Destination $d): bool => in_array(mb_strtolower(trim($d->official_name)), $candidates, true));
+        if ($matches->count() > 1) {
+            throw new \UnexpectedValueException('Multiple matches. Specify the reviewed catalog ID or slug.');
+        }
+
+        return $matches->first();
     }
 
     private function resolveFilePath(string $input, bool $report = false): ?string

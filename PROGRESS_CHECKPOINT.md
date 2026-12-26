@@ -1,5 +1,11 @@
 # LakbayLink — Progress Checkpoint
 
+## Finalization C10 | 2026-12-26
+
+After 6ebdea4, added a PostgreSQL transaction lock to the importer. A second connection proved contention blocks writes and report creation while previews remain available. Retrying twice after rollback produced one fixture and one observation. Ambiguous names, stale references, wrong aliases and mismatched ID/slug pairs now require reconciliation. Checked reference names against the local snapshot. No live import.
+
+Importer and admin tests passed on PostgreSQL (27 tests, 261 assertions) and SQLite (26 passed, 251 assertions, one PostgreSQL-only skip). After tightening alias checks, three focused cases passed on each database with 41 assertions. Pint passed. Next expand browser accessibility and interrupted-save recovery coverage.
+
 ## Finalization C9 | Resumed 2026-12-26
 
 C8 regression passed on both databases (108 tests, 778 assertions each). Fixed held evidence mutating public fields. Two legacy draft relocation tests failed initially. Preserved their address-only updates. Added visitor notes without inferring amenity matches. [Subset 09](research/reports/reviewed-local-09.json) enriched Park Inn and Pearl Farm in PostgreSQL. Four pending observations, no new destinations or publications. Repeat preview had zero writes projected. Master schema passed with 147 names. The [catalog report](docs/REAL_DESTINATION_CATALOG_REPORT.md) explains the Pearl Farm hold. Its publication, original price, hours and coordinates remain stored. Export shows 127 published, 27 drafts, two archived.

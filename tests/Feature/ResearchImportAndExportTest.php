@@ -16,6 +16,72 @@ class ResearchImportAndExportTest extends TestCase
 
     private string $tempDir;
 
+    public function test_conflicting_stale_or_ambiguous_references_do_not_change_the_catalog(): void
+    {
+        $ids = [];
+        foreach (['north', 'south'] as $branch) {
+            $ids[] = DB::table('destinations')->insertGetId([
+                'official_name' => 'Shared Cafe', 'slug' => 'shared-'.$branch,
+                'city_id' => DB::table('cities')->where('slug', 'davao-city')->value('id'),
+                'primary_category_id' => DB::table('destination_categories')->where('slug', 'cafes')->value('id'),
+                'is_sample_data' => false, 'publication_status' => 'draft',
+            ]);
+        }
+        $record = [
+            'name' => 'Shared Cafe', 'category' => 'cafes', 'address' => 'Davao City',
+            'operating_status' => 'open', 'publication_recommendation' => 'update_existing',
+            'sources' => ['https://example.org/branch'],
+        ];
+        $file = $this->writeJson('branches.json', [
+            'schema_version' => '2.0', 'campaign_id' => 'R-initial', 'records' => [
+                $record,
+                [...$record, 'existing_destination_id' => $ids[0], 'existing_slug' => 'shared-south'],
+                [...$record, 'name' => 'Unrelated venue', 'existing_slug' => 'shared-north'],
+                [...$record, 'existing_slug' => 'missing', 'name' => 'New venue'],
+                [...$record, 'name' => 'No match'],
+                [...$record, 'existing_destination_id' => $ids[1], 'existing_slug' => 'shared-south'],
+            ],
+        ]);
+        $report = $this->tempDir.DIRECTORY_SEPARATOR.'branches-report.json';
+        $this->artisan('lakbay:import-research', ['file' => $file, '--report' => $report])->assertSuccessful();
+        $result = json_decode(file_get_contents($report), true);
+        $this->assertSame(5, $result['invalid_records']);
+        $this->assertSame(0, $result['inserted']);
+        $this->assertDatabaseHas('destinations', ['id' => $ids[0], 'publication_status' => 'draft']);
+        $this->assertDatabaseHas('destinations', ['id' => $ids[1], 'publication_status' => 'published']);
+    }
+
+    public function test_postgres_import_contention_preserves_the_catalog_and_report_until_retry(): void
+    {
+        if (DB::connection()->getDriverName() !== 'pgsql') {
+            $this->markTestSkipped('Requires PostgreSQL advisory locks.');
+        }
+        $file = $this->writeJson('overlap.json', ['schema_version' => '2.0', 'records' => [[
+            'name' => 'Concurrent import fixture', 'category' => 'cafes', 'address' => 'Davao City',
+            'sources' => ['https://example.org/overlap'], 'publication_recommendation' => 'hold',
+        ]]]);
+        $report = $this->tempDir.DIRECTORY_SEPARATOR.'overlap-report.json';
+        $args = ['file' => $file, '--report' => $report];
+        config(['database.connections.competing_import' => config('database.connections.pgsql')]);
+        $other = DB::connection('competing_import');
+        $other->beginTransaction();
+        try {
+            $other->selectOne("select pg_advisory_xact_lock(hashtext('lakbaylink'), hashtext('import-research'))");
+            $this->artisan('lakbay:import-research', $args)->expectsOutputToContain('Another research import')->assertFailed();
+            $this->assertDatabaseMissing('destinations', ['official_name' => 'Concurrent import fixture']);
+            $this->assertFileDoesNotExist($report);
+            $this->artisan('lakbay:import-research', ['file' => $file, '--dry-run' => true])->assertSuccessful();
+        } finally {
+            $other->rollBack();
+            DB::purge('competing_import');
+        }
+        $this->artisan('lakbay:import-research', $args)->assertSuccessful();
+        $this->artisan('lakbay:import-research', $args)->assertSuccessful();
+        $this->assertSame(1, DB::table('destinations')->where('official_name', 'Concurrent import fixture')->count());
+        $this->assertSame(1, DB::table('source_observations')->where('source_url', 'https://example.org/overlap')->count());
+        $this->assertSame(0, json_decode(file_get_contents($report), true)['inserted']);
+    }
+
     public function test_disputed_pin_and_price_are_retained_but_excluded_from_public_results(): void
     {
         $slug = 'pearl-farm-beach-resort-a4c1d3';

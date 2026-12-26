@@ -9,6 +9,10 @@ php artisan lakbay:import-research research/<dataset>.json --report=research/rep
 
 Reserve `latest-import.json` for an actual import. If saving a report fails after commit, preserve the JSON printed to the console and verify the database before retrying. Repeated imports can still refresh hours, prices and amenities.
 
+PostgreSQL allows one writing importer per database at a time. A competing import exits before writing records or its report. Retry after the first command finishes. A preview can still run and may see an older catalog. Use a separate report path for each concurrent preview.
+
+For same-name branches, choose the correct existing ID or slug from the snapshot. If you supply both, they must identify the same record. A changed name needs a reviewed alias. A v2 `update_existing` record without a match cannot create a new listing. Keep unconfirmed fields in evidence notes. A reviewed transport note, accessibility detail or policy fills an empty field without replacing earlier guidance.
+
 ## Files
 
 - `lakbaylink-research.schema.json` — JSON Schema Draft 2020-12 specification.
