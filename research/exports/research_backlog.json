@@ -1,7 +1,7 @@
 {
     "export_type": "research_backlog",
     "schema_version": "2.0",
-    "generated_at": "2026-12-26T03:38:21+00:00",
+    "generated_at": "2026-12-26T04:08:31+00:00",
     "total_active_backlog_items": 154,
     "completeness_summary": {
         "total_real": 156,
@@ -9,9 +9,10 @@
         "draft": 27,
         "archived": 2,
         "verified_coordinates": 19,
-        "confirmed_pricing": 26,
+        "confirmed_pricing": 2,
+        "estimated_pricing": 24,
         "confirmed_hours": 28,
-        "official_website": 124,
+        "official_website": 97,
         "contact_phone": 58,
         "contact_email": 33,
         "amenities_mapped": 24,
@@ -35,8 +36,9 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": true,
-                "official_website": true,
+                "official_website": false,
                 "contact_phone": true,
                 "contact_email": true,
                 "amenities": [],
@@ -54,6 +56,7 @@
             "missing_applicable_fields": [
                 "coordinates",
                 "prices",
+                "official_website",
                 "amenities",
                 "accessibility_notes",
                 "transportation_guidance",
@@ -78,8 +81,9 @@
             "verified_fields": {
                 "coordinates": true,
                 "prices": true,
+                "estimated_prices": false,
                 "operating_hours": true,
-                "official_website": true,
+                "official_website": false,
                 "contact_phone": false,
                 "contact_email": false,
                 "amenities": [],
@@ -94,6 +98,7 @@
             ],
             "photo_licenses": [],
             "missing_applicable_fields": [
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -120,7 +125,8 @@
             "operating_status": "open",
             "verified_fields": {
                 "coordinates": false,
-                "prices": true,
+                "prices": false,
+                "estimated_prices": true,
                 "operating_hours": true,
                 "official_website": true,
                 "contact_phone": false,
@@ -139,6 +145,7 @@
             ],
             "missing_applicable_fields": [
                 "coordinates",
+                "prices",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -164,7 +171,8 @@
             "operating_status": "open",
             "verified_fields": {
                 "coordinates": true,
-                "prices": true,
+                "prices": false,
+                "estimated_prices": true,
                 "operating_hours": true,
                 "official_website": true,
                 "contact_phone": false,
@@ -182,6 +190,7 @@
                 "cc-by-sa-4.0"
             ],
             "missing_applicable_fields": [
+                "prices",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -207,7 +216,8 @@
             "operating_status": "open",
             "verified_fields": {
                 "coordinates": true,
-                "prices": true,
+                "prices": false,
+                "estimated_prices": true,
                 "operating_hours": true,
                 "official_website": true,
                 "contact_phone": false,
@@ -223,6 +233,7 @@
             ],
             "photo_licenses": [],
             "missing_applicable_fields": [
+                "prices",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -249,7 +260,8 @@
             "operating_status": "open",
             "verified_fields": {
                 "coordinates": true,
-                "prices": true,
+                "prices": false,
+                "estimated_prices": true,
                 "operating_hours": true,
                 "official_website": true,
                 "contact_phone": false,
@@ -265,6 +277,7 @@
             ],
             "photo_licenses": [],
             "missing_applicable_fields": [
+                "prices",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -291,9 +304,10 @@
             "operating_status": "open",
             "verified_fields": {
                 "coordinates": true,
-                "prices": true,
+                "prices": false,
+                "estimated_prices": true,
                 "operating_hours": true,
-                "official_website": true,
+                "official_website": false,
                 "contact_phone": false,
                 "contact_email": false,
                 "amenities": [],
@@ -309,6 +323,8 @@
                 "cc-by-sa-4.0"
             ],
             "missing_applicable_fields": [
+                "prices",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -334,9 +350,10 @@
             "operating_status": "open",
             "verified_fields": {
                 "coordinates": true,
-                "prices": true,
+                "prices": false,
+                "estimated_prices": true,
                 "operating_hours": true,
-                "official_website": true,
+                "official_website": false,
                 "contact_phone": false,
                 "contact_email": false,
                 "amenities": [],
@@ -352,6 +369,8 @@
                 "cc-by-sa-4.0"
             ],
             "missing_applicable_fields": [
+                "prices",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -378,6 +397,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -425,8 +445,9 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
-                "official_website": true,
+                "official_website": false,
                 "contact_phone": false,
                 "contact_email": false,
                 "amenities": [],
@@ -445,6 +466,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -471,9 +493,10 @@
             "operating_status": "open",
             "verified_fields": {
                 "coordinates": true,
-                "prices": true,
+                "prices": false,
+                "estimated_prices": true,
                 "operating_hours": false,
-                "official_website": true,
+                "official_website": false,
                 "contact_phone": false,
                 "contact_email": false,
                 "amenities": [],
@@ -489,7 +512,9 @@
                 "cc-by-sa-4.0"
             ],
             "missing_applicable_fields": [
+                "prices",
                 "operating_hours",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -515,6 +540,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -567,6 +593,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -614,6 +641,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -661,8 +689,9 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
-                "official_website": true,
+                "official_website": false,
                 "contact_phone": true,
                 "contact_email": true,
                 "amenities": [],
@@ -680,6 +709,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "amenities",
                 "accessibility_notes",
                 "visitor_policies",
@@ -706,9 +736,10 @@
             "operating_status": "open",
             "verified_fields": {
                 "coordinates": false,
-                "prices": true,
+                "prices": false,
+                "estimated_prices": true,
                 "operating_hours": false,
-                "official_website": true,
+                "official_website": false,
                 "contact_phone": false,
                 "contact_email": false,
                 "amenities": [
@@ -725,7 +756,9 @@
             "photo_licenses": [],
             "missing_applicable_fields": [
                 "coordinates",
+                "prices",
                 "operating_hours",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "accessibility_notes",
@@ -752,8 +785,9 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
-                "official_website": true,
+                "official_website": false,
                 "contact_phone": true,
                 "contact_email": true,
                 "amenities": [],
@@ -774,6 +808,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "amenities",
                 "accessibility_notes",
                 "visitor_policies",
@@ -798,7 +833,8 @@
             "operating_status": "open",
             "verified_fields": {
                 "coordinates": true,
-                "prices": true,
+                "prices": false,
+                "estimated_prices": true,
                 "operating_hours": true,
                 "official_website": true,
                 "contact_phone": false,
@@ -814,6 +850,7 @@
             ],
             "photo_licenses": [],
             "missing_applicable_fields": [
+                "prices",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -840,7 +877,8 @@
             "operating_status": "open",
             "verified_fields": {
                 "coordinates": false,
-                "prices": true,
+                "prices": false,
+                "estimated_prices": true,
                 "operating_hours": true,
                 "official_website": true,
                 "contact_phone": false,
@@ -857,6 +895,7 @@
             "photo_licenses": [],
             "missing_applicable_fields": [
                 "coordinates",
+                "prices",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -884,8 +923,9 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
-                "official_website": true,
+                "official_website": false,
                 "contact_phone": false,
                 "contact_email": false,
                 "amenities": [],
@@ -902,6 +942,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -931,6 +972,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -978,6 +1020,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": true,
                 "official_website": true,
                 "contact_phone": true,
@@ -1022,6 +1065,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -1068,7 +1112,8 @@
             "operating_status": "open",
             "verified_fields": {
                 "coordinates": false,
-                "prices": true,
+                "prices": false,
+                "estimated_prices": true,
                 "operating_hours": true,
                 "official_website": false,
                 "contact_phone": false,
@@ -1085,6 +1130,8 @@
             "photo_licenses": [],
             "missing_applicable_fields": [
                 "coordinates",
+                "prices",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -1112,6 +1159,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -1156,7 +1204,8 @@
             "operating_status": "open",
             "verified_fields": {
                 "coordinates": false,
-                "prices": true,
+                "prices": false,
+                "estimated_prices": true,
                 "operating_hours": true,
                 "official_website": false,
                 "contact_phone": false,
@@ -1173,6 +1222,8 @@
             "photo_licenses": [],
             "missing_applicable_fields": [
                 "coordinates",
+                "prices",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -1200,6 +1251,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": false,
                 "contact_phone": false,
@@ -1218,6 +1270,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -1247,6 +1300,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": false,
                 "contact_phone": false,
@@ -1265,6 +1319,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -1294,6 +1349,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": false,
                 "contact_phone": false,
@@ -1312,6 +1368,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -1340,7 +1397,8 @@
             "operating_status": "open",
             "verified_fields": {
                 "coordinates": false,
-                "prices": true,
+                "prices": false,
+                "estimated_prices": true,
                 "operating_hours": true,
                 "official_website": true,
                 "contact_phone": false,
@@ -1357,6 +1415,7 @@
             "photo_licenses": [],
             "missing_applicable_fields": [
                 "coordinates",
+                "prices",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -1384,6 +1443,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -1430,8 +1490,9 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
-                "official_website": true,
+                "official_website": false,
                 "contact_phone": true,
                 "contact_email": false,
                 "amenities": [],
@@ -1450,6 +1511,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "contact_email",
                 "amenities",
                 "accessibility_notes",
@@ -1475,7 +1537,8 @@
             "operating_status": "open",
             "verified_fields": {
                 "coordinates": true,
-                "prices": true,
+                "prices": false,
+                "estimated_prices": true,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -1495,6 +1558,7 @@
             ],
             "photo_licenses": [],
             "missing_applicable_fields": [
+                "prices",
                 "operating_hours",
                 "contact_phone",
                 "contact_email",
@@ -1521,7 +1585,8 @@
             "operating_status": "open",
             "verified_fields": {
                 "coordinates": true,
-                "prices": true,
+                "prices": false,
+                "estimated_prices": true,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -1541,6 +1606,7 @@
             ],
             "photo_licenses": [],
             "missing_applicable_fields": [
+                "prices",
                 "operating_hours",
                 "contact_phone",
                 "contact_email",
@@ -1568,6 +1634,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -1612,9 +1679,10 @@
             "operating_status": "open",
             "verified_fields": {
                 "coordinates": true,
-                "prices": true,
+                "prices": false,
+                "estimated_prices": true,
                 "operating_hours": false,
-                "official_website": true,
+                "official_website": false,
                 "contact_phone": false,
                 "contact_email": false,
                 "amenities": [
@@ -1633,7 +1701,9 @@
             ],
             "photo_licenses": [],
             "missing_applicable_fields": [
+                "prices",
                 "operating_hours",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "accessibility_notes",
@@ -1659,7 +1729,8 @@
             "operating_status": "open",
             "verified_fields": {
                 "coordinates": true,
-                "prices": true,
+                "prices": false,
+                "estimated_prices": true,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -1682,6 +1753,7 @@
             ],
             "photo_licenses": [],
             "missing_applicable_fields": [
+                "prices",
                 "operating_hours",
                 "licensed_photography"
             ],
@@ -1703,7 +1775,8 @@
             "operating_status": "open",
             "verified_fields": {
                 "coordinates": true,
-                "prices": true,
+                "prices": false,
+                "estimated_prices": true,
                 "operating_hours": true,
                 "official_website": false,
                 "contact_phone": false,
@@ -1719,6 +1792,8 @@
             ],
             "photo_licenses": [],
             "missing_applicable_fields": [
+                "prices",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -1746,6 +1821,7 @@
             "verified_fields": {
                 "coordinates": true,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": false,
                 "contact_phone": false,
@@ -1765,6 +1841,7 @@
             "missing_applicable_fields": [
                 "prices",
                 "operating_hours",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -1791,6 +1868,7 @@
             "verified_fields": {
                 "coordinates": true,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": true,
                 "official_website": false,
                 "contact_phone": false,
@@ -1807,6 +1885,7 @@
             "photo_licenses": [],
             "missing_applicable_fields": [
                 "prices",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -1834,6 +1913,7 @@
             "verified_fields": {
                 "coordinates": true,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": true,
                 "official_website": true,
                 "contact_phone": false,
@@ -1876,9 +1956,10 @@
             "operating_status": "open",
             "verified_fields": {
                 "coordinates": true,
-                "prices": true,
+                "prices": false,
+                "estimated_prices": true,
                 "operating_hours": true,
-                "official_website": true,
+                "official_website": false,
                 "contact_phone": false,
                 "contact_email": false,
                 "amenities": [],
@@ -1894,6 +1975,8 @@
                 "cc-by-sa-4.0"
             ],
             "missing_applicable_fields": [
+                "prices",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -1919,7 +2002,8 @@
             "operating_status": "open",
             "verified_fields": {
                 "coordinates": false,
-                "prices": true,
+                "prices": false,
+                "estimated_prices": true,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -1940,6 +2024,7 @@
             "photo_licenses": [],
             "missing_applicable_fields": [
                 "coordinates",
+                "prices",
                 "operating_hours",
                 "accessibility_notes",
                 "visitor_policies",
@@ -1964,7 +2049,8 @@
             "operating_status": "open",
             "verified_fields": {
                 "coordinates": true,
-                "prices": true,
+                "prices": false,
+                "estimated_prices": true,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -1984,6 +2070,7 @@
             ],
             "photo_licenses": [],
             "missing_applicable_fields": [
+                "prices",
                 "operating_hours",
                 "contact_phone",
                 "contact_email",
@@ -2011,6 +2098,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -2059,6 +2147,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": false,
                 "contact_phone": false,
@@ -2077,6 +2166,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -2104,6 +2194,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": false,
                 "contact_phone": false,
@@ -2123,6 +2214,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -2152,6 +2244,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -2201,6 +2294,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -2246,6 +2340,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -2294,6 +2389,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -2341,6 +2437,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -2387,7 +2484,8 @@
             "operating_status": "open",
             "verified_fields": {
                 "coordinates": false,
-                "prices": true,
+                "prices": false,
+                "estimated_prices": true,
                 "operating_hours": true,
                 "official_website": false,
                 "contact_phone": false,
@@ -2404,6 +2502,8 @@
             "photo_licenses": [],
             "missing_applicable_fields": [
                 "coordinates",
+                "prices",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -2431,6 +2531,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -2479,6 +2580,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -2526,6 +2628,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -2574,6 +2677,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -2623,8 +2727,9 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
-                "official_website": true,
+                "official_website": false,
                 "contact_phone": false,
                 "contact_email": false,
                 "amenities": [],
@@ -2642,6 +2747,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -2671,8 +2777,9 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
-                "official_website": true,
+                "official_website": false,
                 "contact_phone": false,
                 "contact_email": false,
                 "amenities": [],
@@ -2691,6 +2798,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -2720,6 +2828,7 @@
             "verified_fields": {
                 "coordinates": true,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": true,
                 "official_website": false,
                 "contact_phone": false,
@@ -2736,6 +2845,7 @@
             "photo_licenses": [],
             "missing_applicable_fields": [
                 "prices",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -2763,6 +2873,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -2810,8 +2921,9 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
-                "official_website": true,
+                "official_website": false,
                 "contact_phone": true,
                 "contact_email": false,
                 "amenities": [],
@@ -2830,6 +2942,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "contact_email",
                 "amenities",
                 "accessibility_notes",
@@ -2856,8 +2969,9 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
-                "official_website": true,
+                "official_website": false,
                 "contact_phone": false,
                 "contact_email": false,
                 "amenities": [],
@@ -2876,6 +2990,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -2902,7 +3017,8 @@
             "operating_status": "open",
             "verified_fields": {
                 "coordinates": false,
-                "prices": true,
+                "prices": false,
+                "estimated_prices": true,
                 "operating_hours": true,
                 "official_website": false,
                 "contact_phone": false,
@@ -2919,6 +3035,8 @@
             "photo_licenses": [],
             "missing_applicable_fields": [
                 "coordinates",
+                "prices",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -2946,8 +3064,9 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": true,
-                "official_website": true,
+                "official_website": false,
                 "contact_phone": true,
                 "contact_email": false,
                 "amenities": [
@@ -2966,6 +3085,7 @@
             "missing_applicable_fields": [
                 "coordinates",
                 "prices",
+                "official_website",
                 "contact_email",
                 "accessibility_notes",
                 "visitor_policies",
@@ -2993,6 +3113,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -3037,6 +3158,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -3081,6 +3203,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -3125,6 +3248,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -3169,8 +3293,9 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
-                "official_website": true,
+                "official_website": false,
                 "contact_phone": false,
                 "contact_email": false,
                 "amenities": [],
@@ -3188,6 +3313,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -3215,6 +3341,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": true,
                 "official_website": true,
                 "contact_phone": true,
@@ -3258,6 +3385,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": true,
                 "official_website": true,
                 "contact_phone": true,
@@ -3301,6 +3429,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -3346,7 +3475,8 @@
             "operating_status": "open",
             "verified_fields": {
                 "coordinates": false,
-                "prices": true,
+                "prices": false,
+                "estimated_prices": true,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -3368,6 +3498,7 @@
             "photo_licenses": [],
             "missing_applicable_fields": [
                 "coordinates",
+                "prices",
                 "operating_hours",
                 "accessibility_notes",
                 "visitor_policies",
@@ -3393,6 +3524,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -3438,6 +3570,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -3483,8 +3616,9 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
-                "official_website": true,
+                "official_website": false,
                 "contact_phone": true,
                 "contact_email": true,
                 "amenities": [],
@@ -3501,6 +3635,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "amenities",
                 "accessibility_notes",
                 "visitor_policies",
@@ -3528,8 +3663,9 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
-                "official_website": true,
+                "official_website": false,
                 "contact_phone": true,
                 "contact_email": true,
                 "amenities": [],
@@ -3546,6 +3682,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "amenities",
                 "accessibility_notes",
                 "visitor_policies",
@@ -3573,6 +3710,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -3619,8 +3757,9 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
-                "official_website": true,
+                "official_website": false,
                 "contact_phone": false,
                 "contact_email": false,
                 "amenities": [],
@@ -3638,6 +3777,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -3665,8 +3805,9 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
-                "official_website": true,
+                "official_website": false,
                 "contact_phone": false,
                 "contact_email": false,
                 "amenities": [],
@@ -3683,6 +3824,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -3712,8 +3854,9 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
-                "official_website": true,
+                "official_website": false,
                 "contact_phone": false,
                 "contact_email": false,
                 "amenities": [],
@@ -3730,6 +3873,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -3759,8 +3903,9 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
-                "official_website": true,
+                "official_website": false,
                 "contact_phone": false,
                 "contact_email": false,
                 "amenities": [],
@@ -3777,6 +3922,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -3806,8 +3952,9 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
-                "official_website": true,
+                "official_website": false,
                 "contact_phone": false,
                 "contact_email": false,
                 "amenities": [],
@@ -3824,6 +3971,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -3853,8 +4001,9 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
-                "official_website": true,
+                "official_website": false,
                 "contact_phone": false,
                 "contact_email": false,
                 "amenities": [],
@@ -3871,6 +4020,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -3900,6 +4050,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -3945,6 +4096,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -3990,6 +4142,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -4037,6 +4190,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -4084,6 +4238,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -4131,6 +4286,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -4176,6 +4332,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": true,
                 "official_website": true,
                 "contact_phone": false,
@@ -4220,6 +4377,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -4263,6 +4421,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -4308,6 +4467,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -4352,6 +4512,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -4396,6 +4557,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -4439,6 +4601,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -4484,6 +4647,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -4528,6 +4692,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -4573,6 +4738,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -4618,6 +4784,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -4663,6 +4830,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": false,
                 "contact_phone": false,
@@ -4683,6 +4851,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -4710,6 +4879,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": false,
                 "contact_phone": false,
@@ -4730,6 +4900,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -4757,6 +4928,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": false,
                 "contact_phone": false,
@@ -4776,6 +4948,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -4803,6 +4976,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": false,
                 "contact_phone": false,
@@ -4823,6 +4997,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -4850,6 +5025,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": false,
                 "contact_phone": false,
@@ -4869,6 +5045,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -4896,6 +5073,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": false,
                 "contact_phone": false,
@@ -4916,6 +5094,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -4943,6 +5122,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": false,
                 "contact_phone": false,
@@ -4962,6 +5142,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -4989,6 +5170,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -5034,6 +5216,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -5080,6 +5263,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -5126,6 +5310,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -5171,6 +5356,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -5216,6 +5402,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -5261,6 +5448,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -5306,6 +5494,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -5350,6 +5539,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": true,
                 "official_website": true,
                 "contact_phone": false,
@@ -5395,6 +5585,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -5441,6 +5632,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -5486,6 +5678,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -5532,6 +5725,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -5575,6 +5769,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -5618,6 +5813,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -5662,6 +5858,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -5706,6 +5903,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -5750,6 +5948,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -5795,6 +5994,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": true,
                 "official_website": true,
                 "contact_phone": true,
@@ -5839,6 +6039,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -5885,6 +6086,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -5930,6 +6132,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -5974,6 +6177,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -6018,6 +6222,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -6062,6 +6267,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -6109,6 +6315,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -6155,6 +6362,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -6201,6 +6409,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -6246,6 +6455,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -6290,6 +6500,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -6335,6 +6546,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -6379,6 +6591,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": true,
@@ -6423,6 +6636,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -6468,6 +6682,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": false,
                 "contact_phone": true,
@@ -6488,6 +6703,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "contact_email",
                 "amenities",
                 "accessibility_notes",
@@ -6514,6 +6730,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": false,
                 "contact_phone": true,
@@ -6533,6 +6750,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "amenities",
                 "accessibility_notes",
                 "visitor_policies",
@@ -6558,6 +6776,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": false,
                 "contact_phone": true,
@@ -6578,6 +6797,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "amenities",
                 "accessibility_notes",
                 "visitor_policies",
@@ -6603,6 +6823,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": false,
                 "contact_phone": true,
@@ -6623,6 +6844,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "amenities",
                 "accessibility_notes",
                 "visitor_policies",
@@ -6648,6 +6870,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": false,
                 "contact_phone": true,
@@ -6667,6 +6890,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "amenities",
                 "accessibility_notes",
                 "visitor_policies",
@@ -6692,6 +6916,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": false,
                 "contact_phone": true,
@@ -6711,6 +6936,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "amenities",
                 "accessibility_notes",
                 "visitor_policies",
@@ -6736,6 +6962,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": false,
                 "contact_phone": true,
@@ -6755,6 +6982,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "amenities",
                 "accessibility_notes",
                 "visitor_policies",
@@ -6780,6 +7008,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": false,
                 "contact_phone": false,
@@ -6799,6 +7028,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -6826,6 +7056,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": true,
                 "contact_phone": false,
@@ -6872,6 +7103,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": false,
                 "contact_phone": false,
@@ -6892,6 +7124,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -6919,6 +7152,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": false,
+                "estimated_prices": false,
                 "operating_hours": false,
                 "official_website": false,
                 "contact_phone": false,
@@ -6938,6 +7172,7 @@
                 "coordinates",
                 "prices",
                 "operating_hours",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",
@@ -6965,6 +7200,7 @@
             "verified_fields": {
                 "coordinates": false,
                 "prices": true,
+                "estimated_prices": false,
                 "operating_hours": true,
                 "official_website": false,
                 "contact_phone": false,
@@ -6984,6 +7220,7 @@
             ],
             "missing_applicable_fields": [
                 "coordinates",
+                "official_website",
                 "contact_phone",
                 "contact_email",
                 "amenities",

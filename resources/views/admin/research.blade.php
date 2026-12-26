@@ -74,10 +74,11 @@
             </div>
             <div class="grid gap-3 p-5 sm:grid-cols-2 text-xs">
                 @foreach ([
-                    ['label' => 'Official website', 'count' => $metrics['official_website']],
+                    ['label' => 'Operator website on file', 'count' => $metrics['official_website']],
                     ['label' => 'Contact phone', 'count' => $metrics['contact_phone']],
                     ['label' => 'Contact email', 'count' => $metrics['contact_email']],
                     ['label' => 'Verified coordinates', 'count' => $metrics['verified_coordinates']],
+                    ['label' => 'Estimated pricing', 'count' => $metrics['estimated_pricing']],
                     ['label' => 'Confirmed pricing', 'count' => $metrics['confirmed_pricing']],
                     ['label' => 'Confirmed operating hours', 'count' => $metrics['confirmed_hours']],
                     ['label' => 'Mapped amenities', 'count' => $metrics['amenities_mapped']],

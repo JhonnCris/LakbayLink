@@ -15,7 +15,9 @@ PostgreSQL contains 156 real listings. Of these, 127 are published, 27 are draft
 | Culture | 12 | 10 |
 | Recreation | 10 | 10 |
 
-The [coverage export](../research/exports/coverage_gaps.json) counts all real rows, including unpublished ones. After excluding actively disputed fields, it counts 19 coordinate pairs, 26 listings with prices and 28 with hours. Nine listings have authorized photos. These figures measure stored field coverage. The export does not check every source independently.
+The [coverage export](../research/exports/coverage_gaps.json) counts all 156 real rows. It excludes disputed pins, prices and hours. There are 19 coordinate pairs and 28 listings with hours. Of 26 priced listings, 24 have estimates. Only People's Park Davao and Museo Dabawenyo Event Center have dated, non-estimated prices, both free. These are stored classifications, not fresh confirmations.
+
+The snapshot lists 97 possible operator websites. All 27 government links remain in source evidence. There are 58 phone numbers, 33 email addresses, 24 listings with amenities, four with policies and nine with authorized photos. Davao City has 98 publications and 19 drafts. Samal has 29 publications and eight drafts.
 
 [Subset 09](../research/reports/reviewed-local-09.json) enriched two existing places without publishing any. [Park Inn](https://www.radissonhotels.com/en-us/hotels/park-inn-davao/contact) and [Pearl Farm](https://pearlfarmresort.com/experience/) now have transport guidance and access notes. Neither note establishes wheelchair access. Four source observations remain pending. The [import report](../research/reports/latest-import.json) records the write.
 

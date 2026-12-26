@@ -32,7 +32,7 @@
                     $item->media->isEmpty() ? 'Photo' : null,
                     ! $primaryPrice ? 'Price' : null,
                     (! $item->latitude || ! $item->longitude) ? 'Coordinates' : null,
-                    ! $item->official_website_url ? 'Website' : null,
+                    ! $item->safe_website_url ? 'Website' : null,
                 ]);
             @endphp
             <div id="review-{{ $item->id }}" class="flex flex-col justify-between gap-4 rounded-lg border border-border-subtle bg-surface p-5 lg:flex-row lg:items-start">
@@ -59,7 +59,7 @@
                         @endif
                         @if (preg_match('~^https?://~i', (string) $item->official_website_url))
                             <a href="{{ $item->official_website_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-forest hover:underline">
-                                <i class="ph ph-globe" aria-hidden="true"></i>Official link
+                                <i class="ph ph-globe" aria-hidden="true"></i>Source link
                             </a>
                         @endif
                         @if ($item->contact_phone)

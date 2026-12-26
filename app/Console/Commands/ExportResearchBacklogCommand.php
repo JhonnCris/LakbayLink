@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Domains\Destinations\ResearchWebsite;
 use Illuminate\Console\Command;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -82,9 +83,7 @@ class ExportResearchBacklogCommand extends Command
             ->groupBy('destination_id');
 
         $pricesByDest = DB::table('destination_prices')
-            ->join('price_units', 'destination_prices.price_unit_id', '=', 'price_units.id')
-            ->select('destination_prices.destination_id', 'price_units.code as unit', 'destination_prices.amount_min_php', 'destination_prices.amount_max_php', 'destination_prices.label')
-            ->get()
+            ->get(['destination_id', 'is_estimated', 'last_verified_at'])
             ->groupBy('destination_id');
 
         $hoursCountByDest = DB::table('operating_hours')
@@ -123,6 +122,7 @@ class ExportResearchBacklogCommand extends Command
             'archived' => 0,
             'verified_coordinates' => 0,
             'confirmed_pricing' => 0,
+            'estimated_pricing' => 0,
             'confirmed_hours' => 0,
             'official_website' => 0,
             'contact_phone' => 0,
@@ -152,9 +152,10 @@ class ExportResearchBacklogCommand extends Command
 
             $usable = $d->verification_status !== 'disputed';
             $hasCoords = $usable && $d->latitude !== null && $d->longitude !== null;
-            $hasPrices = $usable && $destPrices->isNotEmpty();
+            $hasPrices = $usable && $destPrices->where('is_estimated', false)->whereNotNull('last_verified_at')->isNotEmpty();
+            $hasEstimates = $usable && $destPrices->contains('is_estimated', true);
             $hasHours = $usable && $destHoursCount > 0;
-            $hasWebsite = ! empty($d->official_website_url);
+            $hasWebsite = ResearchWebsite::isOperatorCandidate($d->official_website_url);
             $hasPhone = ! empty($d->contact_phone);
             $hasEmail = ! empty($d->contact_email);
             $hasAmenities = ! empty($destAmenities);
@@ -180,6 +181,9 @@ class ExportResearchBacklogCommand extends Command
 
             if ($hasCoords) {
                 $completeness['verified_coordinates']++;
+            }
+            if ($hasEstimates) {
+                $completeness['estimated_pricing']++;
             }
             if ($hasPrices) {
                 $completeness['confirmed_pricing']++;
@@ -229,7 +233,7 @@ class ExportResearchBacklogCommand extends Command
                 'publication_status' => $d->publication_status,
                 'operating_status' => $d->operating_status,
                 'verification_status' => $d->verification_status,
-                'official_website_url' => $d->official_website_url,
+                'official_website_url' => $hasWebsite ? $d->official_website_url : null,
                 'existing_source_urls' => $destSources,
             ];
 
@@ -246,6 +250,9 @@ class ExportResearchBacklogCommand extends Command
             }
             if (! $hasHours) {
                 $missingFields[] = 'operating_hours';
+            }
+            if (! $hasWebsite) {
+                $missingFields[] = 'official_website';
             }
             if (! $hasPhone) {
                 $missingFields[] = 'contact_phone';
@@ -293,6 +300,7 @@ class ExportResearchBacklogCommand extends Command
                 'verified_fields' => [
                     'coordinates' => $hasCoords,
                     'prices' => $hasPrices,
+                    'estimated_prices' => $hasEstimates,
                     'operating_hours' => $hasHours,
                     'official_website' => $hasWebsite,
                     'contact_phone' => $hasPhone,

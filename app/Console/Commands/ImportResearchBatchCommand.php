@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Domains\Destinations\Models\Destination;
 use App\Domains\Destinations\ResearchCity;
+use App\Domains\Destinations\ResearchWebsite;
 use Illuminate\Console\Command;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -504,7 +505,7 @@ class ImportResearchBatchCommand extends Command
         }
 
         $operatorEvidence = $legacyBatch || in_array($evidenceLevel, ['operator website', 'official website'], true);
-        $primarySourceUrl = $operatorEvidence && ! $this->isGovernmentSource($sources[0]) ? $sources[0] : null;
+        $primarySourceUrl = $operatorEvidence && ! ResearchWebsite::isGovernmentSource($sources[0]) ? $sources[0] : null;
         $rawPhone = $record['contact']['phone'] ?? ($record['phone'] ?? null);
         $phoneList = is_array($rawPhone)
             ? array_values(array_filter(array_map('trim', array_map('strval', $rawPhone))))
@@ -976,15 +977,10 @@ class ImportResearchBatchCommand extends Command
         return array_values(array_unique($clean));
     }
 
-    private function isGovernmentSource(string $url): bool
-    {
-        return str_ends_with(strtolower((string) parse_url($url, PHP_URL_HOST)), '.gov.ph');
-    }
-
     private function ensureInformationSource(string $label, string $url, ?string $operatorUrl): int
     {
         [$prefix, $type] = match (true) {
-            $this->isGovernmentSource($url) => ['Government Research', 'official_tourism'],
+            ResearchWebsite::isGovernmentSource($url) => ['Government Research', 'official_tourism'],
             $operatorUrl !== null && parse_url($operatorUrl, PHP_URL_HOST) === parse_url($url, PHP_URL_HOST) => ['External Research', 'official_website'],
             default => ['Secondary Research', 'secondary'],
         };

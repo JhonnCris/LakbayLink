@@ -167,7 +167,7 @@
                         <dt class="text-ink-muted">Website</dt>
                         <dd>
                             <a href="{{ $destination->safe_website_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-medium text-forest hover:underline">
-                                Official site <i class="ph ph-arrow-square-out text-xs" aria-hidden="true"></i>
+                                Website <i class="ph ph-arrow-square-out text-xs" aria-hidden="true"></i>
                             </a>
                         </dd>
                     </div>

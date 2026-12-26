@@ -2,6 +2,7 @@
 
 namespace App\Domains\Administration;
 
+use App\Domains\Destinations\ResearchWebsite;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -60,7 +61,9 @@ class ResearchCompletenessService
             ])
             ->get();
 
-        $priceDestIds = DB::table('destination_prices')->distinct()->pluck('destination_id')->flip();
+        $pricesByDest = DB::table('destination_prices')
+            ->get(['destination_id', 'is_estimated', 'last_verified_at'])
+            ->groupBy('destination_id');
         $hoursDestIds = DB::table('operating_hours')->distinct()->pluck('destination_id')->flip();
         $amenityDestIds = DB::table('destination_amenities')
             ->where('confirmation_status', 'confirmed_yes')
@@ -85,6 +88,7 @@ class ResearchCompletenessService
             'archived' => 0,
             'verified_coordinates' => 0,
             'confirmed_pricing' => 0,
+            'estimated_pricing' => 0,
             'confirmed_hours' => 0,
             'official_website' => 0,
             'contact_phone' => 0,
@@ -135,13 +139,17 @@ class ResearchCompletenessService
             if ($usable && $d->latitude !== null && $d->longitude !== null) {
                 $metrics['verified_coordinates']++;
             }
-            if ($usable && $priceDestIds->has($d->id)) {
+            $prices = $pricesByDest[$d->id] ?? collect();
+            if ($usable && $prices->contains('is_estimated', true)) {
+                $metrics['estimated_pricing']++;
+            }
+            if ($usable && $prices->where('is_estimated', false)->whereNotNull('last_verified_at')->isNotEmpty()) {
                 $metrics['confirmed_pricing']++;
             }
             if ($usable && $hoursDestIds->has($d->id)) {
                 $metrics['confirmed_hours']++;
             }
-            if (! empty($d->official_website_url)) {
+            if (ResearchWebsite::isOperatorCandidate($d->official_website_url)) {
                 $metrics['official_website']++;
             }
             if (! empty($d->contact_phone)) {

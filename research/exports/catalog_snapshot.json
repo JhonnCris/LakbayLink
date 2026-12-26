@@ -1,7 +1,7 @@
 {
     "export_type": "catalog_snapshot",
     "schema_version": "2.0",
-    "generated_at": "2026-12-26T03:38:21+00:00",
+    "generated_at": "2026-12-26T04:08:31+00:00",
     "excludes_sample_data": true,
     "excludes_private_user_data": true,
     "total_real_destinations": 156,
@@ -17,7 +17,7 @@
             "publication_status": "published",
             "operating_status": "open",
             "verification_status": "verified",
-            "official_website_url": "https://www.nationalmuseum.gov.ph",
+            "official_website_url": null,
             "existing_source_urls": [
                 "https://www.nationalmuseum.gov.ph",
                 "https://www.nationalmuseum.gov.ph/nmp-davao/",
@@ -38,7 +38,7 @@
             "publication_status": "published",
             "operating_status": "open",
             "verification_status": "verified",
-            "official_website_url": "https://tourism.davaocity.gov.ph",
+            "official_website_url": null,
             "existing_source_urls": [
                 "https://tourism.davaocity.gov.ph",
                 "https://tourism.davaocity.gov.ph/explore-the-city/attractions/man-made-nature-parks/peoples-park/"
@@ -131,7 +131,7 @@
             "publication_status": "published",
             "operating_status": "open",
             "verification_status": "verified",
-            "official_website_url": "https://turismo.samalcity.gov.ph",
+            "official_website_url": null,
             "existing_source_urls": [
                 "https://turismo.samalcity.gov.ph"
             ]
@@ -150,7 +150,7 @@
             "publication_status": "published",
             "operating_status": "open",
             "verification_status": "verified",
-            "official_website_url": "https://turismo.samalcity.gov.ph",
+            "official_website_url": null,
             "existing_source_urls": [
                 "https://turismo.samalcity.gov.ph"
             ]
@@ -184,7 +184,7 @@
             "publication_status": "published",
             "operating_status": "open",
             "verification_status": "verified",
-            "official_website_url": "https://www.tourism.gov.ph/destination/davao-region/davao-del-norte/",
+            "official_website_url": null,
             "existing_source_urls": [
                 "https://turismo.samalcity.gov.ph",
                 "https://www.tourism.gov.ph/destination/davao-region/davao-del-norte/",
@@ -205,7 +205,7 @@
             "publication_status": "published",
             "operating_status": "open",
             "verification_status": "verified",
-            "official_website_url": "https://turismo.samalcity.gov.ph",
+            "official_website_url": null,
             "existing_source_urls": [
                 "https://turismo.samalcity.gov.ph"
             ]
@@ -278,7 +278,7 @@
             "publication_status": "draft",
             "operating_status": "open",
             "verification_status": "unverified",
-            "official_website_url": "https://turismo.samalcity.gov.ph",
+            "official_website_url": null,
             "existing_source_urls": [
                 "https://turismo.samalcity.gov.ph",
                 "https://turismo.samalcity.gov.ph/beach_resorts"
@@ -295,7 +295,7 @@
             "publication_status": "published",
             "operating_status": "open",
             "verification_status": "verified",
-            "official_website_url": "https://turismo.samalcity.gov.ph",
+            "official_website_url": null,
             "existing_source_urls": [
                 "https://turismo.samalcity.gov.ph"
             ]
@@ -311,7 +311,7 @@
             "publication_status": "published",
             "operating_status": "open",
             "verification_status": "verified",
-            "official_website_url": "https://turismo.samalcity.gov.ph",
+            "official_website_url": null,
             "existing_source_urls": [
                 "https://turismo.samalcity.gov.ph",
                 "https://turismo.samalcity.gov.ph/beach_resorts",
@@ -366,7 +366,7 @@
             "publication_status": "draft",
             "operating_status": "open",
             "verification_status": "unverified",
-            "official_website_url": "https://tourism.davaocity.gov.ph",
+            "official_website_url": null,
             "existing_source_urls": [
                 "https://tourism.davaocity.gov.ph"
             ]
@@ -563,7 +563,7 @@
             "publication_status": "published",
             "operating_status": "open",
             "verification_status": "verified",
-            "official_website_url": "https://tourism.davaocity.gov.ph/explore-the-city/restaurants/restaurants/barrio-bistro-2/",
+            "official_website_url": null,
             "existing_source_urls": [
                 "https://tourism.davaocity.gov.ph",
                 "https://tourism.davaocity.gov.ph/explore-the-city/restaurants/restaurants/barrio-bistro-2/",
@@ -655,7 +655,7 @@
             "publication_status": "published",
             "operating_status": "open",
             "verification_status": "verified",
-            "official_website_url": "https://tourism.davaocity.gov.ph",
+            "official_website_url": null,
             "existing_source_urls": [
                 "https://tourism.davaocity.gov.ph"
             ]
@@ -771,7 +771,7 @@
             "publication_status": "published",
             "operating_status": "open",
             "verification_status": "verified",
-            "official_website_url": "https://tourism.davaocity.gov.ph",
+            "official_website_url": null,
             "existing_source_urls": [
                 "https://tourism.davaocity.gov.ph"
             ]
@@ -1065,7 +1065,7 @@
             "publication_status": "draft",
             "operating_status": "open",
             "verification_status": "unverified",
-            "official_website_url": "https://tourism.davaocity.gov.ph/explore-the-city/nightlife/resorts/d-japanese-tunnel-family-resort-and-restaurant/",
+            "official_website_url": null,
             "existing_source_urls": [
                 "https://tourism.davaocity.gov.ph",
                 "https://tourism.davaocity.gov.ph/explore-the-city/nightlife/resorts/d-japanese-tunnel-family-resort-and-restaurant/"
@@ -1082,7 +1082,7 @@
             "publication_status": "draft",
             "operating_status": "open",
             "verification_status": "unverified",
-            "official_website_url": "https://pia.gov.ph/news/davao-museum-gets-new-home-at-ateneo-de-davao/",
+            "official_website_url": null,
             "existing_source_urls": [
                 "https://tourism.davaocity.gov.ph",
                 "https://pia.gov.ph/news/davao-museum-gets-new-home-at-ateneo-de-davao/",
@@ -1137,7 +1137,7 @@
             "publication_status": "published",
             "operating_status": "open",
             "verification_status": "verified",
-            "official_website_url": "https://tourism.davaocity.gov.ph/explore-the-city/shopping/malls/abreeza-ayala-mall/",
+            "official_website_url": null,
             "existing_source_urls": [
                 "https://tourism.davaocity.gov.ph",
                 "https://tourism.davaocity.gov.ph/explore-the-city/shopping/malls/abreeza-ayala-mall/",
@@ -1155,7 +1155,7 @@
             "publication_status": "published",
             "operating_status": "open",
             "verification_status": "verified",
-            "official_website_url": "https://tourism.davaocity.gov.ph/explore-the-city/shopping/malls/",
+            "official_website_url": null,
             "existing_source_urls": [
                 "https://tourism.davaocity.gov.ph",
                 "https://tourism.davaocity.gov.ph/explore-the-city/shopping/malls/",
@@ -1189,7 +1189,7 @@
             "publication_status": "draft",
             "operating_status": "open",
             "verification_status": "unverified",
-            "official_website_url": "https://tourism.davaocity.gov.ph/explore-the-city/attractions/man-made-nature-parks/gap-farm-resort/",
+            "official_website_url": null,
             "existing_source_urls": [
                 "https://tourism.davaocity.gov.ph",
                 "https://tourism.davaocity.gov.ph/explore-the-city/attractions/man-made-nature-parks/gap-farm-resort/"
@@ -1270,7 +1270,7 @@
             "publication_status": "published",
             "operating_status": "open",
             "verification_status": "verified",
-            "official_website_url": "https://www.tourism.gov.ph/destination/davao-region/davao-del-norte/",
+            "official_website_url": null,
             "existing_source_urls": [
                 "https://www.tourism.gov.ph/destination/davao-region/davao-del-norte/",
                 "https://www.discoverysamal.com/discover/blog/ultimate-samal-bucket-list-top-10-things-to-do-in-samal"
@@ -1386,7 +1386,7 @@
             "publication_status": "draft",
             "operating_status": "unconfirmed",
             "verification_status": "unverified",
-            "official_website_url": "https://turismo.samalcity.gov.ph/beach_resorts",
+            "official_website_url": null,
             "existing_source_urls": [
                 "https://turismo.samalcity.gov.ph/beach_resorts"
             ]
@@ -1402,7 +1402,7 @@
             "publication_status": "draft",
             "operating_status": "unconfirmed",
             "verification_status": "unverified",
-            "official_website_url": "https://turismo.samalcity.gov.ph/beach_resorts",
+            "official_website_url": null,
             "existing_source_urls": [
                 "https://turismo.samalcity.gov.ph/beach_resorts"
             ]
@@ -1434,7 +1434,7 @@
             "publication_status": "published",
             "operating_status": "open",
             "verification_status": "verified",
-            "official_website_url": "https://www.tourism.gov.ph/destination/davao-region/davao-city/",
+            "official_website_url": null,
             "existing_source_urls": [
                 "https://www.tourism.gov.ph/destination/davao-region/davao-city/",
                 "https://davaocity.gov.ph/tourism/kadayawan-village-remains-open-to-public-says-ctoo/"
@@ -1451,7 +1451,7 @@
             "publication_status": "draft",
             "operating_status": "unconfirmed",
             "verification_status": "unverified",
-            "official_website_url": "https://www.tourism.gov.ph/destination/davao-region/davao-city/",
+            "official_website_url": null,
             "existing_source_urls": [
                 "https://www.tourism.gov.ph/destination/davao-region/davao-city/"
             ]
@@ -1467,7 +1467,7 @@
             "publication_status": "draft",
             "operating_status": "unconfirmed",
             "verification_status": "unverified",
-            "official_website_url": "https://www.tourism.gov.ph/destination/davao-region/davao-city/",
+            "official_website_url": null,
             "existing_source_urls": [
                 "https://www.tourism.gov.ph/destination/davao-region/davao-city/"
             ]
@@ -1483,7 +1483,7 @@
             "publication_status": "draft",
             "operating_status": "unconfirmed",
             "verification_status": "unverified",
-            "official_website_url": "https://www.tourism.gov.ph/destination/davao-region/davao-city/",
+            "official_website_url": null,
             "existing_source_urls": [
                 "https://www.tourism.gov.ph/destination/davao-region/davao-city/"
             ]
@@ -1499,7 +1499,7 @@
             "publication_status": "draft",
             "operating_status": "unconfirmed",
             "verification_status": "unverified",
-            "official_website_url": "https://www.tourism.gov.ph/destination/davao-region/davao-city/",
+            "official_website_url": null,
             "existing_source_urls": [
                 "https://www.tourism.gov.ph/destination/davao-region/davao-city/"
             ]
@@ -1515,7 +1515,7 @@
             "publication_status": "draft",
             "operating_status": "unconfirmed",
             "verification_status": "unverified",
-            "official_website_url": "https://www.tourism.gov.ph/destination/davao-region/davao-city/",
+            "official_website_url": null,
             "existing_source_urls": [
                 "https://www.tourism.gov.ph/destination/davao-region/davao-city/"
             ]

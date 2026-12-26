@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Domains\Administration\ResearchCompletenessService;
+use App\Domains\Destinations\Models\Destination;
 use App\Domains\Discovery\DestinationDiscoveryService;
 use Database\Seeders\DatabaseSeeder;
 use Database\Seeders\MuseumMediaSeeder;
@@ -558,6 +560,7 @@ class ResearchImportAndExportTest extends TestCase
             'city_id' => $cityId,
             'primary_category_id' => $catId,
             'official_name' => 'Real Exportable Bistro',
+            'official_website_url' => 'https://tourism.davaocity.gov.ph/',
             'slug' => 'real-exportable-bistro',
             'address_line' => 'Davao City',
             'publication_status' => 'published',
@@ -568,6 +571,16 @@ class ResearchImportAndExportTest extends TestCase
             'updated_at' => now(),
         ]);
 
+        $place = Destination::where('slug', 'real-exportable-bistro')->firstOrFail();
+        $this->assertNull($place->safe_website_url);
+        DB::table('destination_prices')->insert([
+            'destination_id' => $place->id, 'price_unit_id' => DB::table('price_units')->value('id'),
+            'amount_min_php' => 100, 'is_estimated' => true, 'last_verified_at' => now(),
+        ]);
+        $metrics = app(ResearchCompletenessService::class)->buildDashboard()['metrics'];
+        $this->assertSame(0, $metrics['confirmed_pricing']);
+        $this->assertSame(1, $metrics['estimated_pricing']);
+        $this->assertSame(0, $metrics['official_website']);
         $this->artisan('lakbay:export-research-backlog', [
             '--output-dir' => $this->tempDir,
         ])->assertExitCode(0);
@@ -581,6 +594,10 @@ class ResearchImportAndExportTest extends TestCase
         $this->assertSame(1, $snapshot['total_real_destinations']);
         $this->assertSame('Real Exportable Bistro', $snapshot['destinations'][0]['official_name']);
         $this->assertSame(1, $backlog['total_active_backlog_items']);
+        $this->assertNull($snapshot['destinations'][0]['official_website_url']);
+        foreach (['confirmed_pricing', 'estimated_pricing', 'official_website'] as $field) {
+            $this->assertSame($metrics[$field], $gaps['completeness_summary'][$field]);
+        }
         $this->assertSame(125, $gaps['total_planning_target']);
         $this->assertSame(1, $gaps['total_published']);
     }

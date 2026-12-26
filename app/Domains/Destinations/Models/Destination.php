@@ -2,6 +2,7 @@
 
 namespace App\Domains\Destinations\Models;
 
+use App\Domains\Destinations\ResearchWebsite;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -143,11 +144,7 @@ class Destination extends Model
     public function getSafeWebsiteUrlAttribute(): ?string
     {
         $url = $this->official_website_url;
-        if (! $url) {
-            return null;
-        }
-        $scheme = parse_url($url, PHP_URL_SCHEME);
 
-        return in_array(strtolower((string) $scheme), ['https', 'http'], true) ? $url : null;
+        return ResearchWebsite::isOperatorCandidate($url) ? $url : null;
     }
 }

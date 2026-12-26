@@ -1,5 +1,9 @@
 # LakbayLink — Progress Checkpoint
 
+## Finalization C15 | 2026-12-26
+
+Separated estimates from dated non-estimated prices. Government links remain evidence and no longer count as operator sites. Regenerated the three research exports. See the [catalog report](docs/REAL_DESTINATION_CATALOG_REPORT.md). No database writes to the catalog. Pint, Chromium, PostgreSQL (118 tests, 897 assertions) and SQLite (117 passed, 887 assertions, one PostgreSQL-only skip) passed. Next address missing database constraints for prices and coordinate pairs.
+
 ## Finalization C14 | 2026-12-26
 
 Saved, printed and shared plans distinguish unknown, partial and zero costs. Incomplete estimates no longer show an available balance. Tested removal, unsupported units and private print access. PostgreSQL passed 118 tests (889 assertions), SQLite passed 117 (879 assertions) with one lock test skipped. Pint and Chromium passed. Next correct coverage metrics. PostgreSQL shows 24 estimated and two non-estimated prices among 26 undisputed priced listings. Government directories also inflate website coverage.
