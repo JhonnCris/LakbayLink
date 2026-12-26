@@ -1,5 +1,10 @@
 # LakbayLink — Progress Checkpoint
 
+## C21 pause after 25adb02
+
+Last confirmed live Render commit 7f43675. No save or deployment confirmed this session. Inspect the existing staging Environment draft first. Two MAIL_MAILER rows were visible before the interrupted removal attempt. Keep the imported mailjet row and all staging protections. Check for duplicates before saving. Deploy 25adb02 manually, verify Events, HTTPS, health, restricted access and database-backed Explore, then test hosted verification and recovery. No catalog writes. All security gates remain open. No public launch.
+
+
 ## C21 staging follow-up after 49f398b
 
 Mailjet confirms the staging sender is active. Three business decision emails reached Gmail Spam. Render still needs the draft mail settings saved and the security release deployed. Last confirmed live build 7f43675. Local level 5 analysis fell from 137 findings to 57. Scheduling and hosted acceptance remain open.

@@ -1,5 +1,10 @@
 # LakbayLink development handoff
 
+## C21 pause after 25adb02
+
+Last confirmed live Render commit 7f43675. No save or deployment confirmed this session. Inspect the existing staging Environment draft first. Two MAIL_MAILER rows were visible before the interrupted removal attempt. Keep the imported mailjet row and all staging protections. Check for duplicates before saving. Deploy 25adb02 manually, verify Events, HTTPS, health, restricted access and database-backed Explore, then test hosted verification and recovery. No catalog writes. All security gates remain open. No public launch.
+
+
 ## C21 staging follow-up after 49f398b
 
 Resume in the existing Render service. Keep the new Mailjet driver and remove the duplicate array driver in the unsaved draft. Verify the gate before and after rollout. The sender is active under LakbayLink staging. Avoid resending the three business samples. Test verification and recovery next.
