@@ -14,8 +14,10 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-Artisan::command('lakbay:collect-sources {--resume-today}', function (SourceCollectionService $collector) {
-    $sources = DB::table('information_sources')->where('is_active', true)->whereNotNull('base_url')->where('base_url', '!=', '')->get();
+Artisan::command('lakbay:collect-sources {--resume-today} {--existing-only}', function (SourceCollectionService $collector) {
+    $existingOnly = (bool) $this->option('existing-only');
+    $sources = DB::table('information_sources')->where('is_active', true)->whereNotNull('base_url')->where('base_url', '!=', '')
+        ->when($existingOnly, fn ($query) => $query->where('source_type', 'official_website'))->get();
     if ($sources->isEmpty()) {
         $this->info('No active information sources registered.');
 
@@ -25,6 +27,7 @@ Artisan::command('lakbay:collect-sources {--resume-today}', function (SourceColl
     $failed = false;
     foreach ($sources as $source) {
         if ($this->option('resume-today') && DB::table('source_collection_jobs')
+            ->select('id')
             ->where('information_source_id', $source->id)
             ->where('status', 'completed')
             ->where('started_at', '>=', now('UTC')->startOfDay())
@@ -33,7 +36,7 @@ Artisan::command('lakbay:collect-sources {--resume-today}', function (SourceColl
             continue;
         }
 
-        $result = $collector->collect((int) $source->id);
+        $result = $collector->collect((int) $source->id, existingOnly: $existingOnly);
         $failed = $failed || $result['status'] !== 'completed';
         $this->line("[{$result['status']}] source #{$source->id} — discovered: {$result['discovered']}, extracted: {$result['extracted']}, updates: {$result['proposed_updates']}");
     }

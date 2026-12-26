@@ -34,7 +34,7 @@ class AuditLogger
         $req = $request ?? (app()->runningInConsole() ? null : request());
         $uid = $actorId ?? $req?->user()?->id;
 
-        DB::table('audit_logs')->insert([
+        DB::table('audit_logs')->insert(array_filter([
             'actor_id' => $uid,
             'actor_role' => $actorRole ?? $req?->attributes->get('admin_role') ?? 'admin',
             'action' => $action,
@@ -44,6 +44,6 @@ class AuditLogger
             'ip_address' => $req?->ip(),
             'user_agent' => $req ? substr((string) $req->userAgent(), 0, 255) : null,
             'created_at' => now(),
-        ]);
+        ], static fn ($value): bool => $value !== null));
     }
 }

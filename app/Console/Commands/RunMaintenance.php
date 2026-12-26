@@ -50,7 +50,7 @@ class RunMaintenance extends Command
                 $run = function () use ($cache, $key, $task): bool {
                     $options = match ($task) {
                         'snapshot-resources' => ['--external' => true],
-                        'collect-sources' => ['--resume-today' => true],
+                        'collect-sources' => ['--resume-today' => true, '--existing-only' => true],
                         default => [],
                     };
                     if ($this->callSilent('lakbay:'.$task, $options) !== self::SUCCESS) {

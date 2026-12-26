@@ -37,7 +37,7 @@ class SourceCollectionService
      * @param  string|null  $fixtureBody  Optional controlled fixture content for deterministic testing
      * @return array{job_id: int, status: string, discovered: int, extracted: int, proposed_updates: int, error: ?string}
      */
-    public function collect(int $sourceId, ?string $fixtureBody = null, string $contentType = 'text/html', ?int $actorId = null): array
+    public function collect(int $sourceId, ?string $fixtureBody = null, string $contentType = 'text/html', ?int $actorId = null, bool $existingOnly = false): array
     {
         $source = DB::table('information_sources')->where('id', $sourceId)->first();
         if (! $source || ! $source->is_active || empty($source->base_url)) {
@@ -108,7 +108,7 @@ class SourceCollectionService
 
             $records = $this->extractRecords($body, $contentType, (string) $source->base_url);
 
-            return DB::transaction(fn () => $this->stageRecords($records, $source, $jobId, $actorId));
+            return DB::transaction(fn () => $this->stageRecords($records, $source, $jobId, $actorId, $existingOnly));
         } catch (\Throwable $e) {
             $message = match (true) {
                 $e instanceof \JsonException => 'Invalid JSON response.',
@@ -144,7 +144,7 @@ class SourceCollectionService
         }
     }
 
-    private function stageRecords(array $records, object $source, int $jobId, ?int $actorId): array
+    private function stageRecords(array $records, object $source, int $jobId, ?int $actorId, bool $existingOnly): array
     {
         $discovered = count($records);
         $extracted = 0;
@@ -170,29 +170,34 @@ class SourceCollectionService
             if ($cityId) {
                 $query->where('city_id', $cityId);
             }
-            $matches = $query->limit(2)->get();
+            $matches = $query->limit(2)->get(['id', 'summary', 'address_line', 'contact_phone', 'official_website_url', 'publication_status']);
             if ($matches->count() > 1 || ($matches->isEmpty() && ! $cityId)) {
                 continue;
             }
             $existing = $matches->first();
+            if ($existingOnly) {
+                $host = static fn (string $url): string => (string) preg_replace('/^www\./', '', strtolower((string) parse_url($url, PHP_URL_HOST)));
+                $sourceHost = $host($source->base_url);
+                if (! $existing || $existing->publication_status !== 'published' || $sourceHost === ''
+                    || $sourceHost !== $host((string) $existing->official_website_url)
+                    || $sourceHost !== $host((string) ($record['url'] ?? ''))
+                    || ! str_starts_with((string) $record['url'], 'https://')
+                    || empty($record['summary']) && empty($record['telephone']) && $address === '') {
+                    continue;
+                }
+            }
 
             $obsId = DB::table('source_observations')->insertGetId([
                 'information_source_id' => $source->id,
-                'destination_id' => null,
+                'destination_id' => $existing?->id,
                 'source_url' => (string) ($record['url'] ?? $source->base_url),
                 'extracted_payload' => json_encode($record),
-                'review_status' => 'pending',
                 'retrieved_at' => now(),
                 'created_at' => now(),
                 'updated_at' => now(),
             ]);
 
             if ($existing) {
-                DB::table('source_observations')->where('id', $obsId)->update([
-                    'destination_id' => $existing->id,
-                    'updated_at' => now(),
-                ]);
-
                 // Create reviewable proposed updates instead of silently overwriting verified data
                 foreach ([
                     'summary' => 'summary',
@@ -204,6 +209,7 @@ class SourceCollectionService
                     $current = trim((string) ($existing->{$destCol} ?? ''));
                     if ($proposed !== '' && $proposed !== $current) {
                         $pending = DB::table('proposed_updates as p')
+                            ->select('p.destination_id')
                             ->join('source_observations as o', 'o.id', '=', 'p.source_observation_id')
                             ->where('o.information_source_id', $source->id)
                             ->where('p.destination_id', $existing->id)
@@ -222,7 +228,6 @@ class SourceCollectionService
                             'field_name' => $destCol,
                             'current_value' => $current !== '' ? $current : null,
                             'proposed_value' => $proposed,
-                            'status' => 'pending',
                             'created_at' => now(),
                             'updated_at' => now(),
                         ]);
@@ -267,6 +272,10 @@ class SourceCollectionService
             ]);
 
             $extracted++;
+        }
+
+        if ($existingOnly && $extracted === 0) {
+            throw new \RuntimeException('No eligible operator evidence.');
         }
 
         DB::table('source_collection_jobs')->where('id', $jobId)->update([

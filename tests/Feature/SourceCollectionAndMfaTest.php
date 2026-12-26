@@ -141,6 +141,29 @@ HTML;
         $this->get("/destinations/{$created->slug}")->assertStatus(404);
     }
 
+    public function test_operator_monitoring_requires_matching_published_evidence_and_cannot_add_listings(): void
+    {
+        $this->makeAdmin();
+        $dest = Destination::where('slug', 'kapewenos-roastery-demo')->firstOrFail();
+        $dest->update(['official_website_url' => 'https://example.org']);
+        $source = DB::table('information_sources')->insertGetId([
+            'name' => 'Operator', 'source_type' => 'official_website',
+            'base_url' => 'https://www.example.org/', 'is_active' => true,
+        ]);
+        $collect = fn (array $item) => app(SourceCollectionService::class)->collect(
+            $source, json_encode([$item], JSON_THROW_ON_ERROR), 'application/json', existingOnly: true
+        );
+        $row = ['name' => $dest->official_name, 'url' => 'https://example.org', 'description' => 'Operator update'];
+        $this->assertSame('failed', $collect(['name' => 'Unknown', 'city' => 'Davao City'] + $row)['status']);
+        $this->assertSame('failed', $collect(['url' => 'https://other.example.org'] + $row)['status']);
+        $this->assertDatabaseMissing('destinations', ['official_name' => 'Unknown']);
+        $this->assertSame(1, $collect($row)['proposed_updates']);
+        $this->assertDatabaseHas('proposed_updates', ['destination_id' => $dest->id, 'status' => 'pending']);
+        $this->assertSame(0, $collect($row)['proposed_updates']);
+        $dest->update(['publication_status' => 'draft']);
+        $this->assertSame('failed', $collect($row)['status']);
+    }
+
     public function test_collection_creates_proposed_update_instead_of_overwriting_published_record(): void
     {
         $admin = $this->makeAdmin();
