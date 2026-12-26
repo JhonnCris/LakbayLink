@@ -1,5 +1,9 @@
 # LakbayLink — Progress Checkpoint
 
+## Independent acceptance · 27 December 2026 Manila
+
+See [acceptance evidence](docs/FINAL_ACCEPTANCE_REPORT.md). Keep browsing access unchanged. Live 156 reconciled, 98 pins matched, 29 searches, 27 drafts, two archived. Isolated account, MFA, vendor and publication checks passed. Gmail delivery remains blocked. Check Sunday collection after 09:57 UTC and confirm the Render revision before sign-off. No deployment or production writes by QA operators.
+
 ## On-device route guidance · 27 December 2026
 
 **Live revision [4199902](https://github.com/JhonnCris/LakbayLink/commit/4199902)** passed [CI](https://github.com/JhonnCris/LakbayLink/actions/runs/52015878823). Render Events confirmed deployment to https://lakbaylink.ddnsfree.com. On both screen sizes the National Museum route kept just the selected pin visible, switched to walking and restored nearby pins on close. The origin cleared from the navigation link. Health returned 200 and guest access to admin redirected. The final read-only comparison matched all 156 records. No further deployment is needed for this documentation checkpoint.
