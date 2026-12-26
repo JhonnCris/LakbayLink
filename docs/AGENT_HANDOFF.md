@@ -1,5 +1,12 @@
 # LakbayLink development handoff
 
+## C21 restricted staging rollout
+
+Render confirmed 9b0dea2 live on the existing free staging service, including 25adb02. Corrected MAIL_FROM_NAMEe and confirmed five saved mail keys. Hosted delivery remains unverified. Initial pre-deploy requests returned 502 before recovery. Post-deploy HTTPS health returned 200, anonymous root 401 with Basic challenge and authenticated Explore 200. Neon verified TLS and unchanged destination digests before and after rollout (127 published, 27 draft, 2 archived).
+
+Next verify hosted registration and password recovery with the approved inbox. Local Mailjet samples previously reached Spam. Retain all release gates including sender authentication, 57 analysis findings, scheduling, hosted security and physical Android checks. No public launch.
+
+
 ## C21 pause after 25adb02
 
 Last confirmed live Render commit 7f43675. No save or deployment confirmed this session. Inspect the existing staging Environment draft first. Two MAIL_MAILER rows were visible before the interrupted removal attempt. Keep the imported mailjet row and all staging protections. Check for duplicates before saving. Deploy 25adb02 manually, verify Events, HTTPS, health, restricted access and database-backed Explore, then test hosted verification and recovery. No catalog writes. All security gates remain open. No public launch.
