@@ -5,6 +5,7 @@ namespace App\Domains\Administration;
 use App\Domains\Business\BusinessAccess;
 use App\Domains\Destinations\Models\Destination;
 use App\Domains\Destinations\ResearchCity;
+use App\Domains\Destinations\ReviewedPhotography;
 use App\Domains\Shared\Security\SafeUrlValidator;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
@@ -173,6 +174,10 @@ class AdminController extends Controller
                 'verification_status' => $toStatus === 'published' ? 'verified' : $destination->verification_status,
                 'last_verified_at' => $toStatus === 'published' ? now() : $destination->last_verified_at,
             ])->save();
+
+            if ($toStatus === 'published') {
+                app(ReviewedPhotography::class)->attach($destination);
+            }
 
             DB::table('publication_records')->insert([
                 'destination_id' => $destination->id,

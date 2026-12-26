@@ -39,10 +39,11 @@ class DiscoverResearchCommand extends Command
             return self::FAILURE;
         }
 
-        $query = sprintf('SELECT DISTINCT ?item ?name ?point WHERE {
+        $query = sprintf('SELECT DISTINCT ?item ?name ?point ?image WHERE {
             ?item wdt:P131 wd:%s; wdt:P31 wd:%s; rdfs:label ?name.
             FILTER(LANG(?name)="en")
             OPTIONAL { ?item wdt:P625 ?point }
+            OPTIONAL { ?item wdt:P18 ?image }
         } ORDER BY ?item LIMIT 50', self::CITIES[$city], self::TYPES[$category]);
 
         try {
@@ -80,7 +81,16 @@ class DiscoverResearchCommand extends Command
                 && abs((float) $parts[1]) <= 180 && abs((float) $parts[2]) <= 90) {
                 $coordinates = ['lat' => (float) $parts[2], 'lng' => (float) $parts[1]];
             }
+            $images = $leads[$match[1]]['photo_candidates'] ?? [];
+            $image = $row['image']['value'] ?? null;
+            if (is_string($image) && preg_match('~^https?://commons\.wikimedia\.org/wiki/Special:FilePath/([^/?#]+)$~D', $image, $file)) {
+                $title = rawurldecode($file[1]);
+                if (preg_match('~^[^/[:cntrl:]]{1,240}\.(?:jpe?g|png|webp)$~iuD', $title)) {
+                    $images[] = 'https://commons.wikimedia.org/wiki/File:'.rawurlencode(str_replace(' ', '_', $title));
+                }
+            }
             $leads[$match[1]] = [
+                'photo_candidates' => array_values(array_unique($images)),
                 'name' => trim($name), 'coordinates' => $coordinates,
                 'source' => 'https://www.wikidata.org/wiki/'.$match[1],
                 'possible_matches' => $catalog->get($matchKey($name))?->all() ?? [],

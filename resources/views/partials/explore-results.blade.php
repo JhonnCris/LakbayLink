@@ -41,51 +41,15 @@
             <article class="group relative flex h-full flex-col overflow-hidden rounded-xl border border-border-subtle bg-surface shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-sage hover:shadow-md">
                 {{-- Edge-to-edge Photography Container --}}
                 <div class="relative shrink-0">
-                    <x-image-gallery :images="$galleryImages" aspect-class="h-48" rounded-class="rounded-none" />
+                    <x-image-gallery :href="route('destinations.show', $dest->slug)" :images="$galleryImages" aspect-class="h-48" rounded-class="rounded-none" />
 
                     {{-- Independent Bookmark Button --}}
                     <button
                         type="button"
-                        x-data="{
-                            saved: @js($isSavedInitial),
-                            slug: @js($dest->slug),
-                            init() {
-                                @guest
-                                try {
-                                    const list = JSON.parse(localStorage.getItem('lakbay_saved_slugs') || '[]');
-                                    this.saved = Array.isArray(list) && list.includes(this.slug);
-                                } catch {}
-                                @endguest
-                            },
-                            async toggle() {
-                                @auth
-                                const res = await fetch(`/api/saved/${encodeURIComponent(this.slug)}/toggle`, {
-                                    method: 'POST',
-                                    headers: { 'X-CSRF-TOKEN': document.querySelector('meta[name=csrf-token]').content, 'Accept': 'application/json' }
-                                });
-                                if (res.ok) {
-                                    const data = await res.json();
-                                    this.saved = !!data.saved;
-                                }
-                                @else
-                                try {
-                                    let list = JSON.parse(localStorage.getItem('lakbay_saved_slugs') || '[]');
-                                    if (!Array.isArray(list)) list = [];
-                                    if (list.includes(this.slug)) {
-                                        list = list.filter(s => s !== this.slug);
-                                        this.saved = false;
-                                    } else {
-                                        list.push(this.slug);
-                                        this.saved = true;
-                                    }
-                                    localStorage.setItem('lakbay_saved_slugs', JSON.stringify(list));
-                                } catch {}
-                                @endauth
-                            }
-                        }"
+                        x-data="savePlace(@js($dest->slug), @js(auth()->check()), @js($isSavedInitial))"
                         @click.stop.prevent="toggle()"
                         :aria-pressed="saved.toString()"
-                        aria-label="Save {{ $dest->official_name }}"
+                        aria-label="Save {{ $dest->official_name }}{{ auth()->guest() ? ' in this tab' : '' }}"
                         class="lakbay-glass-pill absolute right-3 top-3 z-20 inline-flex h-9 w-9 items-center justify-center rounded-full text-ink shadow-xs hover:text-forest cursor-pointer"
                     >
                         <i :class="saved ? 'ph-fill ph-bookmark-simple text-forest' : 'ph ph-bookmark-simple'" class="text-base" aria-hidden="true"></i>
@@ -109,7 +73,7 @@
                         </h2>
 
                         {{-- 3. Concise Description --}}
-                        <p class="mt-1.5 text-sm leading-relaxed text-ink-muted line-clamp-2">{{ $dest->summary }}</p>
+                        <p class="mt-1.5 text-sm leading-relaxed text-ink-muted line-clamp-2">{{ $dest->visitorSummary() }}</p>
                     </div>
 
                     <div class="space-y-3" x-data="{ whyOpen: false }">

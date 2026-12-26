@@ -1,0 +1,637 @@
+{
+  "national-museum-of-the-philippines-davao-museo-dabawenyo-db8e8e": {
+    "source": "30bd91fcf8df7d087fb0",
+    "summary": "See regional collections and work by Filipino artists at People’s Park.",
+    "detail": "For a separate exhibition on the city’s history, head to Museo Dabawenyo on Mabini Street."
+  },
+  "peoples-park-davao-9c4409": {
+    "source": "1761be011a2d7103e89f",
+    "summary": "Walk among tropical plants and sculptures by Kublai Millan.",
+    "detail": "The four-hectare park on J. Palma Gil Street also has a small forest, fountains and waterfalls."
+  },
+  "eden-nature-park-resort-8f7a7d": {
+    "source": "d5a89480aa7994f1ab78",
+    "summary": "Follow pine-lined trails in the cooler air of Mount Talomo.",
+    "detail": "Guided tours and adventure rides offer other ways to explore the slopes above Toril."
+  },
+  "philippine-eagle-center-c55334": {
+    "source": "88beb38c94c813331991",
+    "summary": "Learn about Philippine eagle conservation in the forests of Malagos.",
+    "detail": "The Philippine Eagle Foundation runs a sanctuary and breeding program on these eight hectares."
+  },
+  "malagos-garden-resort-chocolate-museum-104568": {
+    "source": "c3b52785768e662dfaba",
+    "summary": "Follow cacao from tree to chocolate bar at the museum in Malagos.",
+    "detail": "Elsewhere in the gardens you’ll find a bird-feeding dome, a butterfly sanctuary and a petting zoo."
+  },
+  "davao-crocodile-park-zoo-077ae9": {
+    "source": "55bf37eeeb55ffc6945c",
+    "summary": "See how crocodiles are raised in captivity at this Davao wildlife park.",
+    "detail": "The zoo also houses birds, mammals and other reptiles."
+  },
+  "monfort-bat-cave-sanctuary-827f46": {
+    "source": "6b99a18e45662b500a97",
+    "summary": "A large colony of Rousette fruit bats makes its home in this cave on Samal.",
+    "detail": "The sanctuary protects the bats and their habitat."
+  },
+  "hagimit-falls-17dc88": {
+    "source": "47c24c8b3877011f1f9e",
+    "summary": "Water spills over several rock ledges into pools shaded by tropical trees.",
+    "detail": "Check access before planning a swim or a break by the falls."
+  },
+  "mount-puting-bato-ce553c": {
+    "source": "3d61c2191e76ae1f0e33",
+    "summary": "Hike to Samal’s highest point for views of Davao Gulf and the city skyline.",
+    "detail": "The two trail options are Tayapoc and Guilon."
+  },
+  "sanipaan-shoal-vanishing-island-bd1a3e": {
+    "source": "53371f3941b5b9f3d4d4",
+    "summary": "This sandbar off Tambo appears at low tide and disappears underwater at high tide.",
+    "detail": "Check the tide before including it in an island-hopping trip."
+  },
+  "kaputian-beach-park-c9edfa": {
+    "source": "e44b7eed6d499fa8e4b8",
+    "summary": "Swim in clear water off a stretch of white sand in Kaputian.",
+    "detail": "This public beach park is on Samal Island."
+  },
+  "pearl-farm-beach-resort-a4c1d3": {
+    "source": "ee4920892a745dbbd4b8",
+    "summary": "Stay over the water in bungalows inspired by traditional Mandaya homes.",
+    "detail": "The resort sits off the coast of Adecor in Samal’s Kaputian District."
+  },
+  "discovery-samal-135340": {
+    "source": "929c5ab08dc9f4d37647",
+    "summary": "Choose between a beachfront stay and a villa with its own pool.",
+    "detail": "The resort also has suites, shared pools, dining and meeting spaces."
+  },
+  "chemas-by-the-sea-a4b4fe": {
+    "source": "78f4d2c8b08a18135216",
+    "summary": "Stone cottages and cabanas sit beside a quiet white-sand beach.",
+    "detail": "The design draws inspiration from Bali."
+  },
+  "paradise-island-park-beach-resort-336c34": {
+    "source": "13e7b691ad2c30055079",
+    "summary": "Spend the day on a wide white-sand shore or stay overnight.",
+    "detail": "You can eat at the resort’s restaurants between swims."
+  },
+  "isla-reta-beach-resort-b373e5": {
+    "source": "4681bd6730e22a828560",
+    "summary": "Camp on Talikud Island’s white-sand shore or visit for the day.",
+    "detail": "Check return boat times from Santa Cruz before leaving for the island."
+  },
+  "bondi-bourke-davao-853909": {
+    "source": "be4a6761a7d6dd20cb55",
+    "summary": "Steaks and meat pies are among the Australian dishes on the menu.",
+    "detail": "The kitchen also serves a range of comfort food."
+  },
+  "rekado-filipino-comfort-cuisine-04fe44": {
+    "source": "bdcd659e8816faa38642",
+    "summary": "Try Dabawenyo cooking alongside familiar Filipino dishes.",
+    "detail": "Rekado focuses on the kind of food served at home."
+  },
+  "the-fat-cow-622904": {
+    "source": "9e5cbc7deb424d03b925",
+    "summary": "The Fat Cow serves contemporary cooking in downtown Davao.",
+    "detail": "Find the chef-led restaurant in the Don Pepito Building at V. Mapa and Mabini Extension."
+  },
+  "kapewenoz-782c35": {
+    "source": "8b6308c73a0d7d01820b",
+    "summary": "Taste espresso made with coffee grown in Mindanao.",
+    "detail": "This local specialty coffee bar is the V. Mapa branch of Kapeweñoz."
+  },
+  "purge-coffee-roaster-640ba2": {
+    "source": "5201cf14eb119509b680",
+    "summary": "Try a pour-over at this small coffee roastery.",
+    "detail": "Choose between single-origin beans and the roaster’s own blends."
+  },
+  "paramount-coffee-mabini-ec6501": {
+    "source": "c8611ce75b4b2a0c5a7a",
+    "summary": "The Mabini branch roasts coffee from Mount Apo and Mount Matutum on site.",
+    "detail": "Both growing regions are in Mindanao."
+  },
+  "glasshouse-coffee-5a77f3": {
+    "source": "d5279e0877ef29f8c33d",
+    "summary": "Have specialty coffee in the garden of Oboza Heritage House.",
+    "detail": "The glass-and-steel café stands beside a house dating to the 1920s."
+  },
+  "green-coffee-marfori-3c22f3": {
+    "source": "87c8ab12994b245577d9",
+    "summary": "Stop for coffee and cake in Marfori.",
+    "detail": "This branch of the Davao café chain keeps extended hours."
+  },
+  "barrio-bistro-obrero-d0e222": {
+    "source": "ac25e5325894dff6ec99",
+    "summary": "Share a pizza or order a Filipino meal in Obrero.",
+    "detail": "The bistro is on Lacson Street."
+  },
+  "seda-abreeza-davao-121cab": {
+    "source": "9132f785bfcdee0695b1",
+    "summary": "Stay along J.P. Laurel Avenue at Seda Abreeza.",
+    "detail": "The city hotel is part of Ayala Land Hospitality."
+  },
+  "dusit-thani-residence-davao-26d72b": {
+    "source": "b0ffe58c2b566b50b9ff",
+    "summary": "Choose a hotel stay or a serviced residence in Buhangin.",
+    "detail": "Both are available at Dusit Thani Residence Davao."
+  },
+  "acacia-hotel-davao-a6382f": {
+    "source": "1f0f360cc942ac5ccc6a",
+    "summary": "Rooms and suites on J.P. Laurel Avenue put you in Lanang.",
+    "detail": "The hotel has dining options, event spaces and fitness facilities."
+  },
+  "waterfront-insular-hotel-davao-60b425": {
+    "source": "3b0a8d2148726b95232b",
+    "summary": "Look out over Davao Gulf from this long-established beachfront hotel.",
+    "detail": "The grounds give a stay in the city a resort setting."
+  },
+  "park-inn-by-radisson-davao-33bab5": {
+    "source": "fa77695a7a9506827950",
+    "summary": "Stay next to SM Lanang Premier and the SMX Convention Center.",
+    "detail": "The location suits a visit built around shopping or a convention."
+  },
+  "d-bone-collector-museum-307c4e": {
+    "source": "15888bb660fe2b9d5ce7",
+    "summary": "Examine animal skeletons and specimens at this natural history museum.",
+    "detail": "Its collection is on San Pedro Street in Poblacion."
+  },
+  "san-pedro-cathedral-5b2ff2": {
+    "source": "964b38f3b1fa91f8a27f",
+    "summary": "Visit the Metropolitan Cathedral of San Pedro in downtown Davao.",
+    "detail": "This historic church stands on the street that shares its name."
+  },
+  "lon-wa-buddhist-temple-dfeca1": {
+    "source": "1fe63f09ec8c55f2e270",
+    "summary": "Look for this Buddhist temple on J.P. Cabaguio Avenue.",
+    "detail": "Lon Wa is a place of worship as well as a city landmark."
+  },
+  "jacks-ridge-resort-and-restaurant-01785e": {
+    "source": "3d86124be59a031cfde4",
+    "summary": "Dine on a hill overlooking Davao City and the gulf.",
+    "detail": "On a clear day, look for Mount Apo on the skyline."
+  },
+  "roxas-night-market-5a4a24": {
+    "source": "171c41879f8729eae55b",
+    "summary": "Try street food and browse the evening stalls on Roxas Avenue.",
+    "detail": "The open-air market is in downtown Davao."
+  },
+  "club-samal-resorts-030142": {
+    "source": "a590591ca8847270f1d0",
+    "summary": "Spend time on a private stretch of beach in Babak.",
+    "detail": "The resort also has separate pools for adults and children and places to eat."
+  },
+  "the-island-buenavista-resort-61b205": {
+    "source": "e4311a40f604f549368c",
+    "summary": "Plan a group stay on a private island off Babak.",
+    "detail": "The resort offers exclusive use for visiting groups."
+  },
+  "villa-estancia-samal-6e84f6": {
+    "source": "ea9c1ca7150d948837c6",
+    "summary": "Book a private villa in Kaputian for a stay on Samal.",
+    "detail": "The resort takes its design cues from Bali."
+  },
+  "penongs-barbecue-seafood-grill-quirino-ac92d5": {
+    "source": "a3006003f13701dbcd27",
+    "summary": "Order chicken barbecue or other grilled meats at Penong’s Quirino branch.",
+    "detail": "The Mindanao chain serves casual Filipino meals."
+  },
+  "ahfat-seafood-plaza-dgt-55a001": {
+    "source": "450791f153fbc162828c",
+    "summary": "Choose live seafood to have cooked to order at Ahfat.",
+    "detail": "Dim sum is also on the menu at this Chinese-Filipino restaurant."
+  },
+  "lachis-sans-rival-atbp-cbcf1b": {
+    "source": "428bef758950a8db7d3c",
+    "summary": "Save room for the bakery’s signature sans rival.",
+    "detail": "Lachi’s also serves cheesecakes and savory meals in its neighborhood café."
+  },
+  "go-hotels-lanang-davao-845be3": {
+    "source": "76569310ec1d0ce06349",
+    "summary": "Find budget rooms on J.P. Laurel Avenue near SM Lanang Premier.",
+    "detail": "This branch is in the Lanang area of Davao City."
+  },
+  "microtel-by-wyndham-davao-eb744c": {
+    "source": "a36cc11274ede216f504",
+    "summary": "Stay in the Damosa Gateway complex near the international airport.",
+    "detail": "Parking and accessible room options are available."
+  },
+  "the-apo-view-hotel-33aa97": {
+    "source": "3365bb12eb0055302c74",
+    "summary": "This longtime downtown hotel is near People’s Park.",
+    "detail": "Guests can dine on site, and the hotel has spaces for events."
+  },
+  "poblacion-market-central-eb60fe": {
+    "source": "6b5f18ef54851770d946",
+    "summary": "Browse Mindanao weaves, local crafts and pearls at Poblacion Market Central.",
+    "detail": "You can also look for antiques or stop for a meal."
+  },
+  "sm-lanang-sm-bowling-b34111": {
+    "source": "21395091f6e8000677ab",
+    "summary": "Bowl on computerized lanes at SM Lanang Premier.",
+    "detail": "For a change of pace, try indoor archery, table tennis, billiards or karaoke."
+  },
+  "abreeza-ayala-malls-93798b": {
+    "source": "587f57b25fb1a5418958",
+    "summary": "Combine shopping and dining with a break in Abreeza’s landscaped spaces.",
+    "detail": "The mall also has a Timezone arcade."
+  },
+  "sm-city-davao-b7c760": {
+    "source": "8d19e6a16cb2a187e856",
+    "summary": "Catch a film at SM City Davao in Ecoland.",
+    "detail": "Shops and restaurants in the same complex make it easy to plan around a screening."
+  },
+  "outland-adventure-1088fa": {
+    "source": "b8f8529c7a33df14e574",
+    "summary": "Ride a one-kilometer dual-cable zipline at Outland Adventure.",
+    "detail": "The park also offers wall climbing and obstacle courses."
+  },
+  "paramount-coffee-twin-palms-7ebe9f": {
+    "source": "2c03ef053671f00821db",
+    "summary": "Stop for coffee at Twin Palms Residences in Ma-a.",
+    "detail": "Look for Paramount Coffee on Datu Loho."
+  },
+  "paramount-coffee-lanang-d98a84": {
+    "source": "ef7eb0c159d1da45ae9e",
+    "summary": "The Lanang branch serves coffee along J.P. Laurel Avenue.",
+    "detail": "Look for the Goldens Dynasty Motors address when planning your stop."
+  },
+  "paramount-coffee-sm-ecoland-5ee8ba": {
+    "source": "861a76427a9be9f44b14",
+    "summary": "Take a coffee break in the SM Ecoland Annex.",
+    "detail": "This Paramount Coffee branch is on Level 1."
+  },
+  "paramount-coffee-riverfront-332844": {
+    "source": "1288b5d10ccd8cc7f067",
+    "summary": "Find Paramount Coffee in the garden complex at Riverfront Corporate Center.",
+    "detail": "The complex is on Diversion Road."
+  },
+  "giant-clam-sanctuary-b04e43": {
+    "source": "828f5dc69ce3ba1159c1",
+    "summary": "See giant clams on a guided visit to this marine sanctuary.",
+    "detail": "Snorkeling gives visitors a closer look underwater."
+  },
+  "asian-cow-07102a": {
+    "source": "634636f651ea5fee717e",
+    "summary": "Asian Cow serves Asian-inspired dishes at Mabini Place.",
+    "detail": "The restaurant is at the corner of Quirino and Mabini Street."
+  },
+  "ta-cow-74633c": {
+    "source": "abde118f9fddc1d2f882",
+    "summary": "Sit down for Filipino food at Ta-Cow in Obrero.",
+    "detail": "The restaurant is at the corner of Lapu-Lapu and Porras streets."
+  },
+  "kapewenoz-dacudao-e535d4": {
+    "source": "dc682a3efd847d9fd168",
+    "summary": "Try specialty coffee at the Dacudao branch of Kapeweñoz.",
+    "detail": "It’s at Balai Belen Travellers Lodge on Garnet Street."
+  },
+  "hof-gorei-beach-resort-6b2e63": {
+    "source": "b1f49475e51a6792f0f4",
+    "summary": "Choose a chalet, hut or bungalow for a beachfront stay.",
+    "detail": "Hof Gorei is a small resort on Samal Island."
+  },
+  "costa-azalea-crusoe-cabins-23164f": {
+    "source": "f5fd4c98ebaa21810b6c",
+    "summary": "Sleep in a cabin by the coast at Costa Azalea.",
+    "detail": "Check which resort facilities your package includes before booking."
+  },
+  "aqua-water-park-c1c7f7": {
+    "source": "d09a6eac5ba44b84fabc",
+    "summary": "Spend a day at the pools and slides inside Costa Azalea.",
+    "detail": "Aqua Water Park offers day-tour packages."
+  },
+  "kadayawan-cultural-village-dfeac2": {
+    "source": "a12f3768138156d7adc2",
+    "summary": "Explore traditional houses representing eleven of Davao’s cultural communities.",
+    "detail": "The city lists year-round access to the village inside Magsaysay Park."
+  },
+  "winter-inn-cafe-c32562": {
+    "source": "2afb5c669f44d75d7b54",
+    "summary": "Stop for coffee or a meal in Peñaplata.",
+    "detail": "Winter Inn’s café serves both on Samal Island."
+  },
+  "skyview-restaurant-at-blue-lotus-hotel-53776c": {
+    "source": "55788e6d422b33fb2fcf",
+    "summary": "You can eat at SkyView without staying at Blue Lotus Hotel.",
+    "detail": "The restaurant serves local and international dishes."
+  },
+  "dusitd2-davao-161580": {
+    "source": "e64b89a51a5feeff8313",
+    "summary": "Take a swim in the courtyard pool during a stay at dusitD2.",
+    "detail": "The hotel also has a spa, gym and places to eat."
+  },
+  "martin-asian-cuisine-735406": {
+    "source": "7b9714b06ea10b3ed074",
+    "summary": "Try Southeast Asian dishes in Ecoland.",
+    "detail": "Martin Asian Cuisine is at the intersection of Walnut Street and Ecoland Drive."
+  },
+  "benjarong-bar-and-restaurant-5c5bf7": {
+    "source": "689be1fd28feb74a0e23",
+    "summary": "Order Thai dishes at Benjarong in the Dusit hotel complex.",
+    "detail": "The venue combines a restaurant and bar."
+  },
+  "siam-lounge-bfefea": {
+    "source": "44a61dad6b370e44e09b",
+    "summary": "Settle in for drinks or a light meal at Siam Lounge.",
+    "detail": "You’ll find the lounge inside dusitD2 Davao."
+  },
+  "blue-lotus-hotel-c4af51": {
+    "source": "ce4f726b5943b69aa308",
+    "summary": "Stay in Ecoland at Blue Lotus Hotel.",
+    "detail": "Choose between superior and deluxe rooms."
+  },
+  "the-pinnacle-hotel-and-suites-ce04b7": {
+    "source": "68f345c9d02497188c0c",
+    "summary": "The Pinnacle offers rooms and a restaurant on Sta. Ana Avenue.",
+    "detail": "Event halls are available in the same hotel."
+  },
+  "punta-de-gloria-villas-a01925": {
+    "source": "c2ddc3228d0558bd06d3",
+    "summary": "Stay in a villa in Camudmud on Samal Island.",
+    "detail": "Ask the resort for directions from the ferry terminal before you set out."
+  },
+  "cafe-de-vivre-11d1e3": {
+    "source": "27069d8079a7094a9eb7",
+    "summary": "Pair coffee with a pastry on the third floor of Abreeza’s Expansion Wing.",
+    "detail": "For a fuller meal, choose pasta or a sandwich."
+  },
+  "the-bourke-hotel-55e19a": {
+    "source": "2ffa6ca3cd5251311810",
+    "summary": "The Bourke offers rooms on P. Pelayo Street in downtown Davao.",
+    "detail": "There’s a restaurant on the property."
+  },
+  "red-planet-davao-6bb1a2": {
+    "source": "4a73e09adb2a8c42b4c6",
+    "summary": "Red Planet is on J.P. Laurel Avenue near SM Lanang Premier.",
+    "detail": "Rooms have Wi-Fi."
+  },
+  "costa-marina-beach-resort-93fb80": {
+    "source": "8c464d25dd82a72b3992",
+    "summary": "Visit the beach at Limao for the day or stay overnight.",
+    "detail": "Book and pay ahead, and head to the boat terminal at Km 9 in Sasa, Davao City."
+  },
+  "vikings-luxury-buffet-sm-lanang-661cb9": {
+    "source": "d3f6a3596aea625c3df3",
+    "summary": "Help yourself to the buffet at SM Lanang’s Fountain Court.",
+    "detail": "Lunch and dinner have separate serving times."
+  },
+  "rizal-park-c0fd9f": {
+    "source": "c4ba24b5f6880c37a717",
+    "summary": "Follow the city’s heritage walk through Rizal Park.",
+    "detail": "The grounds at San Pedro and Bolton streets also host public events."
+  },
+  "quezon-park-3e8f73": {
+    "source": "a9528912c30bb1bcebd1",
+    "summary": "Pause in the square in front of Davao City Hall.",
+    "detail": "Quezon Park forms part of the downtown heritage walk."
+  },
+  "osmena-park-2c9cfb": {
+    "source": "11849ac7f5de26debf8a",
+    "summary": "Osmeña Park marks the site of Davao’s first Spanish settlement.",
+    "detail": "You can visit it as part of the city’s heritage walk."
+  },
+  "chinatown-unity-arch-938447": {
+    "source": "49118a02acb49131dc3e",
+    "summary": "Look for the Unity Arch facing Magsaysay Park.",
+    "detail": "You’ll pass it on the Chinatown walking route from Sta. Ana Port."
+  },
+  "chinatown-friendship-arch-a75839": {
+    "source": "2d914c19474ff61f6b29",
+    "summary": "The Friendship Arch marks the end of the city’s Chinatown walking tour.",
+    "detail": "Find it near Emilio Jacinto Street."
+  },
+  "ramon-magsaysay-park-d8765b": {
+    "source": "dcc099ca48c176ad8028",
+    "summary": "Walk the grounds of this public park on Magsaysay Avenue.",
+    "detail": "The park hosts community events and is home to Kadayawan Cultural Village."
+  },
+  "marfori-community-organic-garden-c1bbb5": {
+    "source": "1a521a361add77398403",
+    "summary": "See vegetables and herbs growing in Davao’s demonstration garden.",
+    "detail": "Arrange guided activities in advance with the City Agriculturist’s Office."
+  },
+  "twelve-coffee-ecoland-d7436d": {
+    "source": "950ca25f4b9742598342",
+    "summary": "Try coffee from a Kidapawan roastery on Eagle Street in Ecoland.",
+    "detail": "The café opens later on Sundays."
+  },
+  "knto-cinco-lapu-lapu-490614": {
+    "source": "b4c346e3938007345690",
+    "summary": "Order specialty coffee and a meal in Obrero’s Crossroads Building.",
+    "detail": "The Lapu-Lapu branch shares the building with Ta-Cow."
+  },
+  "knto-cinco-puan-4b1374": {
+    "source": "6b1bea3cdd239ea47b3b",
+    "summary": "Head inside Carmelo Homes for a coffee stop in Puan.",
+    "detail": "Take the road beside Phoenix Puan to reach the café."
+  },
+  "green-coffee-lanang-cc3cd5": {
+    "source": "4b82b4fe6dbce0c0f32d",
+    "summary": "Find late-night coffee at the N. Arroyo intersection.",
+    "detail": "This is Green Coffee’s Lanang branch."
+  },
+  "green-coffee-diversion-e3b9e1": {
+    "source": "11403c8b50e9729cd3ac",
+    "summary": "The Matina Balusong branch is an option for coffee after midnight.",
+    "detail": "It serves customers on Diversion Road into the early morning."
+  },
+  "starbucks-damosa-it-park-drive-thru-680f6a": {
+    "source": "706be3b20cf6d0ed47fe",
+    "summary": "Pick up coffee without leaving your vehicle at Damosa IT Park.",
+    "detail": "The drive-through is in the Damosa complex on Mamay Road."
+  },
+  "the-coffee-bean-tea-leaf-abreeza-242d9a": {
+    "source": "b304b8d0b6bb2ec6a648",
+    "summary": "Choose a coffee or tea during a visit to Abreeza Mall.",
+    "detail": "This branch is on J.P. Laurel Avenue."
+  },
+  "kuya-j-sm-ecoland-952bd4": {
+    "source": "cc24a01dd07f9cb90f38",
+    "summary": "Sit down for Filipino cooking in the SM Ecoland Annex.",
+    "detail": "Kuya J also has a function room for groups."
+  },
+  "waling-waling-cafe-1d9a97": {
+    "source": "d2e4c5bbaa5b4de508b7",
+    "summary": "Try local and regional dishes throughout the day at Waling Waling.",
+    "detail": "The café is on the ground floor of Acacia Hotel Davao."
+  },
+  "luk-foo-palace-6396db": {
+    "source": "40bd7362422d7034b83c",
+    "summary": "Head to Acacia Hotel Davao for Cantonese food.",
+    "detail": "Luk Foo Palace is on the third floor."
+  },
+  "cafe-uno-waterfront-insular-hotel-davao-bd7dfc": {
+    "source": "9ec3e646ef78f56313cb",
+    "summary": "Choose breakfast or an à la carte meal at this lobby restaurant.",
+    "detail": "Cafe Uno serves local and international dishes daily."
+  },
+  "vanda-park-inn-by-radisson-davao-2dea4f": {
+    "source": "a13abad820a473d1adb1",
+    "summary": "Walk in for the breakfast buffet or an à la carte meal at Park Inn.",
+    "detail": "Vegetarian and vegan options are available."
+  },
+  "vales-beach-resort-complex-hotel-7b3804": {
+    "source": "a405cc3cae27d6cb7c5b",
+    "summary": "Spend time on a black-sand beach in Toril.",
+    "detail": "Shaded cottages are available for day visits and overnight sessions."
+  },
+  "davao-hub-bed-breakfast-0bde72": {
+    "source": "84c7dc40e6a4b523aac1",
+    "summary": "Stay in central Davao on General Luna Street.",
+    "detail": "Davao Hub offers bed-and-breakfast accommodation."
+  },
+  "hotel-emilia-b02519": {
+    "source": "8fd3692b702f42d54dee",
+    "summary": "Families can choose between rooms and suites at Hotel Emilia.",
+    "detail": "This boutique hotel is on F. Torres Street."
+  },
+  "hotel-sogo-davao-005c18": {
+    "source": "e055bafadd1d98d0d9e6",
+    "summary": "Choose a 12-hour or 24-hour stay at Hotel Sogo.",
+    "detail": "The Davao branch is on J.P. Laurel Avenue."
+  },
+  "greenwindows-dorm-and-hotel-dd1be7": {
+    "source": "69a30b5308998096047a",
+    "summary": "GreenWindows offers rooms and suites on Mount Apo Street.",
+    "detail": "Bring a valid ID for check-in."
+  },
+  "la-parilla-waterfront-insular-hotel-davao-6bcb4d": {
+    "source": "0fef13c75da2e12f37a4",
+    "summary": "Eat grilled seafood outdoors in the garden of Waterfront Insular Hotel.",
+    "detail": "La Parilla is on the hotel grounds."
+  },
+  "pizzaiolo-waterfront-insular-hotel-davao-649c32": {
+    "source": "f7c32b6d9fec4782ba6c",
+    "summary": "Look out over the Waterfront Insular Hotel grounds while you eat.",
+    "detail": "Pizzaiolo is on the lobby level."
+  },
+  "kembali-vista-villa-51be88": {
+    "source": "5b31cee695aa3332ba06",
+    "summary": "Stay with a group in a villa inside Kembali Coast in Kaputian.",
+    "detail": "From Babak, take the main road through Peñaplata toward Kaputian."
+  },
+  "hayahay-beach-resort-8b28f3": {
+    "source": "9aab268222168c5e9c84",
+    "summary": "Reserve a group cabana or stay overnight at Hayahay Beach.",
+    "detail": "Bring food because there’s no restaurant, and expect an unpaved stretch on the way in."
+  },
+  "arena-athletics-b1d43b": {
+    "source": "f8fef56e28fa9bc8c0e9",
+    "summary": "Play pickleball or badminton indoors on Diversion Road.",
+    "detail": "Arena Athletics has eleven pickleball courts and four badminton courts."
+  },
+  "pickle-avenue-bcec6f": {
+    "source": "e8476ba200aa4b4dbfc1",
+    "summary": "Book a game on one of two regular or three VIP pickleball courts.",
+    "detail": "There’s a café on site for a break between games."
+  },
+  "casa-leticia-boutique-hotel-8ee25b": {
+    "source": "498d47dc0dce197d0381",
+    "summary": "Stay on J. Camus Street at Casa Leticia.",
+    "detail": "You can reserve a room directly with the boutique hotel."
+  },
+  "hop-inn-davao-a95bde": {
+    "source": "9c1506ae05a5bab04d7b",
+    "summary": "Find budget accommodation next to Southern Philippines Medical Center.",
+    "detail": "Double and triple rooms have Wi-Fi and air conditioning."
+  },
+  "reddoorz-plus-at-roxas-street-davao-02ea09": {
+    "source": "444dcccda9e8d752100a",
+    "summary": "Stay near the night market on Roxas Avenue.",
+    "detail": "Wi-Fi is available at this RedDoorz location."
+  },
+  "reddoorz-plus-near-bangko-sentral-ng-pilipinas-davao-fc0478": {
+    "source": "16396042b4dd2867f514",
+    "summary": "Look for The Junction Suites on Emilio Jacinto Extension.",
+    "detail": "This RedDoorz property offers rooms with twin beds and Wi-Fi."
+  },
+  "citistyle-inn-b7ddeb": {
+    "source": "730a862fc2c47c68a09c",
+    "summary": "CitiStyle Inn offers budget accommodation in Barangay Ubalde.",
+    "detail": "Family rooms are available."
+  },
+  "mang-inasal-gmall-toril-f46743": {
+    "source": "a4064d14824f5f306c31",
+    "summary": "Order grilled chicken on the upper ground floor of Gmall Toril.",
+    "detail": "Eat in or take your meal to go."
+  },
+  "mang-inasal-gaisano-buhangin-2a64db": {
+    "source": "3a51d0bdfaa1d0f86bd1",
+    "summary": "Take a meal break at Gaisano Grand in Buhangin.",
+    "detail": "The upper-ground-floor branch offers dine-in and takeaway service."
+  },
+  "italiannis-abreeza-mall-40a36d": {
+    "source": "b26d3c9e925fedd05b52",
+    "summary": "Find Italian food on the ground floor of Abreeza Mall.",
+    "detail": "Service starts an hour earlier on Fridays, Saturdays and Sundays."
+  },
+  "tong-yang-sm-city-davao-f949d7": {
+    "source": "37e322df17d4ff00ad07",
+    "summary": "Gather for a buffet at the SM City Davao Annex in Ecoland.",
+    "detail": "You can reserve a table ahead of your visit."
+  },
+  "panda-shabu-shabu-sm-lanang-1bc576": {
+    "source": "939db25d646dcc7fd3c8",
+    "summary": "Look for shabu-shabu in SM Lanang Premier’s food court.",
+    "detail": "The Panda counter is on the second floor."
+  },
+  "camp-holiday-resort-recreation-area-feacd5": {
+    "source": "255ebda10133c8effc6b",
+    "summary": "Stay near the shore at Kinawitnon on Samal Island.",
+    "detail": "Check day-entry arrangements separately from overnight reservations."
+  },
+  "secdea-resort-residences-72972a": {
+    "source": "bcdb6dd0254f03c6a2ee",
+    "summary": "Book an overnight stay by the beach in San Isidro.",
+    "detail": "If you’re planning a day trip, ask the resort about access first."
+  },
+  "manawari-beach-resort-5161e9": {
+    "source": "8e3624e98e48f26cc9de",
+    "summary": "Manawari offers seaside stays in Babak.",
+    "detail": "Check day access and event dates with the resort before traveling."
+  },
+  "olivia-sands-beach-and-nature-resort-2f44ab": {
+    "source": "c41b6fd452d1c4c515e6",
+    "summary": "Olivia Sands is the Adecor beach resort also known as Uraya Beach Resort.",
+    "detail": "Contact the property to arrange a day visit or overnight stay."
+  },
+  "canibad-ox-bay-resort-b86834": {
+    "source": "6ae4de1e82b4f5c4ade1",
+    "summary": "Spend the day at Canibad Beach or book a room for a group.",
+    "detail": "Check how many guests the quoted room rate covers."
+  },
+  "punta-del-sol-araceli-beach-resort-9bb4dc": {
+    "source": "e26cc33576baedb2d60e",
+    "summary": "Visit the shore at Catagman for the day or stay overnight.",
+    "detail": "Confirm your arrival arrangements with the Davao office."
+  },
+  "island-garden-beach-resort-dec940": {
+    "source": "20b2303b1f42031fe2d2",
+    "summary": "Stay in an air-conditioned room by the beach in Pangubatan.",
+    "detail": "The resort has a restaurant. Check day access before traveling."
+  },
+  "mergrande-ocean-resort-fceb61": {
+    "source": "43ed4b5b8c75d3f2727d",
+    "summary": "Swim or try the slides at this coastal resort in Bago Aplaya.",
+    "detail": "Ask which swimming areas will be open on your visit."
+  },
+  "felisas-guesthouse-0a3d3b": {
+    "source": "a15728ba525c2006a163",
+    "summary": "Choose the Guesthouse or the Garden House for a stay in Ma-a.",
+    "detail": "You can also reserve both together."
+  },
+  "homitori-davao-69c2f0": {
+    "source": "7e501cc9a772b21a0c49",
+    "summary": "Homitori offers dormitory stays near Sta. Ana Avenue for short or longer visits.",
+    "detail": "Ask about eligibility and room assignments before booking."
+  },
+  "apartelle-d-oasis-dfb673": {
+    "source": "b3b80a9d1b4a3d6ba7b0",
+    "summary": "Book a short apartment stay at One Oasis in Ecoland.",
+    "detail": "The unit is in Building 6. Arrange check-in with the host in advance."
+  },
+  "museo-dabawenyo-event-center-48dcaa": {
+    "source": "426e0d45c5966a2d6549",
+    "summary": "Explore Davao’s history through 50 objects behind Davao City National High School.",
+    "detail": "The city lists visiting hours of 8:30 am to 5:30 pm, Monday through Saturday."
+  }
+}

@@ -13,6 +13,14 @@
                 @foreach ($paragraphs as $p)
                     <p>{{ $p }}</p>
                 @endforeach
+                @if(request()->routeIs('info.report'))
+                    <a class="inline-flex min-h-11 items-center gap-2 font-semibold text-forest underline" href="https://github.com/JhonnCris/LakbayLink/issues/new" rel="noreferrer">
+                        Report a listing issue on GitHub <i class="ph ph-arrow-square-out" aria-hidden="true"></i>
+                    </a>
+                    @unless(config('app.browse_only'))
+                        <p>Own this business? Verify your email, then open <a class="underline" href="{{ route('account') }}">Account settings</a> to claim your listing. Ownership and listing changes require review.</p>
+                    @endunless
+                @endif
             </div>
             <div class="mt-7 border-t border-border-subtle pt-4">
                 <a href="{{ route('explore') }}" class="inline-flex min-h-10 items-center gap-1.5 text-sm font-semibold text-forest hover:underline">

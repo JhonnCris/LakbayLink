@@ -29,7 +29,7 @@ class ReleaseAccessTest extends TestCase
     public function test_browsing_release_keeps_only_staff_login_and_public_content_available(): void
     {
         config(['app.public_access' => true, 'app.browse_only' => true]);
-        $this->get('/')->assertOk()->assertSee('temporarily unavailable')->assertHeaderMissing('X-Robots-Tag');
+        $this->get('/')->assertOk()->assertDontSee('temporarily unavailable')->assertSee('name="area"', false)->assertSee(route('trips.guest'))->assertHeaderMissing('X-Robots-Tag');
         $this->get('/explore')->assertOk()->assertHeaderMissing('WWW-Authenticate');
         $this->get('/login')->assertOk()->assertSee('Staff sign-in only')->assertDontSee('/register');
         foreach (['/register', '/forgot-password', '/reset-password/example', '/shared/example'] as $url) {
@@ -48,6 +48,14 @@ class ReleaseAccessTest extends TestCase
         $this->post('/business/join')->assertStatus(503);
         $this->post('/logout')->assertRedirect();
         $this->assertGuest();
+    }
+
+    public function test_only_legacy_landing_page_redirects_to_the_public_domain(): void
+    {
+        config(['app.public_access' => true, 'app.browse_only' => true, 'app.url' => 'https://lakbaylink.ddnsfree.com']);
+        $this->get('https://lakbaylink-staging-c21.onrender.com/?redirect=https://example.org')->assertRedirect('https://lakbaylink.ddnsfree.com/');
+        $this->get('https://lakbaylink-staging-c21.onrender.com/my-trips')->assertOk();
+        $this->get('https://lakbaylink.ddnsfree.com/')->assertOk()->assertSee('https://lakbaylink.ddnsfree.com/');
     }
 
     public function test_indexing_is_explicit_and_private_routes_remain_protected(): void

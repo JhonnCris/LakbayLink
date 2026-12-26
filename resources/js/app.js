@@ -66,8 +66,8 @@ Alpine.data('discoveryComposer', (initialRegion = '') => ({
 
     locationOptions: [
         { value: '', label: 'Davao & Samal', hint: 'Anywhere in the region' },
-        { value: 'davao', label: 'Davao City', hint: 'City cafés, dining, highlands' },
-        { value: 'samal', label: 'Samal Island', hint: 'Beaches, coves, coastal stays' },
+        { value: 'davao-city', label: 'Davao City', hint: 'City cafés, dining, highlands' },
+        { value: 'samal-island', label: 'Samal Island', hint: 'Beaches, coves, coastal stays' },
     ],
 
     openPanel() {
@@ -95,7 +95,7 @@ Alpine.data('discoveryComposer', (initialRegion = '') => ({
     },
 
     pickLocation(value) {
-        this.selectedLocation = value;
+        this.selectedLocation = this.region = value;
         this.submitGuide();
     },
 
@@ -132,33 +132,65 @@ Alpine.data('discoveryComposer', (initialRegion = '') => ({
     },
 }));
 
+Alpine.data('photoGallery', (images) => ({
+    images,
+    idx: 0,
+    failed: {},
+    start: null,
+
+    step(delta) {
+        this.idx = (this.idx + delta + images.length) % images.length;
+    },
+
+    beginSwipe(event) {
+        this.start = images.length > 1 && event.touches.length === 1
+            && !event.target.closest('button, input, form') ? event.touches[0] : null;
+    },
+
+    endSwipe(event) {
+        if (!this.start) return;
+        const end = event.changedTouches[0];
+        const dx = end.clientX - this.start.clientX;
+        const dy = end.clientY - this.start.clientY;
+        this.start = null;
+        if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+            this.step(dx < 0 ? 1 : -1);
+        }
+    },
+}));
+
 /**
- * Unified bookmark/save helper (localStorage for guests, PostgreSQL API for signed-in users).
+ * Unified bookmark/save helper (Tab-only shortlist for guests, PostgreSQL API for signed-in users).
  */
 Alpine.data('savePlace', (slug, isAuth = false, initialSaved = false) => ({
     saved: initialSaved,
     busy: false,
 
-    init() {
-        if (!isAuth) {
-            const list = JSON.parse(localStorage.getItem('lakbay_saved_slugs') || '[]');
-            this.saved = list.includes(slug);
+    tabPlaces() {
+        try {
+            const list = JSON.parse(sessionStorage.getItem('lakbay_saved_slugs') || '[]');
+            return Array.isArray(list) ? list : [];
+        } catch {
+            return [];
         }
+    },
+
+    init() {
+        if (!isAuth) this.saved = this.tabPlaces().includes(slug);
     },
 
     async toggle() {
         if (this.busy) return;
         if (!isAuth) {
-            const list = JSON.parse(localStorage.getItem('lakbay_saved_slugs') || '[]');
-            const idx = list.indexOf(slug);
-            if (idx >= 0) {
-                list.splice(idx, 1);
-                this.saved = false;
-            } else {
-                list.push(slug);
-                this.saved = true;
+            const list = new Set(this.tabPlaces());
+            if (this.saved) list.delete(slug);
+            else list.add(slug);
+            try {
+                sessionStorage.setItem('lakbay_saved_slugs', JSON.stringify([...list]));
+                this.saved = list.has(slug);
+            } catch {
+                window.alert('Allow site storage to save places in this tab.');
             }
-            localStorage.setItem('lakbay_saved_slugs', JSON.stringify(list));
             return;
         }
 

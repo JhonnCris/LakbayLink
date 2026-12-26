@@ -2,6 +2,7 @@
 
 namespace App\Domains\Administration;
 
+use App\Domains\Destinations\Models\Destination;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -16,7 +17,15 @@ class PhotographyReviewController extends Controller
         $history = DB::table('audit_logs')->whereIn('entity_type', array_keys($photos))
             ->orderByDesc('id')->get()->groupBy('entity_type');
 
-        return view('admin.photography', compact('photos', 'history'));
+        $missing = Destination::published()
+            ->where('is_sample_data', false)
+            ->whereDoesntHave('media', fn ($query) => $query->where('is_illustrative', false)->whereNotNull('media_license_id'))
+            ->whereNotIn('id', DB::table('business_requests')->where('status', 'approved')->whereNotNull('destination_id')->whereNotNull('photo')->select('destination_id'))
+            ->orderBy('official_name')->paginate(20, ['official_name', 'slug', 'address_line']);
+
+        $reviewNotes = json_decode((string) file_get_contents(resource_path('photo-review.json')), true, flags: JSON_THROW_ON_ERROR);
+
+        return view('admin.photography', compact('photos', 'history', 'missing', 'reviewNotes'));
     }
 
     public function review(Request $request, string $key, AuditLogger $audit): RedirectResponse

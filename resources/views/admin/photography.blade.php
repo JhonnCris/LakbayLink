@@ -3,6 +3,20 @@
 @section('content')
 <h1 class="text-2xl font-semibold">Photography review</h1>
 <p>Check the image, subject, author and reuse terms at the source. Approval records a decision for the stated scope only. Download and publication are separate steps.</p>
+<details class="my-5" @if(request()->has('page')) open @endif>
+    <summary class="cursor-pointer py-3">Published places awaiting photos ({{ $missing->total() }})</summary>
+    <ul class="divide-y">
+        @foreach($missing as $place)
+            <li class="py-3"><a class="underline" href="{{ route('destinations.show', $place->slug) }}">{{ $place->official_name }}</a>
+                <p>{{ $place->address_line }}</p>
+                <p class="my-2 text-sm">{{ $reviewNotes[$place->slug] ?? 'Check the exact location and reuse terms before selecting a photograph.' }}</p>
+                <a rel="noreferrer" class="underline" href="https://commons.wikimedia.org/wiki/Special:MediaSearch?type=image&amp;search={{ rawurlencode($place->official_name) }}">Search Commons</a>
+                · <a rel="noreferrer" class="underline" href="https://www.google.com/maps/search/?api=1&amp;query={{ rawurlencode($place->official_name.' '.$place->address_line) }}">Check location on Google Maps</a>
+            </li>
+        @endforeach
+    </ul>
+    {{ $missing->links() }}
+</details>
 @forelse ($photos as $key => $photo)
     @php($last = $history->get($key)?->first())
     <article class="my-6 space-y-3 border-t pt-4 break-words">

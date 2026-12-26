@@ -9,7 +9,7 @@
         <div class="mx-auto max-w-md rounded-xl border border-border-subtle bg-surface p-6 sm:p-8 shadow-sm">
         <div class="mb-4"><x-brand-logo /></div>
         <h1 class="font-serif text-2xl font-medium text-ink">{{ __('lakbay.auth.sign_in_title') }}</h1>
-        <p class="mt-1 text-sm text-ink-muted">{{ config('app.browse_only') ? 'Staff sign-in only.' : __('lakbay.auth.sign_in_subtitle') }}</p>
+        <p class="mt-1 text-sm text-ink-muted">{{ config('app.browse_only') ? 'Staff sign-in only.' : 'Sign in to keep saved places and trips across devices. You can explore without an account.' }}</p>
 
         @if ($errors->any())
             <div class="mt-4 rounded-md border border-red-300 bg-red-50 p-3 text-xs text-red-800" role="alert">

@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Str;
 
 class Destination extends Model
 {
@@ -116,6 +117,37 @@ class Destination extends Model
         return $this->hasMany(VerificationRecord::class)->latest('reviewed_at');
     }
 
+    /** @return array{summary: string, detail: string}|null */
+    private function reviewedCopy(): ?array
+    {
+        static $copy;
+        $copy ??= json_decode(file_get_contents(resource_path('visitor-copy.json')), true, flags: JSON_THROW_ON_ERROR);
+        $entry = $copy[$this->slug] ?? null;
+        if (! $entry || $this->verification_status === 'disputed') {
+            return null;
+        }
+        $current = implode('|', [$this->official_name, $this->summary, $this->description, $this->address_line]);
+
+        return substr(hash('sha256', $current), 0, 20) === $entry['source'] ? $entry : null;
+    }
+
+    public function visitorSummary(): string
+    {
+        $summary = $this->reviewedCopy()['summary'] ?? $this->summary ?: $this->description;
+
+        return Str::limit(trim(strip_tags((string) $summary)), 145);
+    }
+
+    public function visitorDescription(): string
+    {
+        $copy = $this->reviewedCopy();
+        if ($copy) {
+            return $copy['summary'].' '.$copy['detail'];
+        }
+
+        return trim(strip_tags((string) ($this->description ?: $this->summary)));
+    }
+
     public function getPrimaryImageAttribute(): ?string
     {
         $media = $this->media->first();
@@ -137,7 +169,7 @@ class Destination extends Model
     {
         $price = $this->primary_price;
         if (! $price) {
-            return 'Price not yet confirmed';
+            return 'Contact the destination for current rates';
         }
 
         $min = '₱'.number_format((float) $price->amount_min_php, 0);

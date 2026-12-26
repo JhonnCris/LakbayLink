@@ -22,7 +22,7 @@
     @if(config('app.public_access') && request()->routeIs('home', 'explore', 'destinations.show'))
         @php
             $canonical = rtrim(config('app.url'), '/').route(request()->route()->getName(), request()->route()->parameters(), false);
-            $description = \Illuminate\Support\Str::limit(strip_tags($destination->summary ?? $destination->description ?? 'Explore destinations in Davao City and the Island Garden City of Samal. Compare costs, check visitor information and plan a trip.'), 160);
+            $description = \Illuminate\Support\Str::limit(strip_tags(($destination ?? null)?->visitorSummary() ?? 'Explore destinations in Davao City and the Island Garden City of Samal. Compare costs, check visitor information and plan a trip.'), 160);
         @endphp
         <link rel="canonical" href="{{ $canonical }}">
         <meta name="description" content="{{ $description }}">
@@ -31,7 +31,7 @@
         <meta property="og:site_name" content="LakbayLink">
         <meta property="og:url" content="{{ $canonical }}">
         <meta property="og:description" content="{{ $description }}">
-        <meta property="og:image" content="{{ rtrim(config('app.url'), '/') }}/favicon.png">
+        <meta property="og:image" content="{{ ($hero ?? $destination ?? null)?->media->first()?->displayUrl(true) ?? asset('favicon.png') }}">
     @else
         <meta name="robots" content="noindex, nofollow">
     @endif
@@ -45,19 +45,18 @@
         {{ __('lakbay.nav.skip_to_content') }}
     </a>
 
-    <header class="border-b border-border-subtle bg-canvas/95 backdrop-blur-sm sticky top-0 z-30">
+    <header x-data="{ menu: false }" @keydown.escape.window="menu = false" @click.outside="menu = false" class="border-b border-border-subtle bg-canvas/95 backdrop-blur-sm sticky top-0 z-30">
         <div class="lakbay-container flex min-h-16 items-center justify-between gap-1 sm:gap-4">
             <a href="{{ url('/') }}" class="shrink-0 py-1">
                 <x-brand-logo />
             </a>
 
-            <nav aria-label="Primary Navigation" class="flex items-center gap-2 sm:gap-6 text-[11px] sm:text-sm font-medium text-ink-muted">
-                <a href="{{ url('/') }}" class="inline-flex min-h-11 items-center hover:text-ink {{ request()->is('/') ? 'text-ink font-semibold' : '' }}" @if(request()->is('/')) aria-current="page" @endif>
-                    {{ __('lakbay.nav.discover') }}
-                </a>
+            <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-2 sm:gap-6 text-[11px] sm:text-sm font-medium text-ink-muted">
                 <a href="{{ url('/explore') }}" class="inline-flex min-h-11 items-center hover:text-ink {{ request()->is('explore') ? 'text-ink font-semibold' : '' }}" @if(request()->is('explore')) aria-current="page" @endif>
                     {{ __('lakbay.nav.explore') }}
                 </a>
+                <a class="inline-flex min-h-11 items-center hover:text-ink" href="{{ route('home') }}#categories">{{ __('lakbay.home.discover') }}</a>
+                <a class="inline-flex min-h-11 items-center hover:text-ink" href="{{ route('info.about') }}">{{ __('lakbay.footer.about') }}</a>
                 <a href="{{ auth()->check() ? route('trips.index') : route('trips.guest') }}" class="hidden sm:inline-flex min-h-11 items-center hover:text-ink {{ request()->is('trips*') || request()->is('my-trips') ? 'text-ink font-semibold' : '' }}" @if(request()->is('trips*') || request()->is('my-trips')) aria-current="page" @endif>
                     {{ __('lakbay.nav.trips') }}
                 </a>
@@ -67,7 +66,7 @@
                 <div class="relative">
                     <button
                         type="button"
-                        @click="prefsOpen = !prefsOpen"
+                        @click="prefsOpen = !prefsOpen; menu = false"
                         :aria-expanded="prefsOpen.toString()"
                         aria-controls="currency-language-popover"
                         aria-label="{{ $activeCurrency }} {{ $activeSymbol }} · {{ $activeLocaleBadge }} — {{ __('lakbay.prefs.button_aria') }}"
@@ -173,18 +172,26 @@
                         <span class="hidden sm:inline">{{ \Illuminate\Support\Str::before(auth()->user()->name, ' ') }}</span>
                     </a>
                 @else
-                    <a href="{{ route('login') }}" aria-label="{{ __('lakbay.nav.sign_in') }}" class="inline-flex min-h-10 min-w-10 items-center justify-center gap-1.5 rounded-md border border-border-subtle bg-surface px-2.5 sm:px-3 text-sm font-medium text-ink hover:border-border-strong whitespace-nowrap">
+                    <a class="hidden min-h-10 items-center px-2 text-sm font-semibold text-forest xl:inline-flex" href="{{ route('register') }}">{{ __('lakbay.auth.create_account') }}</a>
+                    <a href="{{ route('login', request()->routeIs('home', 'explore', 'compare', 'destinations.show', 'trips.guest', 'info.*') ? ['intended' => request()->fullUrl()] : []) }}" aria-label="{{ __('lakbay.nav.sign_in') }}" class="inline-flex min-h-10 min-w-10 items-center justify-center gap-1.5 rounded-md border border-border-subtle bg-surface px-2.5 sm:px-3 text-sm font-medium text-ink hover:border-border-strong whitespace-nowrap">
                         <i class="ph ph-user text-base" aria-hidden="true"></i>
                         <span class="hidden sm:inline">{{ __('lakbay.nav.sign_in') }}</span>
                     </a>
                 @endauth
                 @endif
+                <button type="button" class="grid size-11 cursor-pointer place-items-center rounded-lg text-2xl lg:hidden" aria-controls="mobile-menu" :aria-expanded="menu.toString()" @click="menu = !menu; prefsOpen = false" aria-label="Menu"><i class="ph ph-list" aria-hidden="true"></i></button>
             </div>
         </div>
+        <nav id="mobile-menu" x-show="menu" x-cloak @click="menu = false" class="lakbay-container grid border-t border-border-subtle bg-canvas pb-3 text-sm text-evergreen lg:hidden" aria-label="Mobile">
+            <a class="py-3" href="{{ route('explore') }}">{{ __('lakbay.home.browse') }}</a>
+            <a class="py-3" href="{{ route('home') }}#categories">{{ __('lakbay.home.discover') }}</a>
+            <a class="py-3" href="{{ route('info.about') }}">{{ __('lakbay.footer.about') }}</a>
+            <a class="py-3" href="{{ auth()->check() ? route('trips.index') : route('trips.guest') }}">{{ __('lakbay.nav.trips') }}</a>
+            @if(! config('app.browse_only') && auth()->guest())
+                <a class="py-3" href="{{ route('register') }}">{{ __('lakbay.auth.create_account') }}</a>
+            @endif
+        </nav>
     </header>
-    @if(config('app.browse_only'))
-        <p class="bg-forest-soft px-4 py-2 text-center text-sm text-forest-soft-ink">Browse destinations freely. Tourist accounts and business services are temporarily unavailable.</p>
-    @endif
 
     @if (session('status'))
         <div class="border-b border-forest/20 bg-forest-soft py-2.5 text-center text-sm font-medium text-forest-soft-ink" role="status">
@@ -222,7 +229,7 @@
                     <ul class="space-y-2 text-canvas/90">
                         <li><a href="{{ auth()->check() ? route('trips.index') : route('trips.guest') }}" class="hover:text-white hover:underline">{{ __('lakbay.nav.trips') }}</a></li>
                         @unless(config('app.browse_only'))
-                            <li><a href="{{ auth()->check() ? route('saved.index') : route('login') }}" class="hover:text-white hover:underline">{{ __('lakbay.nav.saved') }}</a></li>
+                            <li><a href="{{ route('saved.index') }}" class="hover:text-white hover:underline">{{ __('lakbay.nav.saved') }}</a></li>
                         @endunless
                         <li><a href="{{ route('compare') }}" class="hover:text-white hover:underline">{{ __('lakbay.compare.title') }}</a></li>
                     </ul>
@@ -236,6 +243,7 @@
                         <li><a href="{{ route('info.verification') }}" class="hover:text-white hover:underline">{{ __('lakbay.footer.verification') }}</a></li>
                         <li><a href="{{ route('info.privacy') }}" class="hover:text-white hover:underline">{{ __('lakbay.footer.privacy') }}</a></li>
                         <li><a href="{{ route('info.terms') }}" class="hover:text-white hover:underline">{{ __('lakbay.footer.terms') }}</a></li>
+                        <li><a href="{{ route('home') }}#photo-credits" class="hover:underline">{{ __('lakbay.detail.photo_credits') }}</a></li>
                         <li><a href="{{ route('info.report') }}" class="hover:text-white hover:underline">{{ __('lakbay.footer.report') }}</a></li>
                     </ul>
                 </div>

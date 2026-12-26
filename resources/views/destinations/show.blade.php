@@ -37,42 +37,26 @@
             'src' => $m->displayUrl(detail: true),
             'alt' => $m->alt_text ?: $destination->official_name,
         ])->values()->all();
+        foreach ($businessPhotos as $image) {
+            $detailGallery[] = [
+                'src' => route('business.photo', $image->id),
+                'alt' => json_decode($image->proposal)->caption ?? $destination->official_name,
+            ];
+        }
         if ($detailGallery === []) {
             $detailGallery = [['src' => $destination->primary_image, 'alt' => $destination->official_name]];
         }
     @endphp
     <div class="mb-8">
         <x-image-gallery :images="$detailGallery" :eager="true" aspect-class="h-64 sm:h-80 lg:h-[410px]" rounded-class="rounded-xl" />
-        @if ($destination->media->isNotEmpty())
-            <details class="mt-2 text-xs leading-relaxed text-ink-muted">
-                <summary class="cursor-pointer py-2 font-medium text-forest">{{ __('lakbay.detail.photo_credits') }}</summary>
-                @if ($destination->media->contains(fn ($photo) => str_ends_with($photo->displayUrl(true), '.details.webp')))
-                    <p>{{ __('lakbay.detail.photo_resized') }}</p>
-                @endif
-                <ol class="list-decimal space-y-2 ps-5 wrap-anywhere">
-                    @foreach ($destination->media as $photo)
-                        @php($license = $licenses->get($photo->media_license_id))
-                        <li>
-                            {{ $photo->attribution }}
-                            @if (filter_var($photo->source_url, FILTER_VALIDATE_URL) && str_starts_with($photo->source_url, 'https://'))
-                                <a class="underline" href="{{ $photo->source_url }}" rel="noreferrer">{{ __('lakbay.detail.photo_source') }}</a>
-                            @endif
-                            @if (filter_var($license?->license_url, FILTER_VALIDATE_URL) && str_starts_with($license->license_url, 'https://'))
-                                <a class="underline" href="{{ $license->license_url }}" rel="noreferrer">{{ $license->name }}</a>
-                            @endif
-                        </li>
-                    @endforeach
-                </ol>
-            </details>
-        @endif
+
     </div>
 
     <div class="grid gap-8 lg:grid-cols-[1.55fr_1fr] lg:items-start">
         <div class="space-y-8 min-w-0">
             <section class="border-b border-border-subtle pb-6">
                 <h2 class="font-serif text-xl font-medium text-ink">{{ __('lakbay.detail.overview') }}</h2>
-                <p class="mt-2 text-[0.95rem] leading-relaxed text-ink">{{ $destination->description ?? $destination->summary }}</p>
-                <p class="mt-2 text-[11px] text-ink-muted">{{ __('lakbay.detail.description_note') }}</p>
+                <p class="mt-2 text-[0.95rem] leading-relaxed text-ink">{{ $destination->visitorDescription() }}</p>
             </section>
 
             @php($details = collect($destination->category_attributes)->except(['services','social']))
@@ -137,16 +121,7 @@
                 </section>
             @endif
 
-            <section>
-                <h2 class="font-serif text-xl font-medium text-ink">{{ __('lakbay.detail.source_evidence') }}</h2>
-                <p class="mt-2 text-sm text-ink-muted">
-                    @if ($destination->is_sample_data)
-                        {{ __('lakbay.detail.description_note') }}
-                    @else
-                        Verification status: {{ ucfirst($destination->verification_status) }}.
-                    @endif
-                </p>
-            </section>
+
         </div>
 
         <aside class="min-w-0 rounded-lg border border-border-subtle bg-surface p-5 space-y-4 lg:sticky lg:top-6" aria-label="Essential details">
@@ -179,13 +154,15 @@
                             <span>{{ $hours->is_closed ? __('business.closed') : ($hours->is_24_hours?'24h':substr($hours->opens_at,0,5).'–'.substr($hours->closes_at,0,5)) }}</span></div>
                         @endif
                     @endforeach</dd></div>
+                @else
+                    <div class="py-3 text-ink-muted"><dt>Hours</dt><dd>Opening hours not yet available</dd></div>
                 @endif
                 @if ($destination->safe_website_url)
                     <div class="flex justify-between gap-4 py-2.5">
                         <dt class="text-ink-muted">Website</dt>
                         <dd>
                             <a href="{{ $destination->safe_website_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-medium text-forest hover:underline">
-                                Website <i class="ph ph-arrow-square-out text-xs" aria-hidden="true"></i>
+                                Visit official website <i class="ph ph-arrow-square-out text-xs" aria-hidden="true"></i>
                             </a>
                         </dd>
                     </div>
@@ -203,6 +180,13 @@
                     <i class="text-base" :class="saved ? 'ph-fill ph-bookmark-simple' : 'ph ph-bookmark-simple'" aria-hidden="true"></i>
                     <span x-text="saved ? 'Saved to shortlist' : 'Save place'">Save place</span>
                 </button>
+                @guest
+                    <p class="text-xs leading-relaxed text-ink-muted">Saved places stay in this tab until you close it.
+                        @unless(config('app.browse_only'))
+                            <a class="underline text-forest" href="{{ route('login', ['intended' => route('destinations.show', $destination->slug)]) }}">Sign in</a> to save places across devices.
+                        @endunless
+                    </p>
+                @endguest
                 <a href="{{ route('compare', ['items' => $destination->slug]) }}" class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md border border-border-strong bg-canvas px-4 text-sm font-semibold text-ink hover:border-forest">
                     <i class="ph ph-scales text-base" aria-hidden="true"></i>
                     Compare with others
@@ -233,6 +217,42 @@
             </div>
         </section>
     @endif
+    <section id="credits" class="mt-12 scroll-mt-24 border-t border-border-strong pt-6 text-sm leading-relaxed text-ink-muted">
+        <h2 class="mb-2 font-serif text-xl text-ink">{{ __('lakbay.detail.source_evidence') }}</h2>
+        <p class="max-w-3xl">LakbayLink is an independent travel guide. We summarize information from tourism offices, operators and other sources. Hours, fees and availability can change. Confirm details with the destination before visiting.</p>
+        @if($destination->verification_status === 'disputed')
+            <p class="mt-2 font-semibold">Some details are in dispute. Contact the destination before making plans.</p>
+        @elseif($destination->last_verified_at)
+            <p class="mt-2">Information last checked {{ $destination->last_verified_at->format('j F Y') }}</p>
+        @endif
+        <ul class="flex flex-wrap gap-x-5">
+            @foreach($sources as $source)
+                <li><a class="inline-flex min-h-10 items-center underline" rel="noreferrer" href="{{ $source }}">{{ parse_url($source, PHP_URL_HOST) }} ({{ $loop->iteration }})</a></li>
+            @endforeach
+        </ul>
+        @if ($destination->media->isNotEmpty())
+            <details open class="mt-2 text-xs leading-relaxed text-ink-muted">
+                <summary class="cursor-pointer py-2 font-medium text-forest">{{ __('lakbay.detail.photo_credits') }}</summary>
+                @if ($destination->media->contains(fn ($photo) => str_ends_with($photo->displayUrl(true), '.details.webp')))
+                    <p>{{ __('lakbay.detail.photo_resized') }}</p>
+                @endif
+                <ol class="list-decimal space-y-2 ps-5 wrap-anywhere">
+                    @foreach ($destination->media as $photo)
+                        @php($license = $licenses->get($photo->media_license_id))
+                        <li>
+                            {{ $photo->attribution }}
+                            @if (filter_var($photo->source_url, FILTER_VALIDATE_URL) && str_starts_with($photo->source_url, 'https://'))
+                                <a class="underline" href="{{ $photo->source_url }}" rel="noreferrer">{{ __('lakbay.detail.photo_source') }}</a>
+                            @endif
+                            @if (filter_var($license?->license_url, FILTER_VALIDATE_URL) && str_starts_with($license->license_url, 'https://'))
+                                <a class="underline" href="{{ $license->license_url }}" rel="noreferrer">{{ $license->name }}</a>
+                            @endif
+                        </li>
+                    @endforeach
+                </ol>
+            </details>
+        @endif
+    </section>
     </div>
 </div>
 @endsection

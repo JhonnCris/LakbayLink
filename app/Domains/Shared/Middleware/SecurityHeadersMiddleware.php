@@ -17,7 +17,10 @@ class SecurityHeadersMiddleware
 
             return redirect()->route('login')->header('X-Robots-Tag', 'noindex, nofollow');
         }
-        if (config('app.browse_only') && (! $request->routeIs(
+        if (config('app.public_access') && config('app.url') === 'https://lakbaylink.ddnsfree.com'
+            && $request->getHost() === 'lakbaylink-staging-c21.onrender.com' && $request->routeIs('home')) {
+            $response = redirect()->away(config('app.url').'/');
+        } elseif (config('app.browse_only') && (! $request->routeIs(
             'home', 'explore', 'compare', 'destinations.show', 'business.photo',
             'api.destinations.preview', 'api.interpret', 'info.*', 'preferences.update',
             'trips.guest', 'robots', 'sitemap', 'login', 'login.submit', 'logout', 'admin.*'

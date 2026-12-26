@@ -9,11 +9,27 @@ use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 class SourceCollectionAndMfaTest extends TestCase
 {
     use RefreshDatabase;
+
+    public function test_photo_leads_are_deduplicated_and_never_downloaded_or_published(): void
+    {
+        Http::fake();
+        $image = ['contentUrl' => 'https://example.org/park.jpg', 'creator' => ['name' => 'Local artist'], 'license' => 'https://creativecommons.org/licenses/by/4.0/'];
+        $body = json_encode(['name' => 'Park', 'image' => [$image, $image, 'https://127.0.0.1/x', 'https://example.org/private?token=x', 'javascript:alert(1)']], JSON_THROW_ON_ERROR);
+        $service = app(SourceCollectionService::class);
+        $count = DB::table('destination_media')->count();
+        $rows = $service->extractRecords($body, 'application/json', 'https://example.org/');
+        $this->assertSame([['url' => $image['contentUrl'], 'author' => 'Local artist', 'license' => $image['license']]], $rows[0]['photo_candidates']);
+        $html = '<title>Park</title><meta property="og:image" content="https://example.org/park.jpg">';
+        $this->assertNull($service->extractRecords($html, 'text/html', 'https://example.org/')[0]['photo_candidates'][0]['license']);
+        $this->assertDatabaseCount('destination_media', $count);
+        Http::assertNothingSent();
+    }
 
     protected function setUp(): void
     {

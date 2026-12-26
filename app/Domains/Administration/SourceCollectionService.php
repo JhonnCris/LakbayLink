@@ -377,7 +377,10 @@ class SourceCollectionService
                 }
             }
             if (! $isGenericPortal) {
+                $metadata = [];
+                preg_match('~<meta\s+[^>]*(?:name|property)=["\']og:image["\'][^>]*content=["\']([^"\']+)["\']~i', $body, $metadata);
                 $records[] = [
+                    'photo_candidates' => $this->photoCandidates($metadata[1] ?? []),
                     'name' => $name,
                     'summary' => $summary,
                     'url' => $fallbackUrl,
@@ -411,6 +414,7 @@ class SourceCollectionService
         $geo = is_array($item['geo'] ?? null) ? $item['geo'] : [];
 
         return [
+            'photo_candidates' => $this->photoCandidates($item['image'] ?? []),
             'name' => strip_tags((string) $item['name']),
             'type' => (string) ($item['@type'] ?? $item['type'] ?? ''),
             'summary' => isset($item['description']) ? strip_tags((string) $item['description']) : null,
@@ -421,6 +425,35 @@ class SourceCollectionService
             'lat' => $geo['latitude'] ?? $item['lat'] ?? null,
             'lng' => $geo['longitude'] ?? $item['lng'] ?? null,
         ];
+    }
+
+    /** Source claims only. No remote images are requested or displayed here.
+     * @return list<array{url: string, author: ?string, license: ?string}>
+     */
+    private function photoCandidates(mixed $input): array
+    {
+        $images = is_array($input) && array_is_list($input) ? $input : [$input];
+        $claims = [];
+        foreach (array_slice($images, 0, 10) as $image) {
+            $data = is_array($image) ? $image : ['url' => $image];
+            $url = $data['contentUrl'] ?? $data['url'] ?? null;
+            if (! is_string($url) || ! str_starts_with($url, 'https://') || strlen($url) > 1024
+                || strpbrk($url, '?#') !== false || parse_url($url, PHP_URL_USER) !== null || ! $this->urlValidator->isAllowed($url)) {
+                continue;
+            }
+            $author = $data['creator'] ?? $data['author'] ?? $data['creditText'] ?? null;
+            if (is_array($author)) {
+                $author = $author['name'] ?? null;
+            }
+            $license = $data['license'] ?? null;
+            $claims[$url] = [
+                'url' => $url,
+                'author' => is_string($author) ? Str::limit(strip_tags($author), 150) : null,
+                'license' => is_string($license) && preg_match('~^https://creativecommons\.org/(licenses|publicdomain)/[a-z-]+/[0-9.]+/$~D', $license) ? $license : null,
+            ];
+        }
+
+        return array_values($claims);
     }
 
     private function resolveCategoryId(string $typeHint): int

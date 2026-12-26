@@ -35,7 +35,7 @@ class UiRefinementAndPreferencesTest extends TestCase
             ->assertStatus(200)
             ->assertSee('lang="fil"', false)
             ->assertSee('USD $ · FIL')
-            ->assertSee('Tuklasin ang mga lugar na bagay sa’yo.');
+            ->assertSee('Tuklasin ang Davao sa sarili mong paraan.');
 
         // Switch to Bisaya (ceb) while keeping USD currency
         $this->from('/explore')

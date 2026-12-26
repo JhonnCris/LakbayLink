@@ -1,13 +1,15 @@
+@props(['cities' => []])
+@php($initialArea = in_array(request('area'), ['davao-city', 'samal-island'], true) ? request('area') : '')
 <div
-    x-data="discoveryComposer('{{ request('area', '') }}')"
+    x-data="discoveryComposer(@js($initialArea))"
     @keydown.escape.window="closePanel()"
     @click.outside="closePanel()"
-    class="relative z-30"
+    class="relative z-20 text-ink"
 >
-    <form action="{{ url('/explore') }}" method="get" role="search" class="flex items-center gap-2 rounded-lg border border-border-strong bg-surface p-2 pl-4 focus-within:border-forest transition-colors">
+    <form action="{{ url('/explore') }}" method="get" role="search" class="flex flex-wrap items-center gap-2 rounded-xl border border-border-strong bg-surface p-2 pl-4 focus-within:border-forest transition-colors">
         <i class="ph ph-magnifying-glass text-lg text-ink-muted shrink-0" aria-hidden="true"></i>
         <input
-            type="text"
+            maxlength="200" type="search"
             name="q"
             x-model="query"
             @focus="openPanel()"
@@ -18,6 +20,18 @@
             placeholder="{{ __('lakbay.home.search_placeholder') }}"
             class="min-w-0 flex-1 bg-transparent py-2 text-[0.96rem] text-ink placeholder:text-ink-muted/80 focus:outline-none"
         >
+        @if(count($cities))
+            <label class="order-last flex min-h-11 w-full items-center gap-2 border-t border-border-subtle pt-1 sm:order-none sm:w-auto sm:border-t-0 sm:border-l sm:pt-0 sm:pl-3">
+                <i class="ph ph-map-pin text-xl text-forest" aria-hidden="true"></i>
+                <span class="sr-only">{{ __('lakbay.home.locations') }}</span>
+                <select name="area" x-model="region" @focus="closePanel()" @change="selectedLocation = region" class="min-h-11 min-w-0 flex-1 cursor-pointer bg-transparent text-sm font-medium sm:max-w-40">
+                    <option value="">{{ __('lakbay.home.anywhere') }}</option>
+                    @foreach($cities as $city)
+                        <option value="{{ $city->slug }}">{{ $city->name }}</option>
+                    @endforeach
+                </select>
+            </label>
+        @endif
         <button
             type="submit"
             class="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-md bg-forest px-4 text-sm font-semibold text-white hover:bg-forest-hover cursor-pointer"

@@ -7,7 +7,9 @@ use App\Domains\Destinations\Models\Amenity;
 use App\Domains\Destinations\Models\AtmosphereAttribute;
 use App\Domains\Destinations\Models\City;
 use App\Domains\Destinations\Models\CuratedCollection;
+use App\Domains\Destinations\Models\Destination;
 use App\Domains\Destinations\Models\DestinationCategory;
+use App\Domains\Shared\Security\SafeUrlValidator;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -37,12 +39,33 @@ class DiscoveryController extends Controller
             ->orderBy('sort_order')
             ->get();
 
+        $places = Destination::published()->where('is_sample_data', false)
+            ->where('verification_status', '!=', 'disputed')
+            ->with(['city', 'primaryCategory'])
+            ->withWhereHas('media', fn ($query) => $query->where('is_illustrative', false)
+                ->whereNotNull('media_license_id')->whereNotNull('attribution')->whereNotNull('source_url'))
+            ->orderBy('id')->limit(32)->get()
+            ->filter(fn (Destination $place) => is_file(public_path($place->media->firstOrFail()->file_path)));
+        $byName = $places->keyBy('official_name');
+        $hero = $byName->get('Hagimit Falls') ?? $places->first();
+        $picks = static fn (array $names) => collect($names)->map(fn (string $name) => $byName->get($name))->filter();
+        $featured = $picks(['Kadayawan Cultural Village', 'Paradise Island Park & Beach Resort',
+            'Malagos Garden Resort & Chocolate Museum', 'Roxas Night Market'])
+            ->concat($places)->reject(fn (Destination $place) => $place->is($hero))->unique('id')->take(4);
+        $locations = $picks(["Jack's Ridge Resort and Restaurant", 'Kaputian Beach Park'])
+            ->concat($places)->unique('city_id')->keyBy('city_id');
+        $experiences = $picks(['Mount Puting Bato', 'Philippine Eagle Center', "People's Park Davao"])
+            ->concat($places)->reject(fn (Destination $place) => $place->is($hero) || $featured->contains('id', $place->id))
+            ->unique('id')->take(3);
+
         return view('home', [
+            'hero' => $hero,
+            'featured' => $featured,
+            'locations' => $locations,
+            'experiences' => $experiences,
             'categories' => $categories,
             'cities' => $cities,
-            'leadCollection' => $collections->firstWhere('placement', 'inspiration_lead'),
-            'sideCollections' => $collections->where('placement', 'inspiration_side')->values(),
-            'experienceCollections' => $collections->where('placement', 'experience')->values(),
+            'collections' => $collections,
         ]);
     }
 
@@ -112,6 +135,11 @@ class DiscoveryController extends Controller
 
         return view('destinations.show', [
             'destination' => $destination,
+            'sources' => DB::table('source_observations')
+                ->where('destination_id', $destination->id)->where('review_status', 'accepted')
+                ->distinct()->pluck('source_url')->filter(fn ($url) => is_string($url)
+                    && (new SafeUrlValidator)->isAllowed($url) && str_starts_with($url, 'https://')
+                    && ! parse_url($url, PHP_URL_USER) && ! parse_url($url, PHP_URL_QUERY)),
             'businessPhotos' => ListingPublisher::photos($destination->id),
             'licenses' => DB::table('media_licenses')
                 ->whereIn('id', $destination->media->pluck('media_license_id')->filter()->unique())
@@ -134,7 +162,7 @@ class DiscoveryController extends Controller
             'category' => $destination->primaryCategory?->name,
             'location' => $destination->city?->name,
             'address' => $destination->address_line,
-            'summary' => $destination->summary,
+            'summary' => $destination->visitorSummary(),
             'price' => $destination->formatted_price,
             'image' => $destination->primary_image,
             'is_sample_data' => $destination->is_sample_data,

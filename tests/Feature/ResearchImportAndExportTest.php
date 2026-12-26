@@ -101,7 +101,7 @@ class ResearchImportAndExportTest extends TestCase
         $this->assertSame([], $results['map_markers']);
         $this->assertNull($results['destinations']->first()->primary_price);
         $this->assertDatabaseHas('destination_prices', ['destination_id' => $id]);
-        $this->get('/destinations/'.$slug)->assertOk()->assertSee('Price not yet confirmed');
+        $this->get('/destinations/'.$slug)->assertOk()->assertSee('Contact the destination for current rates');
     }
 
     public function test_invalid_paths_and_report_collisions_stop_before_importing(): void

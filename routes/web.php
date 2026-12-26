@@ -58,8 +58,8 @@ Route::view('/about', 'info.page', [
     'kicker' => 'LakbayLink',
     'title' => 'About LakbayLink',
     'paragraphs' => [
-        'LakbayLink is a preference-based tourism discovery and travel planning platform initially focused on Davao City and the Island Garden City of Samal.',
-        'Instead of requiring lengthy questionnaires, LakbayLink interprets natural-language searches in English, Filipino, and Bisaya and helps travelers organize itineraries with transparent PHP budget tracking.',
+        'Use LakbayLink to find places to visit, eat and stay in Davao City and the Island Garden City of Samal.',
+        'Search in English, Filipino or Bisaya. Compare your options, arrange stops by day and track your budget in Philippine pesos. You can start planning without an account.',
     ],
 ])->name('info.about');
 
@@ -67,17 +67,17 @@ Route::view('/how-recommendations-work', 'info.page', [
     'kicker' => 'Transparency',
     'title' => 'How recommendations work',
     'paragraphs' => [
-        'LakbayLink uses a deterministic, preference-adaptive weighted scoring engine. Explicit requirements such as a maximum budget, required location, or confirmed amenities are enforced before ranking.',
-        'Destinations with unconfirmed mandatory attributes are never presented as confirmed matches and are separated into a clearly disclosed section. Rankings are never sold or altered by paid placements.',
+        'We check the location, budget and amenities you ask for before sorting places by how closely they match your preferences.',
+        'If we can’t confirm a detail you need, we show those places separately. Businesses can’t pay for a higher ranking.',
     ],
 ])->name('info.recommendations');
 
 Route::view('/information-verification', 'info.page', [
-    'kicker' => 'Data Integrity',
-    'title' => 'Information verification',
+    'kicker' => 'Travel information',
+    'title' => 'How we check destination details',
     'paragraphs' => [
-        'Every destination record retains source attribution and verification timestamps. Unconfirmed prices, operating hours, or accessibility details remain explicitly marked as unconfirmed rather than guessed.',
-        'Prices, operating hours, and availability may change. Travelers should confirm important details directly with the establishment before visiting.',
+        'Look under “Sources and travel information” on a destination page for references and the date of the last check, when available. We flag missing information about prices, opening hours and accessibility.',
+        'Before you travel, check current prices and hours with the destination. Ask about accessibility or any arrangements you need for your visit.',
     ],
 ])->name('info.verification');
 
@@ -85,7 +85,7 @@ Route::view('/privacy', 'info.page', [
     'kicker' => 'Privacy',
     'title' => 'Privacy policy',
     'paragraphs' => [
-        'Browsing, searching, and viewing destination recommendations require zero registration. Accounts store profile and security information, saved places and private itineraries.',
+        'You can explore without registering. A guest shortlist lasts until you close the tab. Guest trip plans stay on your device. An account stores your profile, security information, saved places and private itineraries.',
         'Business registration is free. Only administrators review private proof. We encrypt proof and remove it on a final decision or in the daily cleanup after 30 days. Redact financial details and unrelated identifiers before uploading.',
         'Approved business contact details and photos are public. Account deletion ends management rights and removes uploaded business images from the active database. Verified listings, decisions and security logs may remain. Audit entries can include actor IDs, IP addresses and browser details.',
         'First-party aggregate analytics use an HMAC-hashed session cookie without storing raw IP addresses, passwords, or private trip notes. You may permanently delete your account and private trips at any time from Account settings.',
@@ -105,8 +105,8 @@ Route::view('/report-issue', 'info.page', [
     'kicker' => 'Accuracy',
     'title' => 'Report incorrect information',
     'paragraphs' => [
-        'If you notice outdated prices, changed operating hours, or closed establishments in Davao City or Samal Island, administrators review proposed updates and source evidence through LakbayLink’s verification queue.',
-        'Business owners can verify their email, join from Account settings and claim a published listing. An administrator must approve ownership and material changes.',
+        'If a place has closed or changed its hours or prices, tell us which listing needs a correction. Include a link to a public announcement or the operator’s website if you have one.',
+        'Reports on GitHub are public and require a GitHub account. Leave out personal details, private documents, account information and security issues.',
     ],
 ])->name('info.report');
 

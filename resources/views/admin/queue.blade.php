@@ -82,6 +82,17 @@
                         </div>
                     @endif
 
+                    @php($photoLeads = json_decode($latestObservation?->extracted_payload ?? '{}', true)['photo_candidates'] ?? [])
+                    @if(is_array($photoLeads) && count($photoLeads))
+                        <details class="my-2 text-sm">
+                            <summary class="cursor-pointer py-2">Photo leads · verify identity and reuse rights</summary>
+                            @foreach($photoLeads as $lead)
+                                @if(is_array($lead) && is_string($lead['url'] ?? null))
+                                    <p class="wrap-anywhere py-1">{{ $lead['url'] }} · {{ is_string($lead['author'] ?? null) ? $lead['author'] : 'Author unknown' }} · {{ is_string($lead['license'] ?? null) ? $lead['license'] : 'License unknown' }}</p>
+                                @endif
+                            @endforeach
+                        </details>
+                    @endif
                     @if (! empty($missing))
                         <p class="mt-2 text-xs text-terracotta-ink">
                             <i class="ph ph-warning-circle" aria-hidden="true"></i>

@@ -37,10 +37,11 @@ class DiscoverResearchTest extends TestCase
         $before = DB::table('destinations')->count();
         config(['services.wikidata.enabled' => true]);
         $row = ['item' => ['value' => 'http://www.wikidata.org/entity/Q123'],
-            'name' => ['value' => 'Example museum'], 'point' => ['value' => 'Point(125.6 7.1)']];
+            'image' => ['value' => 'http://commons.wikimedia.org/wiki/Special:FilePath/Museum%20gate.jpg'], 'name' => ['value' => 'Example museum'], 'point' => ['value' => 'Point(125.6 7.1)']];
         Http::fake(['query.wikidata.org/*' => Http::response(['results' => ['bindings' => [$row, $row]]])]);
         $this->artisan('lakbay:discover-research davao-city culture')
             ->expectsOutputToContain('"raw":2,"unique":1,"matched":1')
+            ->expectsOutputToContain('"photo_candidates":["https://commons.wikimedia.org/wiki/File:Museum_gate.jpg"]')
             ->assertSuccessful();
         $this->artisan('lakbay:discover-research davao-city culture')->assertFailed();
         Http::assertSentCount(1);
