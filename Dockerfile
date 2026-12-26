@@ -6,19 +6,88 @@ COPY resources ./resources
 COPY vite.config.js ./
 RUN npm run build
 
-FROM php:8.4-apache-trixie
-RUN apt-get update && apt-get upgrade -y --no-install-recommends && apt-get install -y --no-install-recommends \
-        ca-certificates libpq-dev libicu-dev libzip-dev unzip \
-    && docker-php-ext-install -j2 pdo_pgsql pgsql intl zip opcache \
-    && rm -rf /var/lib/apt/lists/* \
-    && a2enmod rewrite \
-    && sed -i 's/^Listen 80$/Listen 10000/' /etc/apache2/ports.conf \
-    && printf '%s\n' '<VirtualHost *:10000>' 'DocumentRoot /var/www/html/public' \
-        'LogFormat "%t %m %>s %D" lakbay' 'CustomLog /proc/self/fd/1 lakbay' \
-        'ErrorLog /proc/self/fd/2' '</VirtualHost>' > /etc/apache2/sites-available/000-default.conf \
-    && printf '%s\n' '<Directory /var/www/html/public>' 'Options -Indexes' 'AllowOverride All' '</Directory>' > /etc/apache2/conf-enabled/lakbaylink.conf \
-    && cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini" \
-    && apache2ctl configtest
+# Temporary upstream security backports until Alpine ships a fixed libexpat.
+FROM alpine:3.25 AS expat
+RUN apk add --no-cache bash build-base cmake git patch
+WORKDIR /src
+ADD --checksum=sha256:4b85df712560046e50a272887c0d558ad0c58528dd49fd40cae3630993d4e813 https://codeload.github.com/libexpat/libexpat/tar.gz/refs/tags/R_2_11_0 /src/release.tar.gz
+ADD --checksum=sha256:d6d8de93a4a3796eb45f7485e3782060fbd50678ca845d084c36d206c6792319 https://github.com/libexpat/libexpat/commit/ae1ada35c87169f48202ac37b007c27c92cc5a61.diff /src/137992.diff
+ADD --checksum=sha256:40b43f4f7eab6f627d0d968fa11a46c845c8a170bdb1227c8694f1c980530df1 https://github.com/libexpat/libexpat/commit/d6febd894fd9e1df62af203d16bd478f7e7e50b4.diff /src/141595.diff
+ADD --checksum=sha256:fb5eda8ffb053fded2bb1fb5e78d22aad9207665e46cf4a1161d01da42119751 https://github.com/libexpat/libexpat/commit/c878885fe8fbee8b63ab2d7068be70c83cd7f1b4.diff /src/141596.diff
+RUN tar -xzf release.tar.gz --strip-components=1 \
+    && git apply 137992.diff && git apply 141595.diff \
+    && git apply --include='expat/lib/*' 141596.diff \
+    && sed -n '/^diff --git a\/expat\/tests\//,$p' 141596.diff \
+        | sed '/^   tcase_add_test(tc_misc, test_misc_xml_declaration_handler_suspension);/d;s/@@ -1582,4 +1667,6/@@ -1582,3 +1667,5/' \
+        | patch -p1 --batch --fuzz=0 \
+    && grep -q 'tcase_add_test(tc_misc, test_misc_cdata_entity_suspend_wellformed)' expat/tests/misc_tests.c \
+    && grep -q 'tcase_add_test(tc_misc, test_misc_cdata_entity_suspend_malformed)' expat/tests/misc_tests.c \
+    && cmake -S expat -B build -DCMAKE_BUILD_TYPE=Release -DEXPAT_BUILD_DOCS=OFF -DEXPAT_BUILD_EXAMPLES=OFF -DEXPAT_BUILD_TOOLS=OFF -DEXPAT_BUILD_TESTS=ON \
+    && cmake --build build -j2 \
+    && ctest --test-dir build --no-tests=error --output-on-failure \
+    && cp -L build/libexpat.so /patched-expat.so
+
+FROM alpine:3.25
+RUN apk upgrade --no-cache && apk add --no-cache \
+        apache2 ca-certificates icu-data-full \
+        php84 php84-apache2 php84-bcmath php84-ctype php84-curl php84-dom php84-fileinfo \
+        php84-iconv php84-intl php84-mbstring php84-opcache php84-openssl php84-pdo_pgsql \
+        php84-pgsql php84-phar php84-session php84-simplexml php84-sodium php84-tokenizer php84-xml \
+        php84-xmlreader php84-xmlwriter php84-zip \
+    && ln -sf /usr/bin/php84 /usr/local/bin/php \
+    && mkdir -p /run/apache2 /var/www/html/public \
+    && printf '%s\n' 'expose_php=Off' 'display_errors=Off' 'log_errors=On' 'error_log=/dev/stderr' > /etc/php84/conf.d/99-lakbay.ini
+
+# Fail closed on ABI or package changes. Re-evaluate the backports when this guard trips.
+RUN apk info -e 'libexpat=2.11.0-r0' && test "$(readlink /usr/lib/libexpat.so.1)" = libexpat.so.1.14.0
+COPY --from=expat /patched-expat.so /usr/lib/libexpat.so.1.14.0
+
+RUN cat > /etc/apache2/httpd.conf <<'APACHE'
+ServerRoot /var/www
+ServerName localhost
+Listen 10000
+ServerTokens Prod
+ServerSignature Off
+TraceEnable Off
+PidFile /run/apache2/httpd.pid
+LoadModule mpm_prefork_module modules/mod_mpm_prefork.so
+LoadModule unixd_module modules/mod_unixd.so
+LoadModule authn_core_module modules/mod_authn_core.so
+LoadModule authn_file_module modules/mod_authn_file.so
+LoadModule authz_core_module modules/mod_authz_core.so
+LoadModule authz_user_module modules/mod_authz_user.so
+LoadModule auth_basic_module modules/mod_auth_basic.so
+LoadModule log_config_module modules/mod_log_config.so
+LoadModule headers_module modules/mod_headers.so
+LoadModule rewrite_module modules/mod_rewrite.so
+LoadModule alias_module modules/mod_alias.so
+LoadModule dir_module modules/mod_dir.so
+LoadModule mime_module modules/mod_mime.so
+LoadModule php_module modules/mod_php84.so
+User apache
+Group apache
+TypesConfig /etc/apache2/mime.types
+DirectoryIndex index.php
+DocumentRoot /var/www/html/public
+<Directory />
+    AllowOverride None
+    Require all denied
+</Directory>
+<Directory /var/www/html/public>
+    Options FollowSymLinks
+    AllowOverride All
+    Require all granted
+</Directory>
+<FilesMatch "^\.ht">
+    Require all denied
+</FilesMatch>
+<Files "index.php">
+    SetHandler application/x-httpd-php
+</Files>
+LogFormat "%t %m %>s %D" lakbay
+CustomLog /dev/stdout lakbay
+ErrorLog /dev/stderr
+APACHE
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 WORKDIR /var/www/html
@@ -30,14 +99,14 @@ RUN mkdir -p storage/framework/cache/data storage/framework/sessions storage/fra
     && composer install --no-dev --optimize-autoloader --no-interaction --no-scripts \
     && php artisan package:discover --ansi \
     && composer check-platform-reqs --no-dev \
-    && chown -R www-data:www-data storage bootstrap/cache research/exports \
+    && chown -R apache:apache storage bootstrap/cache research/exports \
     && test -s public/build/manifest.json && test -s public/.htaccess
 
 ENV PORT=10000 PGSSLROOTCERT=/etc/ssl/certs/ca-certificates.crt
 EXPOSE 10000
 
 # Docker releases are restricted until a separate public launch review.
-RUN a2enmod headers && cat > /etc/apache2/conf-enabled/staging.conf <<'APACHE'
+RUN cat >> /etc/apache2/httpd.conf <<'APACHE'
 <IfDefine !LAKBAY_PUBLIC>
 <Location "/">
     AuthType Basic
@@ -56,8 +125,8 @@ RUN a2enmod headers && cat > /etc/apache2/conf-enabled/staging.conf <<'APACHE'
 </LocationMatch>
 APACHE
 RUN mkdir -p /var/www/health && printf 'ok\n' > /var/www/health/status \
-    && printf 'AliasMatch "^/_health$" "/var/www/health/status"\n' >> /etc/apache2/conf-enabled/staging.conf \
-    && apache2ctl configtest
+    && printf 'AliasMatch "^/_health$" "/var/www/health/status"\n' >> /etc/apache2/httpd.conf \
+    && httpd -t
 RUN cat > /usr/local/bin/lakbay-start <<'SH'
 #!/bin/sh
 set -eu
@@ -68,7 +137,7 @@ case "${LAKBAY_ACCESS:-restricted}" in
 public)
     test -z "${STAGING_PASSWORD:-}"
     case "${APP_URL:-}" in https://*) ;; *) exit 1 ;; esac
-    exec apache2-foreground -DLAKBAY_PUBLIC
+    exec httpd -DFOREGROUND -DLAKBAY_PUBLIC
     ;;
 restricted) ;;
 *) exit 1 ;;
@@ -76,11 +145,11 @@ esac
 test "${#STAGING_PASSWORD}" -ge 24
 umask 027
 php -r '$p = getenv("STAGING_PASSWORD"); if (strlen($p)>72 || preg_match("/[[:cntrl:]]/", $p)) exit(1); echo "review:", password_hash($p, PASSWORD_BCRYPT), PHP_EOL;' > /run/lakbay-users
-chown root:www-data /run/lakbay-users
+chown root:apache /run/lakbay-users
 chmod 640 /run/lakbay-users
 unset STAGING_PASSWORD
 umask 022
-exec apache2-foreground
+exec httpd -DFOREGROUND
 SH
 RUN sed -i 's/\r$//' /usr/local/bin/lakbay-start
 CMD ["sh", "/usr/local/bin/lakbay-start"]

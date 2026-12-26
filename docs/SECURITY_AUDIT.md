@@ -1,5 +1,32 @@
 # LakbayLink — Security Audit Summary (Batch 6)
 
+## C21 container release gate
+
+The local reproduction of the previous PHP 8.4 Apache Trixie image contained all four source packages below. Scout listed no fixed Trixie version for any of these findings. Render does not expose the running package inventory through the Free dashboard. Treat a local rebuild and a hosted deploy as separate evidence.
+
+| Debian advisory | Original severity | Previous source package | Affected path |
+|---|---|---|---|
+| [CVE-2026-151128](https://security-tracker.debian.org/tracker/CVE-2026-151128) | CRITICAL | perl@5.40.1-6+deb13u1 | Module::Load remote loading |
+| [CVE-2026-151129](https://security-tracker.debian.org/tracker/CVE-2026-151129) | CRITICAL | perl@5.40.1-6+deb13u1 | Module::Load path handling |
+| [CVE-2026-148636](https://security-tracker.debian.org/tracker/CVE-2026-148636) | HIGH | perl@5.40.1-6+deb13u1 | CPAN YAML parsing |
+| [CVE-2026-141595](https://security-tracker.debian.org/tracker/CVE-2026-141595) | HIGH | expat@2.9.0-1~deb13u1 | Attribute processing |
+| [CVE-2026-137992](https://security-tracker.debian.org/tracker/CVE-2026-137992) | HIGH | expat@2.9.0-1~deb13u1 | Duplicate attribute handling |
+| [CVE-2026-141596](https://security-tracker.debian.org/tracker/CVE-2026-141596) | HIGH | expat@2.9.0-1~deb13u1 | Parser suspension |
+| [CVE-2026-118370](https://security-tracker.debian.org/tracker/CVE-2026-118370) | HIGH | expat@2.9.0-1~deb13u1 | Attribute arithmetic |
+| [CVE-2026-117610](https://security-tracker.debian.org/tracker/CVE-2026-117610) | HIGH | expat@2.9.0-1~deb13u1 | External entity state |
+| [CVE-2026-144714](https://security-tracker.debian.org/tracker/CVE-2026-144714) | HIGH | krb5@1.21.3-5+deb13u2 | KDC memory |
+| [CVE-2026-137717](https://security-tracker.debian.org/tracker/CVE-2026-137717) | HIGH | krb5@1.21.3-5+deb13u2 | KDC stack |
+| [CVE-2026-144713](https://security-tracker.debian.org/tracker/CVE-2026-144713) | HIGH | krb5@1.21.3-5+deb13u2 | Cross-realm trust |
+| [CVE-2026-144715](https://security-tracker.debian.org/tracker/CVE-2026-144715) | HIGH | krb5@1.21.3-5+deb13u2 | KDB entry handling |
+| [CVE-2026-159452](https://security-tracker.debian.org/tracker/CVE-2026-159452) | HIGH | sqlite3@3.46.1-7+deb13u2 | SQLite FTS5 |
+
+- Perl modules were installed but no application invocation was found. Upstream fixes are Module::Load 0.40 and CPAN::Meta::YAML 0.021. The Alpine runtime omits Perl entirely.
+- The previous PostgreSQL client pulled in Kerberos libraries. There was no local KDC, administration server or configured realm trust. All four fixes are in MIT krb5 1.22.4. The replacement client does not install krb5.
+- The old PHP runtime exposed SQLite even though staging uses PostgreSQL. No user-controlled FTS5 database was identified. SQLite 3.55.0 fixes the issue. The production image now omits SQLite. Local SQLite tests remain available outside that image.
+- Apache links Expat. No WebDAV or untrusted XML endpoint was identified. PHP uses libxml. The two 2.9.0 findings are fixed in 2.11.0. The three newer findings still affect 2.11.0 even though Scout missed them on Alpine. The build applies checksum-pinned upstream [137992](https://github.com/libexpat/libexpat/pull/1537), [141595](https://github.com/libexpat/libexpat/pull/1535) and [141596](https://github.com/libexpat/libexpat/pull/1545) fixes. Only the test registration context was adapted to 2.11.0. Both new suspension tests are registered. CTest passed and the loaded library hash changed. No fixed stable release was available for these three at review. Reassess when the Alpine package changes, then retire backports once verified.
+- Local linux/amd64 image 41b38e3384da passed the upstream suite, Apache syntax and production dependency checks. Scout scanned 165 packages with zero Critical or High matches. The package database still labels the patched shared object 2.11.0-r0. Check the actual runtime linkage and build evidence on future updates.
+
+
 ## C21 maintenance and release evidence
 
 The staging scheduler uses TLS 1.3 with certificate and hostname verification. PostgreSQL confirmed no read permission for users or proof, no publication status updates and no shared application cache updates. Separate cache tables isolate locks and completion keys. Retention tasks require write permissions, so protect main and environment secrets. Lockfile audits returned no production Composer advisories and zero npm vulnerabilities. Docker Scout flagged 2 Critical and 33 High on Bookworm. The patched PHP 8.4 Apache Trixie build passed both Docker modes and reduced this to 2 Critical and 11 High with no listed fix. CVE-2026-151128 and CVE-2026-151129 affect Perl Module::Load. No direct application use found. A simulated Perl removal would also remove Apache. Keep the release gate closed.
