@@ -145,6 +145,7 @@ return [
         'none_noted' => 'Walay nakatala',
     ],
     'trips' => [
+        'catalog_stop' => 'Pagdugang og lugar gikan sa katalogo',
         'auth_heading' => 'Sulod sa Akong mga Biyahe',
         'untitled' => 'Biyahe nga walay ngalan',
         'day_name' => 'Adlaw',

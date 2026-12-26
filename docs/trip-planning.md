@@ -1,7 +1,7 @@
 # LakbayLink — Trip Planning & Budget Intelligence
 
 > **Module:** `app/Domains/TripPlanning/`
-> **Status:** Batch 4 Complete
+Guest drafts stay in `lakbay_guest_trips_v1` until a signed-in traveler chooses a specific trip to save. Sign-in alone sends no draft. The server checks existing titles inside a transaction and locks the account row on PostgreSQL. An interrupted request leaves the draft on the device. Check the account list before retrying if the response was lost.
 
 ---
 

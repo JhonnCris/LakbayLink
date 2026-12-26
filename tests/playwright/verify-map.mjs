@@ -33,6 +33,21 @@ try {
     const page = await browser.newPage({ baseURL, serviceWorkers: 'block' });
     page.setDefaultTimeout(7000);
     const errors = [];
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Accessibility.enable');
+    async function checkControlNames(path) {
+        const { nodes } = await cdp.send('Accessibility.getFullAXTree');
+        const missing = nodes.filter(n => !n.ignored && ['button', 'link', 'textbox', 'combobox', 'checkbox', 'radio', 'searchbox'].includes(n.role?.value) && !n.name?.value?.trim());
+        if (missing.length) {
+            const descriptions = [];
+            for (const n of missing.slice(0, 4)) {
+                const { node } = await cdp.send('DOM.describeNode', { backendNodeId: n.backendDOMNodeId });
+                const attrs = node.attributes || [];
+                descriptions.push([n.role.value, node.nodeName, attrs.includes('name') ? attrs[attrs.indexOf('name') + 1] : '', attrs.includes('class') ? attrs[attrs.indexOf('class') + 1].slice(0, 45) : '']);
+            }
+            errors.push([path, descriptions]);
+        }
+    }
     page.on('pageerror', error => errors.push(error.message.slice(0, 140)));
     let leafletRequests = 0;
     await page.route('**/*', route => {
@@ -48,6 +63,7 @@ try {
             assert.equal(response.status(), 200, path);
             await page.locator('h1').first().waitFor();
             assert.equal(await page.locator('h1').count(), 1, path);
+            if (width === 360) await checkControlNames(path);
             assert.equal(await page.locator('img:not([alt])').count(), 0, path);
             if (path === '/') {
                 const color = await page.locator('.text-terracotta-ink').first().evaluate(el => getComputedStyle(el).color);
@@ -89,6 +105,7 @@ try {
     let merges = 0;
     page.on('request', request => { if (request.url().endsWith('/api/trips/merge-guest')) merges++; });
     await page.goto('/login');
+    await checkControlNames('/login');
     await page.locator('input[name=email]').fill(email);
     await page.locator('input[name=password]').fill(credential);
     await page.locator('input[name=password]').press('Enter');
@@ -96,9 +113,14 @@ try {
     const save = page.getByRole('button', { name: /Save to my account.*Two travelers/ });
     await save.waitFor();
     assert.equal(merges, 0);
+    await page.route('**/api/trips/merge-guest', route => route.abort(), { times: 1 });
+    await save.click();
+    await page.getByText(/Draft kept on this device/).waitFor();
+    assert.deepEqual(await page.evaluate(key => JSON.parse(localStorage.getItem(key)), key), drafts);
+    assert.equal(merges, 1);
     await save.click();
     await page.getByText('Trip saved to your account.', { exact: true }).waitFor();
-    assert.equal(merges, 1);
+    assert.equal(merges, 2);
     assert.deepEqual(await page.evaluate(key => JSON.parse(localStorage.getItem(key)), key), drafts.slice(1));
     const coffee = 'kapewenos-roastery-demo';
     await page.goto('/explore?q=Kapewe%C3%B1os&cat=cafes');
@@ -126,6 +148,7 @@ try {
             const response = await page.goto(path);
             assert.equal(response.status(), 200);
             assert.equal(await page.locator('html').getAttribute('lang'), locale);
+            if (locale === 'en') await checkControlNames(path);
             assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), locale + ' overflow on ' + path);
         }
     }
@@ -164,6 +187,7 @@ try {
         for (const path of ['/admin/queue', '/admin/research', '/admin/sources', '/admin/updates']) {
             assert.equal((await page.goto(path)).status(), 200, path);
             await page.locator('h1').first().waitFor();
+            if (width === 360) await checkControlNames(path);
             if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) {
                 console.log(await page.evaluate(() => Array.from(document.querySelectorAll('main *'))
                     .filter(el => el.getBoundingClientRect().right > innerWidth && !el.closest('.overflow-x-auto'))

@@ -1,5 +1,11 @@
 # LakbayLink — Progress Checkpoint
 
+## Finalization C11 | 2026-12-26
+
+After 5c6eedd, moved the duplicate-title check inside the trip import transaction with an account lock. Chromium verified draft retention after a blocked request and successful retry. DevTools accessibility checks initially found four unnamed controls. Fixed mobile search, guest stop selection and both source selectors. Chromium rerun passed for the sampled roles and routes. This does not certify screen reader or physical device behavior.
+
+Pint and Vite passed. PostgreSQL passed 113 tests (811 assertions). SQLite passed 112 (801 assertions), skipping the PostgreSQL lock test. Renamed ten ordinary guides to lowercase kebab-case, linked them in README and checked 51 local links against tracked paths. No finalization file moves. Next verify remaining operational and security checks, acceptance evidence and deployment prerequisites.
+
 ## Finalization C10 | 2026-12-26
 
 After 6ebdea4, added a PostgreSQL transaction lock to the importer. A second connection proved contention blocks writes and report creation while previews remain available. Retrying twice after rollback produced one fixture and one observation. Ambiguous names, stale references, wrong aliases and mismatched ID/slug pairs now require reconciliation. Checked reference names against the local snapshot. No live import.

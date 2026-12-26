@@ -23,7 +23,7 @@
             type="submit"
             class="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-md bg-forest px-4 text-sm font-semibold text-white hover:bg-forest-hover cursor-pointer"
         >
-            <span class="hidden sm:inline">{{ __('lakbay.home.search_action') }}</span>
+            <span class="sr-only sm:not-sr-only">{{ __('lakbay.home.search_action') }}</span>
             <i class="ph ph-arrow-right text-base" aria-hidden="true"></i>
         </button>
     </form>

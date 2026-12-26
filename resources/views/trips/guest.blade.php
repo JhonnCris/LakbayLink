@@ -217,10 +217,11 @@
                                         <template x-if="catalog.length > 0">
                                             <select
                                                 x-model="day._selectedSlug"
+                                                :aria-label="@js(__('lakbay.trips.catalog_stop')) + ' · ' + (dayIdx + 1)"
                                                 @change="$nextTick(() => addCatalogStop(dayIdx))"
                                                 class="min-h-10 flex-1 rounded-lg border border-border-subtle bg-surface px-3 text-xs text-ink"
                                             >
-                                                <option value="">+ Add from LakbayLink catalog...</option>
+                                                <option value="">+ {{ __('lakbay.trips.catalog_stop') }}</option>
                                                 <template x-for="dest in catalog" :key="dest.slug">
                                                     <option :value="dest.slug" x-text="dest.name + ' (' + dest.city + ')'"></option>
                                                 </template>

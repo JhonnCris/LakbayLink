@@ -145,6 +145,7 @@ return [
         'none_noted' => 'Walang nakatala',
     ],
     'trips' => [
+        'catalog_stop' => 'Magdagdag ng lugar mula sa katalogo',
         'auth_heading' => 'Mag-sign in sa Aking mga Biyahe',
         'untitled' => 'Biyaheng walang pangalan',
         'day_name' => 'Araw',

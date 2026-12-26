@@ -71,15 +71,16 @@ class TripController extends Controller
         ]);
 
         $userId = $request->user()->id;
-        $existingTitles = Itinerary::query()
-            ->where('user_id', $userId)
-            ->pluck('title')
-            ->map(fn (string $title) => mb_strtolower(trim($title)))
-            ->all();
-
         $mergedIndexes = [];
 
-        DB::transaction(function () use ($validated, $userId, &$existingTitles, &$mergedIndexes) {
+        DB::transaction(function () use ($validated, $userId, &$mergedIndexes) {
+            // Two tabs can submit the same local draft before either tab removes it.
+            DB::table('users')->where('id', $userId)->lockForUpdate()->firstOrFail();
+            $existingTitles = Itinerary::query()
+                ->where('user_id', $userId)
+                ->pluck('title')
+                ->map(fn (string $title) => mb_strtolower(trim($title)))
+                ->all();
             $slugs = collect(data_get($validated, 'trips.*.days.*.items.*.slug'))->filter()->unique();
             $catalog = Destination::query()->published()->with(['prices.unit', 'primaryCategory', 'city'])
                 ->whereIn('slug', $slugs)->get()->keyBy('slug');

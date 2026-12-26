@@ -180,6 +180,7 @@ return [
         'local_drafts' => 'Trip drafts on this device',
         'save_draft' => 'Save to my account',
         'draft_saved' => 'Trip saved to your account.',
+        'catalog_stop' => 'Add a stop from the catalog',
         'draft_kept' => 'Draft kept on this device. Check for a duplicate name or refresh and try again.',
         'new_draft' => 'New draft',
         'delete_draft' => 'Delete draft',

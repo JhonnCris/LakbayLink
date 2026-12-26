@@ -39,7 +39,14 @@ php artisan lakbay:import-research research/reports/reviewed-local-08.json --dry
 php artisan lakbay:export-research-backlog
 ```
 
-A preview writes no catalog records. Subset 08 depends on an existing National Museum listing. Do not replay the consolidated master or earlier campaigns as setup. Future discoveries go to the [administration queue](docs/ADMINISTRATION.md) for review. Only confirmed prices support budget filters.
+A preview writes no catalog records. Subset 08 depends on an existing National Museum listing. Do not replay the consolidated master or earlier campaigns as setup. Future discoveries go to the [administration queue](docs/administration.md) for review. Only confirmed prices support budget filters.
+
+## Developer guides
+
+- [Source collection](docs/data-collection.md) and [verification](docs/information-verification.md)
+- [Recommendation rules](docs/recommendation-engine.md), [evaluation](docs/recommendation-evaluation.md) and [trip planning](docs/trip-planning.md)
+- [Design system](docs/design-system.md) and [design references](docs/design-references.md)
+- [Resource monitoring](docs/resource-monitoring.md) and [visitor analytics](docs/visitor-analytics.md)
 
 ## Project structure
 

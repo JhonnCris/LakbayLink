@@ -1,7 +1,7 @@
 # LakbayLink — Data Collection & SSRF Security Policy
 
 ## 1. Permitted Source Registry
-Only explicitly authorized sources registered via `/admin/sources` (`official_tourism`, `lgu`, `official_website`, `licensed_dataset`, `admin_submission`) may enter collection workflows. Unauthorized scraping of Google Maps, social media, paywalled sites, or CAPTCHA-gated resources is strictly prohibited.
+Collection requires an authorized, active source with a feed URL in `/admin/sources`. Evidence-only entries have no feed URL and are skipped. New candidates enter review with unconfirmed operating status. See [verification](information-verification.md) before approving changes. Unauthorized scraping of Google Maps, social media, paywalled sites or CAPTCHA-gated resources is prohibited.
 
 ## 2. External Request Security (`SafeUrlValidator`)
 - Only `http` and `https` schemes are permitted.

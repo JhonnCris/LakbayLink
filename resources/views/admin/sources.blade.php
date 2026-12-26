@@ -12,9 +12,14 @@
     <form action="{{ route('admin.sources.store') }}" method="post" class="rounded-lg border border-border-subtle bg-surface p-5">
         @csrf
         <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <input name="name" required placeholder="Source name" class="min-h-10 rounded-md border border-border-subtle bg-canvas px-3 text-xs">
-            <input name="base_url" required placeholder="https://example.gov.ph/tourism" class="min-h-10 rounded-md border border-border-subtle bg-canvas px-3 text-xs">
-            <select name="source_type" class="min-h-10 rounded-md border border-border-subtle bg-canvas px-2 text-xs">
+            <label class="grid gap-1 text-xs">Source name
+                <input name="name" required class="min-h-10 min-w-0 rounded-md border border-border-subtle bg-canvas px-3 text-xs">
+            </label>
+            <label class="grid gap-1 text-xs">Feed URL
+                <input name="base_url" type="url" required placeholder="https://example.gov.ph/tourism" class="min-h-10 min-w-0 rounded-md border border-border-subtle bg-canvas px-3 text-xs">
+            </label>
+            <label class="grid gap-1 text-xs">Source type
+            <select name="source_type" class="min-h-10 min-w-0 rounded-md border border-border-subtle bg-canvas px-2 text-xs">
                 <option value="official_tourism">Official tourism</option>
                 <option value="lgu">LGU tourism office</option>
                 <option value="official_website">Official website</option>
@@ -22,12 +27,15 @@
                 <option value="secondary">Secondary source</option>
                 <option value="admin_submission">Admin submission</option>
             </select>
-            <select name="reliability_tier" class="min-h-10 rounded-md border border-border-subtle bg-canvas px-2 text-xs">
+            </label>
+            <label class="grid gap-1 text-xs">Reliability
+            <select name="reliability_tier" class="min-h-10 min-w-0 rounded-md border border-border-subtle bg-canvas px-2 text-xs">
                 <option value="authoritative">Authoritative</option>
                 <option value="high">High</option>
                 <option value="standard" selected>Standard</option>
                 <option value="low">Low</option>
             </select>
+            </label>
         </div>
         <div class="mt-3 flex justify-end">
             <button type="submit" class="min-h-9 rounded-md bg-forest px-4 text-xs font-semibold text-white cursor-pointer">Register source</button>
