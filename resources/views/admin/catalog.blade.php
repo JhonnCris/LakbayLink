@@ -40,13 +40,17 @@
                         <td class="px-4 py-3 text-ink-muted">{{ $d->city?->name }}</td>
                         <td class="px-4 py-3 uppercase text-ink">{{ $d->publication_status }}</td>
                         <td class="px-4 py-3 text-right">
+                            @if (in_array($d->publication_status, ['draft', 'pending_review'], true))
+                                <a href="{{ route('admin.queue') }}#review-{{ $d->id }}" class="font-semibold text-forest hover:underline">Review</a>
+                            @else
                             <form action="{{ route('admin.destinations.publication', $d) }}" method="post" class="inline">
                                 @csrf
-                                <input type="hidden" name="to_status" value="{{ $d->publication_status === 'published' ? 'draft' : 'published' }}">
+                                <input type="hidden" name="to_status" value="draft">
                                 <button type="submit" class="font-semibold text-forest hover:underline cursor-pointer">
-                                    {{ $d->publication_status === 'published' ? 'Unpublish' : 'Publish' }}
+                                    {{ $d->publication_status === 'published' ? 'Unpublish' : 'Return to draft' }}
                                 </button>
                             </form>
+                            @endif
                         </td>
                     </tr>
                 @endforeach

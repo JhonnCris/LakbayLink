@@ -1,58 +1,69 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# LakbayLink
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+LakbayLink helps travelers find places in Davao City and the Island Garden City of Samal. Explore accepts English, Filipino and Cebuano searches. Travelers can compare places, save a shortlist and plan a trip by day. Guest drafts stay in the browser until the traveler chooses to save a trip to an account.
 
-## About Laravel
+The Laravel 13 application reads discovery and trip data from PostgreSQL. Blade, Alpine.js and Tailwind CSS provide the interface. Vite builds the assets. Research tools run separately. Browsing works without a places API key. The optional map needs network access and coordinates.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Local setup
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+Use PHP 8.5 with PDO PostgreSQL, PDO SQLite, cURL and the extensions required by Composer. Install Composer, Node.js 22 with npm and PostgreSQL 18. Use a dedicated local database and role.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+For a fresh checkout, install the locked dependencies and copy the example environment file only if no local file exists.
 
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```powershell
+composer install
+npm ci
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Set `APP_ENV=local`, `DB_CONNECTION=pgsql`, `DB_HOST=127.0.0.1` and `DB_DATABASE=lakbaylink_dev`. Set the local database username and password privately. Leave `DB_URL` unset and use `MAIL_MAILER=log` for local testing. Generate a key with `php artisan key:generate` only for a new installation without an application key. Replacing a key can make existing encrypted MFA secrets unreadable.
 
-## Contributing
+On a new, empty development database, run the following commands.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```sh
+php artisan migrate --seed
+npm run build
+php artisan serve
+```
 
-## Code of Conduct
+Open the address printed by Artisan. Use `npm run dev` in another terminal for asset development. For an existing installation, check `php artisan migrate:status` and the [checkpoint](PROGRESS_CHECKPOINT.md) before changing data. Avoid reseeding an existing catalog.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+## Catalog and review
 
-## Security Vulnerabilities
+The default local seed creates reference data and sample fixtures. Public browsing hides sample fixtures. A fresh installation can show an empty Explore page until it has reviewed destinations. For the current catalog use an authorized local database backup. The [catalog report](docs/REAL_DESTINATION_CATALOG_REPORT.md) describes earlier imports and corrections.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Preview a reviewed subset and export the current research backlog with these commands.
 
-## License
+```sh
+php artisan lakbay:import-research research/reports/reviewed-local-08.json --dry-run
+php artisan lakbay:export-research-backlog
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+A preview writes no catalog records. Subset 08 depends on an existing National Museum listing. Do not replay the consolidated master or earlier campaigns as setup. Future discoveries go to the [administration queue](docs/ADMINISTRATION.md) for review. Only confirmed prices support budget filters.
+
+## Project structure
+
+- `app/Domains` contains Destinations, Discovery, Recommendation, TripPlanning, Administration and Shared.
+- `app/Console/Commands` contains research discovery, import and export. Scheduled tasks live in `routes/console.php`.
+- `resources/views`, `resources/css`, `resources/js` and `lang` contain templates, styles, browser behavior and translations.
+- `database/migrations` and `database/seeders` define the schema and fixtures. See the [database diagram](docs/DATABASE_ERD.md).
+- `research/schema`, `research/reports` and `research/exports` hold validation rules, reviewed evidence and catalog snapshots.
+- `tests` contains PHPUnit and Playwright checks. See the [architecture audit](docs/ARCHITECTURE_AUDIT.md) for remaining work.
+
+## Testing and troubleshooting
+
+Clear cached configuration locally with `php artisan config:clear`. Leave database overrides out of the shell environment. The default suite uses in-memory SQLite. The PostgreSQL suite rebuilds the disposable local database `lakbaylink_test` using `lakbaylink_role`. Keep it separate from development and production.
+
+```sh
+php artisan test --compact
+php vendor/phpunit/phpunit/phpunit -c phpunit.pgsql.xml --no-progress
+node tests/playwright/verify-map.mjs
+```
+
+The browser check needs built assets, Playwright Chromium and a free loopback port 8797. It seeds temporary SQLite data and blocks external browser requests. If assets fail to load, check whether `public/hot` points to a running Vite server. For missing map markers check confirmed coordinates. For an empty list check publication state and active filters.
+
+See [finalization requirements](docs/finalization/00_START_HERE.md) for local acceptance and production approval. The project has no verified public launch.
+
+## Licensing
+
+Laravel is available under the [MIT license](https://opensource.org/licenses/MIT). Destination photos have separate [source and license records](research/reports/commons-media-audit.json).

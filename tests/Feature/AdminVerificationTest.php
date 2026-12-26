@@ -113,11 +113,29 @@ class AdminVerificationTest extends TestCase
             ->assertSee('Review evidence')
             ->assertSee('Approve & publish');
 
-        // Admin approves & publishes
-        $this->actingAs($admin)->post("/admin/destinations/{$draft->id}/publication", [
+        $path = "/admin/destinations/{$draft->id}/publication";
+        $this->post($path, ['to_status' => 'published'])->assertSessionHasErrors(['verified', 'reason']);
+        $approval = [
             'to_status' => 'published',
+            'verified' => true,
             'reason' => 'Verified details',
-        ])->assertRedirect();
+        ];
+        $draft->update(['verification_status' => 'disputed']);
+        $this->post($path, $approval)->assertSessionHasErrors('reason');
+        $draft->update(['verification_status' => 'unverified', 'operating_status' => 'permanently_closed']);
+        $this->post($path, $approval)->assertSessionHasErrors('reason');
+        $draft->update(['operating_status' => 'unconfirmed']);
+        $match = DB::table('duplicate_candidates')->insertGetId([
+            'destination_a_id' => $draft->id, 'destination_b_id' => Destination::where('slug', 'kapewenos-roastery-demo')->firstOrFail()->id,
+            'similarity_reason' => 'Review required', 'status' => 'pending',
+        ]);
+        $this->post($path, $approval)->assertSessionHasErrors('reason');
+        $this->assertSame('draft', $draft->refresh()->publication_status);
+        DB::table('duplicate_candidates')->where('id', $match)->update(['status' => 'separate']);
+        $this->post($path, $approval)->assertRedirect();
+        $this->assertSame('open', $draft->refresh()->operating_status);
+        $this->assertDatabaseHas('verification_records', ['destination_id' => $draft->id, 'reviewer_id' => $admin->id, 'evidence_notes' => 'Verified details']);
+        $this->post($path, $approval)->assertSessionHasErrors('reason');
 
         // Immediately publicly visible
         $this->get('/destinations/unpublished-draft-cafe')->assertStatus(200);

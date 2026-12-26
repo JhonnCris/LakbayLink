@@ -35,7 +35,7 @@
                     ! $item->official_website_url ? 'Website' : null,
                 ]);
             @endphp
-            <div class="flex flex-col justify-between gap-4 rounded-lg border border-border-subtle bg-surface p-5 md:flex-row md:items-start">
+            <div id="review-{{ $item->id }}" class="flex flex-col justify-between gap-4 rounded-lg border border-border-subtle bg-surface p-5 lg:flex-row lg:items-start">
                 <div class="min-w-0 flex-1">
                     <div class="flex flex-wrap items-center gap-2 text-xs">
                         <span class="rounded-full bg-amber-100 px-2.5 py-0.5 font-semibold text-amber-800 uppercase">{{ str_replace('_', ' ', $item->publication_status) }}</span>
@@ -46,7 +46,7 @@
                         <span class="text-ink-muted">· Updated {{ $item->updated_at?->diffForHumans() }}</span>
                     </div>
                     <h2 class="mt-1.5 font-serif text-xl font-medium text-ink">
-                        <a href="{{ route('destinations.show', $item->slug) }}" class="hover:text-forest" target="_blank" rel="noopener">{{ $item->official_name }}</a>
+                        {{ $item->official_name }}
                     </h2>
                     <p class="mt-1 text-sm text-ink-muted">{{ $item->summary ?: 'No summary recorded.' }}</p>
 
@@ -55,7 +55,7 @@
                             <span class="inline-flex items-center gap-1"><i class="ph ph-map-pin" aria-hidden="true"></i>{{ $item->address_line }}</span>
                         @endif
                         @if ($primaryPrice)
-                            <span class="inline-flex items-center gap-1"><i class="ph ph-tag" aria-hidden="true"></i>₱{{ number_format((float) ($primaryPrice->amount_min ?? $primaryPrice->amount_max ?? 0)) }} {{ $primaryPrice->unit?->label ?? '' }}</span>
+                            <span class="inline-flex items-center gap-1"><i class="ph ph-tag" aria-hidden="true"></i>{{ $item->formatted_price }}</span>
                         @endif
                         @if (preg_match('~^https?://~i', (string) $item->official_website_url))
                             <a href="{{ $item->official_website_url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-forest hover:underline">
@@ -89,11 +89,18 @@
                         </p>
                     @endif
                 </div>
-                <div class="flex shrink-0 flex-wrap items-center gap-2">
-                    <form method="post" action="{{ route('admin.destinations.publication', $item) }}">
+                <div class="flex flex-wrap items-center gap-2 lg:w-80 lg:shrink-0">
+                    <form method="post" class="w-full space-y-2 text-xs" action="{{ route('admin.destinations.publication', $item) }}">
                         @csrf
                         <input type="hidden" name="to_status" value="published">
-                        <input type="hidden" name="reason" value="Approved in review queue.">
+                        <p>Operating status · {{ str_replace('_', ' ', $item->operating_status) }}</p>
+                        <label class="block">Review evidence for {{ $item->official_name }}
+                            <textarea name="reason" maxlength="500" required class="mt-1 block w-full rounded border border-border-strong p-2" placeholder="Source, date and findings"></textarea>
+                        </label>
+                        <label class="flex items-start gap-2">
+                            <input type="checkbox" required name="verified" value="1">
+                            I checked identity, category, location and duplicates, and confirmed this place is open to visitors.
+                        </label>
                         <button type="submit" class="inline-flex min-h-10 items-center gap-1.5 rounded-md bg-forest px-4 text-xs font-semibold text-white hover:bg-forest-hover cursor-pointer">
                             <i class="ph ph-check" aria-hidden="true"></i> Approve &amp; publish
                         </button>

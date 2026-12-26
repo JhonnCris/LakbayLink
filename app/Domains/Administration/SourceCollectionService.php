@@ -196,7 +196,7 @@ class SourceCollectionService
                     'official_website_url' => (! empty($record['url']) && $this->urlValidator->isAllowed((string) $record['url'])) ? (string) $record['url'] : null,
                     'publication_status' => 'draft',
                     'verification_status' => 'unverified',
-                    'operating_status' => 'open',
+                    'operating_status' => 'unconfirmed',
                     'is_sample_data' => false,
                 ]);
 

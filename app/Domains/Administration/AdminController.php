@@ -11,6 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class AdminController extends Controller
@@ -122,13 +123,41 @@ class AdminController extends Controller
     {
         $validated = $request->validate([
             'to_status' => ['required', 'in:published,draft,pending_review,archived'],
-            'reason' => ['nullable', 'string', 'max:500'],
+            'reason' => ['required_if:to_status,published', 'nullable', 'string', 'max:500'],
+            'verified' => ['accepted_if:to_status,published'],
         ]);
 
-        $fromStatus = $destination->publication_status;
         $toStatus = $validated['to_status'];
 
-        DB::transaction(function () use ($request, $destination, $fromStatus, $toStatus, $validated) {
+        DB::transaction(function () use ($request, $destination, $toStatus, $validated) {
+            $destination = Destination::lockForUpdate()->findOrFail($destination->id);
+            $fromStatus = $destination->publication_status;
+            if ($toStatus === 'published') {
+                if (! in_array($fromStatus, ['draft', 'pending_review'], true)
+                    || ! in_array($destination->operating_status, ['open', 'seasonal', 'unconfirmed'], true)
+                    || $destination->verification_status === 'disputed'
+                    || ! in_array($destination->city?->slug, ['davao-city', 'samal-island'], true)
+                    || ! $destination->primary_category_id || blank($destination->address_line)
+                    || blank($destination->official_name) || ($destination->is_sample_data && app()->environment('production'))) {
+                    throw ValidationException::withMessages(['reason' => 'Resolve the listing status, identity, category and location before publishing.']);
+                }
+                if (DB::table('duplicate_candidates')->where('status', 'pending')
+                    ->where(fn ($query) => $query->where('destination_a_id', $destination->id)->orWhere('destination_b_id', $destination->id))->exists()) {
+                    throw ValidationException::withMessages(['reason' => 'Resolve pending duplicate matches before publishing.']);
+                }
+                DB::table('verification_records')->insert([
+                    'destination_id' => $destination->id,
+                    'reviewer_id' => $request->user()->id,
+                    'status' => 'verified',
+                    'evidence_notes' => $validated['reason'],
+                    'reviewed_at' => now(),
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+                if ($destination->operating_status === 'unconfirmed') {
+                    $destination->operating_status = 'open';
+                }
+            }
             $destination->forceFill([
                 'publication_status' => $toStatus,
                 'published_at' => $toStatus === 'published' ? now() : $destination->published_at,
@@ -217,13 +246,13 @@ class AdminController extends Controller
     {
         $pending = DB::table('duplicate_candidates')
             ->where('status', 'pending')
-            ->get()
-            ->map(function ($row) {
-                $row->a = Destination::find($row->destination_a_id);
-                $row->b = Destination::find($row->destination_b_id);
-
-                return $row;
-            });
+            ->get();
+        $ids = $pending->pluck('destination_a_id')->merge($pending->pluck('destination_b_id'))->unique();
+        $destinations = Destination::whereKey($ids)->get()->keyBy('id');
+        foreach ($pending as $row) {
+            $row->a = $destinations->get($row->destination_a_id);
+            $row->b = $destinations->get($row->destination_b_id);
+        }
 
         return view('admin.duplicates', ['candidates' => $pending]);
     }

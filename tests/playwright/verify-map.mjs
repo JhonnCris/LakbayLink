@@ -152,6 +152,20 @@ try {
             assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), path + ' overflow at ' + width);
         }
     }
+    const draftPath = '/destinations/unpublished-draft-cafe';
+    assert.equal((await page.goto(draftPath)).status(), 404);
+    await page.goto('/admin/queue');
+    const review = page.locator('[id^="review-"]').filter({ hasText: 'Unpublished Draft Roaster' });
+    await review.getByText(/₱150–₱300/).waitFor();
+    await review.locator('textarea[name=reason]').fill('Isolated demo fixture reviewed for browser testing.');
+    await review.getByRole('checkbox').check();
+    await review.getByRole('button', { name: /Approve & publish/ }).click();
+    await page.getByRole('status').filter({ hasText: 'published' }).waitFor();
+    assert.equal((await page.goto(draftPath)).status(), 200);
+    await page.goto('/admin/catalog?q=Unpublished');
+    await page.getByRole('button', { name: 'Unpublish', exact: true }).click();
+    await page.getByRole('link', { name: 'Review', exact: true }).waitFor();
+    assert.equal((await page.goto(draftPath)).status(), 404);
     assert.deepEqual(errors, []);
     console.log('Layouts, map fallback, guest pricing, explicit import, search, bookmarks, comparison and language switching passed.');
 } finally {

@@ -1,5 +1,13 @@
 # LakbayLink — Progress Checkpoint
 
+## Finalization C6 | Codex | 2026-12-26
+
+After fc8cd3d, routed catalog publication through review, recorded reviewer evidence atomically, blocked disputed, closed and pending duplicate cases, and kept newly collected operating status unconfirmed. Corrected the queue price and removed links to hidden drafts. Batched duplicate lookups. Added a database guard before test setup. Updated README, administration guidance and the local AGENTS.md introduction while preserving owner edits.
+
+The guard refused a file-backed SQLite override, a DB URL and an unapproved PostgreSQL configuration. Pint and Vite passed. An initial queue test hit a file-access error. Direct retry and both full suites passed (105 tests, 754 assertions per database). Isolated Chromium confirmed the queue range and a 404 → 200 → 404 cycle for a sample draft. Checked 24 local links in six documents. The development catalog remains at C5.
+
+Next check original image delivery and fallback performance, remaining review and recovery workflows, outstanding research gaps and documentation before local acceptance. No production changes.
+
 ## Finalization C5 | Codex | 2026-12-26
 
 After bc30f85, checked all 17 local destination photos against Commons checksums and license identifiers. Added localized photo credits. [Subset 08](research/reports/reviewed-local-08.json) ran locally, correcting the National Museum listing and publishing the separate Museo Dabawenyo Event Center. MuseumMediaSeeder moved two photos while retaining row IDs. Database and export confirm 127 published, 27 drafts, two archived. Repeat preview matched both, no new listings, updates, observations or publications. Six hour rows and a price can replay. Local master now holds 145 distinct names. Master and subset passed schema validation.

@@ -19,3 +19,9 @@
 - Seed roles before provisioning. Use `php artisan lakbay:create-admin <email>` with a new, owner-controlled address and enter the password at the prompt. The command marks the address verified, so confirm ownership first. Account creation and role assignment share one transaction. Neither provisioning command resets passwords or promotes existing users.
 - In production, administrators and verifiers must enroll at `/admin/security` before accessing review tools. Store the one-time recovery codes offline. Sign in again and test the challenge before relying on this account. Production blocks MFA removal. Enrollment remains optional locally.
 - Solo-operator friendly: a single authorized administrator can approve and publish verified listings without multi-person bottlenecks.
+
+## 3. Review a destination
+
+Open `/admin/queue` from the catalog. Compare source observations with the name, branch, address, category and visitor access. Check duplicate candidates before approving. Record the source, date and findings in the review field. Confirm current visitor access only when the evidence supports it. A confirmed review changes an unconfirmed operating status to open. Seasonal listings retain their status.
+
+The server blocks pending duplicates, disputed evidence, closed listings, missing addresses and direct publication from the archive. The review note, reviewer, publication transition and audit entry are recorded together. Return an archived record to draft before reviewing it again. Unpublishing from `/admin/catalog` removes the listing from public discovery.
