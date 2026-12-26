@@ -37,8 +37,8 @@ class TripController extends Controller
                 return [
                     'slug' => $destination->slug,
                     'name' => $destination->official_name,
-                    'city' => $destination->city?->name ?? 'Davao Region',
-                    'category' => $destination->primaryCategory?->name ?? 'Place',
+                    'city' => $destination->city->name ?? 'Davao Region',
+                    'category' => $destination->primaryCategory->name ?? 'Place',
                     'price_php' => $price?->amount_min_php,
                     'price_max_php' => $price?->amount_max_php,
                     'price_unit' => $price?->unit?->code,
@@ -132,7 +132,7 @@ class TripController extends Controller
                     foreach (($dayData['items'] ?? []) as $itemIndex => $item) {
                         $destination = $catalog->get($item['slug'] ?? '');
 
-                        $itemTitle = $destination?->official_name ?? trim((string) ($item['title'] ?? ''));
+                        $itemTitle = $destination->official_name ?? trim((string) ($item['title'] ?? ''));
                         $costPhp = $item['estimated_cost_php'] ?? null;
                         $centavos = $costPhp !== null ? (int) round($costPhp * 100) : null;
 
@@ -169,11 +169,11 @@ class TripController extends Controller
 
         return [
             'location_text' => $destination->city?->name,
-            'expense_category' => $destination->primaryCategory?->slug ?? 'activity',
+            'expense_category' => $destination->primaryCategory->slug ?? 'activity',
             'price_unit' => $unit,
             'unit_quantity' => 1,
             'rooms_count' => $unit === 'per_night' ? $rooms : null,
-            'estimated_cost_php' => $price?->amount_min_php ?? 0,
+            'estimated_cost_php' => $price->amount_min_php ?? 0,
             'estimated_min_centavos' => $minimum,
             'estimated_max_centavos' => $price?->amount_max_php !== null ? (int) round($price->amount_max_php * 100) : $minimum,
             'cost_source' => $price ? ($price->is_estimated ? 'destination_estimated' : 'destination_verified') : 'unknown',

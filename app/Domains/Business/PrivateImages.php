@@ -41,7 +41,7 @@ class PrivateImages
         $stride = $header['width'] * ($header['type'] === 2 ? 3 : 4) + 1;
         $size = $stride * $header['height'];
         $raw = @gzuncompress($pixels, $size);
-        if (($chunk ?? null) !== 'IEND' || $offset !== strlen($bytes) || $raw === false || strlen($raw) !== $size) {
+        if ($chunk !== 'IEND' || $offset !== strlen($bytes) || $raw === false || strlen($raw) !== $size) {
             throw $invalid;
         }
         for ($i = 0; $i < $size; $i += $stride) {

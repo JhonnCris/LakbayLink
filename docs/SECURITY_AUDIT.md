@@ -1,5 +1,9 @@
 # LakbayLink — Security Audit Summary (Batch 6)
 
+## C21 hosted account acceptance
+
+Render 5581915 includes the account privacy changes and resend correction. Verified the password challenge, signed verification and reset token consumption. Review concurrent MFA recovery code consumption before release. Hosted authorization and privacy checks remain incomplete.
+
 ## C21 staging follow-up after 49f398b
 
 Local changes clarify relationship types, guard missing business records and reject unsupported notification decisions. Isolated level 5 analysis still reports 57 findings. The last observed Render release was 7f43675. Verify deployment of the authentication fixes in 49f398b before closing any hosted controls.

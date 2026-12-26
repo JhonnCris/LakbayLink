@@ -1,5 +1,9 @@
 # Production readiness
 
+## C21 hosted account acceptance
+
+Restricted staging runs 5581915. Email links work but Gmail placed verification, resend and reset in Spam. An authenticated sender domain remains unresolved. No public launch. Security, scheduling, hosted owner review, operations and physical Android gates remain open.
+
 ## C21 staging follow-up after 49f398b
 
 Launch remains blocked. The staging sender is active but all three business samples landed in Spam. Domain authentication, hosted mail flows, security rollout, scheduling and final acceptance remain open.

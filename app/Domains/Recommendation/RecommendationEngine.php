@@ -144,7 +144,7 @@ class RecommendationEngine
                 $explicitBudget,
                 $softAffordable,
                 $groupSize,
-                $dest->primaryCategory?->slug ?? 'general'
+                $dest->primaryCategory->slug ?? 'general'
             );
 
             $unconfirmedReasons = [];
@@ -161,7 +161,7 @@ class RecommendationEngine
             $failedAmenity = false;
             foreach ($amenitySlugs as $amSlug) {
                 $pivot = $dest->amenities->firstWhere('slug', $amSlug)?->pivot;
-                $conf = $pivot?->confirmation_status ?? 'unknown';
+                $conf = $pivot->confirmation_status ?? 'unknown';
                 if ($conf === 'confirmed_no') {
                     $failedAmenity = true;
                     break;
@@ -215,7 +215,7 @@ class RecommendationEngine
                     $expScore = 1.0;
                 }
                 $dimensions['experience'] = $expScore;
-                $whyDetails[] = ['dimension' => 'Experience', 'status' => $expScore >= 0.8 ? 'confirmed_fit' : 'partial_fit', 'detail' => $dest->primaryCategory?->name ?? 'Matched category'];
+                $whyDetails[] = ['dimension' => 'Experience', 'status' => $expScore >= 0.8 ? 'confirmed_fit' : 'partial_fit', 'detail' => $dest->primaryCategory->name ?? 'Matched category'];
             }
 
             if (! empty($softVibes)) {
@@ -294,7 +294,7 @@ class RecommendationEngine
 
             $explanation = ! empty($shortReasons)
                 ? 'Good fit: '.implode(', ', array_slice(array_unique($shortReasons), 0, 3)).'.'
-                : trim(($dest->primaryCategory?->name ?? 'Destination').' in '.($dest->city?->name ?? 'Davao Region').'.');
+                : trim(($dest->primaryCategory->name ?? 'Destination').' in '.($dest->city->name ?? 'Davao Region').'.');
 
             $dest->setAttribute('recommendation_score', $rankingScore);
             $dest->setAttribute('relevance_score', $relevanceScore);
@@ -340,7 +340,7 @@ class RecommendationEngine
      */
     private function applyCategoryDiversity(Collection $items): Collection
     {
-        $buckets = $items->groupBy(fn (Destination $d) => $d->primaryCategory?->slug ?? 'other');
+        $buckets = $items->groupBy(fn (Destination $d) => $d->primaryCategory->slug ?? 'other');
         $diversified = new Collection;
         $queues = $buckets->map(fn ($group) => $group->values()->all())->all();
 

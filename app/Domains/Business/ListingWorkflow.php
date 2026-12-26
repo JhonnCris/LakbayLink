@@ -182,8 +182,8 @@ class ListingWorkflow
             }
         }
         DB::table('business_ownerships')->updateOrInsert(['destination_id' => $place->id], [
-            'user_id' => $row->user_id, 'status' => 'active', 'revision' => ($owner?->revision ?? 0) + 1,
-            'created_at' => $owner?->created_at ?? now(), 'updated_at' => now(),
+            'user_id' => $row->user_id, 'status' => 'active', 'revision' => ($owner->revision ?? 0) + 1,
+            'created_at' => $owner->created_at ?? now(), 'updated_at' => now(),
         ]);
         DB::table('verification_records')->insert(['destination_id' => $place->id, 'reviewer_id' => $reviewer, 'status' => 'verified', 'evidence_notes' => 'Business '.$row->kind.' reviewed #'.$row->id, 'reviewed_at' => now(), 'created_at' => now(), 'updated_at' => now()]);
 

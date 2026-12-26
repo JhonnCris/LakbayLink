@@ -1,5 +1,9 @@
 # LakbayLink — Final Acceptance Report
 
+## C21 hosted account acceptance
+
+Hosted Playwright registered a business owner on 9b0dea2. Both roles persisted. Account lacked a resend button. On 5581915 resend, signed verification, recovery, reset and new password sign-in passed. Gmail received all three messages in Spam. Neon confirmed verification and zero remaining reset tokens. HTTPS health 200, anonymous root 401, authenticated Explore 200. Catalog row digests matched for 127 published, 27 draft and 2 archived. Local PostgreSQL 133 passed (1,147 assertions), SQLite 130 passed (1,123 assertions, three skips). Pint applied. Larastan level 5 fell from 57 to 42.
+
 ## C21 staging follow-up after 49f398b
 
 Local Laravel sent synthetic approval, rejection and revision messages via the staging Mailjet account. All three arrived in Gmail Spam. Hosted triggers, verification and recovery links remain pending. Targeted local regression recorded 25 passes, one skip and 318 assertions.

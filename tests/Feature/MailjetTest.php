@@ -7,6 +7,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Mail;
 use Symfony\Component\Mailer\Exception\TransportException;
+use Symfony\Component\Mailer\Transport\Smtp\EsmtpTransport;
 use Tests\TestCase;
 
 class MailjetTest extends TestCase
@@ -107,6 +108,8 @@ class MailjetTest extends TestCase
 
     public function test_smtp_requires_starttls_for_mailjet(): void
     {
-        $this->assertTrue(Mail::mailer('smtp')->getSymfonyTransport()->isTlsRequired());
+        $transport = Mail::mailer('smtp')->getSymfonyTransport();
+        $this->assertInstanceOf(EsmtpTransport::class, $transport);
+        $this->assertTrue($transport->isTlsRequired());
     }
 }

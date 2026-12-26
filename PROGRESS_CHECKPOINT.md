@@ -1,5 +1,9 @@
 # LakbayLink — Progress Checkpoint
 
+## C21 hosted account acceptance
+
+Render confirmed 5581915 live. The missing Account resend control was restored in three languages. Hosted registration, sign-in, resend, verification, recovery and sign-in after reset passed. All three messages landed in Spam. See the acceptance report. Static analysis decreased to 42 diagnostics locally.
+
 ## C21 restricted staging rollout
 
 Render confirmed 9b0dea2 live on the existing free staging service, including 25adb02. Corrected MAIL_FROM_NAMEe and confirmed five saved mail keys. Hosted delivery remains unverified. Initial pre-deploy requests returned 502 before recovery. Post-deploy HTTPS health returned 200, anonymous root 401 with Basic challenge and authenticated Explore 200. Neon verified TLS and unchanged destination digests before and after rollout (127 published, 27 draft, 2 archived).

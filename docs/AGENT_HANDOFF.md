@@ -1,5 +1,9 @@
 # LakbayLink development handoff
 
+## C21 hosted account acceptance
+
+Start with admin recovery concurrency and remaining diagnostics. Render runs 5581915. The verified synthetic C21 Staging QA owner uses the NEXT_PASSWORD entry in the ignored QA file. Do not repeat registration. Continue isolated hosted business review and storage tests without changing legitimate listings. Retain security, scheduling, deliverability and Android gates.
+
 ## C21 restricted staging rollout
 
 Render confirmed 9b0dea2 live on the existing free staging service, including 25adb02. Corrected MAIL_FROM_NAMEe and confirmed five saved mail keys. Hosted delivery remains unverified. Initial pre-deploy requests returned 502 before recovery. Post-deploy HTTPS health returned 200, anonymous root 401 with Basic challenge and authenticated Explore 200. Neon verified TLS and unchanged destination digests before and after rollout (127 published, 27 draft, 2 archived).

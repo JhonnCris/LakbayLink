@@ -1,5 +1,9 @@
 # LakbayLink — Implementation Roadmap
 
+## C21 hosted account acceptance
+
+Batch 8 restricted staging is authorized and active. Batch 9 public activation still requires separate approval. Current results and open gates are in the progress checkpoint and acceptance report.
+
 ## Core scope change after C17
 
 Business owner management is part of the product. Enrollment, ownership decisions, establishment proposals, evidence privacy and administrative controls passed the [C18 local checks](FINAL_ACCEPTANCE_REPORT.md). Hosted Batch 8 work and Batch 9 remain paused. The local preparation recorded below does not authorize any hosted change.
