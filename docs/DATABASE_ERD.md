@@ -1,5 +1,22 @@
 # LakbayLink — Database Architecture & ERD
 
+## Business module relationships
+
+```text
+users 1 ---- * role_user * ---- 1 roles
+users 1 ---- * business_requests * ---- 0..1 destinations
+users 1 ---- * business_ownerships 0..1 ---- 1 destinations
+users 0..1 ---- * business_requests (reviewer_id)
+```
+
+The [migration](../database/migrations/2026_12_26_043540_add_business_management.php) adds two relations, five foreign keys, business contact and suspension fields on users, the role, the tourism services category and an engagement index. The account ID determines private contact and access state. Destination ID determines the single current assignment, its revision and status. Revocation keeps the row and clears the user reference. A request ID determines the proposed snapshot, decision, feedback, reviewer and optional evidence. The nullable pending key excludes simultaneous requests for the same owner and listing, a second open revision or a duplicate new name within a city. Separate people may submit competing claims.
+
+This is a practical BCNF review of determinants in the new relations. A historical proposal can repeat a formerly public value. It describes a decision at a point in time and does not define a second current catalog. Images and evidence share the lifecycle of their request. The queue projects metadata, excluding the large image values. No trigger or stored function is required.
+
+The seven indexes on the two new tables cover primary keys, pending uniqueness, status and ID for review, user and ID for history, destination and status for claims and photos, and user and status for managed listings. The analytics index covers destination, event type and time. EXPLAIN ANALYZE selected the status index for an empty review queue (0.054 ms). A 12-listing probe with a correlated subquery scanned analytics 12 times. The dashboard now groups all visible IDs in one query. A grouped probe scanned events once (0.099 ms, no matching events). Public name search returned 15 rows in 0.185 ms. These measurements describe a small development database. Recheck under real load.
+
+Rollback was tested on SQLite and PostgreSQL with a populated catalog and no owner records. The reverse migration refuses to discard submissions, ownerships, assigned owner roles or primary tourism service listings. Once business data exists, preserve it and use a compatible forward correction.
+
 ## PostgreSQL 18 verification, 2026-12-26
 
 The diagram below is conceptual. The migrations and PostgreSQL catalog describe the installed schema.

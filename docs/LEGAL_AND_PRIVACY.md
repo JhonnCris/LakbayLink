@@ -1,5 +1,13 @@
 # LakbayLink — Legal, Privacy & Policy Drafts
 
+## Business information and retention
+
+The applicant provides a private contact and a redacted permit or authorization letter. Request only the establishment name, authorized person's name and evidence of authority. Avoid collecting unrelated identification, bank details and financial records. Owners authorize display of submitted photographs before review. Only approved business information, contacts and authorized listing photographs are public.
+
+Proof is encrypted using the application key. Access is restricted to other administrators and recorded in the audit history. Terminal decisions and account deletion clear active proof. Access ends at 30 days for undecided requests. Daily cleanup removes expired evidence and unpublished images. An operator must run the scheduler. Backup copies require a separate expiry and access policy before launch. Approved listing information can remain after account deletion. Account deletion clears uploaded images, private contact, proposal content and feedback, and revokes management rights. Non-document audit metadata including actor references, timestamps, network information and decision reasons may remain. Keep identifiers out of free-text decisions.
+
+Retention durations and privacy wording require operational review before real documents are collected. No SMS, payment or paid verification provider is involved.
+
 > [!IMPORTANT]
 > These are **working drafts** for an individually operated Philippine tourism information platform. Confirm legal operator name, support email, and governing jurisdiction before public launch. Do not treat drafts as formal legal advice.
 

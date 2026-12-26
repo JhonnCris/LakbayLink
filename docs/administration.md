@@ -1,5 +1,24 @@
 # LakbayLink — Administration Portal & RBAC
 
+## Establishment review
+
+Registration, claims and publication are free. Search by name or email in **Businesses**, then filter the paginated submission list by type and state. Owner accounts and listings use the same search. Review the current catalog, pending duplicates and source evidence before deciding. Compare the permit or authorization letter to the exact branch and independently confirm authority using an established public channel. Do not rely on a newly submitted phone number alone.
+
+| Action | Guest | Tourist | Verified business owner | Verifier | Administrator |
+| --- | --- | --- | --- | --- | --- |
+| Browse public listings | Yes | Yes | Yes | Yes | Yes |
+| Add business access to own account | Register first | Verify email | Already enrolled | Via own account | Via own account |
+| Submit a new listing or claim | No | No | Yes | Only with owner role | Only with owner role |
+| Propose changes | No | No | Assigned active listings | No staff override | No self-review |
+| Access proof and decide claims | No | No | No | No | Other applicants only |
+| Control managed listings and owner access | No | No | No | No | Other accounts only |
+
+Approve only after checking current operation, branch location, duplicates, price basis, schedule, photo rights and the applicant’s authority. Rejection closes the request. Request revisions to return the details for correction. Resubmission creates another record and requires fresh proof for registration or claims. Approval of an existing claim keeps the published information unchanged.
+
+For conflicting claims, investigate each applicant and reject invalid claims or return them for corrections. Resolve other pending claims before approving one. A transfer from an incumbent also requires explicit confirmation. It removes previous management access and expires pending edits in the same transaction. Use the ordinary duplicate queue for existing catalog pairs. If a hidden draft matches a new business, reconcile the draft before making it claimable. Never disclose unpublished draft details to unverified users.
+
+Account suspension freezes business management only. Listing suspension freezes management of that listing. Use Archive listing to remove it from public discovery. Revocation terminates the assignment. Keep the decision reason free of document numbers. Only restore access after verifying account control. Password recovery never restores suspended privileges. Review ownership events in the audit history.
+
 From Catalog, create a draft or edit an undisputed draft or pending entry. Include the city and an evidence note. Changes return to verification. If someone else saves first, reload and compare their changes before resubmitting. Published and archived entries stay outside this editor.
 
 ## Research intake

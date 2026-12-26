@@ -1,5 +1,11 @@
 # LakbayLink — Progress Checkpoint
 
+## C18 | Business owner and establishment management | 2026-12-26
+
+Preserved c549c3f. Implementation 4d89d6d adds free business enrollment, protected evidence, claims and disputes, managed listing revisions, staff controls, engagement and importer safeguards. PostgreSQL migration 2026_12_26_043540 is applied locally. All three [catalog digests](docs/FINAL_ACCEPTANCE_REPORT.md) matched. No pending migrations. No research imports into development.
+
+PostgreSQL passed 133 tests (1,124 assertions). SQLite passed 130 (1,100 assertions), skipping three PostgreSQL cases. Separate PHP workers, isolated restore, Vite, Pint, scoped static checks, Playwright and production image smoke passed. See [handoff](docs/AGENT_HANDOFF.md) and [remaining operational gates](docs/PRODUCTION_READINESS.md). No hosted changes. Do not activate Batch 8 or 9 without owner authorization.
+
 ## Finalization C17 | Batch 8 local preparation | 2026-12-26
 
 [Local acceptance](docs/FINAL_ACCEPTANCE_REPORT.md) recorded. Atomic source staging now rolls back on failure, limits error disclosure and signals scheduler failure. PostgreSQL passed 121 tests (917 assertions). SQLite passed 119 (902 assertions), skipping two PostgreSQL cases. After the audit role change, nine focused tests passed on each engine. Pint, Vite and Blueprint YAML syntax passed.

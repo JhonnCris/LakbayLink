@@ -1,5 +1,11 @@
 # LakbayLink deployment and recovery
 
+## Business module preflight
+
+Deployment remains paused. When separately authorized, verify the business migration on an isolated target copy. Check for preexisting business_owner roles or tourism-services categories before applying it. Compare all catalog status digests before and after. Verify five scheduled commands, including daily `php artisan lakbay:expire-business-evidence`. Check the last successful cleanup and alert on missed runs. Role seeding alone does not create ownership.
+
+Keep the encryption key available to all instances and protected separately from PostgreSQL backups. Never export business_requests in public research files. Limit access to backup archives containing proof and enforce a documented retention schedule. Test a redacted fixture from upload to deletion, including transfer, pending changes and restored backups. Never submit real documents during a smoke test. Once owner records exist, roll forward with a compatible fix instead of dropping the module tables.
+
 ## Release gate
 
 Local preparation only. Check [production readiness](PRODUCTION_READINESS.md) and obtain explicit authorization before changing hosted resources, DNS, mail or data. Keep the monthly mandatory cost at ₱0. Do not reuse IskoLink secrets, service hours, database roles or DNS records. Stop if account ownership, resource identity, spending limits or rollback access are unclear.
@@ -34,9 +40,9 @@ After deployment, use an isolated inbox to check registration, resend and recove
 
 ## Scheduling and alerts
 
-The four entries in `routes/console.php` require an authorized reliable runner. A sleeping web instance cannot guarantee execution. Use the same release, protected credentials and shared database cache. Check `php artisan schedule:list` and run `php artisan schedule:run` every minute only on an approved scheduler. No scheduler was provisioned. Avoid artificial traffic to keep services awake. Sync queues execute in the request and need no separate worker.
+The five entries in `routes/console.php` require an authorized reliable runner. A sleeping web instance cannot guarantee execution. Use the same release, protected credentials and shared database cache. Check `php artisan schedule:list` and run `php artisan schedule:run` every minute only on an approved scheduler. No scheduler was provisioned. Avoid artificial traffic to keep services awake. Sync queues execute in the request and need no separate worker.
 
-Record the last successful stale check, analytics prune, resource snapshot and weekly source collection. Check job rows even when a scheduler invocation succeeds. Collection now exits nonzero on feed failure. Review source scope, format and limits before retrying. Only reviewed data may be published. Watch error rates, database storage, CU-hours, transfer, mail caps and gaps in run history. Keep logs free of request bodies, signed URLs and secrets. A passing `/up` alone does not prove database or mail health.
+Record the last successful stale check, analytics prune, resource snapshot, evidence expiry and weekly source collection. Check job rows even when a scheduler invocation succeeds. Collection now exits nonzero on feed failure. Review source scope, format and limits before retrying. Only reviewed data may be published. Watch error rates, database storage, CU-hours, transfer, mail caps and gaps in run history. Keep logs free of request bodies, signed URLs and secrets. A passing `/up` alone does not prove database or mail health.
 
 ## Backup and rollback
 

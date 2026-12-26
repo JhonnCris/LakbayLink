@@ -1,5 +1,13 @@
 # LakbayLink — System Architecture
 
+## Business owners and establishment management
+
+Business management is part of the Laravel application. The account keeps its traveler role and can add business_owner. Signed email verification gates the owner workspace. The established administrator group also admits verifiers, so business review requires a second, administrator-only role check. The current owner cannot use staff tools to modify their own listing.
+
+The Business domain owns participation, evidence, submissions and assignment. ListingWorkflow serializes decisions with account and destination row locks. ListingPublisher updates the existing destination, its primary category, confirmed amenities, hours and primary rate inside the same transaction. A claim only associates an existing listing. Tourism services covers guides, agencies, transport, souvenir shops and other providers without changing the eight campaign targets.
+
+Public discovery reads published destinations. Approved owner photographs use a separate read-only image endpoint with current publication checks. Research collection can still propose changes. The importer skips managed listings, including suspended and revoked assignments. Manual review is required to resume changes. See [access rules](administration.md), [schema](DATABASE_ERD.md) and [verification](FINAL_ACCEPTANCE_REPORT.md).
+
 > Historical design proposal. See the [implementation audit](ARCHITECTURE_AUDIT.md) for current structure and measured findings.
 > **System Title:** LakbayLink: A Preference-Based Tourism Discovery and Personalized Travel Planning System
 

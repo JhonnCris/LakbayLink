@@ -1,5 +1,17 @@
 # LakbayLink — Requirements Traceability Matrix (RTM)
 
+## Core business requirements
+
+| Requirement | Implementation | Local acceptance evidence |
+| --- | --- | --- |
+| BO1 Account enrollment and recovery | AuthController, BusinessAccess, existing email and password broker | BusinessManagementTest checks signed verification, traveler conversion, reset token replay and suspension |
+| BO2 Establishments | BusinessController, BusinessSubmissionRequest and ListingPublisher | Multiple establishments, scoped locations, prices, hours, amenities, photos, search and engagement checks |
+| BO3 Claims and disputes | ListingWorkflow and ReviewController | Competing claims, explicit transfer, revision, stale edit, rejection and duplicate tests |
+| BO4 Governance | Admin middleware, business controls, legacy catalog protections and audit events | Self-review and verifier denials, suspension, revocation, archive and managed importer tests |
+| BO5 Private evidence | PrivateImages, encrypted proof and scheduled expiry | Tampering, cache headers, access checks, expiry, deletion and photo withdrawal |
+| BO6 Integrity | Reversible migration and transaction locks | Catalog digests, two independent PostgreSQL connections and rollback tests |
+| BO7 Interface | Business dashboard, listing form and staff queue | Isolated Chromium registration, review and revision at 360 and 1440 pixels. Physical devices remain untested. |
+
 See the [current checkpoint](../PROGRESS_CHECKPOINT.md) and [acceptance requirements](finalization/04_ACCEPTANCE.md) for finalization. The earlier results below reflect their original test scope.
 
 | Workflow | Current evidence | Remaining checks |

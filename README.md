@@ -4,6 +4,12 @@ LakbayLink helps travelers find places in Davao City and the Island Garden City 
 
 The Laravel 13 application reads discovery and trip data from PostgreSQL. Blade, Alpine.js and Tailwind CSS provide the interface. Vite builds the assets. Research tools run separately. Browsing works without a places API key. The optional map needs network access and coordinates.
 
+## Business owners
+
+Select business management when registering, or add it through Account settings after verifying your email. At `/business`, search for your establishment before submitting a new one. Upload redacted proof of authority and wait for an administrator to review it. One account can manage several establishments. Registration and publication are free.
+
+Use the dashboard to propose changes to hours, amenities, rates, location, contacts and photos. Public information stays in place during review. See [administration](docs/administration.md) for claim and dispute decisions, [privacy](docs/LEGAL_AND_PRIVACY.md) for document retention and [local acceptance](docs/FINAL_ACCEPTANCE_REPORT.md) for test results.
+
 ## Local setup
 
 Use PHP 8.5 with PDO PostgreSQL, PDO SQLite, cURL and the extensions required by Composer. Install Composer, Node.js 22 with npm and PostgreSQL 18. Use a dedicated local database and role.

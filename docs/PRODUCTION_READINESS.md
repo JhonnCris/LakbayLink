@@ -1,5 +1,11 @@
 # Production readiness
 
+## Business module release gate
+
+Hosted deployment remains paused by owner instruction. The local [business acceptance results](FINAL_ACCEPTANCE_REPORT.md) supersede the earlier container test for this module. No new subscription, billing account or paid service was introduced.
+
+Before collecting real evidence, verify a stable protected application key, independent backups, expiry in backups, staff access and daily execution of the fifth scheduled task. Test large uploads with the actual hosting limits and monitor PostgreSQL storage and transfer. Base64 and encryption increase storage use. Confirm how compromised keys, disputed authority, privacy requests and suspended owners will be handled. Check production MFA, verified sender delivery, real DNS and TLS, physical-device image readability and assisted navigation. The existing hosting and scheduler constraints below remain unresolved.
+
 ## Batch 8 review, 2026-12-26
 
 Local regression passed. Production is blocked. No hosted resource was created or changed. No paid plan, payment method or new external dependency was added. The ₱0 target is conditional on isolation and quota enforcement.

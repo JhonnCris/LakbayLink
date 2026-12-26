@@ -1,5 +1,28 @@
 # LakbayLink — Final Acceptance Report
 
+## Business owner acceptance at 4d89d6d
+
+| Check | Outcome |
+| --- | --- |
+| PostgreSQL | 133 passed, 1,124 assertions. Includes rollback, competing keys, claim disputes, account recovery, role checks, approval, photo withdrawal and managed importer protection. |
+| SQLite | 130 passed, 1,100 assertions. Three PostgreSQL-only cases skipped. |
+| Parallel workers | Two PHP workers against an isolated PostgreSQL 18 cluster submitted matching registrations. One succeeded and one was blocked as a duplicate. Two users claimed the same destination. Both requests entered dispute with zero ownership grants. |
+| Backup | Custom-format restore matched the destination digest, 15 migrations, 55 tables, 57 foreign keys and two checks. All 12 listings were synthetic. One fixture had its sample flag cleared to exercise the claim path. |
+| Browser | Chromium verified owner registration, unverified redirect, enrollment, proof upload, admin review, publication and revision submission. Owner and staff layouts were checked at 360 and 1440 pixels. Browser verification used a fixture flag. The feature suite tested the actual signed route with fake mail. Public, tourist and earlier admin regression flows passed. |
+| Accessibility | Visible field labels, sampled control names, contrast on opaque backgrounds and overflow passed in the tested routes. No physical device, screen reader or full conformance result. |
+| Build and static review | Vite and Pint passed. Parsed 116 PHP syntax trees, checked four direct local method references and verified 83 public route actions. This limited static check does not include PHPStan or Psalm. |
+| Production image | Docker build, isolated Apache and PostgreSQL startup, migration, taxonomy seed, cache generation, zero sample destinations, business role and expiry task passed. Anonymous requests to owner, review and proof routes redirected. Missing photo and private file probes returned 404. |
+
+The pre-migration and final PostgreSQL digests over all destination columns ordered by ID matched for each real publication group.
+
+| Status | Count | Row digest |
+| --- | ---: | --- |
+| Published | 127 | `37cc5fad4dbbdc1123432c781a1310f7` |
+| Draft | 27 | `6a31e905bb11da806517e7c18c38af57` |
+| Archived | 2 | `18ac691d435e41b2e829ecee3e918c43` |
+
+No real owner accounts or claims were required. Local verification does not authorize deployment. See [production blockers](PRODUCTION_READINESS.md).
+
 ## Local acceptance for deployment preparation, 2026-12-26
 
 The C16 build passed the local regression gate. This permits local Batch 8 preparation. Public launch, external changes and live acceptance remain gated by [the owner requirements](finalization/04_ACCEPTANCE.md).

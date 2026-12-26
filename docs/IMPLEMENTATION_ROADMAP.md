@@ -1,5 +1,9 @@
 # LakbayLink — Implementation Roadmap
 
+## Core scope change after C17
+
+Business owner management is part of the product. Enrollment, ownership decisions, establishment proposals, evidence privacy and administrative controls passed the [C18 local checks](FINAL_ACCEPTANCE_REPORT.md). Hosted Batch 8 work and Batch 9 remain paused. The local preparation recorded below does not authorize any hosted change.
+
 > Local regression passed at C16. Production preparation is underway. Research follow-up and operational verification remain open. See the [checkpoint](../PROGRESS_CHECKPOINT.md) for evidence and next steps.
 
 ## Finalization sequence

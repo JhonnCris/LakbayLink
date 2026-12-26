@@ -1,5 +1,9 @@
 # LakbayLink development handoff
 
+## Business management checkpoint C18
+
+The owner paused hosted deployment after c549c3f. Implementation 4d89d6d adds business management to the core scope. Read [business access](administration.md), [database changes](DATABASE_ERD.md) and [verification](FINAL_ACCEPTANCE_REPORT.md). Migration 2026_12_26_043540 is already applied to lakbaylink_dev. Preserve its 156 real listings and the original eight category milestones. Never reimport the master to initialize business assignments. Use synthetic data for ownership testing. Hosted work requires new authorization.
+
 See the [architecture audit](ARCHITECTURE_AUDIT.md) for current findings. After building assets, run `node tests/playwright/verify-map.mjs` with configuration uncached and port 8797 free. It uses temporary SQLite data, blocks external browser requests and checks explicit guest import consent.
 
 Resume from [the latest checkpoint](../PROGRESS_CHECKPOINT.md). Reviewed subsets 01–09, the museum photo correction and the [Pearl Farm dispute](REAL_DESTINATION_CATALOG_REPORT.md) are already in local PostgreSQL. Keep the master and verified import evidence separate. Follow [the production gates](finalization/04_ACCEPTANCE.md) for Batches 8 and 9.
