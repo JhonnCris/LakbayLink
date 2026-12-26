@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
+/** @property list<string>|null $mfa_recovery_codes */
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token', 'totp_secret', 'mfa_recovery_codes', 'business_contact', 'business_suspended_at'])]
 class User extends Authenticatable implements MustVerifyEmail

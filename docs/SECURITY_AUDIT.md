@@ -1,5 +1,10 @@
 # LakbayLink — Security Audit Summary (Batch 6)
 
+## C21 MFA recovery correction
+
+Two stale account snapshots reproduced recovery code reuse. The controller now checks the stored hash under a row lock and commits consumption and audit before granting the session. The regression failed before correction. Afterward 9 tests and 76 assertions passed on each of SQLite and PostgreSQL 18. This exercises stale reads, not simultaneous HTTP traffic. Confirm restricted rollout and hosted admin acceptance before closing the finding.
+
+
 ## C21 hosted account acceptance
 
 Render 5581915 includes the account privacy changes and resend correction. Verified the password challenge, signed verification and reset token consumption. Review concurrent MFA recovery code consumption before release. Hosted authorization and privacy checks remain incomplete.

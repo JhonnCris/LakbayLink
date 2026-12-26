@@ -247,15 +247,19 @@ HTML;
             ->assertRedirect(route('admin.mfa.challenge'));
 
         // Recovery code works ONCE and is rejected on replay
+        $secondRequest = $admin->fresh();
+        $this->assertNotNull($secondRequest);
         $this->actingAs($admin)
             ->withSession(['admin_mfa_verified' => false])
             ->post('/admin/mfa-challenge', ['code' => $plainRecovery])
             ->assertRedirect(route('admin.overview'));
 
-        $this->actingAs($admin)
+        $this->actingAs($secondRequest)
             ->withSession(['admin_mfa_verified' => false])
             ->post('/admin/mfa-challenge', ['code' => $plainRecovery])
-            ->assertSessionHasErrors('code');
+            ->assertSessionHasErrors('code')
+            ->assertSessionHas('admin_mfa_verified', false);
+        $this->assertCount(7, $admin->refresh()->mfa_recovery_codes);
     }
 
     public function test_password_reset_pages_render_for_guests(): void

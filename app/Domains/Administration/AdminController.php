@@ -453,15 +453,28 @@ class AdminController extends Controller
             }
         }
 
-        // 2. Check one-time recovery code (with replay prevention)
-        $hashedCodes = is_array($user->mfa_recovery_codes) ? $user->mfa_recovery_codes : [];
-        foreach ($hashedCodes as $idx => $hash) {
+        // Check the expensive hash before taking a row lock, then recheck membership under lock.
+        foreach ($user->mfa_recovery_codes ?? [] as $hash) {
             if (Hash::check($raw, $hash)) {
-                unset($hashedCodes[$idx]);
-                $user->forceFill(['mfa_recovery_codes' => array_values($hashedCodes)])->save();
+                $consumed = DB::transaction(function () use ($user, $hash, $request): bool {
+                    $current = $user->newQuery()->lockForUpdate()->findOrFail($user->id);
+                    $codes = $current->mfa_recovery_codes ?? [];
+                    $index = array_search($hash, $codes, true);
+                    if (! $current->mfa_enabled || $index === false) {
+                        return false;
+                    }
+
+                    unset($codes[$index]);
+                    $current->forceFill(['mfa_recovery_codes' => array_values($codes)])->saveOrFail();
+                    $this->audit->log('admin.mfa_recovery_used', 'user', $current->id, ['remaining' => count($codes)], $request);
+
+                    return true;
+                });
+                if (! $consumed) {
+                    break;
+                }
                 $request->session()->put('admin_mfa_verified', true);
                 $request->session()->regenerate();
-                $this->audit->log('admin.mfa_recovery_used', 'user', $user->id, ['remaining' => count($hashedCodes)], $request);
 
                 return redirect()->route('admin.overview')->with('status', 'Recovery code accepted. Consider regenerating codes under Security & MFA.');
             }

@@ -1,5 +1,10 @@
 # LakbayLink — Progress Checkpoint
 
+## C21 MFA recovery correction
+
+Two stale account snapshots reproduced recovery code reuse. The controller now checks the stored hash under a row lock and commits consumption and audit before granting the session. The regression failed before correction. Afterward 9 tests and 76 assertions passed on each of SQLite and PostgreSQL 18. This exercises stale reads, not simultaneous HTTP traffic. Confirm restricted rollout and hosted admin acceptance before closing the finding.
+
+
 ## C21 hosted account acceptance
 
 Render confirmed 5581915 live. The missing Account resend control was restored in three languages. Hosted registration, sign-in, resend, verification, recovery and sign-in after reset passed. All three messages landed in Spam. See the acceptance report. Static analysis decreased to 42 diagnostics locally.

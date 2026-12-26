@@ -1,5 +1,10 @@
 # LakbayLink development handoff
 
+## C21 MFA recovery correction
+
+Two stale account snapshots reproduced recovery code reuse. The controller now checks the stored hash under a row lock and commits consumption and audit before granting the session. The regression failed before correction. Afterward 9 tests and 76 assertions passed on each of SQLite and PostgreSQL 18. This exercises stale reads, not simultaneous HTTP traffic. Confirm restricted rollout and hosted admin acceptance before closing the finding.
+
+
 ## C21 hosted account acceptance
 
 Start with admin recovery concurrency and remaining diagnostics. Render runs 5581915. The verified synthetic C21 Staging QA owner uses the NEXT_PASSWORD entry in the ignored QA file. Do not repeat registration. Continue isolated hosted business review and storage tests without changing legitimate listings. Retain security, scheduling, deliverability and Android gates.
