@@ -10,7 +10,7 @@
         <section class="pt-8 pb-4 sm:pt-11" aria-label="Search and discovery">
             <div class="mb-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div class="max-w-xl min-w-0">
-                    <p class="mb-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-terracotta">
+                    <p class="mb-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-terracotta-ink">
                         {{ __('lakbay.home.kicker') }}
                     </p>
                     <h1 class="font-serif text-[clamp(1.9rem,3.4vw,2.7rem)] font-medium leading-[1.12] tracking-tight text-ink">

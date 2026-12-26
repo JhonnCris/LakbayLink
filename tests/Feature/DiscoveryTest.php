@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Domains\Destinations\Models\Destination;
+use App\Domains\Discovery\DestinationDiscoveryService;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -35,6 +37,22 @@ class DiscoveryTest extends TestCase
 
         $this->get('/explore')->assertDontSee('Unpublished Draft Roaster');
         $this->get('/compare?items=unpublished-draft-cafe')->assertDontSee('Unpublished Draft Roaster');
+    }
+
+    public function test_name_search_survives_filters_and_place_names_containing_city_keywords(): void
+    {
+        $search = app(DestinationDiscoveryService::class);
+        $result = $search->search(['q' => 'Kapeweños', 'cat' => 'cafes']);
+        $this->assertSame(1, $result['destinations']->total());
+        $this->assertSame('kapewenos-roastery-demo', $result['destinations']->first()->slug);
+        $missing = $search->search(['q' => 'NoSuchRoastery', 'budget' => '500']);
+        $this->assertTrue($missing['has_published_catalog']);
+        $this->assertSame(0, $missing['destinations']->total());
+        $this->assertCount(0, $missing['needs_confirmation']);
+
+        Destination::where('slug', 'kapewenos-roastery-demo')->update(['official_name' => 'Roastery Davao City']);
+        $this->assertSame(1, $search->search(['q' => 'roastery davao city'])['destinations']->total());
+        $this->assertSame(0, $search->search(['q' => 'Roastery Davao City', 'area' => 'samal-island'])['destinations']->total());
     }
 
     public function test_bisaya_query_returns_multi_category_samal_results_without_inventing_cap(): void

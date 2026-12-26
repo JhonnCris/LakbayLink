@@ -33,12 +33,12 @@
         @endforeach
     </div>
 
-    <div class="grid gap-6 lg:grid-cols-2">
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <section class="rounded-lg border border-border-subtle bg-surface">
             <div class="border-b border-border-subtle px-5 py-3.5">
                 <h2 class="text-sm font-semibold text-ink">Category distribution vs planning targets</h2>
             </div>
-            <div class="overflow-x-auto">
+            <div class="overflow-x-auto" tabindex="0" role="region" aria-label="Category distribution">
                 <table class="w-full text-left text-xs">
                     <thead class="border-b border-border-subtle text-ink-muted">
                         <tr>
@@ -122,8 +122,8 @@
             </div>
             <ul class="divide-y divide-border-subtle text-xs">
                 @foreach ($exportsStatus as $file)
-                    <li class="flex items-center justify-between px-5 py-2.5 gap-3">
-                        <code class="text-[11px] text-ink">{{ $file['name'] }}</code>
+                    <li class="flex flex-wrap items-center justify-between px-5 py-2.5 gap-x-3 gap-y-1">
+                        <code class="wrap-anywhere text-[11px] text-ink">{{ $file['name'] }}</code>
                         <span class="shrink-0 text-ink-muted">
                             @if ($file['exists'])
                                 {{ $file['size_kb'] }} KB · {{ $file['updated_at'] }}

@@ -83,7 +83,7 @@
                     @endif
 
                     @if (! empty($missing))
-                        <p class="mt-2 text-xs text-terracotta">
+                        <p class="mt-2 text-xs text-terracotta-ink">
                             <i class="ph ph-warning-circle" aria-hidden="true"></i>
                             Unconfirmed / missing: {{ implode(', ', $missing) }}
                         </p>

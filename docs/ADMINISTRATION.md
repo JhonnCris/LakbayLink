@@ -16,5 +16,6 @@
 
 ## 2. Provisioning & MFA Readiness
 - No default administrative credentials are hardcoded in seeders or code.
-- `users.mfa_enabled` and `users.totp_secret` columns are migrated for TOTP MFA enrollment before public production launch.
+- Seed roles before provisioning. Use `php artisan lakbay:create-admin <email>` with a new, owner-controlled address and enter the password at the prompt. The command marks the address verified, so confirm ownership first. Account creation and role assignment share one transaction. Neither provisioning command resets passwords or promotes existing users.
+- In production, administrators and verifiers must enroll at `/admin/security` before accessing review tools. Store the one-time recovery codes offline. Sign in again and test the challenge before relying on this account. Production blocks MFA removal. Enrollment remains optional locally.
 - Solo-operator friendly: a single authorized administrator can approve and publish verified listings without multi-person bottlenecks.

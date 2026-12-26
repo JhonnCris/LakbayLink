@@ -51,6 +51,8 @@
                     Enable MFA
                 </button>
             </form>
+        @elseif (app()->environment('production'))
+            <p class="text-sm text-ink-muted">Two-factor authentication is required for production administration.</p>
         @else
             <form action="{{ route('admin.security.disable') }}" method="post" class="flex flex-wrap items-end gap-3 border-t border-border-subtle pt-4" onsubmit="return confirm('Disable TOTP MFA for this administrator account?')">
                 @csrf

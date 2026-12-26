@@ -1,5 +1,13 @@
 # LakbayLink — Progress Checkpoint
 
+## Finalization C4 | Codex | 2026-12-26
+
+After 6561df3, fixed literal searches with filters, account-specific bookmark state, mobile research overflow and small terracotta text (calculated contrast on ivory rose from 3.37 to 5.88). Provisioning now creates verified accounts with roles atomically and refuses existing addresses. Production requires reviewer MFA enrollment and blocks removal. No production action.
+
+Pint, Vite and final SQLite and PostgreSQL runs passed (104 tests and 729 assertions each). An earlier run overlapped a detail-template edit and failed twice. Both clean reruns passed. Isolated Chromium verified keyboard bookmarking and reload, comparison, search and language switching, mobile layouts in en/fil/ceb, traveler denial and verifier queue, research, sources and updates at 360/1440. Production MFA tested in PHPUnit only.
+
+Next audit evidence and photo rights, browser publication and recovery flows, remaining accessibility, performance and documentation. Local acceptance remains open. Keep the C2 catalog baseline and the Batch 8 and 9 gates.
+
 ## Finalization C3 | Codex | 2026-12-26
 
 Local changes after e5ac0b4 cover city checks, feed eligibility, proposal review, guest budgets and explicit single-draft saving, plus Explore map failure states in three languages. See [architecture findings](docs/ARCHITECTURE_AUDIT.md). Moved the stale ignored public/hot marker to storage/app/vite-stale-hot. No catalog import or deployment in this pass.

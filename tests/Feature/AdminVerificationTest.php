@@ -6,8 +6,10 @@ use App\Domains\Destinations\Models\Destination;
 use App\Domains\Shared\Security\SafeUrlValidator;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
+use Database\Seeders\VerifiedRealCatalogSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Tests\TestCase;
 
 class AdminVerificationTest extends TestCase
@@ -25,7 +27,34 @@ class AdminVerificationTest extends TestCase
         $admin = User::factory()->create();
         $roleId = DB::table('roles')->where('name', 'admin')->value('id');
         DB::table('role_user')->insert(['role_id' => $roleId, 'user_id' => $admin->id, 'assigned_at' => now()]);
+
         return $admin;
+    }
+
+    public function test_provisioning_assigns_verified_roles_without_replacing_accounts(): void
+    {
+        $password = bin2hex(random_bytes(16));
+        $email = 'reviewer@example.test';
+        $prompt = 'Enter a strong administrator password (min 12 chars)';
+        $this->artisan('lakbay:create-admin', ['email' => $email])
+            ->expectsQuestion($prompt, $password)->assertSuccessful();
+        $user = User::where('email', $email)->firstOrFail();
+        $this->assertTrue($user->hasVerifiedEmail());
+        $this->assertTrue(password_verify($password, $user->password));
+        $this->assertDatabaseHas('role_user', ['user_id' => $user->id, 'role_id' => DB::table('roles')->where('name', 'admin')->value('id')]);
+        $this->artisan('lakbay:create-admin', ['email' => strtoupper($email)])
+            ->expectsQuestion($prompt, bin2hex(random_bytes(16)))->assertFailed();
+        $this->artisan('lakbay:create-local-traveler', ['email' => $email])
+            ->expectsQuestion('Enter password for local traveler (leave blank to generate a random local password)', '')
+            ->assertFailed();
+        $this->assertTrue(password_verify($password, $user->refresh()->password));
+        $this->assertSame(1, DB::table('role_user')->where('user_id', $user->id)->count());
+    }
+
+    public function test_traveler_command_rejects_remote_database_urls(): void
+    {
+        config(['database.connections.'.config('database.default').'.url' => 'postgresql://remote.example.test/catalog']);
+        $this->artisan('lakbay:create-local-traveler')->assertFailed();
     }
 
     public function test_admin_routes_block_guests_and_non_admin_tourists(): void
@@ -40,7 +69,7 @@ class AdminVerificationTest extends TestCase
 
     public function test_ssrf_validator_blocks_private_loopback_and_non_http_urls(): void
     {
-        $v = new SafeUrlValidator();
+        $v = new SafeUrlValidator;
         $this->assertFalse($v->isAllowed('http://127.0.0.1/admin'));
         $this->assertFalse($v->isAllowed('http://localhost:8000'));
         $this->assertFalse($v->isAllowed('http://169.254.169.254/latest/meta-data/'));
@@ -125,9 +154,9 @@ class AdminVerificationTest extends TestCase
 
     public function test_verified_real_catalog_seeder_publishes_eligible_destinations_and_archives_closed_ones(): void
     {
-        $cityId = \Illuminate\Support\Facades\DB::table('cities')->where('slug', 'davao-city')->value('id');
-        $catId = \Illuminate\Support\Facades\DB::table('destination_categories')->where('slug', 'nature')->value('id');
-        $hotelCatId = \Illuminate\Support\Facades\DB::table('destination_categories')->where('slug', 'hotels')->value('id');
+        $cityId = DB::table('cities')->where('slug', 'davao-city')->value('id');
+        $catId = DB::table('destination_categories')->where('slug', 'nature')->value('id');
+        $hotelCatId = DB::table('destination_categories')->where('slug', 'hotels')->value('id');
 
         $realOpen = Destination::create([
             'city_id' => $cityId,
@@ -151,7 +180,7 @@ class AdminVerificationTest extends TestCase
             'is_sample_data' => false,
         ]);
 
-        $this->seed(\Database\Seeders\VerifiedRealCatalogSeeder::class);
+        $this->seed(VerifiedRealCatalogSeeder::class);
 
         $realOpen->refresh();
         $realClosed->refresh();
@@ -177,12 +206,12 @@ class AdminVerificationTest extends TestCase
 
     public function test_import_research_batch_command_is_idempotent_and_respects_evidence_rules(): void
     {
-        $davaoId = \Illuminate\Support\Facades\DB::table('cities')->where('slug', 'davao-city')->value('id');
-        $samalId = \Illuminate\Support\Facades\DB::table('cities')->where('slug', 'samal-island')->value('id');
-        $hotelCatId = \Illuminate\Support\Facades\DB::table('destination_categories')->where('slug', 'hotels')->value('id');
-        $beachCatId = \Illuminate\Support\Facades\DB::table('destination_categories')->where('slug', 'beaches')->value('id');
-        $natureCatId = \Illuminate\Support\Facades\DB::table('destination_categories')->where('slug', 'nature')->value('id');
-        $cultureCatId = \Illuminate\Support\Facades\DB::table('destination_categories')->where('slug', 'culture')->value('id');
+        $davaoId = DB::table('cities')->where('slug', 'davao-city')->value('id');
+        $samalId = DB::table('cities')->where('slug', 'samal-island')->value('id');
+        $hotelCatId = DB::table('destination_categories')->where('slug', 'hotels')->value('id');
+        $beachCatId = DB::table('destination_categories')->where('slug', 'beaches')->value('id');
+        $natureCatId = DB::table('destination_categories')->where('slug', 'nature')->value('id');
+        $cultureCatId = DB::table('destination_categories')->where('slug', 'culture')->value('id');
 
         foreach ([
             ["Chema's by the Sea", $samalId, $beachCatId, 'Brgy. Limao, Samal'],
@@ -198,7 +227,7 @@ class AdminVerificationTest extends TestCase
                 'city_id' => $cityId,
                 'primary_category_id' => $catId,
                 'official_name' => $name,
-                'slug' => \Illuminate\Support\Str::slug($name).'-test',
+                'slug' => Str::slug($name).'-test',
                 'address_line' => $addr,
                 'publication_status' => 'draft',
                 'verification_status' => 'unverified',
@@ -246,12 +275,12 @@ class AdminVerificationTest extends TestCase
 
     public function test_import_research_batch02_handles_branches_relocation_and_withholds_secondary_sources(): void
     {
-        $davaoId = \Illuminate\Support\Facades\DB::table('cities')->where('slug', 'davao-city')->value('id');
-        $samalId = \Illuminate\Support\Facades\DB::table('cities')->where('slug', 'samal-island')->value('id');
-        $cafeCatId = \Illuminate\Support\Facades\DB::table('destination_categories')->where('slug', 'cafes')->value('id');
-        $diningCatId = \Illuminate\Support\Facades\DB::table('destination_categories')->where('slug', 'dining')->value('id');
-        $hotelCatId = \Illuminate\Support\Facades\DB::table('destination_categories')->where('slug', 'hotels')->value('id');
-        $beachCatId = \Illuminate\Support\Facades\DB::table('destination_categories')->where('slug', 'beaches')->value('id');
+        $davaoId = DB::table('cities')->where('slug', 'davao-city')->value('id');
+        $samalId = DB::table('cities')->where('slug', 'samal-island')->value('id');
+        $cafeCatId = DB::table('destination_categories')->where('slug', 'cafes')->value('id');
+        $diningCatId = DB::table('destination_categories')->where('slug', 'dining')->value('id');
+        $hotelCatId = DB::table('destination_categories')->where('slug', 'hotels')->value('id');
+        $beachCatId = DB::table('destination_categories')->where('slug', 'beaches')->value('id');
 
         foreach ([
             ['Paramount Coffee (Mabini)', $davaoId, $cafeCatId, 'Block 6, Lot 14 Mabini St.'],
@@ -266,7 +295,7 @@ class AdminVerificationTest extends TestCase
                 'city_id' => $cityId,
                 'primary_category_id' => $catId,
                 'official_name' => $name,
-                'slug' => \Illuminate\Support\Str::slug($name).'-b2',
+                'slug' => Str::slug($name).'-b2',
                 'address_line' => $addr,
                 'publication_status' => 'draft',
                 'verification_status' => 'unverified',
@@ -299,11 +328,11 @@ class AdminVerificationTest extends TestCase
 
     public function test_import_research_batch03_handles_caveats_holds_relocation_and_national_museum_enrichment(): void
     {
-        $davaoId = \Illuminate\Support\Facades\DB::table('cities')->where('slug', 'davao-city')->value('id');
-        $samalId = \Illuminate\Support\Facades\DB::table('cities')->where('slug', 'samal-island')->value('id');
-        $natureCatId = \Illuminate\Support\Facades\DB::table('destination_categories')->where('slug', 'nature')->value('id');
-        $beachCatId = \Illuminate\Support\Facades\DB::table('destination_categories')->where('slug', 'beaches')->value('id');
-        $cultureCatId = \Illuminate\Support\Facades\DB::table('destination_categories')->where('slug', 'culture')->value('id');
+        $davaoId = DB::table('cities')->where('slug', 'davao-city')->value('id');
+        $samalId = DB::table('cities')->where('slug', 'samal-island')->value('id');
+        $natureCatId = DB::table('destination_categories')->where('slug', 'nature')->value('id');
+        $beachCatId = DB::table('destination_categories')->where('slug', 'beaches')->value('id');
+        $cultureCatId = DB::table('destination_categories')->where('slug', 'culture')->value('id');
 
         Destination::create([
             'city_id' => $samalId,
@@ -390,9 +419,9 @@ class AdminVerificationTest extends TestCase
 
     public function test_import_research_batch04_reconciles_branches_addresses_and_split_hours(): void
     {
-        $davaoId = \Illuminate\Support\Facades\DB::table('cities')->where('slug', 'davao-city')->value('id');
-        $diningCatId = \Illuminate\Support\Facades\DB::table('destination_categories')->where('slug', 'dining')->value('id');
-        $cafeCatId = \Illuminate\Support\Facades\DB::table('destination_categories')->where('slug', 'cafes')->value('id');
+        $davaoId = DB::table('cities')->where('slug', 'davao-city')->value('id');
+        $diningCatId = DB::table('destination_categories')->where('slug', 'dining')->value('id');
+        $cafeCatId = DB::table('destination_categories')->where('slug', 'cafes')->value('id');
 
         Destination::create([
             'city_id' => $davaoId,

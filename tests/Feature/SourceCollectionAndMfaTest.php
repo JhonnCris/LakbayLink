@@ -169,6 +169,19 @@ HTML;
         $this->assertDatabaseHas('audit_logs', ['action' => 'proposed_update.approve', 'entity_id' => $dest->id]);
     }
 
+    public function test_production_requires_enrollment_before_review_and_prevents_disabling_mfa(): void
+    {
+        $admin = $this->makeAdmin();
+        $this->app['env'] = 'production';
+        $this->actingAs($admin)->get('/admin/queue')->assertRedirect('/admin/security');
+        $this->get('/admin/security')->assertOk()->assertSee('Enable MFA');
+        $admin->forceFill(['mfa_enabled' => true])->save();
+        $this->get('/admin/queue')->assertRedirect('/admin/mfa-challenge');
+        $this->withSession(['admin_mfa_verified' => true])->get('/admin/security')->assertOk()->assertDontSee('Disable MFA');
+        $this->post('/admin/security/disable', ['_token' => csrf_token()])->assertForbidden();
+        $this->assertTrue($admin->refresh()->mfa_enabled);
+    }
+
     public function test_admin_totp_mfa_enrollment_encrypts_secret_and_issues_recovery_codes(): void
     {
         $admin = $this->makeAdmin();

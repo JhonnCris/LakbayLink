@@ -24,6 +24,10 @@ The tree contains 38 Blade views, 11 config files, 13 migrations, 19 PHP test cl
 | Medium | Guest estimates used incorrect price attributes | Read PHP amounts and units, show ranges and distinguish missing costs. |
 | Medium | Per-row destination reads in proposal review and guest import | Fetch by ID or slug in batches. |
 | Medium | Missing map assets left users without an explanation | Localize retry and missing-coordinate states. |
+| High | Provisioning could replace credentials and silently skip email verification or role assignment | Create new users only, set the timestamp explicitly and assign the seeded role in the same transaction. |
+| High | Production reviewers could access tools without enrolling a second factor | Require enrollment in production and prevent disabling MFA there. |
+| Medium | Selecting a category discarded literal name searches | Limit candidates by name before ranking, including results requiring confirmation. |
+| Medium | Reloading a detail page displayed saved places as unsaved | Read the signed-in user's bookmark before rendering the toggle. |
 
 ## PostgreSQL and remaining work
 

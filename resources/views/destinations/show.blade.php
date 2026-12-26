@@ -148,7 +148,7 @@
             <div class="space-y-2.5">
                 <button
                     type="button"
-                    x-data="savePlace(@js($destination->slug), {{ auth()->check() ? 'true' : 'false' }}, false)"
+                    x-data="savePlace(@js($destination->slug), @js(auth()->check()), @js($isSaved))"
                     @click="toggle()"
                     :aria-pressed="saved.toString()"
                     class="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-forest px-4 text-sm font-semibold text-white hover:bg-forest-hover cursor-pointer"

@@ -1,13 +1,12 @@
 <?php
 
+use App\Domains\Administration\AccountProvisioner;
 use App\Domains\Administration\ResourceMonitoringService;
 use App\Domains\Administration\SourceCollectionService;
 use App\Domains\Administration\VisitorAnalyticsService;
-use App\Models\User;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Schedule;
 use Illuminate\Support\Str;
 
@@ -57,18 +56,10 @@ Artisan::command('lakbay:create-admin {email} {name=LakbayLink Owner}', function
         return 1;
     }
 
-    $user = User::updateOrCreate(
-        ['email' => $email],
-        ['name' => $name, 'password' => Hash::make($password), 'email_verified_at' => now()]
-    );
+    if (! app(AccountProvisioner::class)->create($email, $name, $password, 'admin')) {
+        $this->error('Check the name, email and seeded role. Existing accounts cannot be overwritten.');
 
-    $adminRoleId = DB::table('roles')->where('name', 'admin')->value('id');
-    if ($adminRoleId) {
-        DB::table('role_user')->insertOrIgnore([
-            'role_id' => $adminRoleId,
-            'user_id' => $user->id,
-            'assigned_at' => now(),
-        ]);
+        return 1;
     }
 
     $this->info("Administrator account provisioned for {$email}. Enroll TOTP MFA under /admin/security.");
@@ -101,7 +92,10 @@ Artisan::command('lakbay:create-local-traveler {email=traveler@lakbaylink.test} 
     $driver = config('database.default');
     $host = (string) config("database.connections.{$driver}.host", '');
     $url = (string) config("database.connections.{$driver}.url", '');
-    $isLocalDb = $driver === 'sqlite' || (in_array($host, ['127.0.0.1', 'localhost', ''], true) && ! str_contains($url, 'neon.tech'));
+    $localHosts = ['127.0.0.1', 'localhost', '::1', '[::1]'];
+    $isLocalDb = $url !== ''
+        ? in_array(parse_url($url, PHP_URL_HOST), $localHosts, true)
+        : ($driver === 'sqlite' || in_array($host, $localHosts, true));
 
     if (! $isLocalDb) {
         $this->error('Refusing to provision local test account on a non-local database host.');
@@ -123,18 +117,10 @@ Artisan::command('lakbay:create-local-traveler {email=traveler@lakbaylink.test} 
         return 1;
     }
 
-    $user = User::updateOrCreate(
-        ['email' => $email],
-        ['name' => $name, 'password' => Hash::make($password), 'email_verified_at' => now()]
-    );
+    if (! app(AccountProvisioner::class)->create($email, $name, $password, 'traveler')) {
+        $this->error('Check the name, email and seeded role. Existing accounts cannot be overwritten.');
 
-    $roleId = DB::table('roles')->where('name', 'traveler')->value('id');
-    if ($roleId) {
-        DB::table('role_user')->insertOrIgnore([
-            'role_id' => $roleId,
-            'user_id' => $user->id,
-            'assigned_at' => now(),
-        ]);
+        return 1;
     }
 
     $this->info("Verified local traveler provisioned: {$email}");

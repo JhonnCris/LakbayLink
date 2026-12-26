@@ -7,7 +7,7 @@
     <x-cartographic-bg variant="heading" />
     <div class="lakbay-container relative z-10">
         <div class="mx-auto max-w-3xl rounded-xl border border-border-subtle bg-surface p-6 sm:p-9 shadow-sm">
-            <p class="text-xs font-semibold uppercase tracking-[0.08em] text-terracotta">{{ $kicker }}</p>
+            <p class="text-xs font-semibold uppercase tracking-[0.08em] text-terracotta-ink">{{ $kicker }}</p>
             <h1 class="mt-2 font-serif text-3xl font-medium text-ink">{{ $title }}</h1>
             <div class="mt-5 space-y-4 text-sm leading-relaxed text-ink-muted">
                 @foreach ($paragraphs as $p)

@@ -17,7 +17,7 @@ class DestinationDiscoveryService
     ) {}
 
     /**
-     * @param array<string, mixed> $filters
+     * @param  array<string, mixed>  $filters
      * @return array{
      *     destinations: LengthAwarePaginator,
      *     needs_confirmation: \Illuminate\Support\Collection<int, Destination>,
@@ -58,6 +58,20 @@ class DestinationDiscoveryService
             ])
             ->get();
 
+        $hasPublishedCatalog = $candidates->isNotEmpty();
+        if ($rawQuery !== '') {
+            $name = mb_strtolower($rawQuery);
+            $exact = $candidates->filter(fn (Destination $place): bool => mb_strtolower($place->official_name) === $name);
+            if ($exact->isNotEmpty()) {
+                // City and category words in an official name are not additional requirements.
+                $candidates = $exact;
+                $intent = $this->interpreter->interpret('');
+                $intent['raw_query'] = $rawQuery;
+            } elseif (empty($intent['explicit']) && empty($intent['soft']) && empty($intent['exclusions']) && empty($intent['budget_detail'])) {
+                $candidates = $candidates->filter(fn (Destination $place): bool => mb_stripos($place->official_name, $rawQuery) !== false);
+            }
+        }
+
         $ranked = $this->engine->rank($candidates, $intent, [
             'cat' => $catSlug,
             'area' => $areaSlug,
@@ -69,9 +83,6 @@ class DestinationDiscoveryService
 
         /** @var \Illuminate\Support\Collection<int, Destination> $confirmed */
         $confirmed = $ranked['confirmed'];
-        if ($rawQuery !== '' && $ranked['is_curated_fallback'] && empty($intent['explicit']) && empty($intent['soft'])) {
-            $confirmed = $confirmed->filter(fn (Destination $place): bool => mb_stripos($place->official_name, $rawQuery) !== false);
-        }
 
         // Merge interpreted defaults for UI filter state reflection
         if ($catSlug === '') {
@@ -125,7 +136,7 @@ class DestinationDiscoveryService
 
         return [
             'destinations' => $paginator,
-            'has_published_catalog' => $candidates->isNotEmpty(),
+            'has_published_catalog' => $hasPublishedCatalog,
             'needs_confirmation' => $ranked['needs_confirmation'],
             'intent' => $intent,
             'active_filters' => [
@@ -179,13 +190,13 @@ class DestinationDiscoveryService
     }
 
     /**
-     * @param array<int, string> $slugs
+     * @param  array<int, string>  $slugs
      */
     public function findForComparison(array $slugs): Collection
     {
         $clean = array_slice(array_values(array_unique(array_filter($slugs))), 0, 3);
         if (empty($clean)) {
-            return new Collection();
+            return new Collection;
         }
 
         return Destination::query()

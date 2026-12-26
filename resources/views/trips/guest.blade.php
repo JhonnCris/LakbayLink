@@ -13,7 +13,7 @@
         <div class="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
             {{-- Left column: Editorial intro + secondary sign-in --}}
             <div class="lg:col-span-5">
-                <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-terracotta">
+                <p class="text-[11px] font-semibold uppercase tracking-[0.18em] text-terracotta-ink">
                     {{ __('lakbay.trips.guest_kicker') }}
                 </p>
                 <h1 class="mt-2 font-serif text-3xl font-medium leading-[1.12] tracking-tight text-forest sm:text-4xl lg:text-[2.75rem]">
@@ -142,7 +142,7 @@
                                     @click="deleteActiveDraft()"
                                     title="{{ __('lakbay.trips.delete_draft') }}"
                                     aria-label="{{ __('lakbay.trips.delete_draft') }}"
-                                    class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-border-subtle text-ink-muted hover:border-terracotta hover:text-terracotta cursor-pointer"
+                                    class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg border border-border-subtle text-ink-muted hover:border-terracotta hover:text-terracotta-ink cursor-pointer"
                                 >
                                     <i class="ph ph-trash text-base" aria-hidden="true"></i>
                                 </button>
@@ -174,7 +174,7 @@
                                             <h2 class="font-serif text-base font-medium text-ink" x-text="day.title"></h2>
                                         </div>
                                         <template x-if="activeDraft.days.length > 1">
-                                            <button type="button" @click="removeDay(dayIdx)" class="text-xs text-ink-muted hover:text-terracotta cursor-pointer">
+                                            <button type="button" @click="removeDay(dayIdx)" class="text-xs text-ink-muted hover:text-terracotta-ink cursor-pointer">
                                                 Remove day
                                             </button>
                                         </template>
@@ -204,7 +204,7 @@
                                                     <button type="button" @click="moveItem(dayIdx, itemIdx, 1)" :disabled="itemIdx === day.items.length - 1" class="inline-flex h-8 w-8 items-center justify-center rounded border border-border-subtle text-ink-muted hover:text-ink disabled:opacity-30 cursor-pointer" aria-label="{{ __('lakbay.trips.move_down') }}">
                                                         <i class="ph ph-arrow-down text-xs" aria-hidden="true"></i>
                                                     </button>
-                                                    <button type="button" @click="removeItem(dayIdx, itemIdx)" class="inline-flex h-8 w-8 items-center justify-center rounded border border-border-subtle text-ink-muted hover:text-terracotta cursor-pointer" aria-label="{{ __('lakbay.trips.remove_stop') }}">
+                                                    <button type="button" @click="removeItem(dayIdx, itemIdx)" class="inline-flex h-8 w-8 items-center justify-center rounded border border-border-subtle text-ink-muted hover:text-terracotta-ink cursor-pointer" aria-label="{{ __('lakbay.trips.remove_stop') }}">
                                                         <i class="ph ph-x text-xs" aria-hidden="true"></i>
                                                     </button>
                                                 </div>

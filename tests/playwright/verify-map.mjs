@@ -49,6 +49,10 @@ try {
             await page.locator('h1').first().waitFor();
             assert.equal(await page.locator('h1').count(), 1, path);
             assert.equal(await page.locator('img:not([alt])').count(), 0, path);
+            if (path === '/') {
+                const color = await page.locator('.text-terracotta-ink').first().evaluate(el => getComputedStyle(el).color);
+                assert.equal(color, 'rgb(145, 76, 46)');
+            }
             assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), path + ' overflow at ' + width);
         }
     }
@@ -96,8 +100,58 @@ try {
     await page.getByText('Trip saved to your account.', { exact: true }).waitFor();
     assert.equal(merges, 1);
     assert.deepEqual(await page.evaluate(key => JSON.parse(localStorage.getItem(key)), key), drafts.slice(1));
+    const coffee = 'kapewenos-roastery-demo';
+    await page.goto('/explore?q=Kapewe%C3%B1os&cat=cafes');
+    await page.locator('a[href$="/destinations/' + coffee + '"]').first().click();
+    const bookmark = page.locator('button[x-data^="savePlace"]');
+    await bookmark.press('Enter');
+    await page.locator('button[x-data^="savePlace"][aria-pressed="true"]').waitFor();
+    await page.reload();
+    await page.locator('button[x-data^="savePlace"][aria-pressed="true"]').waitFor();
+    await page.goto('/saved');
+    await page.getByText(/Kapeweños Roastery/).first().waitFor();
+    await page.goto('/compare?items=' + coffee + ',tolas-backyard-cafe-demo');
+    await page.getByText(/Kapeweños Roastery/).first().waitFor();
+    await page.getByText(/Backyard Café/).first().waitFor();
+    await page.setViewportSize({ width: 360, height: 800 });
+    for (const [index, locale] of [[1, 'fil'], [2, 'ceb'], [0, 'en']]) {
+        await page.locator('[aria-controls="currency-language-popover"]').press('Enter');
+        const preferences = page.locator('form[action$="/preferences"]');
+        await preferences.getByRole('radio').nth(index).press('Space');
+        await preferences.locator('button[type=submit]').press('Enter');
+        await page.locator('html[lang="' + locale + '"]').waitFor();
+        for (const path of ['/compare?items=' + coffee + ',tolas-backyard-cafe-demo', '/explore', '/trips', '/saved', '/destinations/' + coffee]) {
+            const response = await page.goto(path);
+            assert.equal(response.status(), 200);
+            assert.equal(await page.locator('html').getAttribute('lang'), locale);
+            assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), locale + ' overflow on ' + path);
+        }
+    }
+    assert.equal((await page.goto('/admin/queue')).status(), 403);
+    // Grant the isolated fixture a review role only after testing the traveler boundary.
+    execFileSync('php', ['-r', `
+        $db = new PDO('sqlite:'.$argv[1]);
+        $grant = $db->prepare("INSERT INTO role_user (user_id, role_id, assigned_at)
+            SELECT users.id, roles.id, CURRENT_TIMESTAMP FROM users CROSS JOIN roles
+            WHERE users.email = ? AND roles.name = 'verifier'");
+        $grant->execute([$argv[2]]);
+        if ($grant->rowCount() !== 1) exit(1);
+    `, database, email]);
+    for (const width of [360, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        for (const path of ['/admin/queue', '/admin/research', '/admin/sources', '/admin/updates']) {
+            assert.equal((await page.goto(path)).status(), 200, path);
+            await page.locator('h1').first().waitFor();
+            if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) {
+                console.log(await page.evaluate(() => Array.from(document.querySelectorAll('main *'))
+                    .filter(el => el.getBoundingClientRect().right > innerWidth && !el.closest('.overflow-x-auto'))
+                    .slice(0, 6).map(el => [el.tagName, el.className, el.offsetWidth])));
+            }
+            assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), path + ' overflow at ' + width);
+        }
+    }
     assert.deepEqual(errors, []);
-    console.log('Layouts, map fallback, details, guest pricing and confirmed single-draft import passed.');
+    console.log('Layouts, map fallback, guest pricing, explicit import, search, bookmarks, comparison and language switching passed.');
 } finally {
     if (browser) await browser.close();
     if (server && server.exitCode === null) {

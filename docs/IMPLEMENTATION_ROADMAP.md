@@ -7,9 +7,9 @@
 1. Verify the local baseline. Completed at fe85b20.
 2. Discovery and import safeguards tested. The first Wikidata pass covered 16 city/type combinations. Reconciliation continues alongside source review.
 3. PostgreSQL confirmed 126 published after seven reviewed subsets. All category minimums met. Field enrichment, media rights checks and unresolved candidates remain ongoing.
-4. Audit architecture, database and file organization. Refactor verified problems.
-5. Finish product workflows and responsive interfaces.
-6. Run comprehensive regression, accessibility, security and performance checks.
+4. [Initial architecture audit](ARCHITECTURE_AUDIT.md) recorded. Continue dependency, schema and file organization review.
+5. Search, bookmark persistence, proposal review, guest import and mobile research layouts corrected. Continue remaining workflow checks.
+6. SQLite, PostgreSQL and isolated Chromium coverage expanded. Accessibility, operational security, evidence and performance checks remain open.
 7. Record local acceptance evidence and remaining limitations.
 8. **Production preparation** starts after local acceptance. Evaluate Render, Neon, Mailjet and FreeDNS at ₱0 mandatory monthly cost. Prepare migration, backup, restore, monitoring and rollback procedures under [the acceptance requirements](finalization/04_ACCEPTANCE.md). Obtain approval before external changes.
 9. **Production activation and operational verification** require explicit owner authorization. Record live workflow checks and recovery evidence before declaring launch. Keep IskoLink isolated.

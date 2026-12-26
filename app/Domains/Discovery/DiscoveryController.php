@@ -6,11 +6,11 @@ use App\Domains\Destinations\Models\Amenity;
 use App\Domains\Destinations\Models\AtmosphereAttribute;
 use App\Domains\Destinations\Models\City;
 use App\Domains\Destinations\Models\CuratedCollection;
-use App\Domains\Destinations\Models\Destination;
 use App\Domains\Destinations\Models\DestinationCategory;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class DiscoveryController extends Controller
@@ -102,13 +102,17 @@ class DiscoveryController extends Controller
         return view('explore', $viewData);
     }
 
-    public function show(string $slug): View
+    public function show(Request $request, string $slug): View
     {
         $destination = $this->discovery->findPublishedBySlug($slug);
         $related = $this->discovery->relatedFor($destination, 3);
 
         return view('destinations.show', [
             'destination' => $destination,
+            'isSaved' => $request->user() !== null && DB::table('saved_destinations')
+                ->where('user_id', $request->user()->id)
+                ->where('destination_id', $destination->id)
+                ->exists(),
             'related' => $related,
         ]);
     }

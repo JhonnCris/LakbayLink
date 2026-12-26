@@ -30,6 +30,13 @@ class EnsureAdminRole
 
         abort_unless($hasRole, 403, 'Administrator privileges are required to access this area.');
 
+        if (app()->environment('production')) {
+            abort_if($request->routeIs('admin.security.disable'), 403, 'Production requires MFA.');
+            if (! $user->mfa_enabled && ! $request->routeIs('admin.security', 'admin.security.enable')) {
+                return redirect()->route('admin.security')->with('status', 'Enroll in two-factor authentication to access administration.');
+            }
+        }
+
         // Enforce MFA challenge for enrolled admins (except the challenge routes themselves)
         if ($user->mfa_enabled && ! $request->session()->get('admin_mfa_verified', false)) {
             if (! $request->routeIs('admin.mfa.challenge', 'admin.mfa.verify')) {

@@ -112,6 +112,9 @@ class TripPlanningTest extends TestCase
             ->assertOk()
             ->assertJson(['saved' => true]);
 
+        $this->get('/destinations/kapewenos-roastery-demo')->assertViewHas('isSaved', true);
+        $this->actingAs(User::factory()->create())->get('/destinations/kapewenos-roastery-demo')->assertViewHas('isSaved', false);
+
         $this->actingAs($user)
             ->postJson('/api/saved/merge', ['slugs' => ['kapewenos-roastery-demo', 'pearl-farm-cove-demo', 'unpublished-draft-cafe']])
             ->assertOk()
