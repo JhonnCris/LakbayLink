@@ -1,5 +1,19 @@
 # LakbayLink — Final Acceptance Report
 
+## 27 December 2026 · Public accounts activated
+
+Supersedes the earlier browse-only checkpoint. Render confirmed 97849e5 live with public access and the staging password removed. No application or dependency changes. Anonymous home, Explore, registration, login, recovery and health returned 200. Account, admin and business redirected to login. Email verification, staff MFA and vendor review remain in place.
+
+A fresh QA traveler received the genuine Mailjet reset via Gmail. The submitted link changed the password once, invalidated the prior session and failed on reuse. Old login failed and new login succeeded with an HTTP-only secure cookie. One reset audit entry was recorded. The isolated 45-assertion recovery test passed including 61-minute expiry. Production returned the five-per-minute request limit and remaining counters. No live expiry wait or 429 saturation test. Login and reset submission limits are ten per minute in routes.
+
+Created 1, deleted 1, retained 0. No files or listings submitted. Verified no QA role, session, token or account remained. Preserved audit history, 3 existing accounts, 127 published destinations, 27 drafts and 2 archived.
+
+Android Chrome confirmed denial, manual recovery with a route, two-touch zoom from 16 to 18 and return to beach search with the Samal filter. Owner installed and opened the PWA. Android WebApkActivity and standalone display mode confirmed. Chrome reported denied before installation. In the installed app permission requests returned default with no visible prompt or grant. No native alert displayed. In-app inbox remains available. TalkBack installed but inactive and untested.
+
+Sunday collection pending at the morning check. After 17:57 Manila on 27 December, correlate the scheduled GitHub maintenance event with Operations and source jobs. Confirm the maintenance role, no duplicate jobs or discoveries, pending review for new proposals and no changes to published records from collection. Baseline 3 pending proposals, no Sunday jobs and latest published record update 26 December 03:38:20 UTC. No manual dispatch or publication.
+
+## Historical acceptance evidence
+
 ## 27 December 2026 · Browse mode restored
 
 Application release 97849e5 is live. This entry supersedes earlier readiness and cleanup counts. Public home, health, Explore and notification worker returned 200, admin redirected (302), registration stayed gated (503) and the deleted QA destination returned 404. Keep registration gated until a controlled QA mailbox reset link is redeemed and login with the new password succeeds. Never use the owner's account for this check.

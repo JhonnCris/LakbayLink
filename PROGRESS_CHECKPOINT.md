@@ -1,5 +1,9 @@
 # LakbayLink — Progress Checkpoint
 
+## Public accounts live · 27 December 2026
+
+Live recovery passed and public access is active on 97849e5. QA cleanup verified. See [release closure](docs/FINAL_ACCEPTANCE_REPORT.md) for Android limitations and the Sunday observation condition. Earlier browse-only and restricted checkpoints below are historical.
+
 ## 27 December 2026 · Browse mode restored
 
 Application release 97849e5 is live. This entry supersedes earlier readiness and cleanup counts. Public home, health, Explore and notification worker returned 200, admin redirected (302), registration stayed gated (503) and the deleted QA destination returned 404. Keep registration gated until a controlled QA mailbox reset link is redeemed and login with the new password succeeds. Never use the owner's account for this check.
