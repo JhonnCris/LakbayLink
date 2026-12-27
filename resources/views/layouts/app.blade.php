@@ -202,6 +202,17 @@
         </div>
     @endif
 
+    @auth
+        @if (config('circles.enabled') && !request()->routeIs('circles.index') && auth()->user()->email_verified_at && !config('app.browse_only'))
+            @php
+                $sharing = DB::table('circle_members')->join('circle_locations','member_id','circle_members.id')
+                    ->where('user_id', auth()->id())->where('expires_at','>',now())->exists();
+            @endphp
+            @if ($sharing)
+                <a class="block bg-forest p-3 text-center text-sm font-semibold text-white" href="{{ route('circles.index') }}">Location sharing active · Review or stop</a>
+            @endif
+        @endif
+    @endauth
     <main id="main-content" class="relative flex-1">
         @yield('content')
     </main>
@@ -232,6 +243,9 @@
                     <ul class="space-y-2 text-canvas/90">
                         <li><a href="{{ auth()->check() ? route('trips.index') : route('trips.guest') }}" class="hover:text-white hover:underline">{{ __('lakbay.nav.trips') }}</a></li>
                         @unless(config('app.browse_only'))
+                            @if (auth()->check() && config('circles.enabled'))
+                                <li><a href="{{ route('circles.index') }}" class="hover:text-white hover:underline">Travel Circles</a></li>
+                            @endif
                             <li><a href="{{ route('saved.index') }}" class="hover:text-white hover:underline">{{ __('lakbay.nav.saved') }}</a></li>
                         @endunless
                         <li><a href="{{ route('compare') }}" class="hover:text-white hover:underline">{{ __('lakbay.compare.title') }}</a></li>
@@ -258,7 +272,7 @@
             </div>
         </div>
     </footer>
-    @if (request()->routeIs('home', 'explore', 'compare', 'destinations.show', 'trips.guest', 'saved.index'))
+    @if (request()->routeIs('home', 'explore', 'compare', 'destinations.show', 'trips.guest', 'saved.index', 'circles.index'))
         <x-destination-map />
     @endif
 </body>

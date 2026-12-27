@@ -41,25 +41,99 @@ export default function destinationMap() {
     const active = token => dialog.open && token === session;
 
     return {
+        circleName:'', sessions:[], roster:[], viewer:null, sharing:null, fresh:true, layersOpen:false,
+        memberColor(id) {
+            if (id === this.viewer) return '#2563eb';
+            const index = this.roster.filter(m => m.id !== this.viewer).findIndex(m => m.id === id);
+            return ['#087953','#863dcc','#b44825','#176a83'][Math.max(index,0)%4];
+        },
+        get circleRows() {
+            return this.roster.map(member => {
+                const point = this.companions.find(p => p.id === member.id);
+                const own = member.id === this.viewer;
+                const age = Math.floor(point?.age || 0);
+                const active = this.sessions.some(r => r.circle === this.circle && r.id === member.id);
+                let status = this.fresh ? (active ? 'Location unavailable' : 'Not sharing') : 'Status unavailable';
+                if (point) {
+                    const when = age < 60 ? age + 's ago' : Math.floor(age/60) + ' min ago';
+                    status = age > 120 ? 'Outdated · ' + when : (age > 30 ? 'Delayed · ' : 'Updated ') + when;
+                    if (point.approximate) status += ' · Approx.';
+                }
+                const distance = point && this.mine && !own && map
+                    ? this.distance(map.distance([point.lat,point.lng],[this.mine.lat,this.mine.lng])) + ' away' : '';
+                return {...member,own,point,status,distance};
+            }).sort((a,b)=>Number(b.own)-Number(a.own));
+        },
+        memberList() {
+            this.resetRoute(true);
+            this.selected = '';
+            this.place = null;
+            this.routing = false;
+            this.draw();
+        },
+        openConsent() {
+            const form = document.getElementById('share-' + this.circle);
+            dialog.addEventListener('close', () => {
+                if (form) { form.open = true; form.scrollIntoView({block:'center'}); }
+            },{once:true});
+            this.back();
+        },
+        circle:null, companions:[], routeTime:'', routeSample:null,
+        get mine() { return this.companions.find(p => p.own); },
+        get straightLine() {
+            const point = this.place?.point;
+            const origin = this.start || (this.mine && [this.mine.lat,this.mine.lng]);
+            if (!map || !origin || !point || point.own) return '';
+            return this.distance(map.distance(origin,[point.lat,point.lng])) + ' straight line';
+        },
+        updateMembers({points:rows, sessions, ready}) {
+            if (!this.circle) return;
+            this.fresh = ready;
+            this.sessions = sessions;
+            if (ready) this.sharing = sessions.find(r=>r.circle === this.circle && r.id === this.viewer);
+            this.companions = rows.filter(r => r.circle === this.circle);
+            this.points = [...this.points.filter(p => !p.member), ...this.companions];
+            if (this.place?.member) {
+                const match = this.companions.find(p => p.slug === this.selected);
+                if (!match) {
+                    this.resetRoute(true);
+                    this.selected = '';
+                    this.place = null;
+                    this.routing = false;
+                } else {
+                    this.place.point = match;
+                    this.place.location = match.location;
+                }
+            }
+            if (map) this.draw();
+        },
+        fitMembers() {
+            if (map && this.companions.length) map.fitBounds(this.companions.map(p => [p.lat,p.lng]),{padding:[30,30],maxZoom:16});
+        },
         points: [], selected: '', category: '', place: null, photo: 0, imageFailed: false,
         loading: false, loadingMap: false, failed: false, failedMap: false, locating: false, locationError: false,
         tripDays: [], tripDay: 0, tripStatus: '', routing: false, origin: '', mode: 'driving', fallback: '',
         roadAsset, start: null, gps: false, routeStatus: '', plan: null, picking: false, collapsed: false,
         get areaUrl() {
+            if (this.place?.member) return '';
             const point = this.place?.point;
             if (!point) return '';
             return 'https://www.google.com/maps/@?api=1&map_action=map&center=' + point.lat + ',' + point.lng + '&zoom=16';
         },
         get images() { return this.place?.photos || []; },
         get idx() { return this.photo; },
-        get filtered() { return this.points.filter(p => !this.category || p.category === this.category); },
+        get filtered() {
+            if (this.category === '@destinations') return this.points.filter(p => !p.member);
+            return this.points.filter(p => !this.category || p.category === this.category);
+        },
         get categories() { return [...new Set(this.points.map(p => p.category).filter(Boolean))].sort(); },
         get target() {
+            if (this.place?.member) return '';
             const href = this.place?.directions || this.fallback;
             if (!href) return '';
             const url = new URL(href);
             url.searchParams.set('dir_action', 'navigate');
-            if (this.start) url.searchParams.set('origin', this.start.join(','));
+            if (this.start && !this.circle) url.searchParams.set('origin', this.start.join(','));
             else if (this.origin.trim()) url.searchParams.set('origin', this.origin.trim());
             if (this.mode) url.searchParams.set('travelmode', this.mode);
             return url.href;
@@ -74,7 +148,7 @@ export default function destinationMap() {
             event.preventDefault();
             this.open({slug, fallback: link.href || '', trigger: link, explore: !!link.closest('#explore-results-region')});
         },
-        async open({slug = '', markers, fallback = '', explore = false, trigger = document.activeElement}, restore = false) {
+        async open({circle = null, circleName = '', viewer = null, roster = [], sharing = null, sessions = [], fresh = true, companions = [], slug = '', markers, fallback = '', explore = false, trigger = document.activeElement}, restore = false) {
             if (dialog.open) return;
             const token = session = {};
             returnFocus = trigger;
@@ -83,7 +157,9 @@ export default function destinationMap() {
             if (!restore) {
                 history.pushState({ ...history.state, lakbayMap: {slug, explore: explore || !!markers} }, '');
             }
-            this.category = '';
+            this.category = circle ? 'Circle members' : '';
+            Object.assign(this,{circle, circleName, viewer, roster, sharing, sessions, layersOpen:false, fresh});
+            this.companions = companions.filter(row => row.circle === circle);
             this.points = markers || [];
             this.selected = '';
             this.place = null;
@@ -108,7 +184,7 @@ export default function destinationMap() {
                     url.searchParams.set('map', '1');
                     const data = await readJson(url, catalogRequest.signal);
                     if (!active(token)) return;
-                    this.points = data.markers;
+                    this.points = [...data.markers,...this.companions];
                 }
                 if (!this.points.length) { this.loadingMap = false; return; }
                 await leaflet();
@@ -121,7 +197,9 @@ export default function destinationMap() {
                 if (!active(token)) return;
                 map.invalidateSize();
                 layer = window.L.layerGroup().addTo(map);
+                if (this.circle) map.setView([7.08,125.65],11);
                 this.draw(true);
+                if (this.circle) this.fitMembers();
                 let loaded = false;
                 window.L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
                     maxZoom: 18,
@@ -157,6 +235,12 @@ export default function destinationMap() {
             else if (event.state?.lakbayMap) this.open(event.state.lakbayMap, true);
         },
         close() {
+            this.circle = null;
+            this.roster = [];
+            this.sessions = [];
+            this.sharing = null;
+            this.companions = [];
+            this.points = [];
             session = null;
             catalogRequest?.abort();
             detailRequest?.abort();
@@ -191,6 +275,16 @@ export default function destinationMap() {
             this.resetRoute(true);
             this.collapsed = false;
             this.selected = slug;
+            const member = this.companions.find(p => p.slug === slug);
+            if (member) {
+                detailRequest?.abort();
+                this.loading = this.failed = this.routing = false;
+                this.fallback = '';
+                this.place = {member:true, name:member.name,category:member.category,location:member.location,point:member,photos:[],hours:[],sources:[]};
+                this.$refs.panel.scrollTop = 0;
+                this.draw(true);
+                return;
+            }
             if (history.state?.lakbayMap) {
                 history.replaceState({ ...history.state, lakbayMap: { ...history.state.lakbayMap, slug } }, '');
             }
@@ -233,14 +327,22 @@ export default function destinationMap() {
                 const chosen = places.find(p => p.slug === this.selected);
                 const p = chosen || places[0];
                 const cluster = places.length > 1;
+                const initials = p.member ? (p.name.match(/[\p{L}\p{N}]/u)?.[0] || '•').toUpperCase() : '';
                 const icon = window.L.divIcon({
-                    className: 'lakbay-pin' + (chosen ? ' selected' : ''),
-                    html: cluster ? String(places.length) : '<span aria-hidden="true">●</span>',
+                    className: 'lakbay-pin' + (p.member ? ' companion' : '') + (chosen ? ' selected' : ''),
+                    html: cluster ? String(places.length) : initials || '<span aria-hidden="true">●</span>',
                     iconSize:[34,34], iconAnchor:[17,17],
                 });
                 const marker = window.L.marker([p.lat,p.lng], {icon, title:places.map(i=>i.name).join(', ')}).addTo(layer);
+                if (p.member && !cluster) {
+                    marker.getElement().style.backgroundColor = this.memberColor(p.id);
+                    const label = document.createElement('span');
+                    label.textContent = p.own ? 'You' : p.name;
+                    marker.bindTooltip(label, {permanent:true,direction:'bottom',offset:[0,12],className:'circle-label'});
+                }
                 marker.getElement().setAttribute('aria-label', marker.options.title);
                 const choose = () => {
+                    if (this.picking && p.member) return;
                     if (this.picking) return this.useStart([Number(p.lat), Number(p.lng)]);
                     if (cluster && map.getZoom() < 18) map.setView([p.lat,p.lng], Math.min(18,map.getZoom()+3), {animate:false});
                     else this.select(places[(places.indexOf(chosen)+1) % places.length].slug);
@@ -290,7 +392,7 @@ export default function destinationMap() {
                 this.useStart([coords.latitude, coords.longitude], true);
             }, () => {
                 if (ticket === requestId) { this.locationError = true; this.locating = false; }
-            }, {timeout:10000, enableHighAccuracy:true});
+            }, {timeout:10000, enableHighAccuracy:true, maximumAge:this.circle ? 30000 : 0});
         },
         pick() {
             this.resetRoute(true);
@@ -323,6 +425,7 @@ export default function destinationMap() {
             this.resetRoute();
             if (!this.start || !this.place?.point || !map) return;
             const id = requestId;
+            this.routeSample = this.place.point.sample;
             const {lat,lng} = this.place.point;
             const origin = [...this.start];
             userDot?.remove();
@@ -352,6 +455,7 @@ export default function destinationMap() {
                     line = window.L.polyline(path, {color:'#1d4ed8', weight:5, opacity:0.88,
                         interactive:false, dashArray:this.mode === 'walking' ? '4 9' : null}).addTo(map);
                     userDot.bringToFront();
+                    this.routeTime = new Date().toLocaleTimeString();
                     this.plan = plan;
                     this.routeStatus = 'ready';
                     this.draw();

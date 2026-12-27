@@ -1,0 +1,9 @@
+{
+    "name": "lakbaylink-circle-expiry",
+    "main": "circle-expiry.mjs",
+    "compatibility_date": "2026-01-01",
+    "workers_dev": false,
+    "preview_urls": false,
+    "observability": {"enabled": false},
+    "triggers": {"crons": ["7,37 * * * *"]}
+}

@@ -1,7 +1,9 @@
 import './notifications';
+import circles from './circles';
 import Alpine from 'alpinejs';
 import destinationMap from './destination-map';
 
+Alpine.data('circles', circles);
 Alpine.data('destinationMap', destinationMap);
 
 window.Alpine = Alpine;

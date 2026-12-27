@@ -1,5 +1,9 @@
 # LakbayLink — Progress Checkpoint
 
+## Travel Circles v1.1 · 27 December 2026
+
+Draft PR #1 only. SQLite passed 165 tests with four skips. All ten targeted PostgreSQL tests passed, including idle cleanup and migration rollback. Neon showed six hours of recovery history, no snapshots and no snapshot schedule. The proposed independent cleanup workflow is gated off. Hosted execution and physical Android remain unverified. See [acceptance evidence and Android protocol](docs/TRAVEL_CIRCLES_ACCEPTANCE.md). Keep production disabled.
+
 ## Firebase background delivery · 27 December 2026
 
 Render Free is live on 109a848 with Firebase Spark, FCM HTTP v1 and 18 migrations. This supersedes the foreground-only limitation below. A real trip update from another session reached the installed Android app both in the background and when fully closed. Tapping the alert opened the matching inbox entry. Opt-out and cleanup passed. See [acceptance evidence](docs/FINAL_ACCEPTANCE_REPORT.md).

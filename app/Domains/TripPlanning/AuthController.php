@@ -112,6 +112,13 @@ class AuthController extends Controller
 
     public function logout(Request $request): RedirectResponse
     {
+        if (config('circles.enabled')) {
+            DB::transaction(function () use ($request): void {
+                $id = $request->user()->id;
+                DB::table('users')->where('id', $id)->lockForUpdate()->first();
+                DB::table('circle_locations')->whereIn('member_id', DB::table('circle_members')->where('user_id', $id)->select('id'))->delete();
+            });
+        }
         FirebasePush::forget($request);
         Auth::logout();
         $request->session()->invalidate();
