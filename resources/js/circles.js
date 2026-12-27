@@ -7,6 +7,13 @@ function label(row) {
 
 export default function circles() {
     const watches = new Map();
+    const confirmations = {
+        create:'Circle created.', edit:'Changes saved.', accept:'You joined the circle.',
+        decline:'Invitation declined.', revoke:'Invitation revoked.', leave:'You left the circle.',
+        close:'Circle closed.', block:'Member blocked.', unblock:'Member unblocked.',
+        remove:'Member removed.', transfer:'Ownership transferred.',
+    };
+    let noticeTimer;
     let consentVersion = 0;
     let timer, retry = 12000, generation = 0;
     const halt = id => {
@@ -19,7 +26,18 @@ export default function circles() {
     };
     return {
         rows: [], error: '', linkCircle:null, link: '', code: '', preview: null, busy: false, ready: false,
+        feedback:'', pending:'',
+        notice(message) {
+            clearTimeout(noticeTimer);
+            this.feedback = message;
+            noticeTimer = setTimeout(() => { this.feedback = ''; },3500);
+        },
         init() {
+            try {
+                const action = sessionStorage.getItem('circle-confirmation');
+                sessionStorage.removeItem('circle-confirmation');
+                if (Object.hasOwn(confirmations,action)) this.notice(confirmations[action]);
+            } catch { /* Browser storage may be disabled. */ }
             this.me = Number(this.$el.dataset.user);
             this.base = this.$el.dataset.url;
             this.refresh();
@@ -118,23 +136,31 @@ export default function circles() {
             }, Math.max(100,delay - (Date.now()-started)));
         },
         async act(action,data,warning = '') {
-            if ((this.busy && !action.startsWith('locations/stop')) || (warning && !confirm(warning))) return;
+            if ((this.busy && (!action.startsWith('locations/stop') || this.pending === 'Stopping sharing…')) || (warning && !confirm(warning))) return;
             this.busy = true;
             this.error = '';
+            this.feedback = '';
+            this.pending = action.startsWith('locations/stop') ? 'Stopping sharing…' :
+                action === 'invite' ? 'Creating invitation…' : action === 'review' ? 'Checking invitation…' : 'Saving changes…';
             try {
                 if (action.startsWith('locations/stop')) consentVersion++;
                 if (action === 'locations/stop-all') for (const id of watches.keys()) halt(id);
                 if (action === 'locations/stop') halt(data.circle);
                 const result = await this.request(action,data);
                 if (action === 'invite') {
+                    this.notice('Invitation ready to share.');
                     this.linkCircle = data.circle;
                     this.link = location.origin + location.pathname + '#invite=' + result.code;
                 } else if (action === 'review') {
                     this.preview = {...result,code:data.code};
-                } else if (action.startsWith('locations/') || action === 'block') {
+                } else if (action.startsWith('locations/')) {
+                    this.notice(action === 'locations/extend' ? 'Sharing extended.' :
+                        action === 'locations/stop-all' ? 'Sharing stopped in all circles.' : 'Location sharing stopped.');
                     await this.refresh();
-                    if (action === 'block') location.reload();
-                } else location.reload();
+                } else {
+                    try { sessionStorage.setItem('circle-confirmation',action); } catch { this.notice(confirmations[action]); }
+                    location.reload();
+                }
             } catch (err) {
                 this.error = action.startsWith('locations/stop') ? 'Stop was not confirmed. Reconnect and retry immediately.' : err.message;
                 this.preview = null;
@@ -143,13 +169,18 @@ export default function circles() {
         async shareLink(copy = false) {
             try {
                 if (!copy && navigator.share) await navigator.share({title:'Travel Circle',url:this.link});
-                else await navigator.clipboard.writeText(this.link);
+                else {
+                    await navigator.clipboard.writeText(this.link);
+                    this.notice('Invitation link copied.');
+                }
             } catch { this.error = 'Select and copy the invitation link manually.'; }
         },
         async start(circle,form,audience) {
             if (this.busy) return;
             this.busy = true;
             this.error = '';
+            this.pending = 'Getting your location…';
+            this.feedback = '';
             const version = ++consentVersion;
             if (!form.adult.checked) { this.busy = false; return; }
             const consent = {audience,adult:true, minutes:Number(form.minutes.value), consent:true};
@@ -167,6 +198,7 @@ export default function circles() {
                 const position = await new Promise((resolve,reject) => navigator.geolocation.getCurrentPosition(resolve,reject,options));
                 if (document.hidden || version !== consentVersion) return;
                 const first = fix(position);
+                this.pending = 'Starting sharing…';
                 const {key} = await this.request('locations/start',{...first,...consent});
                 if (version !== consentVersion) {
                     await this.request('locations/stop',{circle});
@@ -207,10 +239,11 @@ export default function circles() {
                     }
                 },45000);
                 watches.set(circle,watch);
+                this.notice('Location sharing started.');
                 form.reset();
                 await this.refresh();
             } catch (err) { this.error = err.message || 'Could not get your location.'; }
-            finally { this.busy = false; }
+            finally { if (version === consentVersion || this.pending !== 'Stopping sharing…') this.busy = false; }
         },
     };
 }

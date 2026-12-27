@@ -112,7 +112,13 @@ try {
     await click(map,'Use my location');
     await map.getByText(/Route generated at/).waitFor();
     console.log('Offline clearing and recovery passed');
+    await guest.route('**/circles/locations/stop', async route => {
+        await delay(800);
+        await route.continue();
+    });
     await click(guest,'Stop sharing');
+    await guest.getByText('Stopping sharing…',{exact:true}).first().waitFor();
+    await guest.getByText('Location sharing stopped.',{exact:true}).waitFor();
     await map.getByRole('heading',{name:'Alex'}).waitFor({state:'detached',timeout:25000});
     assert.equal(await map.locator('.leaflet-overlay-pane path').count(),0);
     await owner.keyboard.press('Escape');

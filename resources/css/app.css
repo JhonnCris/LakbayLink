@@ -95,6 +95,12 @@
     @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-border-strong bg-surface px-3 text-sm font-semibold text-forest hover:bg-forest-soft;
 }
 
+[x-data="circles"] :is(button, summary):active,
+body:has([x-data="circles"]) #destination-map button:active {
+    filter: brightness(.86);
+    box-shadow: inset 0 0 0 2px currentColor;
+}
+
 #destination-map .lakbay-pin {
     display: grid;
     place-items: center;

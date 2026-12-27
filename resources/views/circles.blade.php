@@ -3,6 +3,10 @@
 @section('content')
 <div class="lakbay-container py-8" x-data="circles" data-user="{{ $id }}" data-url="{{ route('circles.index', [], false) }}"
      x-on:stop-circle.window="act('locations/stop',{circle:$event.detail})">
+    <div x-cloak x-show="busy || feedback" role="status" aria-live="polite" class="pointer-events-none fixed inset-x-3 bottom-5 z-[1200] mx-auto flex w-fit max-w-[90vw] items-center gap-2 rounded-lg bg-evergreen px-4 py-3 text-sm font-semibold text-white shadow-lg">
+        <i aria-hidden="true" class="ph" :class="busy ? 'ph-spinner-gap motion-safe:animate-spin' : 'ph-check-circle'"></i>
+        <span x-text="busy ? pending : feedback"></span>
+    </div>
     <div class="mx-auto max-w-3xl space-y-5 break-words text-sm text-ink [&_input]:min-h-11 [&_input]:w-full [&_input]:rounded-lg [&_input]:border [&_input]:border-border-strong [&_input]:px-3 [&_summary]:cursor-pointer">
         <h1 class="font-serif text-3xl text-evergreen">Travel Circles</h1>
         <p>Plan together in a private group. Joining shares your name. Your location stays private until you choose to share it.</p>
@@ -81,7 +85,7 @@
                                 <input type="checkbox" required name="adult" class="size-5! min-h-5! shrink-0">
                                 I confirm I’m 18 or older.
                             </label>
-                            <button class="map-action" :disabled="busy">Confirm and share</button>
+                            <button class="map-action disabled:opacity-60" :disabled="busy" :aria-busy="busy" x-text="busy ? pending : 'Confirm and share'">Confirm and share</button>
                             <button type="button" class="map-action" x-show="row(circle)" @click="if ($el.form.reportValidity()) act('locations/extend',{circle,minutes:Number($el.form.minutes.value),adult:$el.form.adult.checked,consent:true},'Extend from now using your current precision?')">Extend only</button>
                         </form>
                     </details>
