@@ -1,0 +1,45 @@
+name: Expire Travel Circle data
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '13,43 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lakbay-circle-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    if: github.repository == 'JhonnCris/LakbayLink' && github.ref == 'refs/heads/main' && vars.LAKBAY_CIRCLE_CLEANUP == 'enabled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment: staging-maintenance
+    steps:
+      - name: Purge only rows exposed by the expiry views
+        env:
+          PGHOST: ${{ secrets.MAINTENANCE_HOST }}
+          PGDATABASE: neondb
+          PGUSER: lakbay_maintenance
+          PGPASSWORD: ${{ secrets.MAINTENANCE_PASSWORD }}
+          PGSSLMODE: verify-full
+          PGSSLROOTCERT: /etc/ssl/certs/ca-certificates.crt
+          PGCONNECT_TIMEOUT: '15'
+          PGOPTIONS: '-c statement_timeout=60000 -c lock_timeout=5000'
+        run: |
+          set -eu
+          [[ "$PGHOST" =~ ^ep-[a-z0-9-]+\.[a-z0-9.-]+\.neon\.tech$ && -n "$PGPASSWORD" ]] || exit 1
+          for delay in 0 15 60; do
+            sleep "$delay"
+            if psql -X -w -v ON_ERROR_STOP=1 --single-transaction \
+              -c 'DELETE FROM lakbay_scheduler.expired_circle_locations' \
+              -c 'DELETE FROM lakbay_scheduler.expired_circle_invites' \
+              -c 'DELETE FROM lakbay_scheduler.expired_circle_notices'; then
+              exit 0
+            fi
+          done
+          echo "::error::Circle cleanup failed after three attempts."
+          exit 1
