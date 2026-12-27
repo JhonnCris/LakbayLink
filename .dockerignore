@@ -13,6 +13,7 @@
 !database/migrations/*.php
 !database/seeders/
 !database/seeders/**/*.php
+database/seeders/DemoCatalogSeeder.php
 !lang/
 !lang/**
 !package.json
@@ -26,6 +27,7 @@
 !public/images/**
 !public/favicon.*
 !public/manifest.webmanifest
+!public/notification-worker.js
 !research/
 !research/lakbaylink_master_research.json
 !research/lakbaylink_research_batch09.json

@@ -100,7 +100,8 @@ RUN mkdir -p storage/framework/cache/data storage/framework/sessions storage/fra
     && php artisan package:discover --ansi \
     && composer check-platform-reqs --no-dev \
     && chown -R apache:apache storage bootstrap/cache research/exports \
-    && test -s public/build/manifest.json && test -s public/.htaccess
+    && test -s public/build/manifest.json && test -s public/.htaccess \
+    && test -s public/notification-worker.js && test ! -e database/seeders/DemoCatalogSeeder.php
 
 ENV PORT=10000 PGSSLROOTCERT=/etc/ssl/certs/ca-certificates.crt
 EXPOSE 10000
