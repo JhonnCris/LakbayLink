@@ -6,6 +6,7 @@ use App\Domains\Administration\AuditLogger;
 use App\Domains\Business\BusinessAccess;
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Services\FirebasePush;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Http\RedirectResponse;
@@ -111,6 +112,7 @@ class AuthController extends Controller
 
     public function logout(Request $request): RedirectResponse
     {
+        FirebasePush::forget($request);
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
@@ -187,6 +189,7 @@ class AuthController extends Controller
                         'remember_token' => Str::random(60),
                     ])->save();
                     app(AuditLogger::class)->log('account.password_reset', 'user', $user->id, actorId: $user->id, actorRole: 'user');
+                    DB::table('push_devices')->where('user_id', $user->id)->delete();
                     if (config('session.driver') === 'database') {
                         DB::connection(config('session.connection'))->table(config('session.table', 'sessions'))->where('user_id', $user->id)->delete();
                     }
@@ -218,7 +221,11 @@ class AuthController extends Controller
 
     public function verifyEmail(EmailVerificationRequest $request): RedirectResponse
     {
+        $new = ! $request->user()->hasVerifiedEmail();
         $request->fulfill();
+        if ($new) {
+            FirebasePush::notify($request->user()->id);
+        }
 
         return redirect()->route('account')->with('status', 'Email verified successfully.');
     }

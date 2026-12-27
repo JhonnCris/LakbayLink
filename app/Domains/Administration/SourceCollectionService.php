@@ -6,6 +6,7 @@ use App\Domains\Destinations\CatalogRanges;
 use App\Domains\Destinations\Models\Destination;
 use App\Domains\Destinations\ResearchCity;
 use App\Domains\Shared\Security\SafeUrlValidator;
+use App\Services\FirebasePush;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\DB;
@@ -278,6 +279,9 @@ class SourceCollectionService
             throw new \RuntimeException('No eligible operator evidence.');
         }
 
+        if ($proposedCount > 0 || (! $existingOnly && $extracted > 0)) {
+            FirebasePush::staff(true);
+        }
         DB::table('source_collection_jobs')->where('id', $jobId)->update([
             'status' => 'completed',
             'items_discovered' => $discovered,

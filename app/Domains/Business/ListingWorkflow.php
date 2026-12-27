@@ -8,6 +8,7 @@ use App\Http\Requests\BusinessSubmissionRequest;
 use App\Models\User;
 use App\Notifications\BusinessDecision;
 use App\Notifications\BusinessSubmission;
+use App\Services\FirebasePush;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
@@ -100,6 +101,7 @@ class ListingWorkflow
                             ->where('roles.name', 'admin')->select('role_user.user_id'));
                     })->get();
                 foreach ($recipients as $recipient) {
+                    FirebasePush::notify($recipient->id);
                     try {
                         $recipient->notify(new BusinessSubmission($recipient->id !== $userId));
                     } catch (\Throwable) {
@@ -146,6 +148,7 @@ class ListingWorkflow
             }
             $changes = ['status' => $status, 'feedback' => $input['feedback'], 'reviewer_id' => $reviewer, 'reviewed_at' => now(), 'updated_at' => now(), 'destination_id' => $place?->id];
             if ($status !== 'disputed') {
+                FirebasePush::notify($row->user_id);
                 $changes += ['pending_key' => null, 'proof' => null];
                 if (! $approval) {
                     $changes['photo'] = null;

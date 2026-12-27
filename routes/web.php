@@ -131,6 +131,8 @@ Route::middleware('guest')->group(function () {
 Route::get('/listing-photos/{id}', [BusinessController::class, 'photo'])->whereNumber('id')->name('business.photo');
 Route::middleware('auth')->group(function () {
     Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::post('/notifications/device', [NotificationController::class, 'device'])->middleware('throttle:12,1')->name('notifications.device');
+    Route::delete('/notifications/device', [NotificationController::class, 'forget'])->name('notifications.forget');
     Route::post('/notifications/read', [NotificationController::class, 'read'])->name('notifications.read');
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/email/verify/{id}/{hash}', [AuthController::class, 'verifyEmail'])->middleware(['signed', 'throttle:6,1'])->name('verification.verify');

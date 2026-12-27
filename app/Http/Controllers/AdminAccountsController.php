@@ -42,6 +42,7 @@ class AdminAccountsController extends Controller
             $user->setRememberToken(null);
             $user->saveOrFail();
             DB::table('sessions')->where('user_id', $id)->delete();
+            DB::table('push_devices')->where('user_id', $id)->delete();
             $audit->log('account.'.$action, 'user', $id, ['reason' => $input['reason']], $request);
         });
 

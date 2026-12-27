@@ -1,6 +1,9 @@
 <?php
 
 return [
+    'fcm' => [
+        'credentials' => env('FCM_CREDENTIALS', '/etc/secrets/firebase-fcm.json'),
+    ],
     'wikidata' => [
         'enabled' => env('WIKIDATA_RESEARCH_ENABLED', false),
     ],

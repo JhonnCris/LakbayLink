@@ -3,6 +3,7 @@
 namespace App\Domains\TripPlanning\Models;
 
 use App\Models\User;
+use App\Services\FirebasePush;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -65,5 +66,6 @@ class Itinerary extends Model
             'share_token' => null,
             'share_revoked_at' => now(),
         ])->save();
+        FirebasePush::notify($this->user_id);
     }
 }

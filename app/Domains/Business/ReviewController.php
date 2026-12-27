@@ -5,6 +5,7 @@ namespace App\Domains\Business;
 use App\Domains\Administration\AuditLogger;
 use App\Domains\Destinations\Models\Destination;
 use App\Models\User;
+use App\Services\FirebasePush;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
@@ -77,6 +78,7 @@ class ReviewController
                 abort_unless($owner && $owner->user_id !== $request->user()->id && $owner->revision === (int) $data['revision'], 409);
                 $change = ['revision' => $owner->revision + 1, 'updated_at' => now()];
                 if ($action === 'unpublish') {
+                    FirebasePush::savedPlace($id);
                     DB::table('publication_records')->insert(['destination_id' => $id, 'actor_id' => $request->user()->id, 'from_status' => $place->publication_status, 'to_status' => 'archived', 'reason' => $data['reason'], 'transitioned_at' => now()]);
                     $place->publication_status = 'archived';
                     $place->save();
@@ -94,6 +96,9 @@ class ReviewController
                 $data['previous_owner'] = $owner->user_id;
             }
             $audit->log('business.'.$action, $account ? 'user' : 'destination', $id, $data, $request);
+            if ($recipient = $account ? $id : $owner->user_id) {
+                FirebasePush::notify($recipient);
+            }
         });
 
         return back()->with('status', 'Access decision recorded.');

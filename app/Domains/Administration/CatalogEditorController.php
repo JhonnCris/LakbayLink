@@ -8,6 +8,7 @@ use App\Domains\Destinations\Models\Destination;
 use App\Domains\Destinations\Models\DestinationCategory;
 use App\Domains\Destinations\ResearchCity;
 use App\Http\Controllers\Controller;
+use App\Services\FirebasePush;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -74,6 +75,9 @@ class CatalogEditorController extends Controller
             $place->verification_status = 'unverified';
             $changed = array_keys($place->getDirty());
             $place->save();
+            if ($place->publication_status === 'draft' && $changed) {
+                FirebasePush::staff(true);
+            }
             if ($previousCategory && $previousCategory !== $place->primary_category_id) {
                 $place->categories()->detach($previousCategory);
             }

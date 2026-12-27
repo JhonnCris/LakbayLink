@@ -8,6 +8,7 @@ use App\Domains\Destinations\ResearchCity;
 use App\Domains\Destinations\ReviewedPhotography;
 use App\Domains\Shared\Security\SafeUrlValidator;
 use App\Http\Controllers\Controller;
+use App\Services\FirebasePush;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Artisan;
@@ -187,6 +188,7 @@ class AdminController extends Controller
                 'reason' => $validated['reason'] ?? null,
                 'transitioned_at' => now(),
             ]);
+            FirebasePush::savedPlace($destination->id);
 
             $this->audit->log(
                 "destination.{$toStatus}",

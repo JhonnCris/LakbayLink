@@ -7,6 +7,15 @@ function startNotifications(bell) {
     const badge = bell.querySelector('span');
     const account = bell.dataset.notificationBell;
     const key = 'lakbay.alerts.' + account;
+    const pushKey = 'lakbay.push.' + account;
+    if (!bell.hasAttribute('data-push-active')) {
+        try {
+            if (localStorage.getItem(pushKey)) {
+                localStorage.removeItem(key);
+                localStorage.removeItem(pushKey);
+            }
+        } catch { /* Storage may be disabled. */ }
+    }
     const supported = window.isSecureContext && 'Notification' in window &&
         'serviceWorker' in navigator && 'showNotification' in ServiceWorkerRegistration.prototype;
     let busy = false;
@@ -26,7 +35,9 @@ function startNotifications(bell) {
         }
         button.hidden = false;
         button.textContent = enabled() ? 'Disable device alerts' : 'Enable device alerts';
-        status.textContent = enabled() ? 'Alerts are on for this account on this device.' : 'Alerts are off.';
+        status.textContent = !enabled() ? 'Alerts are off.' : localStorage.getItem(pushKey)
+            ? 'Device alerts are on, including background alerts.'
+            : 'Alerts work while LakbayLink is open. Turn alerts off and on to retry background delivery.';
     }
 
     async function worker() {
@@ -60,7 +71,7 @@ function startNotifications(bell) {
             badge.hidden = !data.count;
             bell.setAttribute('aria-label', 'Notifications, ' + data.count + ' unread');
             latest = data.latest;
-            if (!enabled() || !latest || localStorage.getItem(key) === latest) return;
+            if (!enabled() || localStorage.getItem(pushKey) || !latest || localStorage.getItem(key) === latest) return;
             const registration = await worker();
             if (!enabled() || document.hidden || localStorage.getItem(key) === latest) return;
             await registration.showNotification('LakbayLink', {
@@ -75,19 +86,52 @@ function startNotifications(bell) {
         }
     }
 
+    async function updateDevice(token = null) {
+        const response = await fetch('/notifications/device', {
+            method: token ? 'POST' : 'DELETE',
+            headers: {
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
+                'Content-Type': 'application/json',
+                Accept: 'application/json',
+            },
+            redirect: 'error',
+            body: JSON.stringify({device: token}),
+        });
+        if (response.status !== 204) throw new Error('Device update failed');
+    }
+
+    async function subscribe() {
+        try {
+            const registration = await worker();
+            const {registerPush} = await import('./push.js');
+            const token = await registerPush(registration);
+            if (!enabled()) return;
+            await updateDevice(token);
+            localStorage.setItem(pushKey, String(Date.now()));
+        } catch {
+            localStorage.removeItem(pushKey);
+        }
+        preferences();
+    }
+
     button?.addEventListener('click', async () => {
         button.disabled = true;
         try {
             if (enabled()) {
+                await updateDevice();
+                localStorage.removeItem(pushKey);
                 localStorage.removeItem(key);
+                const registration = await navigator.serviceWorker.getRegistration('/alerts/');
+                await registration?.pushManager?.getSubscription().then(subscription => subscription?.unsubscribe()).catch(() => {});
                 preferences();
             } else if (await Notification.requestPermission() === 'granted') {
                 await worker();
                 localStorage.setItem(key, latest || '');
+                await subscribe();
             }
             preferences();
         } catch {
-            status.textContent = 'Device alerts could not be enabled. Your inbox is still available.';
+            status.textContent = 'Device alerts could not be updated. Check your connection and retry.';
         } finally {
             button.disabled = false;
         }
@@ -97,7 +141,11 @@ function startNotifications(bell) {
     });
     function syncPermission() {
         try {
-            if (supported && Notification.permission !== 'granted') localStorage.removeItem(key);
+            if (supported && Notification.permission !== 'granted') {
+                if (localStorage.getItem(pushKey)) updateDevice().catch(() => {});
+                localStorage.removeItem(pushKey);
+                localStorage.removeItem(key);
+            }
             preferences();
         } catch {
             if (status) status.textContent = 'Device alerts require browser storage.';
@@ -113,5 +161,10 @@ function startNotifications(bell) {
         }).catch(() => {});
     }
     syncPermission();
+    try {
+        if (enabled() && localStorage.getItem(pushKey) && Date.now() - Number(localStorage.getItem(pushKey)) > 86400000) {
+            subscribe();
+        }
+    } catch { /* The inbox also works without browser storage. */ }
     refresh();
 }

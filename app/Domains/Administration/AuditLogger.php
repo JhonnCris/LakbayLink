@@ -2,6 +2,7 @@
 
 namespace App\Domains\Administration;
 
+use App\Services\FirebasePush;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -15,6 +16,9 @@ class AuditLogger
             'action' => $type.'.'.$action,
             'created_at' => now(),
         ]);
+        if ($action === 'failed') {
+            FirebasePush::staff();
+        }
     }
 
     /**

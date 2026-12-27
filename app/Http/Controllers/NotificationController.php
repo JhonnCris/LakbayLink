@@ -2,13 +2,44 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\FirebasePush;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 
 class NotificationController extends Controller
 {
+    public function device(Request $request): Response
+    {
+        abort_unless(FirebasePush::configured(), 503);
+        $token = $request->validate(['device' => ['required', 'string', 'min:32', 'max:4096', 'regex:/^[A-Za-z0-9_:\-]+$/D']])['device'];
+        $fingerprint = hash('sha256', $token);
+        $user = $request->user();
+        abort_if($user->suspended_at, 403);
+        DB::transaction(function () use ($user, $request, $fingerprint, $token): void {
+            DB::table('users')->where('id', $user->id)->lockForUpdate()->first();
+            $devices = DB::table('push_devices')->where('user_id', $user->id);
+            (clone $devices)->where('fingerprint', $request->session()->get('push_device'))->where('fingerprint', '!=', $fingerprint)->delete();
+            abort_if((clone $devices)->where('fingerprint', '!=', $fingerprint)->count() >= 10, 429);
+            DB::table('push_devices')->upsert([[
+                'fingerprint' => $fingerprint, 'user_id' => $user->id,
+                'token' => Crypt::encryptString($token), 'updated_at' => now(),
+            ]], ['fingerprint'], ['user_id', 'token', 'updated_at']);
+        });
+        $request->session()->put('push_device', $fingerprint);
+
+        return response('', 204);
+    }
+
+    public function forget(Request $request): Response
+    {
+        FirebasePush::forget($request);
+
+        return response('', 204);
+    }
+
     public function index(Request $request): Response
     {
         $user = $request->user();
