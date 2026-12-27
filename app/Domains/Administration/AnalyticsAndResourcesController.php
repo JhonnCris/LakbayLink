@@ -5,6 +5,7 @@ namespace App\Domains\Administration;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
@@ -61,7 +62,7 @@ class AnalyticsAndResourcesController extends Controller
                 fputcsv($out, [$key, $value === null ? 'unavailable' : (string) $value, str_contains($key, '_est') ? 'estimated' : 'measured']);
             }
             fclose($out);
-        }, 'lakbaylink-analytics-' . $report['range']['preset'] . '.csv', [
+        }, 'lakbaylink-analytics-'.$report['range']['preset'].'.csv', [
             'Content-Type' => 'text/csv; charset=UTF-8',
         ]);
     }
@@ -69,14 +70,23 @@ class AnalyticsAndResourcesController extends Controller
     public function resources(): View
     {
         $overview = $this->resources->collectOverview();
-        $snapshots = DB::table('resource_usage_snapshots')
-            ->orderByDesc('captured_at')
-            ->limit(24)
-            ->get();
+        $lastRun = DB::table('audit_logs')->where('entity_type', 'maintenance')
+            ->where('actor_role', 'system')->where('action', 'like', 'maintenance.snapshot-resources.%')
+            ->latest('id')->first(['action', 'created_at']);
+        $lastSuccess = DB::table('audit_logs')->where('entity_type', 'maintenance')
+            ->where('actor_role', 'system')->where('action', 'maintenance.snapshot-resources.completed')->max('created_at');
+        $storage = collect($overview['metrics'])->first(fn (array $metric): bool => $metric['service_key'] === 'neon_postgres' && $metric['unit'] === 'MB');
+        $previous = DB::table('resource_usage_snapshots')->where('service_key', 'neon_postgres')
+            ->where('metric_label', $storage['label'])->whereNotNull('used_value')
+            ->where('captured_at', '<=', now()->subDay())->latest('captured_at')->first(['used_value', 'captured_at']);
 
         return view('admin.resources', [
             'overview' => $overview,
-            'snapshots' => $snapshots,
+            'storage' => $storage,
+            'previous' => $previous,
+            'lastSuccess' => $lastSuccess ? Carbon::parse($lastSuccess) : null,
+            'lastRun' => $lastRun,
+            'overdue' => config('circles.enabled') ? DB::table('circle_locations')->where('expires_at', '<=', now()->subMinutes(90))->count() : null,
         ]);
     }
 

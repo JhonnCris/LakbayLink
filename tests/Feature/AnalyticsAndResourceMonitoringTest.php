@@ -26,6 +26,7 @@ class AnalyticsAndResourceMonitoringTest extends TestCase
         $admin = User::factory()->create();
         $roleId = DB::table('roles')->where('name', 'admin')->value('id');
         DB::table('role_user')->insert(['role_id' => $roleId, 'user_id' => $admin->id, 'assigned_at' => now()]);
+
         return $admin;
     }
 
@@ -103,6 +104,26 @@ class AnalyticsAndResourceMonitoringTest extends TestCase
             ->withSession(['admin_mfa_verified' => false])
             ->get('/admin/analytics')
             ->assertRedirect(route('admin.mfa.challenge'));
+    }
+
+    public function test_manual_capture_cannot_hide_an_overdue_or_failed_daily_check(): void
+    {
+        $this->actingAs($this->makeAdmin());
+        $this->get('/admin/resources')->assertSee('No record');
+        $record = static function (string $state, int $hours): void {
+            DB::table('audit_logs')->insert([
+                'entity_type' => 'maintenance', 'actor_role' => 'system',
+                'action' => 'maintenance.snapshot-resources.'.$state,
+                'created_at' => now()->subHours($hours),
+            ]);
+        };
+        $record('completed', 37);
+        $this->post('/admin/resources/snapshot')->assertRedirect();
+        $this->get('/admin/resources')->assertSee('Overdue');
+        $record('completed', 3);
+        $this->get('/admin/resources')->assertSee('Up to date');
+        $record('failed', 1);
+        $this->get('/admin/resources')->assertSee('Last run failed');
     }
 
     public function test_csv_export_and_resource_warning_thresholds_and_config_update(): void
