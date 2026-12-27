@@ -20,7 +20,7 @@ function startNotifications(bell) {
         if (enabled()) timer = setInterval(refresh, 120000);
         if (!button) return;
         if (!supported || Notification.permission === 'denied') {
-            status.textContent = supported ? 'Alerts are blocked in your browser settings.' : 'Device alerts are unavailable in this browser.';
+            status.textContent = supported ? 'Alerts are blocked. Allow notifications for your browser in device settings and for LakbayLink in site settings, then return here.' : 'Device alerts are unavailable in this browser.';
             button.hidden = true;
             return;
         }
@@ -95,11 +95,23 @@ function startNotifications(bell) {
     window.addEventListener('storage', event => {
         if (event.key === key) preferences();
     });
-    try {
-        if (supported && Notification.permission !== 'granted') localStorage.removeItem(key);
-        preferences();
-    } catch {
-        if (status) status.textContent = 'Device alerts require browser storage.';
+    function syncPermission() {
+        try {
+            if (supported && Notification.permission !== 'granted') localStorage.removeItem(key);
+            preferences();
+        } catch {
+            if (status) status.textContent = 'Device alerts require browser storage.';
+        }
     }
+    if (button && supported) {
+        window.addEventListener('focus', syncPermission);
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) syncPermission();
+        });
+        navigator.permissions?.query({name: 'notifications'}).then(permission => {
+            permission.addEventListener('change', syncPermission);
+        }).catch(() => {});
+    }
+    syncPermission();
     refresh();
 }
