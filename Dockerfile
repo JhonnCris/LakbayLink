@@ -138,6 +138,16 @@ printf 'Runtime packages %s, Expat %s\n' "$(apk info -v | LC_ALL=C sort | sha256
 test "${APP_ENV:-}" = production
 test "${APP_DEBUG:-false}" = false
 test -n "${APP_KEY:-}"
+# Render mounts secrets for the startup user. Apache drops privileges before PHP runs.
+if [ -s /etc/secrets/firebase-fcm.json ]; then
+    export FCM_CREDENTIALS=/run/lakbay-fcm.json
+    (umask 077; cp /etc/secrets/firebase-fcm.json "$FCM_CREDENTIALS")
+    chown root:apache "$FCM_CREDENTIALS"
+    chmod 0440 "$FCM_CREDENTIALS"
+    echo 'FCM sender file staged for Apache'
+else
+    echo 'FCM sender file missing; foreground alerts only'
+fi
 # The original service remains available to visitors with device-local trips.
 case "${LAKBAY_ACCESS:-restricted}:${APP_URL:-}" in
 browse:https://lakbaylink-staging-c21.onrender.com|public:https://lakbaylink-staging-c21.onrender.com)
