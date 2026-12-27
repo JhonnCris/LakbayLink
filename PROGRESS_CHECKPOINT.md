@@ -2,7 +2,7 @@
 
 ## Travel Circles v1.1 · 27 December 2026
 
-Feature branch only. The local database has 19 migrations. SQLite regression testing passed 164 tests with four skips. All nine targeted PostgreSQL tests passed, including concurrent updates and migration rollback. Three-user Chromium verification passed. See [acceptance and remaining release gates](docs/TRAVEL_CIRCLES_ACCEPTANCE.md). Keep production disabled pending cleanup scheduling, backup retention review, CI and separate production authorization. Physical Android is unavailable.
+Draft PR #1 only. SQLite passed 165 tests with four skips. All ten targeted PostgreSQL tests passed, including idle cleanup and migration rollback. Neon showed six hours of recovery history, no snapshots and no snapshot schedule. The proposed independent cleanup workflow is gated off. Hosted execution and physical Android remain unverified. See [acceptance evidence and Android protocol](docs/TRAVEL_CIRCLES_ACCEPTANCE.md). Keep production disabled.
 
 ## Firebase background delivery · 27 December 2026
 

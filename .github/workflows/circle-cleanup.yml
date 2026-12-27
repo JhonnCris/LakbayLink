@@ -1,0 +1,57 @@
+name: Expire Travel Circle data
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '13,43 * * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lakbay-circle-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    if: github.repository == 'JhonnCris/LakbayLink' && github.ref == 'refs/heads/main' && vars.LAKBAY_CIRCLE_CLEANUP == 'enabled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    environment: staging-maintenance
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a
+        with:
+          php-version: '8.4'
+          extensions: pdo_pgsql, pgsql, intl, mbstring, xml, bcmath, curl
+          coverage: none
+      - run: composer install --no-dev --no-interaction --prefer-dist --no-plugins --no-scripts
+      - name: Delete expired circle data with bounded retries
+        env:
+          APP_ENV: production
+          APP_DEBUG: 'false'
+          LOG_CHANNEL: 'null'
+          MAIL_MAILER: array
+          DB_CONNECTION: pgsql
+          DB_HOST: ${{ secrets.MAINTENANCE_HOST }}
+          DB_DATABASE: neondb
+          DB_USERNAME: lakbay_maintenance
+          DB_PASSWORD: ${{ secrets.MAINTENANCE_PASSWORD }}
+          DB_SSLMODE: verify-full
+          PGSSLROOTCERT: /etc/ssl/certs/ca-certificates.crt
+          PGCONNECT_TIMEOUT: '15'
+          PGOPTIONS: '-c statement_timeout=60000 -c lock_timeout=5000'
+        run: |
+          set -eu
+          [[ "$DB_HOST" =~ ^ep-[a-z0-9-]+\.[a-z0-9.-]+\.neon\.tech$ && -n "$DB_PASSWORD" ]] || exit 1
+          export APP_KEY="base64:$(openssl rand -base64 32)"
+          for delay in 0 15 60; do
+            sleep "$delay"
+            if php artisan lakbay:expire-circles --no-interaction --quiet; then
+              exit 0
+            fi
+          done
+          echo "::error::Circle cleanup failed after three attempts."
+          exit 1

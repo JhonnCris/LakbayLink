@@ -200,6 +200,31 @@ class TravelCircleTest extends TestCase
         $this->assertDatabaseCount('circle_locations', 0);
     }
 
+    public function test_cleanup_deletes_only_expired_positions_without_viewer_traffic(): void
+    {
+        $owner = User::factory()->create();
+        $this->actingAs($owner);
+        foreach ([15, 30] as $minutes) {
+            $this->postJson('/circles/create', ['name' => "Trip $minutes"])->assertOk();
+            $circle = DB::table('circles')->where('owner_id', $owner->id)->where('name', "Trip $minutes")->value('id');
+            $this->postJson('/circles/locations/start', ['minutes' => $minutes] + $this->position($circle))->assertOk();
+        }
+
+        $this->assertDatabaseCount('circle_locations', 2);
+        $active = DB::table('circle_members')->where('circle_id', $circle)->value('id');
+        $this->travel(16)->minutes();
+        $this->assertDatabaseCount('circle_locations', 2);
+        $this->artisan('lakbay:expire-circles')->assertSuccessful();
+        $this->assertDatabaseCount('circle_locations', 1);
+        $this->assertDatabaseHas('circle_locations', ['member_id' => $active]);
+        $this->artisan('lakbay:expire-circles')->assertSuccessful();
+        $this->assertDatabaseCount('circle_locations', 1);
+        $this->travel(15)->minutes();
+        $this->artisan('lakbay:expire-circles')->assertSuccessful();
+        $this->assertDatabaseCount('circle_locations', 0);
+        $this->assertDatabaseCount('circle_members', 2);
+    }
+
     public function test_expiration_and_account_deletion(): void
     {
         $user = User::factory()->create();
