@@ -55,6 +55,7 @@ function startNotifications(bell) {
         return registration;
     }
 
+    window.addEventListener('inbox-changed', refresh);
     async function refresh() {
         if (busy || document.hidden) return;
         busy = true;

@@ -45,13 +45,13 @@
         {{ __('lakbay.nav.skip_to_content') }}
     </a>
 
-    <header x-data="{ menu: false }" @keydown.escape.window="menu = false" @click.outside="menu = false" class="border-b border-border-subtle bg-canvas/95 backdrop-blur-sm sticky top-0 z-30">
+    <header x-data="{ menu: false }" @keydown.escape.window="menu = false" @click.outside="menu = false" class="border-b border-border-subtle bg-canvas sticky top-0 z-40">
         <div class="lakbay-container flex min-h-16 items-center justify-between gap-1 sm:gap-4">
-            <a href="{{ url('/') }}" class="shrink-0 py-1">
+            <a href="{{ url('/') }}" class="min-w-0 py-1">
                 <x-brand-logo />
             </a>
 
-            <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-2 sm:gap-6 text-[11px] sm:text-sm font-medium text-ink-muted">
+            <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-2 xl:gap-6 text-[11px] sm:text-sm font-medium text-ink-muted">
                 <a href="{{ url('/explore') }}" class="inline-flex min-h-11 items-center hover:text-ink {{ request()->is('explore') ? 'text-ink font-semibold' : '' }}" @if(request()->is('explore')) aria-current="page" @endif>
                     {{ __('lakbay.nav.explore') }}
                 </a>
@@ -66,11 +66,11 @@
                 <div class="relative">
                     <button
                         type="button"
-                        @click="prefsOpen = !prefsOpen; menu = false"
+                        @click="prefsOpen = !prefsOpen; menu = false; $dispatch('close-panels')"
                         :aria-expanded="prefsOpen.toString()"
                         aria-controls="currency-language-popover"
                         aria-label="{{ $activeCurrency }} {{ $activeSymbol }} · {{ $activeLocaleBadge }} — {{ __('lakbay.prefs.button_aria') }}"
-                        class="inline-flex min-h-9 sm:min-h-10 items-center gap-1 rounded-md border border-border-subtle bg-surface px-1.5 sm:px-3 text-xs font-medium text-ink hover:border-border-strong cursor-pointer whitespace-nowrap"
+                        class="inline-flex min-h-11 items-center gap-1 rounded-lg border border-border-subtle bg-surface px-1.5 sm:px-3 text-xs font-medium text-ink hover:border-border-strong cursor-pointer whitespace-nowrap"
                     >
                         <i class="ph ph-globe text-sm text-forest shrink-0" aria-hidden="true"></i>
                         <span class="sm:hidden">{{ $activeLocaleBadge }}</span>
@@ -166,14 +166,7 @@
                     @endauth
                 @else
                 @auth
-                    <a href="{{ route('saved.index') }}" aria-label="{{ __('lakbay.nav.saved') }}" class="inline-flex min-h-9 min-w-9 sm:min-h-10 sm:min-w-10 items-center justify-center rounded-md border border-border-subtle bg-surface px-2 text-ink hover:border-border-strong">
-                        <i class="ph ph-bookmark-simple text-base" aria-hidden="true"></i>
-                    </a>
-                    <a href="{{ route('account') }}" class="inline-flex min-h-9 min-w-9 sm:min-h-10 sm:min-w-10 items-center justify-center gap-1.5 rounded-md border border-border-subtle bg-surface px-2 sm:px-3 text-sm font-medium text-ink hover:border-border-strong whitespace-nowrap">
-                        <span class="sr-only">{{ __('lakbay.nav.account') }}</span>
-                        <i class="ph ph-user text-base" aria-hidden="true"></i>
-                        <span class="hidden sm:inline">{{ \Illuminate\Support\Str::before(auth()->user()->name, ' ') }}</span>
-                    </a>
+                    <x-profile-menu />
                 @else
                     <a class="hidden min-h-10 items-center px-2 text-sm font-semibold text-forest xl:inline-flex" href="{{ route('register') }}">{{ __('lakbay.auth.create_account') }}</a>
                     <a href="{{ route('login', request()->routeIs('home', 'explore', 'compare', 'destinations.show', 'trips.guest', 'info.*') ? ['intended' => request()->fullUrl()] : []) }}" aria-label="{{ __('lakbay.nav.sign_in') }}" class="inline-flex min-h-10 min-w-10 items-center justify-center gap-1.5 rounded-md border border-border-subtle bg-surface px-2.5 sm:px-3 text-sm font-medium text-ink hover:border-border-strong whitespace-nowrap">
@@ -182,10 +175,10 @@
                     </a>
                 @endauth
                 @endif
-                <button type="button" class="grid size-11 cursor-pointer place-items-center rounded-lg text-2xl lg:hidden" aria-controls="mobile-menu" :aria-expanded="menu.toString()" @click="menu = !menu; prefsOpen = false" aria-label="Menu"><i class="ph ph-list" aria-hidden="true"></i></button>
+                <button type="button" class="grid size-11 cursor-pointer place-items-center rounded-lg text-2xl lg:hidden" aria-controls="mobile-menu" :aria-expanded="menu.toString()" @click="menu = !menu; prefsOpen = false; $dispatch('close-panels')" aria-label="Menu"><i class="ph ph-list" aria-hidden="true"></i></button>
             </div>
         </div>
-        <nav id="mobile-menu" x-show="menu" x-cloak @click="menu = false" class="lakbay-container grid border-t border-border-subtle bg-canvas pb-3 text-sm text-evergreen lg:hidden" aria-label="Mobile">
+        <nav id="mobile-menu" @keydown.escape="$el.previousElementSibling.querySelector('[aria-controls=mobile-menu]').focus()" x-show="menu" x-cloak @click="menu = false" class="lakbay-container grid max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-border-subtle bg-canvas pb-3 text-sm text-evergreen lg:hidden" aria-label="Mobile">
             <a class="py-3" href="{{ route('explore') }}">{{ __('lakbay.home.browse') }}</a>
             <a class="py-3" href="{{ route('home') }}#categories">{{ __('lakbay.home.discover') }}</a>
             <a class="py-3" href="{{ route('info.about') }}">{{ __('lakbay.footer.about') }}</a>

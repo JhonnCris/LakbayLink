@@ -58,6 +58,14 @@ class AuthController extends Controller
         return config('app.browse_only') ? redirect()->route('admin.overview') : redirect()->intended(route('trips.index'));
     }
 
+    public function updateProfile(Request $request): RedirectResponse
+    {
+        $profile = $request->validate(['name' => ['required', 'string', 'max:120']]);
+        $request->user()->update($profile);
+
+        return redirect()->route('profile.show')->with('status', 'Profile updated.');
+    }
+
     public function showRegister(): View
     {
         return view('auth.register');

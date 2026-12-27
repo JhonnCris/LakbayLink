@@ -1,18 +1,18 @@
 @extends('layouts.app')
 @section('title', __('business.title'))
 @section('content')
-<div class="lakbay-container space-y-7 py-8 text-ink">
+<div class="lakbay-container ll-business space-y-7 py-8 text-ink">
     <h1 class="font-serif text-3xl">{{ __('business.title') }}</h1>
     <x-email-notice />
     @if($errors->any())<p role="alert" class="text-red-800">{{ $errors->first() }}</p>@endif
-    <details class="border-y border-border-subtle py-4">
+    <details class="ll-card">
         <summary class="cursor-pointer font-semibold">{{ __('business.profile') }} · {{ $user->name }}</summary>
         <form action="{{ route('business.profile') }}" method="post" class="mt-4 flex flex-wrap items-end gap-4">
             @csrf
             @foreach(['name'=>'name','business_contact'=>'contact'] as $field=>$label)
-                <label>{{ __('business.'.$label) }}<input class="block w-full rounded border p-2" name="{{ $field }}" value="{{ old($field,$user->$field) }}" maxlength="120" @required($field==='name')></label>
+                <label>{{ __('business.'.$label) }}<input class="ll-input mt-2" name="{{ $field }}" value="{{ old($field,$user->$field) }}" maxlength="120" @required($field==='name')></label>
             @endforeach
-            <button class="min-h-11 rounded border border-forest px-4">{{ __('business.save') }}</button>
+            <button class="map-action">{{ __('business.save') }}</button>
         </form>
     </details>
     <section class="space-y-4">
@@ -20,7 +20,7 @@
             <label class="min-w-0 flex-1 font-semibold">{{ __('business.search') }}
                 <input type="search" name="q" required class="mt-2 block min-h-11 w-full rounded border bg-surface px-3" value="{{ $query }}">
             </label>
-            <button class="min-h-11 rounded bg-forest px-5 text-white">{{ __('business.find') }}</button>
+            <button class="ll-primary">{{ __('business.find') }}</button>
         </form>
         @if($matches)
             @forelse($matches as $match)

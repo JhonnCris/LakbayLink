@@ -10,8 +10,8 @@
     <title>@yield('title', 'Admin') — LakbayLink Operations</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-[#F3F4F2] text-ink antialiased">
-    <div class="min-h-screen md:grid md:grid-cols-[230px_1fr]">
+<body class="min-h-screen ll-operations bg-canvas text-ink antialiased">
+    <div class="min-h-screen md:grid md:grid-cols-[230px_minmax(0,1fr)]">
         <aside x-data="{ expanded: false }" class="border-b border-border-subtle bg-surface p-4 md:border-b-0 md:border-r">
             <a href="{{ route('admin.overview') }}" class="block">
                 <x-brand-logo />
@@ -31,8 +31,8 @@
                     ['route' => 'admin.resources', 'label' => 'Resource Usage', 'icon' => 'ph-gauge'],
                 ] as $item)
                     <a
-                        href="{{ route($item['route']) }}"
-                        class="inline-flex min-h-10 items-center gap-2 rounded-md px-3 font-medium {{ request()->routeIs($item['route']) ? 'bg-forest-soft text-forest-soft-ink' : 'text-ink-muted hover:bg-canvas hover:text-ink' }}"
+                        href="{{ route($item['route']) }}" @if(request()->routeIs($item['route'])) aria-current="page" @endif
+                        class="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 font-medium {{ request()->routeIs($item['route']) ? 'bg-forest-soft text-forest-soft-ink' : 'text-ink-muted hover:bg-canvas hover:text-ink' }}"
                     >
                         <i class="ph {{ $item['icon'] }} text-base shrink-0" aria-hidden="true"></i>
                         <span>{{ $item['label'] }}</span>
@@ -49,8 +49,8 @@
                     ['route' => 'admin.duplicates', 'label' => 'Duplicate Candidates', 'icon' => 'ph-copy'],
                 ] as $item)
                     <a
-                        href="{{ route($item['route']) }}"
-                        class="inline-flex min-h-10 items-center gap-2 rounded-md px-3 font-medium {{ request()->routeIs($item['route']) ? 'bg-forest-soft text-forest-soft-ink' : 'text-ink-muted hover:bg-canvas hover:text-ink' }}"
+                        href="{{ route($item['route']) }}" @if(request()->routeIs($item['route'])) aria-current="page" @endif
+                        class="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 font-medium {{ request()->routeIs($item['route']) ? 'bg-forest-soft text-forest-soft-ink' : 'text-ink-muted hover:bg-canvas hover:text-ink' }}"
                     >
                         <i class="ph {{ $item['icon'] }} text-base shrink-0" aria-hidden="true"></i>
                         <span>{{ $item['label'] }}</span>
@@ -64,8 +64,8 @@
                     ['route' => 'admin.security', 'label' => 'Security & MFA', 'icon' => 'ph-shield-check'],
                 ] as $item)
                     <a
-                        href="{{ route($item['route']) }}"
-                        class="inline-flex min-h-10 items-center gap-2 rounded-md px-3 font-medium {{ request()->routeIs($item['route']) ? 'bg-forest-soft text-forest-soft-ink' : 'text-ink-muted hover:bg-canvas hover:text-ink' }}"
+                        href="{{ route($item['route']) }}" @if(request()->routeIs($item['route'])) aria-current="page" @endif
+                        class="inline-flex min-h-11 items-center gap-2 rounded-lg px-3 font-medium {{ request()->routeIs($item['route']) ? 'bg-forest-soft text-forest-soft-ink' : 'text-ink-muted hover:bg-canvas hover:text-ink' }}"
                     >
                         <i class="ph {{ $item['icon'] }} text-base shrink-0" aria-hidden="true"></i>
                         <span>{{ $item['label'] }}</span>
@@ -81,9 +81,12 @@
             </div>
         </aside>
 
-        <main class="min-w-0 p-5 sm:p-8">
+        <main class="min-w-0 p-4 sm:p-6 xl:p-8">
             @unless(config('app.browse_only'))
-                <x-notification-bell />
+                <div class="relative z-40 mb-5 flex items-center justify-end gap-2 border-b border-border-subtle pb-3">
+                    <x-notification-bell />
+                    <x-profile-menu />
+                </div>
             @endunless
             @if(config('app.browse_only'))
                 <form method="post" action="{{ route('logout') }}" class="mb-4 text-right">
