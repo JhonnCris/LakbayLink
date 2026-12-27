@@ -1,6 +1,6 @@
 # Travel Circles v1.1 acceptance
 
-27 December 2026 · Feature branch · **Production activation blocked**
+27 December 2026 · Predeployment evidence. See the progress checkpoint for live rollout results.
 
 ## Design and privacy
 
@@ -81,11 +81,15 @@ Use an authorized device and two dedicated verified QA accounts on an isolated H
 5. Minimize, lock, disconnect, reconnect and close the installed PWA in separate trials. Check that stale positions disappear after five minutes without a fix. Confirm no queued replay or silent restart after closure, logout or expiry. Do not assume background GPS.
 6. Compare battery percentage, visible GPS indicator and update counts for equal 30-minute intervals with sharing off, on and screen locked. Match brightness, network and battery-saver settings. Record heat or abnormal drain and verify no further updates after stop. Report measurements without inventing a pass threshold. Restore permissions and remove only the test fixtures.
 
-## Inactive cleanup — Partial
+## Hosted cleanup
 
-The [workflow](../.github/workflows/circle-cleanup.yml) reuses the existing protected maintenance environment and command without contacting Render. It runs at minutes 13 and 43 UTC, retries failures twice and allows manual catch-up. It requires main and an explicit repository variable `LAKBAY_CIRCLE_CLEANUP=enabled`. The switch was enabled for the approved isolated rehearsal on scheduler-only main revision 4c1ed85. Render automatic deployment was verified off.
+The first GitHub slot at 04:13 UTC was still missing after 90 minutes. [Manual run 52060227612](https://github.com/JhonnCris/LakbayLink/actions/runs/52060227612) removed one expired fixture in each table and preserved all active controls. Re-armed at 05:03 UTC. Disabled the GitHub gate before testing Cloudflare.
 
-[Standard public-repository runners](https://docs.github.com/en/billing/concepts/product-billing/github-actions) have no mandatory charge. At 0.25 CU and [five minutes to suspend](https://neon.com/docs/guides/scale-to-zero-guide), 48 isolated wakes per day would use about 31 CU-hours in 31 days before query runtime, retries and other traffic, against 100 included CU-hours. This estimate depends on actual compute size and usage. Check headroom before enabling. [GitHub schedules](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule) can be late or dropped and can be disabled after 60 days without repository activity. Monitor missed runs and quota exhaustion. After a gap, rerun manually and verify zero rows expired as of job start. There is no guaranteed 30-minute deletion bound.
+The owner confirmed Workers Free. The [scheduled Worker](../scripts/circle-expiry.mjs) has no web handler, public subdomain or preview URL. Its dedicated secret authenticates only for DELETE on three filtered views. The batch never follows redirects, retries transient failures twice and logs no coordinates or database payloads. The initial Cloudflare run failed before the request completed. After switching to manual redirect handling, the unattended 06:30 UTC trigger succeeded with zero errors and roughly 1.1 ms CPU. At 06:30:58 UTC each of three tables had one active control left and zero expired rows. The temporary diagnostic schedule was removed. Permanent schedule is 07 and 37 minutes past each hour UTC.
+
+The [backup workflow](../.github/workflows/circle-cleanup.yml) is gated on main and LAKBAY_CIRCLE_CLEANUP=enabled. Its login sees only deletions overdue by 90 minutes through the same views. Every four hours it catches up and fails the check if it recovered any rows. Check Actions failures and Cloudflare invocation history, quota and secret validity, then dispatch manually if needed. A delayed or dropped GitHub run can delay detection. No guaranteed deletion deadline. Expired rows must remain inaccessible immediately.
+
+[Workers Free](https://developers.cloudflare.com/workers/platform/limits/) allows 100,000 daily requests and 10 ms CPU per trigger. At 0.25 CU and five minutes per isolated wake, 48 primary and six backup wakes per day use about 35 CU-hours per 31 days before traffic and retries, within the Neon Free 100 CU-hour allowance. Monitor actual usage. Public GitHub standard runners incur no mandatory fee.
 
 The isolated SQLite and PostgreSQL test `test_cleanup_deletes_only_expired_positions_without_viewer_traffic` created 15- and 30-minute sessions and advanced the application clock without HTTP requests. The table held two rows at minute 16 before the command, one after cleanup, the same active row after retry, then zero after minute 31. Both memberships survived. YAML and Bash syntax passed. Neon reported 2.73 CU-hours since December 25 and a 0.25–2 CU compute range. The Free budget supports the projected idle schedule at minimum compute. Monitor real usage as traffic grows.
 
@@ -93,8 +97,8 @@ The hosted runner performs three atomic DELETE statements on owner-defined secur
 
 ## Release and rollback
 
-- Keep `TRAVEL_CIRCLES` off in production. It defaults on only in local and testing environments. Rebuild the route and configuration caches whenever changing it.
+- Keep `TRAVEL_CIRCLES` off until preactivation checks pass. It defaults on only in local and testing environments. Rebuild the route and configuration caches whenever changing it.
 - Apply the additive migration before enabling routes. Verify database permissions, HTTPS, debugging off, request-body redaction, private responses, quotas and the recovery controls above.
-- `php artisan lakbay:expire-circles` deletes expired positions and invitations and drops notices older than 30 days. Laravel schedules it every minute. Opening the overview also purges expired positions. The existing external daily maintenance workflow does not run this minute schedule. Use the independent workflow above on the existing deployment after approval. Expiration is always enforced independently on reads.
+- `php artisan lakbay:expire-circles` deletes expired positions and invitations and drops notices older than 30 days. Laravel schedules it every minute. Opening the overview also purges expired positions. The existing external daily maintenance workflow does not run this minute schedule. Cloudflare handles unattended expiry independently. Expiration is always enforced independently on reads.
 - To withdraw the feature, disable routes, drain in-flight requests and purge active positions using an approved production procedure before any reactivation. Restore the prior app revision while retaining the additive schema. Rolling back the migration destroys circle data and needs separate authorization.
 - Reproduce with `php artisan test --compact --no-interaction` using the guarded in-memory SQLite configuration. For PostgreSQL use the isolated local `lakbaylink_test` database only, with testing environment and no database URL. Run both circle test files. Set `CIRCLE_METRICS=1` for query-plan output from PHPUnit. Build assets and run `node tests/playwright/verify-circles.mjs` for browser checks.

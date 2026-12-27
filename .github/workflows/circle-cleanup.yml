@@ -3,7 +3,7 @@ name: Expire Travel Circle data
 on:
   workflow_dispatch:
   schedule:
-    - cron: '13,43 * * * *'
+    - cron: '19 */4 * * *'
 
 permissions:
   contents: read
@@ -34,10 +34,14 @@ jobs:
           [[ "$PGHOST" =~ ^ep-[a-z0-9-]+\.[a-z0-9.-]+\.neon\.tech$ && -n "$PGPASSWORD" ]] || exit 1
           for delay in 0 15 60; do
             sleep "$delay"
-            if psql -X -w -v ON_ERROR_STOP=1 --single-transaction \
+            if result=$(psql -X -w -v ON_ERROR_STOP=1 --single-transaction \
               -c 'DELETE FROM lakbay_scheduler.expired_circle_locations' \
               -c 'DELETE FROM lakbay_scheduler.expired_circle_invites' \
-              -c 'DELETE FROM lakbay_scheduler.expired_circle_notices'; then
+              -c 'DELETE FROM lakbay_scheduler.expired_circle_notices'); then
+              if [[ "$GITHUB_EVENT_NAME" == schedule && "$result" =~ DELETE[[:space:]][1-9] ]]; then
+                echo "::error::Recovered overdue circle data. Check Cloudflare Cron Trigger history."
+                exit 1
+              fi
               exit 0
             fi
           done
