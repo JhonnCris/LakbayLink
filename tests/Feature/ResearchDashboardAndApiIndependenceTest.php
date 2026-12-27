@@ -59,6 +59,7 @@ class ResearchDashboardAndApiIndependenceTest extends TestCase
         $response->assertSee('Research &amp; data completeness', false);
         $response->assertSee('1 stale', false);
         $response->assertSee('1 / 125', false);
+        $this->assertGreaterThan(0, $response->viewData('storage')['destinations_files']);
     }
 
     public function test_core_public_workflows_operate_without_external_http_apis(): void

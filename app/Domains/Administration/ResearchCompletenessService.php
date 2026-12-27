@@ -250,8 +250,8 @@ class ResearchCompletenessService
             return 0;
         }
         $count = 0;
-        foreach (glob($dir.DIRECTORY_SEPARATOR.'*.{jpg,jpeg,png,webp}', GLOB_BRACE) ?: [] as $file) {
-            if (is_file($file)) {
+        foreach (glob($dir.DIRECTORY_SEPARATOR.'*') ?: [] as $file) {
+            if (is_file($file) && in_array(strtolower(pathinfo($file, PATHINFO_EXTENSION)), ['jpg', 'jpeg', 'png', 'webp'], true)) {
                 $count++;
             }
         }
