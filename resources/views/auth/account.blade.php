@@ -10,7 +10,6 @@
             <div class="mt-4 divide-y divide-border-subtle">
                 <a href="{{ route('profile.show') }}" class="ll-entry"><x-avatar /> {{ $user->name }}</a>
                 <a href="{{ route('account.security') }}" class="ll-entry"><i class="ph ph-lock-key"></i>Privacy and security</a>
-                <a href="{{ route('notifications.index') }}" class="ll-entry"><i class="ph ph-bell"></i>Notifications and preferences</a>
             </div>
             @unless ($user->hasVerifiedEmail())
                 <p class="mt-3 text-sm">Verify your email to use saved places, private trips and business tools. You can still browse destinations.</p>

@@ -60,7 +60,7 @@ function startNotifications(bell) {
         if (busy || document.hidden) return;
         busy = true;
         try {
-            const response = await fetch(bell.href, {headers: {Accept: 'application/json'}, cache: 'no-store', redirect: 'error'});
+            const response = await fetch(bell.dataset.inboxUrl, {headers: {Accept: 'application/json'}, cache: 'no-store', redirect: 'error'});
             if (!response.ok) return;
             const data = await response.json();
             if (String(data.account) !== account) {

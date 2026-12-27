@@ -40,21 +40,21 @@ class NotificationController extends Controller
         return response('', 204);
     }
 
-    public function index(Request $request): Response
+    public function index(Request $request): Response|RedirectResponse
     {
+        if (! $request->boolean('panel') && ! $request->expectsJson()) {
+            return redirect(route('home').'#notifications');
+        }
+
         $items = $this->items($request);
         $user = $request->user();
         if ($request->boolean('panel')) {
             return response()->view('components.inbox', compact('items'))->header('Cache-Control', 'private, no-store')->header('X-Inbox-Account', (string) $user->id);
         }
-        if ($request->expectsJson()) {
-            $unread = array_filter($items, fn (array $item): bool => $item['unread']);
+        $unread = array_filter($items, fn (array $item): bool => $item['unread']);
 
-            return response(['account' => $user->id, 'count' => count($unread), 'latest' => $unread ? array_key_first($unread) : null])
-                ->header('Cache-Control', 'private, no-store');
-        }
-
-        return response()->view('notifications', compact('items'))->header('Cache-Control', 'private, no-store');
+        return response(['account' => $user->id, 'count' => count($unread), 'latest' => $unread ? array_key_first($unread) : null])
+            ->header('Cache-Control', 'private, no-store');
     }
 
     private function items(Request $request): array

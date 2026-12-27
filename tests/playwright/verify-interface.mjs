@@ -76,6 +76,13 @@ try {
         }
     }
     console.log('Flyouts checked',errors);
+    await p.goto('/notifications');
+    await p.locator('#notice-panel [data-inbox]').waitFor();
+    assert.equal(new URL(p.url()).pathname,'/');
+    await p.locator('#notice-panel summary').click();
+    await p.locator('#notice-panel [data-alert-status]').waitFor();
+    await p.keyboard.press('Escape');
+    await p.goto('/about');
     const panel=p.locator('#notice-panel');
     await p.emulateMedia({reducedMotion:'reduce'});
     await p.route('**/notifications?panel=1',route=>route.abort(),{times:1});
@@ -119,7 +126,7 @@ try {
     console.log('Recent places passed');
     for(const [i,user] of users.entries()){
         const page=i===0?p:await login(user,390);
-        const paths=i===0?['/','/explore',url,'/profile','/account','/account/security','/notifications','/saved','/recent','/trips','/circles']:i===1?['/business']:['/admin','/admin/queue'];
+        const paths=i===0?['/','/explore',url,'/profile','/account','/account/security','/saved','/recent','/trips','/circles']:i===1?['/business']:['/admin','/admin/queue'];
         for(const path of paths){
             const res=await page.goto(path);
             if(!res.ok())errors.push([path,res.status()]);
