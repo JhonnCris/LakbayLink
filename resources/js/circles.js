@@ -1,0 +1,215 @@
+function label(row) {
+    if (!row) return 'Not sharing';
+    const state = row.age > 300 ? 'Unavailable' : row.age > 120 ? 'Location outdated' : row.age > 30 ? 'Delayed' : 'Recently updated';
+    return state + ' · ' + new Date(row.sample).toLocaleTimeString() + ' · ' +
+        (row.approximate ? 'Approximate' : row.accuracy == null ? 'Precise' : 'GPS ±' + Math.ceil(row.accuracy) + ' m');
+}
+
+export default function circles() {
+    const watches = new Map();
+    let consentVersion = 0;
+    let timer, retry = 12000, generation = 0;
+    const halt = id => {
+        const watch = watches.get(id);
+        if (watch) {
+            navigator.geolocation.clearWatch(watch.handle);
+            clearInterval(watch.heartbeat);
+        }
+        watches.delete(id);
+    };
+    return {
+        rows: [], error: '', linkCircle:null, link: '', code: '', preview: null, busy: false, ready: false,
+        init() {
+            this.me = Number(this.$el.dataset.user);
+            this.base = this.$el.dataset.url;
+            this.refresh();
+            const clear = () => {
+                consentVersion++;
+                generation++;
+                clearTimeout(timer);
+                this.rows = [];
+                this.ready = false;
+                this.publish();
+                for (const id of watches.keys()) halt(id);
+            };
+            window.addEventListener('pagehide', clear);
+            window.addEventListener('pageshow', event => { if (event.persisted) this.refresh(); });
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden) {
+                    consentVersion++;
+                    generation++;
+                    clearTimeout(timer);
+                    this.rows = [];
+                    this.ready = false;
+                    this.publish();
+                } else this.refresh();
+            });
+            window.addEventListener('offline', () => {
+                generation++;
+                clearTimeout(timer);
+                this.rows = [];
+                this.ready = false;
+                this.publish();
+            });
+            window.addEventListener('online', () => this.refresh());
+            if (/^#invite=[a-f0-9]{64}$/.test(location.hash)) {
+                this.code = location.hash.slice(8);
+                history.replaceState(history.state, '', location.pathname);
+                this.act('review', {code:this.code});
+            }
+        },
+        async request(path, data) {
+            const response = await fetch(this.base + '/' + path, {
+                method: data ? 'POST' : 'GET', cache:'no-store', redirect:'error',
+                signal:AbortSignal.timeout(10000),
+                headers:{Accept:'application/json','Content-Type':'application/json','X-CSRF-TOKEN':document.querySelector('meta[name=csrf-token]').content},
+                body:JSON.stringify(data),
+            });
+            if (!response.ok) {
+                const body = await response.json().catch(() => ({}));
+                const error = new Error(response.status >= 500 ? 'Service unavailable.' : body.message || 'Please sign in again.');
+                error.status = response.status;
+                throw error;
+            }
+            return response.json();
+        },
+        row(circle, id = this.me) { return this.rows.find(r => r.circle === circle && r.id === id); },
+        status(circle,id) { return this.ready ? label(this.row(circle,id)) : 'Status unavailable'; },
+        remaining(circle) {
+            const row = this.row(circle);
+            return row ? Math.ceil(row.remaining / 60) + ' min left · ' + (watches.has(circle) ? 'Updating on this page' : 'Updates paused. Confirm again to resume.') : '';
+        },
+        publish() {
+            window.dispatchEvent(new CustomEvent('circle-points',{detail:this.points()}));
+        },
+        points() {
+            return this.rows.filter(row => row.lat != null).map(row => ({
+                ...row, slug:'@member-' + row.id, category:'Circle members', member:true,
+                location:label(row), own:row.id === this.me,
+            }));
+        },
+        async refresh() {
+            const token = ++generation;
+            clearTimeout(timer);
+            if (document.hidden || !navigator.onLine) return;
+            const started = Date.now();
+            try {
+                const {locations} = await this.request('locations');
+                if (token !== generation) return;
+                this.rows = locations.filter(r => r.remaining * 1000 > Date.now()-started);
+                this.ready = true;
+                retry = 12000;
+                for (const id of watches.keys()) if (!this.row(id)) halt(id);
+            } catch (err) {
+                if (token !== generation) return;
+                if ([401,403,419].includes(err.status)) for (const id of watches.keys()) halt(id);
+                this.ready = false;
+                this.rows = [];
+                retry = Math.min(retry * 2, 60000);
+            }
+            this.publish();
+            const delay = Math.min(retry,...this.rows.flatMap(r => [r.remaining*1000, r.age < 300 ? (300-r.age)*1000 : Infinity]));
+            timer = setTimeout(() => {
+                if (delay <= retry) {
+                    this.rows = this.rows.filter(r => r.remaining*1000 > delay && (r.age >= 300 || (300-r.age)*1000 > delay));
+                    this.publish();
+                }
+                this.refresh();
+            }, Math.max(100,delay - (Date.now()-started)));
+        },
+        async act(action,data,warning = '') {
+            if ((this.busy && !action.startsWith('locations/stop')) || (warning && !confirm(warning))) return;
+            this.busy = true;
+            this.error = '';
+            try {
+                if (action.startsWith('locations/stop')) consentVersion++;
+                if (action === 'locations/stop-all') for (const id of watches.keys()) halt(id);
+                if (action === 'locations/stop') halt(data.circle);
+                const result = await this.request(action,data);
+                if (action === 'invite') {
+                    this.linkCircle = data.circle;
+                    this.link = location.origin + location.pathname + '#invite=' + result.code;
+                } else if (action === 'review') {
+                    this.preview = {...result,code:data.code};
+                } else if (action.startsWith('locations/') || action === 'block') {
+                    await this.refresh();
+                    if (action === 'block') location.reload();
+                } else location.reload();
+            } catch (err) {
+                this.error = action.startsWith('locations/stop') ? 'Stop was not confirmed. Reconnect and retry immediately.' : err.message;
+                this.preview = null;
+            } finally { this.busy = false; }
+        },
+        async shareLink(copy = false) {
+            try {
+                if (!copy && navigator.share) await navigator.share({title:'Travel Circle',url:this.link});
+                else await navigator.clipboard.writeText(this.link);
+            } catch { this.error = 'Select and copy the invitation link manually.'; }
+        },
+        async start(circle,form,audience) {
+            if (this.busy) return;
+            this.busy = true;
+            this.error = '';
+            const version = ++consentVersion;
+            const consent = {audience, minutes:Number(form.minutes.value), consent:true};
+            const approximate = form.precision.value === 'approximate';
+            const fix = position => {
+                const {latitude,longitude,accuracy} = position.coords;
+                return {circle, approximate, sample:Math.floor(position.timestamp),
+                    latitude:approximate ? Number(latitude.toFixed(2)) : latitude,
+                    longitude:approximate ? Number(longitude.toFixed(2)) : longitude,
+                    accuracy:approximate ? Math.max(800,accuracy) : accuracy};
+            };
+            const options = {enableHighAccuracy:!approximate,timeout:15000,maximumAge:0};
+            try {
+                if (!navigator.geolocation) throw new Error('Location is unavailable on this device.');
+                const position = await new Promise((resolve,reject) => navigator.geolocation.getCurrentPosition(resolve,reject,options));
+                if (document.hidden || version !== consentVersion) return;
+                const first = fix(position);
+                const {key} = await this.request('locations/start',{...first,...consent});
+                if (version !== consentVersion) {
+                    await this.request('locations/stop',{circle});
+                    await this.refresh();
+                    return;
+                }
+                halt(circle);
+                let previous = first, sending = false, failures = 0, next = 0;
+                const watch = {};
+                const send = async position => {
+                    if (document.hidden || !navigator.onLine || sending || watches.get(circle) !== watch || Date.now() < next) return;
+                    const value = fix(position);
+                    const moved = Math.hypot(value.latitude-previous.latitude,value.longitude-previous.longitude)*111000;
+                    if (value.sample-previous.sample < (moved > 100 ? 5000 : moved > 10 ? 12000 : 40000)) return;
+                    sending = true;
+                    try {
+                        await this.request('locations/update',{...value,key});
+                        previous = value;
+                        failures = 0;
+                    } catch (err) {
+                        if (watches.get(circle) !== watch) return;
+                        if ([401,403,409,419].includes(err.status) || ++failures >= 5) {
+                            halt(circle);
+                            this.error = 'Location updates paused. Check your connection and confirm sharing again.';
+                            this.refresh();
+                        } else next = Date.now() + Math.min(60000,5000 * 2 ** failures);
+                    } finally { sending = false; }
+                };
+                const lost = err => {
+                    if (watches.get(circle) !== watch) return;
+                    this.error = 'No new GPS fix. Your previous position may still be visible.';
+                    if (err.code === 1) { halt(circle); this.act('locations/stop',{circle}); }
+                };
+                watch.handle = navigator.geolocation.watchPosition(send,lost,options);
+                watch.heartbeat = setInterval(() => {
+                    if (!document.hidden && navigator.onLine && !sending && Date.now() >= next && Date.now()-previous.sample >= 40000) {
+                        navigator.geolocation.getCurrentPosition(send,lost,{...options,maximumAge:5000});
+                    }
+                },45000);
+                watches.set(circle,watch);
+                form.reset();
+                await this.refresh();
+            } catch (err) { this.error = err.message || 'Could not get your location.'; }
+            finally { this.busy = false; }
+        },
+    };
+}

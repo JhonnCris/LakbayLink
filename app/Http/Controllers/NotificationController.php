@@ -51,6 +51,11 @@ class NotificationController extends Controller
                 ];
             }
         };
+        if (config('circles.enabled')) {
+            foreach (DB::table('circle_notices')->where('user_id', $user->id)->latest('id')->limit(30)->get() as $notice) {
+                $add("circle-$notice->id", $notice->created_at, 'Travel Circles', $notice->message, 'circles.index');
+            }
+        }
 
         $add('verification', $user->getRawOriginal('email_verified_at'), 'Email verified', 'Your email address has been verified.', 'account');
         foreach (DB::table('audit_logs')->where('entity_type', 'user')->where('entity_id', $user->id)->whereIn('action', ['account.password_reset', 'business.suspend', 'business.restore'])->latest()->limit(10)->get(['id', 'action', 'created_at']) as $event) {

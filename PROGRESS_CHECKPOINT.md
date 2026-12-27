@@ -1,5 +1,9 @@
 # LakbayLink — Progress Checkpoint
 
+## Travel Circles v1.1 · 27 December 2026
+
+Feature branch only. The local database has 19 migrations. SQLite regression testing passed 164 tests with four skips. All nine targeted PostgreSQL tests passed, including concurrent updates and migration rollback. Three-user Chromium verification passed. See [acceptance and remaining release gates](docs/TRAVEL_CIRCLES_ACCEPTANCE.md). Keep production disabled pending cleanup scheduling, backup retention review, CI and separate production authorization. Physical Android is unavailable.
+
 ## Firebase background delivery · 27 December 2026
 
 Render Free is live on 109a848 with Firebase Spark, FCM HTTP v1 and 18 migrations. This supersedes the foreground-only limitation below. A real trip update from another session reached the installed Android app both in the background and when fully closed. Tapping the alert opened the matching inbox entry. Opt-out and cleanup passed. See [acceptance evidence](docs/FINAL_ACCEPTANCE_REPORT.md).

@@ -157,3 +157,10 @@ Artisan::command('lakbay:expire-business-evidence', function () {
     $this->info("Expired {$count} business submissions.");
 })->purpose('Purge abandoned ownership evidence after 30 days');
 Schedule::command('lakbay:expire-business-evidence')->daily()->withoutOverlapping();
+
+Artisan::command('lakbay:expire-circles', function (): void {
+    DB::table('circle_locations')->where('expires_at', '<=', now())->delete();
+    DB::table('circle_invites')->where('expires_at', '<=', now())->delete();
+    DB::table('circle_notices')->where('created_at', '<', now()->subDays(30))->delete();
+})->purpose('Remove expired sharing sessions and invitations');
+Schedule::command('lakbay:expire-circles')->everyMinute();

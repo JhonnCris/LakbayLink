@@ -7,6 +7,9 @@
     <div class="mx-auto max-w-xl space-y-6">
         <div class="rounded-lg border border-border-subtle bg-surface p-6">
             <h1 class="font-serif text-2xl font-medium text-ink">Account settings</h1>
+            @if(config('circles.enabled'))
+            <a class="map-action mt-4" href="{{ route('circles.index') }}"><i class="ph ph-users-three" aria-hidden="true"></i> Travel Circles</a>
+            @endif
             <dl class="mt-4 divide-y divide-border-subtle text-sm">
                 <div class="flex justify-between py-2.5">
                     <dt class="text-ink-muted">Name</dt>
@@ -38,7 +41,7 @@
 
         <div class="rounded-lg border border-red-200 bg-surface p-6">
             <h2 class="text-base font-semibold text-ink">Delete account</h2>
-            <p class="mt-1 text-xs text-ink-muted">Permanently removes your account, saved places, and private itineraries.</p>
+            <p class="mt-1 text-xs text-ink-muted">Permanently removes your account, saved places, private itineraries, shared positions and circles you own. Transfer ownership before deleting to keep a circle.</p>
             <form action="{{ route('account.destroy') }}" method="post" class="mt-4 flex flex-wrap items-end gap-3" onsubmit="return confirm('Delete your account and all private trips permanently?')">
                 @csrf
                 @method('DELETE')

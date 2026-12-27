@@ -17,6 +17,8 @@ use App\Domains\TripPlanning\AuthController;
 use App\Domains\TripPlanning\SavedDestinationController;
 use App\Domains\TripPlanning\TripController;
 use App\Http\Controllers\AdminAccountsController;
+use App\Http\Controllers\CircleController;
+use App\Http\Controllers\CircleLocationController;
 use App\Http\Controllers\NotificationController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -87,6 +89,9 @@ Route::view('/privacy', 'info.page', [
     'title' => 'Privacy policy',
     'paragraphs' => [
         'You can explore without registering. A guest shortlist lasts until you close the tab. Guest trip plans stay on your device. An account stores your profile, security information, saved places and private itineraries.',
+        'Travel Circles are private. Members see your name. Only share with people you trust. Sharing is optional and excludes later arrivals until you start a new session. Approximate mode rounds coordinates on your device to a 0.01° grid. Precise mode sends GPS coordinates and accuracy. Members can copy what they see.',
+        'Only the latest position is kept. Updates pause when hidden or closed. Positions disappear after five minutes without updates. Stop sharing in Circles or sign out to remove current positions. Expiry immediately ends access. Cleanup removes expired rows. Backups may retain earlier copies. Blocking hides locations both ways. Account deletion removes memberships, locations and circles you own. Transfer ownership first to preserve a circle.',
+        'Routes are calculated locally. OpenStreetMap tile requests reveal the viewed area and your IP address. Location estimates can be inaccurate. This is not an emergency service.',
         'Business registration is free. Only administrators review private proof. We encrypt proof and remove it on a final decision or in the daily cleanup after 30 days. Redact financial details and unrelated identifiers before uploading.',
         'Approved business contact details and photos are public. Account deletion ends management rights and removes uploaded business images from the active database. Verified listings, decisions and security logs may remain. Audit entries can include actor IDs, IP addresses and browser details.',
         'First-party aggregate analytics use an HMAC-hashed session cookie without storing raw IP addresses, passwords, or private trip notes. You may permanently delete your account and private trips at any time from Account settings.',
@@ -151,6 +156,14 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware(['auth', 'verified:account'])->group(function () {
+    if (config('circles.enabled')) {
+        Route::get('/circles', [CircleController::class, 'index'])->name('circles.index');
+        Route::get('/circles/locations', [CircleLocationController::class, 'index'])->middleware('throttle:30,1,circle-read')->name('circles.locations');
+        Route::post('/circles/locations/{action}', [CircleLocationController::class, 'change'])->whereIn('action', ['start', 'update', 'extend'])->middleware('throttle:180,1,circle-write')->name('circles.sharing');
+        Route::post('/circles/locations/{stopAction}', [CircleLocationController::class, 'change'])->whereIn('stopAction', ['stop', 'stop-all'])->middleware('throttle:60,1,circle-stop')->name('circles.stop');
+        Route::post('/circles/{action}', [CircleController::class, 'change'])->middleware('throttle:12,1,circle-admin')->name('circles.change');
+
+    }
     // Saved places
     Route::get('/saved', [SavedDestinationController::class, 'index'])->name('saved.index');
     Route::post('/api/saved/{slug}/toggle', [SavedDestinationController::class, 'toggle'])->name('saved.toggle');

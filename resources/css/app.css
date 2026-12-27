@@ -106,6 +106,12 @@
     font: 700 14px/1 system-ui, sans-serif;
 }
 
+#destination-map .lakbay-pin.companion {
+    background-color: #285782;
+    border-radius: 35%;
+    font-size: 12px;
+}
+
 #destination-map .lakbay-pin.selected,
 #destination-map .lakbay-pin:focus-visible {
     background-color: var(--color-terracotta-ink);
