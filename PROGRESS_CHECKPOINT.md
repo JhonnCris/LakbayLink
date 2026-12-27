@@ -1,5 +1,9 @@
 # LakbayLink — Progress Checkpoint
 
+## Android alerts resolved · 27 December 2026
+
+Public release e8368ee supersedes the earlier blocked native display result. Android blocked Chrome notifications and the site permission remained denied until allowed separately. The owner saw a real notification from the installed app with a simulated unread response. Fixed stale preferences after returning from settings. Focused browser regression, build and CI passed. The phone loaded the new production bundle and the worker reported one new alert on retest. No fresh permission prompt was observed because permission was granted in settings. Alerts require the app open and visible. QA traveler created and removed 1, retained 0. No remaining QA session, role or reset token. Three existing accounts and 156 destinations preserved.
+
 ## Public accounts live · 27 December 2026
 
 Live recovery passed and public access is active on 97849e5. QA cleanup verified. See [release closure](docs/FINAL_ACCEPTANCE_REPORT.md) for Android limitations and the Sunday observation condition. Earlier browse-only and restricted checkpoints below are historical.
