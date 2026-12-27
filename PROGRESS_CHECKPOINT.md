@@ -1,5 +1,9 @@
 # LakbayLink — Progress Checkpoint
 
+## Firebase background delivery · 27 December 2026
+
+Render Free is live on 109a848 with Firebase Spark, FCM HTTP v1 and 18 migrations. This supersedes the foreground-only limitation below. A real trip update from another session reached the installed Android app both in the background and when fully closed. Tapping the alert opened the matching inbox entry. Opt-out and cleanup passed. See [acceptance evidence](docs/FINAL_ACCEPTANCE_REPORT.md).
+
 ## Android alerts resolved · 27 December 2026
 
 Public release e8368ee supersedes the earlier blocked native display result. Android blocked Chrome notifications and the site permission remained denied until allowed separately. The owner saw a real notification from the installed app with a simulated unread response. Fixed stale preferences after returning from settings. Focused browser regression, build and CI passed. The phone loaded the new production bundle and the worker reported one new alert on retest. No fresh permission prompt was observed because permission was granted in settings. Alerts require the app open and visible. QA traveler created and removed 1, retained 0. No remaining QA session, role or reset token. Three existing accounts and 156 destinations preserved.

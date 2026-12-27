@@ -1,5 +1,20 @@
 # LakbayLink — Final Acceptance Report
 
+## 27 December 2026 · Android background and closed-app delivery
+
+Release 109a848 includes efc5509. Render Free and Firebase Spark, ₱0 mandatory monthly cost. Keep the dedicated sender JSON in the Render secret file firebase-fcm.json. Never commit it. The web process initially returned 503 on device registration. Startup now stages that file outside the web root with root ownership and read access for the Apache group. Registration returned 204 on retest. Migration 18 adds push_devices with encrypted tokens and account deletion cascade. Both release commits passed CI. Local PHP suite passed 156 with 3 skips.
+
+| Expected behavior | Result | Evidence |
+|---|---|---|
+| Show an alert for a new trip-sharing event with the installed app hidden | Pass | With the debugger detached, Android reported the WebAPK hidden. Desktop QA revoked a temporary trip link. Android recorded one new alert and the owner confirmed receipt. |
+| Wake the worker after the app closes | Pass | After dismissal, no LakbayLink pages, WebAPK activities, active alerts or running site worker remained. A second desktop revocation woke the worker and produced an Android notification with no WebAPK activity. |
+| Open the matching inbox entry | Pass | The owner tapped the second alert. The phone opened /notifications in standalone mode and displayed Trip sharing stopped. |
+| Honor opt-out | Pass | DELETE returned 204. Device row, local alert preferences and browser subscription were absent. Another revocation produced no native alert. |
+
+Earlier attempts with provider acceptance alone did not establish display. The passing cases used actual production events. Direct delivery for each other event type, force-stopped Chrome and offline delivery were not tested. Only processes configured with sender credentials can send push. The separate scheduled maintenance runner has no sender secret. Existing inbox and email paths remain. Users with foreground-only preferences can opt in by switching device alerts off and back on.
+
+One production QA account created, one deleted, none retained. Verified no associated device, trip, day, session, role or reset token remained. No QA uploads. Audit history preserved. Three original accounts and 156 destinations remain. Public home, registration, worker and health returned 200. The guest inbox redirected to login.
+
 ## 27 December 2026 · Public accounts activated
 
 Supersedes the earlier browse-only checkpoint. Render confirmed 97849e5 live with public access and the staging password removed. No application or dependency changes. Anonymous home, Explore, registration, login, recovery and health returned 200. Account, admin and business redirected to login. Email verification, staff MFA and vendor review remain in place.
