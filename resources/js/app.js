@@ -1,4 +1,5 @@
 import './notifications';
+import './account-panels';
 import circles from './circles';
 import Alpine from 'alpinejs';
 import destinationMap from './destination-map';

@@ -57,14 +57,7 @@ Route::middleware('throttle:60,1')->group(function () {
 Route::get('/destinations/{slug}', [DiscoveryController::class, 'show'])->name('destinations.show');
 
 // Informational & transparency pages
-Route::view('/about', 'info.page', [
-    'kicker' => 'LakbayLink',
-    'title' => 'About LakbayLink',
-    'paragraphs' => [
-        'Use LakbayLink to find places to visit, eat and stay in Davao City and the Island Garden City of Samal.',
-        'Search in English, Filipino or Bisaya. Compare your options, arrange stops by day and track your budget in Philippine pesos. You can start planning without an account.',
-    ],
-])->name('info.about');
+Route::view('/about', 'info.about')->name('info.about');
 
 Route::view('/how-recommendations-work', 'info.page', [
     'kicker' => 'Transparency',
@@ -88,7 +81,7 @@ Route::view('/privacy', 'info.page', [
     'kicker' => 'Privacy',
     'title' => 'Privacy policy',
     'paragraphs' => [
-        'You can explore without registering. A guest shortlist lasts until you close the tab. Guest trip plans stay on your device. An account stores your profile, security information, saved places and private itineraries.',
+        'You can explore without registering. Verified members can revisit up to 20 places in the current session. Recently viewed stores place IDs only. Remove entries or clear the list under Recently viewed. A guest shortlist lasts until you close the tab. Guest trip plans stay on your device. An account stores your profile, security information, saved places and private itineraries.',
         'Travel Circles are private. Members see your name. To share a live location, you must confirm you are 18 or older. We do not collect your birth date. You can still use ordinary travel features without sharing. Sharing is optional and excludes later arrivals until you start a new session. Approximate mode rounds coordinates on your device to a 0.01° grid. Precise mode sends GPS coordinates and accuracy. We cannot erase screenshots or copies saved by recipients.',
         'The live database stores your latest position. Keep the page open and visible. Background tracking is unreliable and updates pause when the page is hidden or closed. Your position disappears from the map after five minutes without updates. Stop sharing or sign out to delete it. Expiry ends access immediately. A scheduled job deletes expired records, but delays are possible.',
         'Our database provider in Singapore keeps recovery history for up to six hours. Earlier positions may remain recoverable during that window, even after deletion. We cannot remove one position from that history separately.',
@@ -144,6 +137,10 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
     Route::get('/email/verify/{id}/{hash}', [AuthController::class, 'verifyEmail'])->middleware(['signed', 'throttle:6,1'])->name('verification.verify');
     Route::post('/email/verification-notification', [AuthController::class, 'resendVerification'])->middleware('throttle:6,1')->name('verification.send');
+    Route::view('/profile', 'auth.profile')->name('profile.show');
+    Route::view('/profile/edit', 'auth.profile')->name('profile.edit');
+    Route::view('/account/security', 'auth.security')->name('account.security');
+    Route::patch('/profile', [AuthController::class, 'updateProfile'])->middleware('throttle:10,1')->name('profile.update');
     Route::get('/account', [AuthController::class, 'account'])->name('account');
     Route::delete('/account', [AuthController::class, 'destroyAccount'])->name('account.destroy');
 
@@ -167,6 +164,8 @@ Route::middleware(['auth', 'verified:account'])->group(function () {
 
     }
     // Saved places
+    Route::get('/recent', [SavedDestinationController::class, 'index'])->name('recent.index');
+    Route::delete('/recent/{id?}', [SavedDestinationController::class, 'forgetRecent'])->whereNumber('id')->name('recent.destroy');
     Route::get('/saved', [SavedDestinationController::class, 'index'])->name('saved.index');
     Route::post('/api/saved/{slug}/toggle', [SavedDestinationController::class, 'toggle'])->name('saved.toggle');
     Route::post('/api/saved/merge', [SavedDestinationController::class, 'mergeGuest'])->name('saved.merge');

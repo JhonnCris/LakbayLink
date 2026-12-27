@@ -12,7 +12,7 @@ use Illuminate\Notifications\Notifiable;
 
 /** @property list<string>|null $mfa_recovery_codes */
 #[Fillable(['name', 'email', 'password'])]
-#[Hidden(['password', 'remember_token', 'totp_secret', 'mfa_recovery_codes', 'business_contact', 'business_suspended_at'])]
+#[Hidden(['password', 'remember_token', 'totp_secret', 'mfa_recovery_codes', 'business_contact', 'business_suspended_at', 'read_notices', 'founder_portrait'])]
 class User extends Authenticatable implements MustVerifyEmail
 {
     /** @use HasFactory<UserFactory> */

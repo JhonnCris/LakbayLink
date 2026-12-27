@@ -3,6 +3,7 @@
 namespace App\Domains\TripPlanning;
 
 use App\Domains\Destinations\Models\Destination;
+use App\Domains\TripPlanning\Models\Itinerary;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -14,7 +15,8 @@ class SavedDestinationController extends Controller
 {
     public function index(Request $request): View
     {
-        $savedIds = DB::table('saved_destinations')
+        $recent = $request->routeIs('recent.index');
+        $savedIds = $recent ? collect($request->session()->get('recent_places.'.$request->user()->id, [])) : DB::table('saved_destinations')
             ->where('user_id', $request->user()->id)
             ->orderByDesc('saved_at')
             ->pluck('destination_id');
@@ -22,10 +24,11 @@ class SavedDestinationController extends Controller
         $destinations = Destination::query()
             ->with(['city', 'primaryCategory', 'media', 'prices.unit'])
             ->whereIn('id', $savedIds)
-            ->get();
+            ->when($recent, fn ($query) => $query->published())
+            ->get()->sortBy(fn ($place) => $savedIds->search($place->id))->values();
 
         $trips = $request->user()
-            ? \App\Domains\TripPlanning\Models\Itinerary::query()
+            ? Itinerary::query()
                 ->where('user_id', $request->user()->id)
                 ->where('is_archived', false)
                 ->orderByDesc('updated_at')
@@ -34,8 +37,22 @@ class SavedDestinationController extends Controller
 
         return view('saved.index', [
             'destinations' => $destinations,
+            'recent' => $recent,
             'trips' => $trips,
         ]);
+    }
+
+    public function forgetRecent(Request $request, ?int $id = null): RedirectResponse|JsonResponse
+    {
+        $key = 'recent_places.'.$request->user()->id;
+        $ids = $request->session()->get($key, []);
+        $request->session()->put($key, $id ? array_values(array_diff($ids, [$id])) : []);
+
+        if ($request->expectsJson()) {
+            return response()->json(['removed' => true]);
+        }
+
+        return redirect()->route('recent.index')->with('status', $id ? 'Removed from recently viewed.' : 'Viewing history cleared.');
     }
 
     public function toggle(Request $request, string $slug): JsonResponse
@@ -93,7 +110,7 @@ class SavedDestinationController extends Controller
         return response()->json(['merged' => $added]);
     }
 
-    public function destroy(Request $request, string $slug): RedirectResponse
+    public function destroy(Request $request, string $slug): RedirectResponse|JsonResponse
     {
         $dest = Destination::query()->where('slug', $slug)->first();
         if ($dest) {
@@ -101,6 +118,10 @@ class SavedDestinationController extends Controller
                 ->where('user_id', $request->user()->id)
                 ->where('destination_id', $dest->id)
                 ->delete();
+        }
+
+        if ($request->expectsJson()) {
+            return response()->json(['removed' => true]);
         }
 
         return back()->with('status', 'Removed from saved places.');

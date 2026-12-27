@@ -1,0 +1,109 @@
+@theme {
+    --radius-control: .5rem;
+    --radius-panel: .875rem;
+    --shadow-popover: 0 12px 36px #17372c24, 0 2px 6px #17372c0a;
+    --spacing-touch: 2.75rem;
+}
+
+.ll-avatar {
+    @apply inline-grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-forest-soft text-xs font-bold text-forest;
+    img { width: 100%; height: 100%; object-fit: cover; transform: scale(2.1); transform-origin: 50% 3%; }
+}
+.ll-trigger, .ll-panel [data-dismiss], .ll-notice button {
+    @apply inline-flex min-h-touch min-w-touch items-center justify-center gap-2 rounded-control text-sm font-semibold text-ink;
+    &:hover, &[aria-expanded=true] { @apply bg-forest-soft text-forest; }
+}
+.ll-trigger:has(.ll-avatar) { @apply sm:pl-1.5 sm:pr-2; }
+.ll-panel:not([hidden]) {
+    @apply absolute right-0 top-full mt-3 flex flex-col overflow-hidden rounded-panel border border-border-subtle bg-surface text-sm text-ink shadow-popover;
+    width: min(21rem, 94vw);
+    max-height: calc(100dvh - 6rem - env(safe-area-inset-bottom));
+}
+#notice-panel { width: min(25rem, 94vw); }
+.ll-scroll { min-height: 0; overflow: auto; overscroll-behavior: contain; scroll-padding: .5rem; }
+.ll-title { @apply flex shrink-0 items-center gap-3 border-b border-border-subtle px-4 py-3; }
+.ll-title .ll-avatar { @apply size-11; }
+.ll-entry { @apply flex min-h-touch shrink-0 items-center gap-3 rounded-control px-3 py-2 text-left text-sm font-medium; overflow-wrap: anywhere; }
+.ll-entry:hover, .ll-entry[aria-current=page] { @apply bg-forest-soft text-forest; }
+.ll-entry i, .ll-panel [data-dismiss] i, .ll-notice button i { @apply text-xl text-forest; }
+#profile-menu .ll-scroll { padding: .375rem; }
+.ll-filters { @apply flex flex-wrap items-center gap-2 border-b border-border-subtle bg-surface px-3 py-2; }
+.ll-filters button { @apply min-h-touch rounded-control px-2 font-semibold; }
+.ll-filters button[aria-pressed=true] { @apply bg-forest-soft text-forest; }
+.ll-notice:not([hidden]) { @apply flex items-center gap-1 border-b border-border-subtle px-2 py-1 text-sm; }
+.ll-notice a { @apply flex min-w-0 flex-1 items-start gap-3 rounded-control p-2; overflow-wrap: anywhere; }
+.ll-notice a i { @apply grid size-10 shrink-0 place-items-center rounded-full bg-surface-warm text-xl text-forest; }
+.ll-notice[data-unread="1"] a i { @apply bg-forest text-white; }
+.ll-notice[data-unread="1"] strong:after { content:''; @apply ml-2 inline-block size-2 rounded-full bg-terracotta-ink; }
+.ll-notice button:hover, .ll-notice a:hover { @apply bg-forest-soft; }
+.ll-page { @apply mx-auto grid max-w-xl gap-5 px-4 py-8; }
+.ll-back { @apply flex min-h-touch items-center gap-2 text-sm font-semibold text-forest; }
+.ll-page h1 { @apply font-serif text-3xl; }
+.ll-card, [data-inbox] { @apply min-w-0 rounded-panel border border-border-subtle bg-surface p-5; overflow-wrap:anywhere; }
+[data-inbox] { padding: 0; }
+.ll-panel [data-inbox] { border:0; }
+.ll-card .ll-avatar { @apply size-16 text-lg; }
+.ll-input { @apply min-h-touch w-full min-w-0 rounded-control border border-border-strong bg-surface px-3 text-base; }
+.ll-primary { @apply inline-flex min-h-touch items-center justify-center gap-2 rounded-control bg-forest px-4 py-2 text-sm font-semibold text-white hover:bg-evergreen; }
+.ll-results:has(article:not([style*="display: none"])) .ll-no-matches { display:none; }
+.ll-about { max-width: 66rem; padding-block: clamp(2rem,5vw,4rem); }
+.ll-eyebrow { @apply text-xs font-bold uppercase tracking-widest text-terracotta-ink; }
+.ll-intro { @apply mb-8 border-b border-border-strong pb-8; }
+.ll-intro h1 { @apply mb-2 mt-3 font-serif text-4xl text-evergreen sm:text-5xl; }
+.ll-intro p:not(.ll-eyebrow) { @apply mb-5 max-w-2xl text-lg text-ink-muted; }
+.ll-story { @apply grid items-start gap-7 md:grid-cols-[minmax(14rem,1fr)_2fr] md:gap-12; }
+.ll-story figure { @apply overflow-hidden rounded-panel bg-evergreen text-white; }
+.ll-story img { @apply block w-full object-cover; aspect-ratio: 1.4; object-position: 50% 15%; }
+.ll-story figcaption { @apply grid gap-2 p-5 text-sm; }
+.ll-story strong { @apply text-lg; }
+.ll-story h2 { @apply mt-3 font-serif text-3xl text-evergreen; }
+.ll-story div p:not(.ll-eyebrow) { @apply mt-4 leading-7 text-ink; }
+.ll-principles { @apply mt-9 grid gap-6 border-y border-border-strong py-7 text-sm text-ink-muted md:grid-cols-3; }
+.ll-principles i { @apply text-2xl text-forest; }
+.ll-principles h2 { @apply my-2 text-base font-bold text-ink; }
+.ll-principles a { @apply mt-3 inline-block font-semibold text-forest underline underline-offset-4; }
+@media (max-width: 48rem) {
+    .ll-panel:not([hidden]), #notice-panel:not([hidden]) {
+        position: fixed; inset: 4.25rem .5rem auto; margin:0; width:auto;
+        max-height: calc(100dvh - 5rem - env(safe-area-inset-bottom));
+    }
+    header:has([data-flyout]) > div > a:first-child img { max-width:100%; height:auto; max-height:2rem; }
+    .ll-filters { gap:.125rem; padding-inline:.375rem; }
+    .ll-filters button { font-size:.8125rem; }
+    .ll-story figure { max-width:23rem; }
+}
+
+@layer base {
+    :where(button, summary, [role="button"], a[class*="items-center"]) {
+        touch-action: manipulation;
+        transition: background-color .14s, box-shadow .14s, filter .12s;
+    }
+    :where(button:enabled, summary, [role="button"], a[class*="items-center"]):active {
+        filter: brightness(.85);
+        box-shadow: inset 0 0 0 2px currentColor;
+    }
+    button:disabled { cursor: not-allowed; opacity: .65; }
+    button[aria-busy=true] { cursor: progress; }
+    button[aria-busy=true][aria-disabled=true]::after {
+        content: ""; display:inline-block; margin-inline-start:.45rem;
+        width:.9em; height:.9em; border:2px solid currentColor;
+        border-right-color:transparent; border-radius:50%; animation:spin .8s linear infinite;
+    }
+    :where(main, aside, header) form :where(label + input, label + select, label + textarea) { margin-block-start:.375rem; }
+    :where(main, aside) form > :where(input, select, textarea, label) + :where(button, label, .map-action) { margin-block-start:.75rem; }
+    :where(main) table :where(td, th) { padding:.75rem 1rem; text-align:start; }
+    :where(main) table th { @apply bg-forest-soft text-sm font-semibold text-evergreen; }
+    @media (pointer: coarse) {
+        :where(main, header, aside) :where(form button, nav button, nav a, select, input:not([type=checkbox],[type=radio],[type=hidden])) { min-height:var(--spacing-touch); }
+        :where(form input, form select, form textarea) { font-size:1rem; }
+    }
+}
+:where(a,button,summary,input,textarea,select,[tabindex]):focus-visible {
+    outline:2px solid var(--color-evergreen);
+    outline-offset:2px;
+    box-shadow:0 0 0 2px white;
+}
+@media (prefers-reduced-motion: reduce) {
+    button[aria-busy=true][aria-disabled=true]::after { animation:none; }
+    :where(button,summary,[role=button],a) { transition:none; }
+}

@@ -170,6 +170,11 @@ class DiscoveryController extends Controller
     {
         $destination = $this->discovery->findPublishedBySlug($slug);
         $request->attributes->set('viewed_destination', $destination->id);
+        if ($request->user()?->hasVerifiedEmail() && ! $request->prefetch() && ! $request->isMethod('HEAD')) {
+            $key = 'recent_places.'.$request->user()->id;
+            $ids = $request->session()->get($key, []);
+            $request->session()->put($key, array_slice(array_values(array_unique([$destination->id, ...$ids])), 0, 20));
+        }
         $related = $this->discovery->relatedFor($destination, 3);
 
         return view('destinations.show', [

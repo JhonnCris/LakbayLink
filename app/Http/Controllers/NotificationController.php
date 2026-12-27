@@ -42,12 +42,31 @@ class NotificationController extends Controller
 
     public function index(Request $request): Response
     {
+        $items = $this->items($request);
+        $user = $request->user();
+        if ($request->boolean('panel')) {
+            return response()->view('components.inbox', compact('items'))->header('Cache-Control', 'private, no-store')->header('X-Inbox-Account', (string) $user->id);
+        }
+        if ($request->expectsJson()) {
+            $unread = array_filter($items, fn (array $item): bool => $item['unread']);
+
+            return response(['account' => $user->id, 'count' => count($unread), 'latest' => $unread ? array_key_first($unread) : null])
+                ->header('Cache-Control', 'private, no-store');
+        }
+
+        return response()->view('notifications', compact('items'))->header('Cache-Control', 'private, no-store');
+    }
+
+    private function items(Request $request): array
+    {
         $user = $request->user();
         $items = [];
         $add = function (string $key, ?string $at, string $title, string $message, string $route) use (&$items, $user): void {
             if ($at && $at >= $user->getRawOriginal('created_at')) {
-                $items[$key] = compact('at', 'title', 'message', 'route') + [
-                    'unread' => $at > $user->notifications_read_at,
+                $id = hash('sha256', $user->id.'|'.$key.'|'.$at);
+                $read = json_decode($user->read_notices ?? '[]', true);
+                $items[$id] = compact('at', 'title', 'message', 'route') + [
+                    'unread' => $at > $user->notifications_read_at && ! in_array($id, $read, true),
                 ];
             }
         };
@@ -115,19 +134,30 @@ class NotificationController extends Controller
         }
         krsort($items);
         uasort($items, fn (array $a, array $b): int => $b['at'] <=> $a['at']);
-        if ($request->expectsJson()) {
-            $unread = array_filter($items, fn (array $item): bool => $item['unread']);
 
-            return response(['account' => $user->id, 'count' => count($unread), 'latest' => $unread ? hash('sha256', array_key_first($unread).reset($unread)['at']) : null])
-                ->header('Cache-Control', 'private, no-store');
-        }
-
-        return response()->view('notifications', compact('items'))->header('Cache-Control', 'private, no-store');
+        return $items;
     }
 
-    public function read(Request $request): RedirectResponse
+    public function read(Request $request): RedirectResponse|Response
     {
-        $request->user()->forceFill(['notifications_read_at' => now()])->save();
+        $id = $request->validate(['notice' => ['sometimes', 'required', 'string', 'size:64']])['notice'] ?? null;
+        if ($id !== null) {
+            abort_unless(isset($this->items($request)[$id]), 404);
+        }
+        DB::transaction(function () use ($request, $id): void {
+            $user = $request->user()->newQuery()->lockForUpdate()->findOrFail($request->user()->id);
+            if ($id === null) {
+                $user->forceFill(['notifications_read_at' => now(), 'read_notices' => null])->save();
+            } else {
+                $read = json_decode($user->read_notices ?? '[]', true);
+                $read[] = $id;
+                $user->forceFill(['read_notices' => json_encode(array_slice(array_values(array_unique($read)), -256))])->save();
+            }
+            $request->user()->refresh();
+        });
+        if ($request->expectsJson()) {
+            return response('', 204);
+        }
 
         return redirect()->route('notifications.index');
     }
