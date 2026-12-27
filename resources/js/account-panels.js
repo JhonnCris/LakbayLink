@@ -58,7 +58,11 @@ function filterInbox(inbox, filter) {
 document.addEventListener('click', event => {
     const filter = event.target.closest('[data-filter]');
     if (filter?.closest('[data-inbox]')) filterInbox(filter.closest('[data-inbox]'),filter);
-    if (event.target.closest('[data-content] [data-retry]')) loadInbox(event.target.closest('[data-content]'));
+    const retry = event.target.closest('#notice-panel [data-retry]');
+    if (retry) {
+        retry.closest('[data-flyout]').querySelector('[data-dismiss]').focus({preventScroll:true});
+        loadInbox(retry.closest('[data-content]'));
+    }
 });
 
 document.addEventListener('submit', async event => {

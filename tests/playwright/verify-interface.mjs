@@ -76,8 +76,21 @@ try {
         }
     }
     console.log('Flyouts checked',errors);
-    await bell.click();
     const panel=p.locator('#notice-panel');
+    await p.emulateMedia({reducedMotion:'reduce'});
+    await p.route('**/notifications?panel=1',route=>route.abort(),{times:1});
+    await bell.click();
+    await panel.locator('[data-retry]').focus();
+    await p.keyboard.press('Enter');
+    await panel.locator('[data-inbox]').waitFor();
+    assert.ok(await panel.locator('[data-dismiss]').evaluate(el=>el===document.activeElement && getComputedStyle(el).outlineStyle!=='none'));
+    await p.keyboard.press('Escape');
+    assert.ok(await panel.isHidden());
+    await p.keyboard.press('Enter');
+    await panel.locator('[data-inbox]').waitFor();
+    await p.locator('main').click({position:{x:2,y:5}});
+    assert.ok(await panel.isHidden());
+    await bell.click();
     await panel.locator('[data-filter=unread]').click();
     await panel.locator('[data-unread="1"] button').first().click();
     await panel.getByText('Marked as read.').waitFor();
