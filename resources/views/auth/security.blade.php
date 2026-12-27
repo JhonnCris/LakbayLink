@@ -13,7 +13,6 @@
         @if(config('circles.enabled') && auth()->user()->hasVerifiedEmail())
             <a class="ll-entry" href="{{ route('circles.index') }}"><i class="ph ph-map-pin"></i>Manage location sharing</a>
         @endif
-        <a class="ll-entry" href="{{ route('notifications.index') }}"><i class="ph ph-bell"></i>Device alerts</a>
         <p class="pt-4 text-sm text-ink-muted">To reset your password, log out and choose Forgot password on the sign-in page.</p>
     </div>
 </section>

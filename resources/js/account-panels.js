@@ -12,7 +12,7 @@ function close(root, restore = false) {
 async function loadInbox(target) {
     target.innerHTML = '<p role="status" class="p-4">Loading notifications…</p>';
     try {
-        const response = await fetch(bell.href + '?panel=1', {cache:'no-store',redirect:'error'});
+        const response = await fetch(bell.dataset.inboxUrl + '?panel=1', {cache:'no-store',redirect:'error'});
         if (!response.ok || response.headers.get('X-Inbox-Account') !== bell.dataset.notificationBell) throw Error();
         target.innerHTML = await response.text();
         window.dispatchEvent(new Event('inbox-changed'));
@@ -43,6 +43,12 @@ for (const root of panels) {
     for (const type of ['focusin','click']) document.addEventListener(type, event => {
         if (!root.contains(event.target)) close(root);
     });
+}
+
+// Old bookmarks and device notifications still open the header inbox.
+if (bell && location.hash === '#notifications') {
+    history.replaceState(history.state, '', location.pathname + location.search);
+    bell.click();
 }
 
 function filterInbox(inbox, filter) {

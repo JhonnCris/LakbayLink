@@ -111,10 +111,10 @@ class BusinessManagementTest extends TestCase
         $this->review($id, 'revise')->assertRedirect();
         $this->actingAs($this->owner);
         foreach (range(1, 2) as $visit) {
-            $html = $this->get('/notifications')->assertOk()->assertSee('Revision requested')->getContent();
+            $html = $this->get('/notifications?panel=1')->assertOk()->assertSee('Revision requested')->getContent();
             $this->assertSame(1, substr_count($html, "Business request #$id was submitted"));
         }
-        $this->actingAs(User::factory()->create())->get('/notifications')->assertDontSee("Business request #$id");
+        $this->actingAs(User::factory()->create())->get('/notifications?panel=1')->assertDontSee("Business request #$id");
     }
 
     public function test_new_listing_resubmission_requires_a_fresh_decision_and_preserves_history(): void
@@ -123,9 +123,9 @@ class BusinessManagementTest extends TestCase
         $first = $this->submit($this->data());
         Notification::assertSentTo($this->owner, BusinessSubmission::class);
         Notification::assertSentTo($this->admin, BusinessSubmission::class);
-        $this->actingAs($this->admin)->get('/notifications')->assertSee("Submission #$first is awaiting review.");
+        $this->actingAs($this->admin)->get('/notifications?panel=1')->assertSee("Submission #$first is awaiting review.");
         $this->review($first, 'revise')->assertRedirect();
-        $this->actingAs($this->owner)->get('/notifications')->assertSee('Revision requested');
+        $this->actingAs($this->owner)->get('/notifications?panel=1')->assertSee('Revision requested');
         $this->assertDatabaseHas('business_requests', ['id' => $first, 'status' => 'changes_requested', 'proof' => null]);
         $this->actingAs($this->owner)->get('/business/listing?retry='.$first)->assertOk()->assertSee('Example tour desk');
         $second = $this->submit(['description' => 'Guided walking visits'] + $this->data());

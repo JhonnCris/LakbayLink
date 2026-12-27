@@ -18,7 +18,9 @@ class NotificationCenterTest extends TestCase
         $this->postJson('/notifications/read')->assertUnauthorized();
         $user = User::factory()->create();
         $other = User::factory()->create();
-        $this->actingAs($user)->get('/notifications')->assertOk()->assertSee('Email verified')->assertSee('Notification preferences');
+        $this->actingAs($user)->get('/notifications')->assertRedirect(route('home').'#notifications');
+        $this->get('/account')->assertSee('data-alert-setting', false)->assertDontSee('See all notifications')->assertDontSee('Notifications and preferences');
+        $this->get('/notifications?panel=1')->assertOk()->assertSee('Email verified')->assertSee('Mark all as read');
         $this->getJson('/notifications')->assertJsonPath('count', 1);
         $this->post('/notifications/read', ['user_id' => $other->id])->assertRedirect('/notifications');
         $this->getJson('/notifications')->assertJsonPath('count', 0);
@@ -30,10 +32,10 @@ class NotificationCenterTest extends TestCase
         $this->seed(DatabaseSeeder::class);
         $user = User::factory()->create(['mfa_enabled' => true]);
         DB::table('audit_logs')->insert(['action' => 'mailjet.failed', 'entity_type' => 'mailjet', 'actor_role' => 'system', 'created_at' => now()]);
-        $this->actingAs($user)->get('/notifications')->assertDontSee('Email submission failed');
+        $this->actingAs($user)->get('/notifications?panel=1')->assertDontSee('Email submission failed');
         DB::table('role_user')->insert(['user_id' => $user->id, 'role_id' => DB::table('roles')->where('name', 'admin')->value('id'), 'assigned_at' => now()]);
-        $this->get('/notifications')->assertDontSee('Email submission failed');
-        $this->withSession(['admin_mfa_verified' => true])->get('/notifications')->assertSee('Email submission failed');
+        $this->get('/notifications?panel=1')->assertDontSee('Email submission failed');
+        $this->withSession(['admin_mfa_verified' => true])->get('/notifications?panel=1')->assertSee('Email submission failed');
     }
 
     public function test_guest_email_guidance_and_unverified_restrictions(): void
