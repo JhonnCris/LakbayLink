@@ -1,5 +1,13 @@
 # LakbayLink — Progress Checkpoint
 
+## 27 December 2026 · Browse mode restored
+
+Application release 97849e5 is live. This entry supersedes earlier readiness and cleanup counts. Public home, health, Explore and notification worker returned 200, admin redirected (302), registration stayed gated (503) and the deleted QA destination returned 404. Keep registration gated until a controlled QA mailbox reset link is redeemed and login with the new password succeeds. Never use the owner's account for this check.
+
+Production QA accounts created 3, deleted 3, retained 0. Removed three applications, proofs, one destination, trip, bookmark and associated QA access. No remaining operational QA records identified. Required audit and aggregate activity history preserved. Baseline 3 users, 156 destinations and 2 existing applications preserved.
+
+See [acceptance evidence](docs/FINAL_ACCEPTANCE_REPORT.md) for release checks, device coverage and open items.
+
 ## Account notices and alerts · 27 December 2026 Manila
 
 Local release candidate tested with isolated databases. See [acceptance report](docs/FINAL_ACCEPTANCE_REPORT.md). All eight QA messages have Mailjet sent status. Registration confirmed in Gmail Spam. Prior 550 failures remain separate. Do not resend. Keep browsing restrictions until actual verification and recovery links work in the intended environment. Apply the new read timestamp migration through the normal release process before enabling the inbox. No production changes.

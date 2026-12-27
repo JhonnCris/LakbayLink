@@ -1,5 +1,52 @@
 # LakbayLink — Final Acceptance Report
 
+## 27 December 2026 · Browse mode restored
+
+Application release 97849e5 is live. This entry supersedes earlier readiness and cleanup counts. Public home, health, Explore and notification worker returned 200, admin redirected (302), registration stayed gated (503) and the deleted QA destination returned 404. Keep registration gated until a controlled QA mailbox reset link is redeemed and login with the new password succeeds. Never use the owner's account for this check.
+
+Production QA accounts created 3, deleted 3, retained 0. Removed three applications, proofs, one destination, trip, bookmark and associated QA access. No remaining operational QA records identified. Required audit and aggregate activity history preserved. Baseline 3 users, 156 destinations and 2 existing applications preserved.
+
+## Production acceptance · 27 December 2026 Manila
+
+Render Free service lakbaylink-staging-c21 in Cris's workspace deployed [97849e5](https://github.com/JhonnCris/LakbayLink/commit/97849e5) after [CI](https://github.com/JhonnCris/LakbayLink/actions/runs/52030408972). This assessment supersedes earlier incomplete email and device results. No change was needed for rows without a documented correction. Pass applies only to the stated evidence.
+
+| # | Requirement | Result | Evidence, correction and residual effect |
+|---|---|---|---|
+| 1 | Authentication | Blocked in part | Live Android registration, verification and login succeeded. Both QA staff enrolled and passed TOTP. Password reset completed locally, production reset link redemption outstanding. |
+| 2 | Authorization | Pass | Production verifier received 200 for queue and updates and 403 for accounts, business and operations. Verified middleware now guards private trips and bookmarks. |
+| 3 | Validation | Pass | Pending duplicate blocked. Unconverted JPEG rejected and PNG accepted. Server validation remained active. |
+| 4 | Transactions | Pass | Business review transaction and row locks produced one approved ownership, publication and verification. |
+| 5 | Throttling | Blocked in part | Login and registration limited to 10/min, recovery 5/min, selected APIs 60/min. No production saturation test. |
+| 6 | Error handling | Blocked in part | Live research page returned 500. Replaced Alpine-incompatible GLOB_BRACE with extension filtering. Two targeted tests and authenticated live 200 on retest. Cold starts can still delay requests. |
+| 7 | Automation | Pass | SQLite 153 passes plus 3 platform skips, targeted PostgreSQL 39 passes, final CI green. |
+| 8 | Secrets | Pass | Example env templates only tracked. Docker allowlist, public document root and startup debug guard inspected. No secrets in evidence. |
+| 9 | Dependencies | Pass | Two advisories resolved by updating Carbon 3.16.1 to 3.17.0. Production Composer and npm audits clean. |
+| 10 | Migrations | Pass | Rehearsed adding and dropping the nullable read timestamp in restored database. Applied only that migration to Neon. 17 total and web update permission confirmed. |
+| 11 | Logging | Blocked in part | Staff audit entries, operations view and Mailjet events confirmed. No independent uptime alert test. |
+| 12 | Performance | Blocked in part | Representative catalog SQL under 1 ms. Protected requests sometimes took over 10 seconds. No production concurrency benchmark. |
+| 13 | Caching | Blocked in part | Inbox responses private and no-store, static assets fingerprinted. No multi-instance cache exercise. |
+| 14 | API documentation | Blocked in part | Internal routes and test contracts available. No comprehensive external API contract verified. |
+| 15 | Accessibility | Blocked in part | Axe and browser name/contrast checks passed sampled screens. TalkBack untested. |
+| 16 | Responsive UI | Pass | Physical 360 px saved place, trip and inbox plus desktop browser checks. |
+| 17 | Recovery | Blocked in part | Encrypted Windows CurrentUser DPAPI backup of public schema outside Git. Restored locally after excluding Neon-only pg_attver column storage metadata from replay. Recovered 3 users, 156 destinations, 2 applications, 16 pre-release migrations. Not a role, scheduler or offsite backup. |
+| 18 | Rollback | Blocked in part | Render rollback available. Prior code tolerates nullable column. Restore browse mode first, roll back image if needed, retain read timestamps. No live rollback exercise. |
+| 19 | Code review | Pass | Reviewed account routes, business workflow, notification access, research, map, dependencies and Docker runtime. Added worker to allowlist, excluded demo seeder, verified worker HTTP 200. Tests and docs retained outside runtime. |
+| 20 | Security tests | Blocked in part | MFA, role boundaries, verification and ownership tests passed. No independent penetration assessment. |
+| 21 | Relational integrity | Blocked in part | 55 primary, 57 foreign and 24 unique constraints, two checks and no unvalidated constraints. Join tables reviewed. No exhaustive BCNF proof. |
+| 22 | Indexes and plans | Blocked in part | Unique slug scan 0.014 ms, catalog top-N 0.097 ms. Synthetic 100k trip rows, no-match revocation lookup 12.028 ms sequential versus 0.109 ms indexed. No live trips at baseline. Reassess user_id and share_revoked_at index as volume grows. |
+| 23 | Concurrency | Pass | PostgreSQL contention tests and live pending-key duplicate prevention passed. |
+| 24 | Cross-role acceptance | Blocked in part | Live QA traveler and owner used the same registered account. Admin requested changes, owner resubmitted, admin approved, notice appeared and guest detail returned 200 inside restricted window. A subsequent listing revision was rejected and the owner notified. Research proposals left pending. |
+| 25 | Privacy | Pass | Private QA evidence and sessions isolated. No real origin in external handoff or report. Android blocked alert setting respected. |
+| 26 | Integrations | Blocked in part | Owner confirmed all eight QA emails in Gmail Spam. Live signed verification completed. Older 550 rejections remain failures. Sunday automated collection still needs observation. |
+| 27 | CI and deployment | Pass | GitHub CI passed and Render confirmed release. Authenticated research page retested. |
+| 28 | Data accuracy | Blocked in part | 127 published, 27 draft, 2 archived. 98 reviewed markers and 29 search fallbacks. Area centers are not entrances. |
+| 29 | Android | Blocked in part | Chrome search, keyboard, filter, pagination, panning, GPS, driving, walking, manual start, 22 walking steps, native Maps destination handoff, offline/online check, registration, save, trip and mark-read passed. Precise-origin handoff excluded. Zoom not independently measured. Physical denial, filter restoration, TalkBack, installation and native alert display not fully verified. |
+| 30 | Costs | Pass | Existing Free service and local routing preserved. No paid resources added. Idle spin-down and provider limits remain. |
+
+Blocked in part means the observed subchecks have the results shown and the remaining checks lack evidence. Self-service deletion passed locally and remains unverified in production. Research decisions were left to staff on real data. Android follow-up should cover denying GPS then choosing a manual origin, pinch zoom, returning to filtered results, TalkBack, installation and allowing a device alert. Route estimates exclude live traffic and ferry guidance.
+
+## Historical evidence
+
 ## Email and account acceptance · 27 December 2026 Manila
 
 **Production account activation remains blocked.** The eight isolated Mailjet tests used one authorized mailbox, QA subject lines and temporary account data. The provider reported sent for registration, verification resend, password recovery, business submission, revision, approval, rejection and admin review. The recipient confirmed registration in Gmail Spam. Other folder placements remain unconfirmed. The three previous 550 5.7.1 policy rejections were blocked as likely unsolicited mail and were not retried. The current sender configuration and one mailbox cannot establish delivery to all recipients.
