@@ -74,7 +74,7 @@ class CircleLocationController extends Controller
                     abort_unless($session && $session->expires_at > $now->toDateTimeString(), 409, 'Sharing ended.');
                 }
                 if ($action === 'start' || $action === 'extend') {
-                    $request->validate(['minutes' => ['required', 'integer', Rule::in(config('circles.minutes'))], 'consent' => 'accepted']);
+                    $request->validate(['minutes' => ['required', 'integer', Rule::in(config('circles.minutes'))], 'consent' => 'accepted', 'adult' => 'accepted']);
                     $expires = $now->addMinutes($request->integer('minutes'));
                     if ($action === 'extend') {
                         abort_if($expires->greaterThan(CarbonImmutable::parse($session->started_at)->addDay()->endOfSecond()) || $expires->toDateTimeString() <= $session->expires_at, 422, 'Choose a longer duration within 24 hours of starting, or restart sharing.');

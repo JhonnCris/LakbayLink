@@ -14,7 +14,7 @@ class TravelCircleTest extends TestCase
 
     private function position(int $circle): array
     {
-        return ['circle' => $circle, 'audience' => DB::table('circle_members')->where('circle_id', $circle)->max('id'), 'minutes' => 15, 'consent' => true, 'approximate' => true, 'latitude' => 7.12345, 'longitude' => 125.61234, 'sample' => now()->getTimestampMs(), 'accuracy' => 12];
+        return ['circle' => $circle, 'audience' => DB::table('circle_members')->where('circle_id', $circle)->max('id'), 'minutes' => 15, 'consent' => true, 'adult' => true, 'approximate' => true, 'latitude' => 7.12345, 'longitude' => 125.61234, 'sample' => now()->getTimestampMs(), 'accuracy' => 12];
     }
 
     public function test_circle_schema_can_roll_back_and_reapply_without_removing_users(): void
@@ -43,6 +43,7 @@ class TravelCircleTest extends TestCase
         $this->getJson('/circles/locations')->assertExactJson(['locations' => []]);
         $fix = $this->position($circle);
         $this->postJson('/circles/locations/start', ['latitude' => 91] + $fix)->assertUnprocessable();
+        $this->postJson('/circles/locations/start', ['adult' => false] + $fix)->assertUnprocessable();
         $this->postJson('/circles/locations/start', ['consent' => false] + $fix)->assertUnprocessable();
         $key = $this->postJson('/circles/locations/start', $fix)->assertOk()->json('key');
         $this->postJson('/circles/locations/update', compact('key') + $fix)->assertConflict();
@@ -96,9 +97,10 @@ class TravelCircleTest extends TestCase
         $key = $this->postJson('/circles/locations/start', $this->position($circle))->json('key');
         $this->postJson('/circles/locations/start', ['approximate' => false] + $this->position($circle))->assertOk();
         $this->postJson('/circles/locations/update', compact('key') + $this->position($circle))->assertForbidden();
-        $this->postJson('/circles/locations/extend', ['minutes' => 30, 'consent' => true, 'circle' => $circle])->assertOk();
+        $this->postJson('/circles/locations/extend', ['minutes' => 30, 'consent' => true, 'circle' => $circle])->assertUnprocessable();
+        $this->postJson('/circles/locations/extend', ['minutes' => 30, 'consent' => true, 'adult' => true, 'circle' => $circle])->assertOk();
         $this->travel(1)->minutes();
-        $this->postJson('/circles/locations/extend', ['minutes' => 1440, 'consent' => true, 'circle' => $circle])->assertUnprocessable();
+        $this->postJson('/circles/locations/extend', ['minutes' => 1440, 'consent' => true, 'adult' => true, 'circle' => $circle])->assertUnprocessable();
         $this->postJson('/circles/locations/stop-all')->assertOk();
         $this->assertDatabaseCount('circle_locations', 0);
         $this->postJson('/circles/locations/start', $this->position($circle))->assertOk();
@@ -235,7 +237,7 @@ class TravelCircleTest extends TestCase
         $this->getJson('/circles/locations')->assertJsonMissingPath('locations.0.lat');
         $this->travel(10)->minutes();
         $this->getJson('/circles/locations')->assertJsonCount(0, 'locations');
-        $this->postJson('/circles/locations/extend', ['circle' => $circle, 'minutes' => 30, 'consent' => true])->assertConflict();
+        $this->postJson('/circles/locations/extend', ['circle' => $circle, 'minutes' => 30, 'consent' => true, 'adult' => true])->assertConflict();
         $this->artisan('lakbay:expire-circles')->assertSuccessful();
         $this->assertDatabaseCount('circle_locations', 0);
         $this->postJson('/circles/locations/start', $this->position($circle))->assertOk();

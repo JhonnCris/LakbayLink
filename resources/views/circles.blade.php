@@ -56,13 +56,13 @@
                         <h3 class="font-serif text-xl text-forest">{{ $circle->name }}</h3>
                         <p class="text-ink-muted">{{ count($members[$cid]) }} members · Created {{ substr($circle->created_at,0,10) }}</p>
                     </div>
-                    <button class="map-action" @click="$dispatch('open-map',{circle, companions:points()})"><i class="ph ph-map-trifold" aria-hidden="true"></i> Open map</button>
+                    <button class="map-action" data-title="{{ $circle->name }}" data-roster="{{ json_encode($members[$cid]->map(fn ($member) => ['id' => $member->id, 'name' => $member->name])) }}" @click="$dispatch('open-map',{circle, circleName:$el.dataset.title, roster:JSON.parse($el.dataset.roster), viewer:me, companions:points(), sharing:row(circle), sessions:rows, fresh:ready})"><i class="ph ph-map-trifold" aria-hidden="true"></i> Open map</button>
                 </div>
                 <p>{{ $circle->description }}</p>
                 <div class="space-y-2 rounded-lg bg-forest-soft p-3">
                     <p class="font-semibold" x-text="remaining(circle)"></p>
                     <button class="map-action" x-show="row(circle) || !ready" @click="act('locations/stop',{circle})">Stop sharing</button>
-                    <details>
+                    <details id="share-{{ $cid }}">
                         <summary class="py-3 font-semibold text-forest" x-text="row(circle) ? 'Change precision or duration' : 'Share my location'"></summary>
                         <form class="space-y-3" @submit.prevent="start(circle,$el,{{ $members[$cid]->max('membership') }})">
                             <p>Only members listed here for {{ $circle->name }} who are not blocked can see and copy your latest position. Live location sharing works while LakbayLink is active and location access is available. Updates may pause when the app is closed, minimized, or your screen is locked. New members cannot see an existing session. Restart sharing to include them. Your last point can remain visible for up to five minutes, or until you stop or sharing expires.</p>
@@ -76,9 +76,13 @@
                             <label class="block">Location precision
                                 <select class="map-action max-w-full" name="precision"><option value="approximate">Approximate · 1 km grid</option><option value="precise">Precise · GPS coordinates</option></select>
                             </label>
-                            <p>Approximate mode rounds your position on this device. Confirming replaces any existing session for this circle.</p>
+                            <p>Approximate rounds your location on this device. Precise shares your GPS fix and accuracy. Stop anytime. We cannot erase recipients’ screenshots or copies. Access ends at expiry. Recovery history can last up to six hours after deletion.</p>
+                            <label class="flex min-h-11 items-center gap-2 font-medium">
+                                <input type="checkbox" required name="adult" class="size-5! min-h-5! shrink-0">
+                                I confirm I’m 18 or older.
+                            </label>
                             <button class="map-action" :disabled="busy">Confirm and share</button>
-                            <button type="button" class="map-action" x-show="row(circle)" @click="act('locations/extend',{circle,minutes:Number($el.form.minutes.value),consent:true},'Extend from now using your current precision?')">Extend only</button>
+                            <button type="button" class="map-action" x-show="row(circle)" @click="if ($el.form.reportValidity()) act('locations/extend',{circle,minutes:Number($el.form.minutes.value),adult:$el.form.adult.checked,consent:true},'Extend from now using your current precision?')">Extend only</button>
                         </form>
                     </details>
                 </div>

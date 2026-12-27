@@ -63,6 +63,7 @@ try {
     await guest.getByRole('heading',{name:'Samal walk'}).waitFor();
     await click(guest,'Share my location');
     const body = guest.waitForRequest(r=>r.url().endsWith('/locations/start'));
+    await guest.getByRole('checkbox',{name:/18 or older/}).check();
     await click(guest,'Confirm and share');
     assert.equal((await body).postDataJSON().latitude,7.08);
     await guest.getByText(/min left/).first().waitFor();
@@ -76,6 +77,7 @@ try {
     await click(owner,'Share my location');
     await owner.locator('[name=precision]').selectOption('precise');
     await owner.locator('[name=minutes]').selectOption('30');
+    await owner.getByRole('checkbox',{name:/18 or older/}).check();
     await click(owner,'Confirm and share');
     await owner.getByText(/30 min left/).first().waitFor();
     const read = p => p.evaluate(async()=> (await fetch('/circles/locations')).json().then(r=>r.locations));
@@ -89,8 +91,10 @@ try {
     await click(owner,'Open map');
     const map = owner.locator('#destination-map');
     await map.locator('option').filter({hasText:'Alex'}).waitFor({state:'attached'});
-    await map.locator('select[x-ref=selector]').selectOption({label:'Alex'});
+    await map.locator('#place-panel').getByRole('button',{name:/Alex/}).click();
     await map.getByRole('heading',{name:'Alex'}).waitFor();
+    await map.getByRole('button',{name:'Stop sharing my location'}).waitFor();
+    assert.equal(await map.evaluate(el=>el.scrollWidth > el.clientWidth),false);
     await map.locator('.leaflet-container').waitFor();
     await map.locator('button[aria-describedby=location-privacy]').waitFor();
     await click(map,'Use my location');
@@ -104,7 +108,7 @@ try {
     await map.getByRole('heading',{name:'Alex'}).waitFor({state:'detached'});
     await owner.context().setOffline(false);
     await map.locator('option').filter({hasText:'Alex'}).waitFor({state:'attached'});
-    await map.locator('select[x-ref=selector]').selectOption({label:'Alex'});
+    await map.locator('#place-panel').getByRole('button',{name:/Alex/}).click();
     await click(map,'Use my location');
     await map.getByText(/Route generated at/).waitFor();
     console.log('Offline clearing and recovery passed');
@@ -121,6 +125,7 @@ try {
     await third.getByRole('heading',{name:'Samal walk'}).waitFor();
     assert.deepEqual(await read(third),[]);
     await click(third,'Share my location');
+    await third.getByRole('checkbox',{name:/18 or older/}).check();
     await click(third,'Confirm and share');
     await third.getByText(/min left/).first().waitFor();
     assert.equal((await read(guest)).length,2);

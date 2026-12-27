@@ -80,7 +80,7 @@ export default function circles() {
             return row ? Math.ceil(row.remaining / 60) + ' min left · ' + (watches.has(circle) ? 'Updating on this page' : 'Updates paused. Confirm again to resume.') : '';
         },
         publish() {
-            window.dispatchEvent(new CustomEvent('circle-points',{detail:this.points()}));
+            window.dispatchEvent(new CustomEvent('circle-points',{detail:{points:this.points(),sessions:this.rows,ready:this.ready}}));
         },
         points() {
             return this.rows.filter(row => row.lat != null).map(row => ({
@@ -151,7 +151,8 @@ export default function circles() {
             this.busy = true;
             this.error = '';
             const version = ++consentVersion;
-            const consent = {audience, minutes:Number(form.minutes.value), consent:true};
+            if (!form.adult.checked) { this.busy = false; return; }
+            const consent = {audience,adult:true, minutes:Number(form.minutes.value), consent:true};
             const approximate = form.precision.value === 'approximate';
             const fix = position => {
                 const {latitude,longitude,accuracy} = position.coords;

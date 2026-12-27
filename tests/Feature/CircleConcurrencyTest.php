@@ -45,7 +45,7 @@ class CircleConcurrencyTest extends TestCase
             $this->assertEqualsCanonicalizing([200, 404], $results);
             $position = ['latitude' => 7.01, 'longitude' => 125.5, 'accuracy' => 800, 'approximate' => true, 'circle' => $circle];
             $sample = now()->getTimestampMs() - 12000;
-            $key = $this->actingAs($member)->postJson('/circles/locations/start', $position + ['minutes' => 15, 'sample' => $sample, 'consent' => true, 'audience' => DB::table('circle_members')->where('circle_id', $circle)->max('id')])->assertOk()->json('key');
+            $key = $this->actingAs($member)->postJson('/circles/locations/start', $position + ['minutes' => 15, 'sample' => $sample, 'consent' => true, 'adult' => true, 'audience' => DB::table('circle_members')->where('circle_id', $circle)->max('id')])->assertOk()->json('key');
             $fix = $position + ['key' => $key];
             $updates = Concurrency::run([
                 static fn (): int => CircleConcurrencyTest::submit($id, 'update', ['sample' => $sample + 1000] + $fix),
@@ -60,7 +60,7 @@ class CircleConcurrencyTest extends TestCase
             ]);
             $this->assertSame(200, $stop[0]);
             $this->assertContains($stop[1], [200, 409]);
-            $this->getJson('/circles/locations')->assertJsonCount(0,'locations');
+            $this->getJson('/circles/locations')->assertJsonCount(0, 'locations');
         } finally {
             $member->delete();
             $owner->delete();
