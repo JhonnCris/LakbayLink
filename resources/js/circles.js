@@ -25,7 +25,8 @@ export default function circles() {
         watches.delete(id);
     };
     return {
-        rows: [], error: '', linkCircle:null, link: '', code: '', preview: null, busy: false, ready: false,
+        rows: [], error: '', linkCircle:null, link: '', code: '', preview: null, working: false, stopping: false, ready: false,
+        get busy() { return this.working || this.stopping; },
         feedback:'', pending:'',
         notice(message) {
             clearTimeout(noticeTimer);
@@ -136,12 +137,17 @@ export default function circles() {
             }, Math.max(100,delay - (Date.now()-started)));
         },
         async act(action,data,warning = '') {
-            if ((this.busy && (!action.startsWith('locations/stop') || this.pending === 'Stopping sharing…')) || (warning && !confirm(warning))) return;
-            this.busy = true;
+            const stop = action.startsWith('locations/stop');
+            if ((stop ? this.stopping : this.busy) || (warning && !confirm(warning))) return;
+            if (stop) this.stopping = true;
+            else this.working = true;
             this.error = '';
             this.feedback = '';
-            this.pending = action.startsWith('locations/stop') ? 'Stopping sharing…' :
-                action === 'invite' ? 'Creating invitation…' : action === 'review' ? 'Checking invitation…' : 'Saving changes…';
+            if (!stop) this.pending = ({
+                invite:'Creating invitation…', review:'Checking invitation…', remove:'Removing member…',
+                block:'Blocking member…', transfer:'Transferring ownership…', close:'Closing circle…',
+                'locations/extend':'Extending sharing…',
+            })[action] ?? 'Saving changes…';
             try {
                 if (action.startsWith('locations/stop')) consentVersion++;
                 if (action === 'locations/stop-all') for (const id of watches.keys()) halt(id);
@@ -153,6 +159,7 @@ export default function circles() {
                     this.link = location.origin + location.pathname + '#invite=' + result.code;
                 } else if (action === 'review') {
                     this.preview = {...result,code:data.code};
+                    this.notice('Invitation ready to review.');
                 } else if (action.startsWith('locations/')) {
                     this.notice(action === 'locations/extend' ? 'Sharing extended.' :
                         action === 'locations/stop-all' ? 'Sharing stopped in all circles.' : 'Location sharing stopped.');
@@ -162,27 +169,36 @@ export default function circles() {
                     location.reload();
                 }
             } catch (err) {
-                this.error = action.startsWith('locations/stop') ? 'Stop was not confirmed. Reconnect and retry immediately.' : err.message;
+                this.error = action.startsWith('locations/stop') ? 'GPS updates paused here. Stop was not confirmed. Reconnect and retry immediately.' : err.message;
                 this.preview = null;
-            } finally { this.busy = false; }
+            } finally {
+                if (stop) this.stopping = false;
+                else this.working = false;
+            }
         },
         async shareLink(copy = false) {
+            if (this.busy) return;
+            this.working = true;
+            this.error = this.feedback = '';
+            this.pending = copy || !navigator.share ? 'Copying invitation…' : 'Opening share options…';
             try {
                 if (!copy && navigator.share) await navigator.share({title:'Travel Circle',url:this.link});
                 else {
                     await navigator.clipboard.writeText(this.link);
                     this.notice('Invitation link copied.');
                 }
-            } catch { this.error = 'Select and copy the invitation link manually.'; }
+            } catch (err) {
+                if (err.name !== 'AbortError') this.error = 'Select and copy the invitation link manually.';
+            } finally { this.working = false; }
         },
         async start(circle,form,audience) {
             if (this.busy) return;
-            this.busy = true;
+            this.working = true;
             this.error = '';
             this.pending = 'Getting your location…';
             this.feedback = '';
             const version = ++consentVersion;
-            if (!form.adult.checked) { this.busy = false; return; }
+            if (!form.adult.checked) { this.working = false; return; }
             const consent = {audience,adult:true, minutes:Number(form.minutes.value), consent:true};
             const approximate = form.precision.value === 'approximate';
             const fix = position => {
@@ -242,8 +258,12 @@ export default function circles() {
                 this.notice('Location sharing started.');
                 form.reset();
                 await this.refresh();
-            } catch (err) { this.error = err.message || 'Could not get your location.'; }
-            finally { if (version === consentVersion || this.pending !== 'Stopping sharing…') this.busy = false; }
+            } catch (err) {
+                this.error = err.code === 1
+                    ? 'Location permission denied. To share, allow location for this site and confirm again.'
+                    : err.message || 'Could not get your location. Please retry.';
+            }
+            finally { this.working = false; }
         },
     };
 }

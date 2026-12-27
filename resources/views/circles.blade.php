@@ -5,7 +5,7 @@
      x-on:stop-circle.window="act('locations/stop',{circle:$event.detail})">
     <div x-cloak x-show="busy || feedback" role="status" aria-live="polite" class="pointer-events-none fixed inset-x-3 bottom-5 z-[1200] mx-auto flex w-fit max-w-[90vw] items-center gap-2 rounded-lg bg-evergreen px-4 py-3 text-sm font-semibold text-white shadow-lg">
         <i aria-hidden="true" class="ph" :class="busy ? 'ph-spinner-gap motion-safe:animate-spin' : 'ph-check-circle'"></i>
-        <span x-text="busy ? pending : feedback"></span>
+        <span x-text="stopping ? 'Stopping sharing…' : busy ? pending : feedback"></span>
     </div>
     <div class="mx-auto max-w-3xl space-y-5 break-words text-sm text-ink [&_input]:min-h-11 [&_input]:w-full [&_input]:rounded-lg [&_input]:border [&_input]:border-border-strong [&_input]:px-3 [&_summary]:cursor-pointer">
         <h1 class="font-serif text-3xl text-evergreen">Travel Circles</h1>
@@ -15,7 +15,7 @@
             <p x-cloak x-show="error" role="alert" class="p-2 text-terracotta-ink" x-text="error"></p>
             <div x-show="!ready || rows.some(r => r.id === me)" class="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-forest p-3 text-white">
                 <span x-text="ready ? 'Sharing active · ' + rows.filter(r => r.id === me).length + ' circle(s)' : 'Check sharing before leaving'"></span>
-                <button class="map-action" @click="act('locations/stop-all',{})">Stop all sharing</button>
+                <button :disabled="stopping" class="map-action text-red-800! border-red-300!" @click="act('locations/stop-all',{})">Stop all sharing</button>
             </div>
         </div>
         <div class="grid gap-3 sm:grid-cols-2">
@@ -24,30 +24,36 @@
                 <form class="mt-3 space-y-3" @submit.prevent="act('create',Object.fromEntries(new FormData($el)))">
                     <label class="block">Circle name<input required name="name" maxlength="80"></label>
                     <label class="block">Description (optional)<input name="description" maxlength="400"></label>
-                    <button class="map-action">Save</button>
-                    <button type="reset" class="map-action" @click="$el.closest('details').open=false">Cancel</button>
+                    <div class="flex flex-wrap gap-3">
+                        <button :disabled="busy" class="map-action">Save</button>
+                        <button :disabled="busy" type="reset" class="map-action" @click="$el.closest('details').open=false">Cancel</button>
+                    </div>
                 </form>
             </details>
             <details class="rounded-lg border border-border-subtle bg-surface p-4">
                 <summary class="font-semibold text-forest">Join circle</summary>
                 <form class="mt-3 space-y-3" @submit.prevent="act('review',{code:code.split('#invite=').pop()})">
                     <label class="block">Invitation link or code<input x-model.trim="code" required autocomplete="off"></label>
-                    <button class="map-action">Review invitation</button>
+                    <button :disabled="busy" class="map-action">Review invitation</button>
                 </form>
             </details>
         </div>
         <template x-if="preview">
-            <section class="space-y-2 rounded-lg bg-forest-soft p-4">
+            <section class="space-y-3 rounded-lg bg-forest-soft p-4">
                 <p x-text="preview.inviter + ' invited you to ' + preview.name + ' · Expires ' + preview.expires + ' {{ config('app.timezone') }}'"></p>
-                <button class="map-action" @click="act('accept',{code:preview.code})">Accept</button>
-                <button class="map-action" @click="act('decline',{code:preview.code})">Decline</button>
+                <div class="flex flex-wrap gap-3">
+                    <button :disabled="busy" class="map-action" @click="act('accept',{code:preview.code})">Accept</button>
+                    <button :disabled="busy" class="map-action" @click="act('decline',{code:preview.code})">Decline</button>
+                </div>
             </section>
         </template>
         @foreach($pending as $invitation)
-            <section class="space-y-2 rounded-lg bg-forest-soft p-4">
+            <section class="space-y-3 rounded-lg bg-forest-soft p-4">
                 <p>{{ $invitation->inviter }} invited you to <strong>{{ $invitation->name }}</strong> · Expires {{ $invitation->expires_at }} {{ config('app.timezone') }}</p>
-                <button class="map-action" @click="act('accept',{invite:{{ $invitation->id }}})">Accept</button>
-                <button class="map-action" @click="act('decline',{invite:{{ $invitation->id }}})">Decline</button>
+                <div class="flex flex-wrap gap-3">
+                    <button :disabled="busy" class="map-action" @click="act('accept',{invite:{{ $invitation->id }}})">Accept</button>
+                    <button :disabled="busy" class="map-action" @click="act('decline',{invite:{{ $invitation->id }}})">Decline</button>
+                </div>
             </section>
         @endforeach
         <h2 class="font-serif text-2xl">My circles</h2>
@@ -63,9 +69,9 @@
                     <button class="map-action" data-title="{{ $circle->name }}" data-roster="{{ json_encode($members[$cid]->map(fn ($member) => ['id' => $member->id, 'name' => $member->name])) }}" @click="$dispatch('open-map',{circle, circleName:$el.dataset.title, roster:JSON.parse($el.dataset.roster), viewer:me, companions:points(), sharing:row(circle), sessions:rows, fresh:ready})"><i class="ph ph-map-trifold" aria-hidden="true"></i> Open map</button>
                 </div>
                 <p>{{ $circle->description }}</p>
-                <div class="space-y-2 rounded-lg bg-forest-soft p-3">
+                <div class="space-y-3 rounded-lg bg-forest-soft p-3">
                     <p class="font-semibold" x-text="remaining(circle)"></p>
-                    <button class="map-action" x-show="row(circle) || !ready" @click="act('locations/stop',{circle})">Stop sharing</button>
+                    <button :disabled="stopping" class="map-action text-red-800! border-red-300!" x-show="row(circle) || !ready" @click="act('locations/stop',{circle})">Stop sharing</button>
                     <details id="share-{{ $cid }}">
                         <summary class="py-3 font-semibold text-forest" x-text="row(circle) ? 'Change precision or duration' : 'Share my location'"></summary>
                         <form class="space-y-3" @submit.prevent="start(circle,$el,{{ $members[$cid]->max('membership') }})">
@@ -85,8 +91,10 @@
                                 <input type="checkbox" required name="adult" class="size-5! min-h-5! shrink-0">
                                 I confirm I’m 18 or older.
                             </label>
-                            <button class="map-action disabled:opacity-60" :disabled="busy" :aria-busy="busy" x-text="busy ? pending : 'Confirm and share'">Confirm and share</button>
-                            <button type="button" class="map-action" x-show="row(circle)" @click="if ($el.form.reportValidity()) act('locations/extend',{circle,minutes:Number($el.form.minutes.value),adult:$el.form.adult.checked,consent:true},'Extend from now using your current precision?')">Extend only</button>
+                            <div class="flex flex-wrap gap-3">
+                                <button class="map-action disabled:opacity-60" :disabled="busy" :aria-busy="busy">Confirm and share</button>
+                                <button :disabled="busy" type="button" class="map-action" x-show="row(circle)" @click="if ($el.form.reportValidity()) act('locations/extend',{circle,minutes:Number($el.form.minutes.value),adult:$el.form.adult.checked,consent:true},'Extend from now using your current precision?')">Extend only</button>
+                            </div>
                         </form>
                     </details>
                 </div>
@@ -99,13 +107,15 @@
                             @if($id !== $member->id)
                                 <details>
                                     <summary class="py-3 font-semibold text-forest">Manage</summary>
-                                    @unless($blocks->has($member->id))
-                                        <button class="map-action" @click="act('block',{circle,target},'Hide your locations from each other across all circles?')">Block</button>
-                                    @endunless
-                                    @if($owner)
-                                        <button class="map-action" @click="act('remove',{circle,target},'Remove this member and their location?')">Remove</button>
-                                        <button class="map-action" @click="act('transfer',{circle,target},'Transfer ownership and revoke pending invites?')">Transfer ownership</button>
-                                    @endif
+                                    <div class="flex flex-wrap gap-3">
+                                        @unless($blocks->has($member->id))
+                                            <button :disabled="busy" class="map-action text-red-800! border-red-300!" @click="act('block',{circle,target},'Hide your locations from each other across all circles?')">Block</button>
+                                        @endunless
+                                        @if($owner)
+                                            <button :disabled="busy" class="map-action text-red-800! border-red-300!" @click="act('remove',{circle,target},'Remove this member and their location?')">Remove</button>
+                                            <button :disabled="busy" class="map-action" @click="act('transfer',{circle,target},'Transfer ownership and revoke pending invites?')">Transfer ownership</button>
+                                        @endif
+                                    </div>
                                 </details>
                             @endif
                         </li>
@@ -114,34 +124,38 @@
                 @if($owner)
                     <details @toggle="if (!$el.open) link=''">
                         <summary class="py-3 font-semibold text-forest">Invite members · {{ count($outgoing[$cid] ?? []) }} pending</summary>
-                        <form class="space-y-2" @submit.prevent="act('invite',{circle,email:$el.email.value})">
-                            <label>Registered email<input type="email" required name="email"></label>
-                            <button class="map-action">Create private invitation</button>
+                        <form class="space-y-3" @submit.prevent="act('invite',{circle,email:$el.email.value})">
+                            <label class="block">Registered email<input type="email" required name="email"></label>
+                            <button :disabled="busy" class="map-action">Create private invitation</button>
                         </form>
-                        <div x-show="link && linkCircle === circle" class="mt-2 space-y-2">
+                        <div x-show="link && linkCircle === circle" class="mt-2 space-y-3">
                             <input aria-label="Invitation link" readonly :value="link" @focus="$el.select()">
-                            <button class="map-action" @click="shareLink(true)">Copy link</button>
-                            <button class="map-action" @click="shareLink()">Share</button>
-                            <button class="map-action" @click="location.reload()">Done</button>
+                            <div class="flex flex-wrap gap-3">
+                                <button :disabled="busy" class="map-action" @click="shareLink(true)">Copy link</button>
+                                <button :disabled="busy" class="map-action" @click="shareLink()">Share</button>
+                                <button :disabled="busy" class="map-action" @click="location.reload()">Done</button>
+                            </div>
                         </div>
                         @foreach($outgoing[$cid] ?? [] as $invite)
-                            <p class="mt-2">{{ $invite->name }} · {{ $invite->expires_at }} {{ config('app.timezone') }}
-                                <button class="map-action" @click="act('revoke',{circle,invite:{{ $invite->id }}})">Revoke</button>
+                            <p class="mt-3 flex flex-wrap items-center gap-3">{{ $invite->name }} · {{ $invite->expires_at }} {{ config('app.timezone') }}
+                                <button :disabled="busy" class="map-action text-red-800! border-red-300!" @click="act('revoke',{circle,invite:{{ $invite->id }}})">Revoke</button>
                             </p>
                         @endforeach
                     </details>
                     <details>
                         <summary class="py-3 font-semibold text-forest">Edit circle</summary>
-                        <form class="space-y-2" @submit.prevent="act('edit',{circle,...Object.fromEntries(new FormData($el))})">
-                            <label>Name<input required name="name" maxlength="80" value="{{ $circle->name }}"></label>
-                            <label>Description<input name="description" maxlength="400" value="{{ $circle->description }}"></label>
-                            <button class="map-action">Save</button>
-                            <button type="reset" class="map-action" @click="$el.closest('details').open=false">Cancel</button>
+                        <form class="space-y-3" @submit.prevent="act('edit',{circle,...Object.fromEntries(new FormData($el))})">
+                            <label class="block">Name<input required name="name" maxlength="80" value="{{ $circle->name }}"></label>
+                            <label class="block">Description<input name="description" maxlength="400" value="{{ $circle->description }}"></label>
+                            <div class="flex flex-wrap gap-3">
+                                <button :disabled="busy" class="map-action">Save</button>
+                                <button :disabled="busy" type="reset" class="map-action" @click="$el.closest('details').open=false">Cancel</button>
+                            </div>
                         </form>
-                        <button class="map-action mt-3" @click="act('close',{circle},'Permanently close this circle and remove all locations?')">Close circle</button>
+                        <button :disabled="busy" class="map-action text-red-800! border-red-300! mt-3" @click="act('close',{circle},'Permanently close this circle and remove all locations?')">Close circle</button>
                     </details>
                 @else
-                    <button class="map-action" @click="act('leave',{circle},'Leave and remove your shared location?')">Leave circle</button>
+                    <button :disabled="busy" class="map-action text-red-800! border-red-300!" @click="act('leave',{circle},'Leave and remove your shared location?')">Leave circle</button>
                 @endif
             </section>
         @empty
@@ -150,7 +164,7 @@
         <h2 class="font-serif text-xl">Location privacy</h2>
         <p>Blocking hides both locations across all circles. Unblocking restores visibility during active sessions. <a class="underline" href="{{ route('info.privacy') }}">Privacy policy</a></p>
         @forelse($blocks as $blocked => $name)
-            <p>{{ $name }} <button class="map-action" @click="act('unblock',{target:{{ $blocked }}})">Unblock</button></p>
+            <p class="flex flex-wrap items-center gap-3">{{ $name }} <button :disabled="busy" class="map-action" @click="act('unblock',{target:{{ $blocked }}})">Unblock</button></p>
         @empty
             <p>No blocked users.</p>
         @endforelse

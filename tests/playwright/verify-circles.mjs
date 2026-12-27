@@ -55,6 +55,19 @@ try {
     await click(owner,'Save');
     await owner.getByRole('heading',{name:'Samal walk'}).waitFor();
     await owner.locator('summary').filter({hasText:'Invite members'}).click();
+    for (const [width,height] of [[320,560],[720,360],[1200,820],[390,820]]) {
+        await owner.setViewportSize({width,height});
+        const spacing = await owner.getByLabel('Registered email').evaluate(input => {
+            const field = input.getBoundingClientRect();
+            const action = input.form.querySelector('button').getBoundingClientRect();
+            return {
+                gap: action.top - field.bottom,
+                height: action.height,
+                overflow: document.documentElement.scrollWidth - innerWidth,
+            };
+        });
+        assert.ok(spacing.gap >= 12 && spacing.height >= 44 && spacing.overflow <= 0, JSON.stringify(spacing));
+    }
     await owner.getByLabel('Registered email').fill(users[1].email);
     await click(owner,'Create private invitation');
     await owner.getByLabel('Invitation link',{exact:true}).waitFor();
@@ -64,6 +77,14 @@ try {
     await click(guest,'Share my location');
     const body = guest.waitForRequest(r=>r.url().endsWith('/locations/start'));
     await guest.getByRole('checkbox',{name:/18 or older/}).check();
+    await guest.evaluate(() => {
+        navigator.geolocation.getCurrentPosition = (_,reject) => {
+            delete navigator.geolocation.getCurrentPosition;
+            reject({code:1});
+        };
+    });
+    await click(guest,'Confirm and share');
+    await guest.getByText(/Location permission denied/).waitFor();
     await click(guest,'Confirm and share');
     assert.equal((await body).postDataJSON().latitude,7.08);
     await guest.getByText(/min left/).first().waitFor();
@@ -113,11 +134,18 @@ try {
     await map.getByText(/Route generated at/).waitFor();
     console.log('Offline clearing and recovery passed');
     await guest.route('**/circles/locations/stop', async route => {
+        await route.abort();
+    }, {times:1});
+    await click(guest,'Stop sharing');
+    await guest.getByText(/Stop was not confirmed/).waitFor();
+    assert.equal(await guest.getByText('Location sharing stopped.',{exact:true}).isVisible(),false);
+    await guest.route('**/circles/locations/stop', async route => {
         await delay(800);
         await route.continue();
     });
     await click(guest,'Stop sharing');
     await guest.getByText('Stopping sharing…',{exact:true}).first().waitFor();
+    assert.ok(await guest.getByText('Stop sharing',{exact:true}).first().isDisabled());
     await guest.getByText('Location sharing stopped.',{exact:true}).waitFor();
     await map.getByRole('heading',{name:'Alex'}).waitFor({state:'detached',timeout:25000});
     assert.equal(await map.locator('.leaflet-overlay-pane path').count(),0);
