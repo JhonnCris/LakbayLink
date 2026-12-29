@@ -1,6 +1,14 @@
 # LakbayLink
 
-LakbayLink helps travelers find places in Davao City and the Island Garden City of Samal. Explore accepts English, Filipino and Cebuano searches. Travelers can compare places, save a shortlist and plan a trip by day. Guest drafts stay in the browser until the traveler chooses to save a trip to an account.
+Planning a day in Davao City or Samal? Search in English, Filipino or Cebuano, compare places and build an itinerary one stop at a time.
+
+[Try planning a day trip](https://jhonncrislerlazar.onrender.com/work/lakbaylink/) · [Architecture guide](docs/ARCHITECTURE.md)
+
+## Where does a draft go?
+
+Your draft stays in the browser until you sign in and save it. The [trip controller](app/Domains/TripPlanning/TripController.php) merges the stops inside a database transaction. It locks the user record so two saves for one traveler run in sequence.
+
+See how places are ranked in the [recommendation engine](app/Domains/Recommendation/RecommendationEngine.php) and its [ranking tests](tests/Feature/RecommendationEngineTest.php).
 
 The Laravel 13 application reads discovery and trip data from PostgreSQL. Blade, Alpine.js and Tailwind CSS provide the interface. Vite builds the assets. Research tools run separately. Browsing works without a places API key. The optional map needs network access and coordinates.
 
