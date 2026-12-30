@@ -20,6 +20,7 @@ use App\Http\Controllers\AdminAccountsController;
 use App\Http\Controllers\CircleController;
 use App\Http\Controllers\CircleLocationController;
 use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\PrivateComplaintController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -43,6 +44,13 @@ Route::get('/sitemap.xml', function () {
 
 // Public discovery (zero registration required)
 Route::get('/', [DiscoveryController::class, 'home'])->name('home');
+Route::post('/privacy/analytics', function (Request $request) {
+    $choice = $request->validate(['choice' => 'required|string|in:accept,reject'])['choice'];
+    $response = $request->expectsJson() ? response()->json(['choice' => $choice]) : redirect()->route('info.privacy');
+    $response->cookie('ll_analytics', $choice, 90 * 1440, '/', null, $request->isSecure(), true, false, 'Lax');
+
+    return $choice === 'reject' ? $response->withoutCookie('ll_vid') : $response;
+})->name('info.analytics');
 Route::post('/preferences', [PreferencesController::class, 'update'])->name('preferences.update');
 Route::get('/my-trips', [TripController::class, 'guest'])->name('trips.guest');
 
@@ -77,39 +85,14 @@ Route::view('/information-verification', 'info.page', [
     ],
 ])->name('info.verification');
 
-Route::view('/privacy', 'info.page', [
-    'kicker' => 'Privacy',
-    'title' => 'Privacy policy',
-    'paragraphs' => [
-        'You can explore without registering. Verified members can revisit up to 20 places in the current session. Recently viewed stores place IDs only. Remove entries or clear the list under Recently viewed. A guest shortlist lasts until you close the tab. Guest trip plans stay on your device. An account stores your profile, security information, saved places and private itineraries.',
-        'Travel Circles are private. Members see your name. To share a live location, you must confirm you are 18 or older. We do not collect your birth date. You can still use ordinary travel features without sharing. Sharing is optional and excludes later arrivals until you start a new session. Approximate mode rounds coordinates on your device to a 0.01° grid. Precise mode sends GPS coordinates and accuracy. We cannot erase screenshots or copies saved by recipients.',
-        'The live database stores your latest position. Keep the page open and visible. Background tracking is unreliable and updates pause when the page is hidden or closed. Your position disappears from the map after five minutes without updates. Stop sharing or sign out to delete it. Expiry ends access immediately. A scheduled job deletes expired records, but delays are possible.',
-        'Our database provider in Singapore keeps recovery history for up to six hours. Earlier positions may remain recoverable during that window, even after deletion. We cannot remove one position from that history separately.',
-        'Only share with people you trust. If you are unsure, ask a trusted adult before sharing. Blocking hides locations both ways. Deleting your account removes your memberships, positions and circles you own. Transfer ownership first to preserve a circle.',
-        'Routes are calculated locally. OpenStreetMap tile requests reveal the viewed area and your IP address. Location estimates can be inaccurate. This is not an emergency service.',
-        'Business registration is free. Only administrators review private proof. We encrypt proof and remove it on a final decision or in the daily cleanup after 30 days. Redact financial details and unrelated identifiers before uploading.',
-        'Approved business contact details and photos are public. Account deletion ends management rights and removes uploaded business images from the active database. Verified listings, decisions and security logs may remain. Audit entries can include actor IDs, IP addresses and browser details.',
-        'First-party aggregate analytics use an HMAC-hashed session cookie without storing raw IP addresses, passwords, or private trip notes. You may permanently delete your account and private trips at any time from Account settings.',
-    ],
-])->name('info.privacy');
+Route::view('/privacy', 'info.page', ['notice' => 'privacy'])->name('info.privacy');
 
-Route::view('/terms', 'info.page', [
-    'kicker' => 'Terms',
-    'title' => 'Terms of use',
-    'paragraphs' => [
-        'LakbayLink is an informational discovery and trip-planning tool. It does not process bookings, payments, or transport reservations.',
-        'Displayed prices are informational estimates with explicit pricing units and do not constitute confirmed booking quotes.',
-    ],
-])->name('info.terms');
+Route::view('/terms', 'info.page', ['notice' => 'terms'])->name('info.terms');
 
-Route::view('/report-issue', 'info.page', [
-    'kicker' => 'Accuracy',
-    'title' => 'Report incorrect information',
-    'paragraphs' => [
-        'If a place has closed or changed its hours or prices, tell us which listing needs a correction. Include a link to a public announcement or the operator’s website if you have one.',
-        'Reports on GitHub are public and require a GitHub account. Leave out personal details, private documents, account information and security issues.',
-    ],
-])->name('info.report');
+Route::post('/report-issue/private', [PrivateComplaintController::class, 'store'])
+    ->middleware('throttle:5,60,private-complaints-')->name('info.complaints.store');
+
+Route::view('/report-issue', 'info.page', ['notice' => 'report'])->name('info.report');
 
 // Optional read-only shared itinerary (unindexed, unguessable token)
 Route::get('/shared/{token}', [TripController::class, 'viewShared'])
@@ -203,6 +186,8 @@ Route::prefix('admin')
         });
         Route::get('/', [AdminController::class, 'overview'])->name('overview');
         Route::middleware(BusinessAccess::class.':admin')->group(function () {
+            Route::get('/complaints', [PrivateComplaintController::class, 'index'])->name('complaints');
+            Route::post('/complaints/{id}', [PrivateComplaintController::class, 'resolve'])->whereNumber('id')->name('complaints.resolve');
             Route::get('/accounts', [AdminAccountsController::class, 'index'])->name('accounts');
             Route::post('/accounts/{id}', [AdminAccountsController::class, 'control'])->whereNumber('id')->middleware('throttle:15,1')->name('accounts.control');
             Route::get('/operations', [AdminAccountsController::class, 'operations'])->name('operations');

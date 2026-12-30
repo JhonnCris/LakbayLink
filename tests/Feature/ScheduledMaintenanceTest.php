@@ -50,6 +50,22 @@ class ScheduledMaintenanceTest extends TestCase
         $this->assertDatabaseHas('audit_logs', ['action' => 'maintenance.snapshot-resources.completed']);
     }
 
+    public function test_audit_cleanup_preserves_only_the_latest_expired_photo_outcome(): void
+    {
+        $this->freezeTime();
+        $old = ['created_at' => now()->subMonthsNoOverflow(12), 'ip_address' => '192.0.2.1', 'user_agent' => 'Test browser', 'actor_role' => 'admin'];
+        $logs = DB::table('audit_logs');
+        $logs->insert(['entity_type' => 'user', 'action' => 'account.password_reset'] + $old);
+        $logs->insert(['entity_type' => 'photo-a', 'action' => 'photography.reject'] + $old);
+        $id = $logs->insertGetId(['entity_type' => 'photo-a', 'action' => 'photography.approve', 'changes' => '{"reason":"private"}'] + $old);
+        $logs->insert(['entity_type' => 'user', 'action' => 'account.password_reset', 'created_at' => now()] + $old);
+        $this->artisan('lakbay:prune-audit')->assertSuccessful();
+        $this->artisan('lakbay:prune-audit')->assertSuccessful();
+        $this->assertDatabaseCount('audit_logs', 2);
+        $this->assertDatabaseHas('audit_logs', ['id' => $id, 'action' => 'photography.approve', 'changes' => null, 'ip_address' => null, 'user_agent' => null, 'actor_role' => null]);
+        $this->assertDatabaseHas('audit_logs', ['entity_type' => 'user', 'ip_address' => '192.0.2.1']);
+    }
+
     public function test_overlap_fails_without_running_any_task(): void
     {
         $store = Cache::store('database')->getStore();

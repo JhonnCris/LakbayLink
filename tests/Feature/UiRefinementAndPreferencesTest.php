@@ -173,6 +173,19 @@ class UiRefinementAndPreferencesTest extends TestCase
         $this->assertStringContainsString('Confirm important details directly with the establishment before your visit.', $homeHtml);
     }
 
+    public function test_privacy_choices_and_notices_follow_the_selected_language(): void
+    {
+        foreach (['en', 'fil', 'ceb'] as $locale) {
+            $this->withSession(['lakbay_locale' => $locale])->get('/register')->assertOk()
+                ->assertSee(__('privacy.adult', [], $locale))->assertSee(__('privacy.reject', [], $locale));
+            foreach (['privacy', 'terms', 'report-issue'] as $page) {
+                $key = $page === 'report-issue' ? 'report' : $page;
+                $this->assertTrue(app('translator')->hasForLocale('privacy.'.$key, $locale));
+                $this->get('/'.$page)->assertOk()->assertSee(__('privacy.'.$key, [], $locale)[0]);
+            }
+        }
+    }
+
     public function test_explore_distinguishes_empty_published_catalog_from_filter_mismatch(): void
     {
         // Filter mismatch when published catalog has destinations

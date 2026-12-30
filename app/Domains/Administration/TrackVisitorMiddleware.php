@@ -21,7 +21,15 @@ class TrackVisitorMiddleware
         $response = $next($request);
 
         try {
-            if ($response->getStatusCode() >= 200 && $response->getStatusCode() < 400) {
+            if ($request->cookie('ll_analytics') !== 'accept') {
+                if ($request->cookies->has('ll_vid')) {
+                    $response->headers->setCookie(cookie()->forget('ll_vid'));
+                }
+
+                return $response;
+            }
+
+            if ($response->isOk()) {
                 $newToken = $this->analytics->recordPageView($request, $request->attributes->get('viewed_destination'));
                 if ($newToken !== null) {
                     $response->headers->setCookie(cookie(

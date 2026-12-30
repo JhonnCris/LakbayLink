@@ -30,6 +30,70 @@ try {
         await delay(200);
     }
     browser = await chromium.launch({ headless: true });
+    // A regular user agent exercises the opt-in path despite the headless bot filter.
+    const privacy = await browser.newPage({ baseURL, userAgent: 'Mozilla/5.0 Chrome/130.0' });
+    privacy.setDefaultTimeout(10000);
+    const external = new Set();
+    await privacy.route('**/*', route => {
+        const url = new URL(route.request().url());
+        if (url.host === host) return route.continue();
+        external.add(url.hostname);
+        return route.abort();
+    });
+    const cookie = async name => (await privacy.context().cookies()).find(c => c.name === name);
+    const choose = async value => {
+        const saved = privacy.waitForResponse(r => r.url().endsWith('/privacy/analytics') && r.ok());
+        await privacy.locator('#analytics-choice [value=' + value + ']').press('Enter');
+        await saved;
+        if (value === 'reject') assert.ok(!await cookie('ll_vid'));
+        await privacy.locator('#analytics-choice [role=status]').filter({ hasText: value === 'accept' ? 'Analytics on' : 'Analytics off' }).waitFor();
+        await privacy.reload();
+    };
+    await privacy.goto('/');
+    assert.ok(!await cookie('ll_vid'));
+    assert.ok(await privacy.evaluate(async () => {
+        await document.fonts.ready;
+        return ['Newsreader', 'Plus Jakarta Sans'].every(name =>
+            [...document.fonts].some(font => font.family.includes(name) && font.status === 'loaded'));
+    }));
+    await choose('reject');
+    assert.ok(await cookie('ll_analytics'));
+    assert.ok(!await cookie('ll_vid'));
+    await choose('accept');
+    const identifier = await cookie('ll_vid');
+    assert.ok(identifier?.httpOnly);
+    await privacy.reload();
+    assert.equal((await cookie('ll_vid')).value, identifier.value);
+    await choose('reject');
+    assert.ok(!await cookie('ll_vid'));
+    assert.equal(external.size, 0);
+    await privacy.goto('/privacy');
+    await privacy.getByRole('link', { name: /Submit a privacy request/ }).click();
+    const report = privacy.locator('#private-report');
+    await report.getByLabel('Topic').selectOption('photo');
+    await report.getByLabel('Report details').fill('Synthetic photo claim <b>Samal</b>');
+    await report.getByLabel('Reply email').fill('claim@example.test');
+    await report.getByRole('button', { name: 'Submit private report' }).click();
+    await privacy.getByText(/Private report #\d+ received/).waitFor();
+    assert.equal(await report.getByLabel('Report details').inputValue(), '');
+    assert.equal(external.size, 0);
+    await privacy.goto('/my-trips');
+    const draftKey = 'lakbay_guest_trips_v1';
+    await privacy.locator('#guest-trip-title').fill('Synthetic trip');
+    await privacy.waitForFunction(key => localStorage.getItem(key)?.includes('Synthetic trip'), draftKey);
+    await privacy.getByRole('button', { name: 'Delete draft', exact: true }).click();
+    assert.equal(await privacy.evaluate(key => localStorage.getItem(key), draftKey), null);
+    await privacy.locator('#guest-trip-title').fill('Expiring trip');
+    await privacy.waitForFunction(key => localStorage.getItem(key)?.includes('Expiring trip'), draftKey);
+    await privacy.evaluate(key => localStorage.setItem(key + '_expires', '1'), draftKey);
+    await privacy.reload();
+    assert.equal(await privacy.evaluate(key => localStorage.getItem(key), draftKey), null);
+    await privacy.goto('/explore');
+    await privacy.getByRole('button', { name: 'Map view', exact: true }).click();
+    await privacy.locator('.leaflet-tile').first().waitFor({ state: 'attached' });
+    assert.deepEqual([...external], ['tile.openstreetmap.org']);
+    await privacy.close();
+    console.log('Local fonts, consent lifecycle, draft expiry and isolated OSM tile requests passed');
     const page = await browser.newPage({ baseURL, serviceWorkers: 'block' });
     page.setDefaultTimeout(7000);
     const errors = [];
@@ -113,7 +177,10 @@ try {
     let leafletRequests = 0;
     await page.route('**/*', route => {
         const url = new URL(route.request().url());
-        if (url.hostname === 'unpkg.com') leafletRequests++;
+        if (url.pathname.startsWith('/leaflet/')) {
+            leafletRequests++;
+            return route.abort();
+        }
         return url.host === host ? route.continue() : route.abort();
     });
 
@@ -287,7 +354,7 @@ try {
         await preferences.getByRole('radio').nth(index).press('Space');
         await preferences.locator('button[type=submit]').press('Enter');
         await page.locator('html[lang="' + locale + '"]').waitFor();
-        for (const path of ['/compare?items=' + coffee + ',tolas-backyard-cafe-demo', '/explore', '/trips', '/saved', '/destinations/' + coffee]) {
+        for (const path of ['/compare?items=' + coffee + ',tolas-backyard-cafe-demo', '/explore', '/trips', '/saved', '/privacy', '/terms', '/report-issue', '/destinations/' + coffee]) {
             const response = await page.goto(path);
             assert.equal(response.status(), 200);
             assert.equal(await page.locator('html').getAttribute('lang'), locale);
@@ -399,6 +466,7 @@ try {
     await page.getByRole('link', { name: 'Review', exact: true }).waitFor();
     assert.equal((await page.goto(draftPath)).status(), 404);
     assert.equal((await page.goto('/admin/business')).status(), 403);
+    assert.equal((await page.goto('/admin/complaints')).status(), 403);
     const ownerPage = await browser.newPage({ baseURL, viewport: {width: 360, height: 840}, serviceWorkers: 'block' });
     await ownerPage.route('**/*', route => new URL(route.request().url()).host === host ? route.continue() : route.abort());
     ownerPage.setDefaultTimeout(7000);
@@ -411,6 +479,11 @@ try {
         await ownerPage.locator('input[name='+key+']').fill(value);
     }
     await ownerPage.getByLabel('Manage a tourism business for free').check();
+    const adult = ownerPage.locator('input[name=adult]');
+    assert.equal(await adult.isChecked(), false);
+    await ownerPage.locator('form[action$="/register"] button[type="submit"]').click();
+    assert.ok(await adult.evaluate(input => input.validity.valueMissing));
+    await adult.check();
     await ownerPage.locator('form[action$="/register"] button[type="submit"]').click();
     await ownerPage.waitForURL('**/login');
     await ownerPage.locator('input[name=email]').fill(ownerEmail);
@@ -479,6 +552,17 @@ try {
         await checkViewport('/admin/business',width);
         assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'review overflow');
     }
+    const complaintQueue = await page.goto('/admin/complaints');
+    assert.match(complaintQueue.headers()['cache-control'], /no-store/);
+    await page.getByText('Synthetic photo claim <b>Samal</b>', { exact: true }).waitFor();
+    await page.getByLabel('Review outcome').selectOption('no_action');
+    await page.getByLabel(/Review complete/).check();
+    await page.getByRole('button', { name: /Close report/ }).click();
+    await page.getByText('No open reports.').waitFor();
+    await page.reload();
+    assert.equal(await page.getByText(/claim@example.test/).count(), 0);
+    console.log('Private complaint submission, restricted review and closure passed');
+    await page.goto('/admin/business');
     const ownerReview=page.locator('article').filter({hasText:'Browser owner tours'});
     const proofUrl = await ownerReview.getByText('Private ownership evidence').getAttribute('href');
     const readProof = url => fetch(url).then(response => response.status);

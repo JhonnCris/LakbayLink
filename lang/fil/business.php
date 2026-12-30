@@ -55,7 +55,7 @@ return [
     'remove' => 'Ipapatanggal ang larawan',
     'proof' => 'Pribadong patunay ng awtoridad',
     'proof_help' => 'Mag-upload ng permit o sulat na may pangalan mo at ng negosyo. Takpan ang ibang ID at detalye sa pera. Administrador lang ang susuri. Buburahin ito matapos ang desisyon o pagkalipas ng 30 araw.',
-    'confirm' => 'Awtorisado ako at tama ang mga detalye.',
+    'confirm' => 'Awtorisado ako at tama ang mga detalye. Ang anumang katibayang isusumite ko ay permit o liham ng awtorisasyon na tinakpan ang di-kailangang personal at pinansyal na detalye.',
     'submit' => 'Isumite para sa pagsusuri',
     'published' => 'Nailathala',
     'approved' => 'Aprubado',

@@ -29,6 +29,7 @@ class VisitorAnalyticsService
 
         $path = '/'.ltrim($request->path(), '/');
         foreach ([
+            '/report-issue',
             '/admin',
             '/business',
             '/listing-photos/',
@@ -108,7 +109,8 @@ class VisitorAnalyticsService
      */
     public function recordPageView(Request $request, ?int $destinationId = null, ?string $categorySlug = null, ?string $locationSlug = null): ?string
     {
-        if ($this->isExcludedRequest($request)) {
+        if ($request->cookie('ll_analytics') !== 'accept' || $this->isExcludedRequest($request)
+            || ! $request->routeIs('home', 'explore', 'compare', 'destinations.show', 'info.*')) {
             return null;
         }
 
@@ -130,26 +132,14 @@ class VisitorAnalyticsService
         $session = DB::table('analytics_sessions')->where('session_token', $sessionToken)->first();
 
         $ua = (string) $request->userAgent();
-        $referrerHost = null;
-        $ref = (string) $request->headers->get('referer', '');
-        if ($ref !== '') {
-            $parsedHost = parse_url($ref, PHP_URL_HOST);
-            $ownHost = $request->getHost();
-            if (is_string($parsedHost) && strtolower($parsedHost) !== strtolower($ownHost)) {
-                $referrerHost = Str::limit(strtolower($parsedHost), 120, '');
-            }
-        }
-
-        $userId = $request->user()?->id;
-
         if (! $session) {
             $sessionId = DB::table('analytics_sessions')->insertGetId([
                 'session_token' => $sessionToken,
                 'visitor_hash' => $visitorHash,
-                'user_id' => $userId,
+                'user_id' => null,
                 'device_category' => $this->detectDeviceCategory($ua),
                 'browser_category' => $this->detectBrowserCategory($ua),
-                'referrer_host' => $referrerHost,
+                'referrer_host' => null,
                 'is_returning' => $isReturning,
                 'started_at' => $now,
                 'last_seen_at' => $now,
@@ -161,17 +151,17 @@ class VisitorAnalyticsService
             $sessionId = $session->id;
             $duration = max(0, (int) CarbonImmutable::parse($session->started_at)->diffInSeconds($now));
             DB::table('analytics_sessions')->where('id', $sessionId)->update([
-                'user_id' => $session->user_id ?? $userId,
+                'user_id' => null,
                 'last_seen_at' => $now,
                 'duration_seconds' => $duration > 0 ? $duration : null,
                 'updated_at' => $now,
             ]);
         }
 
-        $path = Str::limit('/'.ltrim($request->path(), '/'), 255, '');
+        $path = '/'.ltrim($request->route()->uri(), '/');
         DB::table('analytics_events')->insert([
             'analytics_session_id' => $sessionId,
-            'user_id' => $userId,
+            'user_id' => null,
             'event_type' => $destinationId ? 'destination_view' : 'page_view',
             'path' => $path,
             'destination_id' => $destinationId,
@@ -188,32 +178,15 @@ class VisitorAnalyticsService
         return $isNewCookie ? $rawToken : null;
     }
 
-    /**
-     * Record a domain event (search, zero-result search, recommendation, compare, save, trip_create, registration, email).
-     *
-     * @param  array<string, mixed>  $metadata
-     */
-    public function recordEvent(
-        string $eventType,
-        ?int $userId = null,
-        ?int $destinationId = null,
-        ?string $categorySlug = null,
-        ?string $locationSlug = null,
-        ?string $searchQuery = null,
-        ?int $resultCount = null,
-        array $metadata = [],
-    ): void {
+    /** Operational mail counters carry no visitor or message data. */
+    public function recordEvent(string $eventType): void
+    {
+        if (! in_array($eventType, ['email_sent', 'email_failed'], true)) {
+            return;
+        }
+
         DB::table('analytics_events')->insert([
-            'analytics_session_id' => null,
-            'user_id' => $userId,
-            'event_type' => Str::limit($eventType, 40, ''),
-            'path' => null,
-            'destination_id' => $destinationId,
-            'category_slug' => $categorySlug ? Str::limit($categorySlug, 64, '') : null,
-            'location_slug' => $locationSlug ? Str::limit($locationSlug, 64, '') : null,
-            'search_query' => $this->sanitizeSearchQuery($searchQuery),
-            'result_count' => $resultCount,
-            'metadata' => $metadata !== [] ? json_encode($metadata) : null,
+            'event_type' => $eventType,
             'occurred_at' => now(),
             'created_at' => now(),
             'updated_at' => now(),

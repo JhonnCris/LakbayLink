@@ -7,7 +7,7 @@ function leaflet() {
             const css = type === 'css';
             if (css ? document.getElementById('leaflet-css')?.sheet : window.L) return resolve();
             const asset = document.createElement(css ? 'link' : 'script');
-            const url = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.' + type;
+            const url = '/leaflet/leaflet.' + type;
             asset.crossOrigin = 'anonymous';
             if (css) {
                 asset.id = 'leaflet-css';
@@ -33,7 +33,7 @@ async function readJson(url, signal) {
     return response.json();
 }
 
-const guestTripStorageName = 'lakbay_guest_trips_v1';
+
 
 export default function destinationMap() {
     let dialog, map, layer, userDot, returnFocus, catalogRequest, detailRequest, session, scroll, previousOverflow;
@@ -473,7 +473,7 @@ export default function destinationMap() {
         },
         chooseDay() {
             try {
-                tripSnapshot = localStorage.getItem(guestTripStorageName);
+                tripSnapshot = window.guestTrips.read();
                 drafts = JSON.parse(tripSnapshot ?? '[]');
                 if (!Array.isArray(drafts)) throw new Error();
                 if (!drafts.length) drafts.push({
@@ -493,10 +493,10 @@ export default function destinationMap() {
             try {
                 const {index,dayIndex} = this.tripDays[this.tripDay];
                 const items = drafts[index].days[dayIndex].items;
-                if (localStorage.getItem(guestTripStorageName) !== tripSnapshot) throw new Error();
+                if (window.guestTrips.read() !== tripSnapshot) throw new Error();
                 if (items.some(item => item.slug === this.place.slug)) { this.tripStatus = 'duplicate'; return; }
                 items.push({slug:this.place.slug,title:this.place.name,city:this.place.location,estimated_cost_php:this.place.cost});
-                localStorage.setItem(guestTripStorageName, JSON.stringify(drafts));
+                window.guestTrips.save(drafts);
                 window.dispatchEvent(new CustomEvent('trip-stop-added', {detail:{index,dayIndex,item:items.at(-1)}}));
                 this.tripStatus = 'added';
             } catch { this.tripStatus = 'error'; }

@@ -96,12 +96,11 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', () => {
-    const key = 'lakbay_guest_trips_v1';
     const panel = document.getElementById('guest-import');
     const message = panel.querySelector('[role=status]');
     let raw, drafts;
     try {
-        raw = localStorage.getItem(key);
+        raw = window.guestTrips.read();
         drafts = JSON.parse(raw);
     } catch {
         return;
@@ -123,7 +122,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const buttons = panel.querySelectorAll('button');
             buttons.forEach(b => b.disabled = true);
             try {
-                if (localStorage.getItem(key) !== raw) throw Error();
+                if (window.guestTrips.read() !== raw) throw Error();
                 const response = await fetch(@js(route('trips.merge')), {
                     method: 'POST',
                     headers: {
@@ -135,10 +134,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
                 if (!response.ok) throw Error();
                 const data = await response.json();
-                if (data.merged !== 1 || data.merged_indexes?.[0] !== 0 || localStorage.getItem(key) !== raw) throw Error();
+                if (data.merged !== 1 || data.merged_indexes?.[0] !== 0 || window.guestTrips.read() !== raw) throw Error();
                 const remaining = drafts.filter((_, i) => i !== index);
-                if (remaining.length) localStorage.setItem(key, JSON.stringify(remaining));
-                else localStorage.removeItem(key);
+                window.guestTrips.save(remaining);
                 sessionStorage.setItem('lakbay_merge_notice', @js(__('lakbay.trips.draft_saved')));
                 window.location.reload();
             } catch {

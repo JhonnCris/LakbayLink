@@ -4,6 +4,7 @@ use App\Domains\Administration\AccountProvisioner;
 use App\Domains\Administration\ResourceMonitoringService;
 use App\Domains\Administration\SourceCollectionService;
 use App\Domains\Administration\VisitorAnalyticsService;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
@@ -157,6 +158,33 @@ Artisan::command('lakbay:expire-business-evidence', function () {
     $this->info("Expired {$count} business submissions.");
 })->purpose('Purge abandoned ownership evidence after 30 days');
 Schedule::command('lakbay:expire-business-evidence')->daily()->withoutOverlapping();
+
+Artisan::command('lakbay:prune-audit', function (): void {
+    $cutoff = now()->subMonthsNoOverflow(12);
+    DB::transaction(function () use ($cutoff): void {
+        $latestDecisions = DB::table('audit_logs')
+            ->whereIn('action', ['photography.approve', 'photography.reject'])
+            ->groupBy('entity_type')->selectRaw('max(id)');
+
+        DB::table('audit_logs')->where('created_at', '<=', $cutoff)
+            ->whereNotIn('id', $latestDecisions)->delete();
+
+        // The photo review screen uses the latest decision ID for optimistic locking.
+        DB::table('audit_logs')->where('created_at', '<=', $cutoff)
+            ->whereIn('id', $latestDecisions)
+            ->where(function (Builder $query): void {
+                $query->whereNotNull('changes')->orWhereNotNull('actor_id')->orWhereNotNull('actor_role')
+                    ->orWhereNotNull('ip_address')->orWhereNotNull('user_agent');
+            })
+            ->update(['actor_id' => null, 'actor_role' => null, 'ip_address' => null, 'user_agent' => null, 'changes' => null]);
+    });
+})->purpose('Expire audit details after 12 months while preserving photo review decisions');
+Schedule::command('lakbay:prune-audit')->daily()->withoutOverlapping();
+
+Artisan::command('lakbay:expire-complaints', function (): void {
+    DB::table('private_complaints')->where('created_at', '<=', now()->subDays(90))->delete();
+})->purpose('Delete private complaints after 90 days');
+Schedule::command('lakbay:expire-complaints')->daily()->withoutOverlapping();
 
 Artisan::command('lakbay:expire-circles', function (): void {
     DB::table('circle_locations')->where('expires_at', '<=', now())->delete();

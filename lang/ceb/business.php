@@ -55,7 +55,7 @@ return [
     'remove' => 'Ipatangtang ang hulagway',
     'proof' => 'Pribadong pamatuod sa awtoridad',
     'proof_help' => 'I-upload ang permit o sulat nga adunay imong ngalan ug negosyo. Taboni ang ubang ID ug detalye sa kuwarta. Administrador lang ang mosusi. Papason kini human sa desisyon o sa 30 ka adlaw.',
-    'confirm' => 'Gitugotan ako ug tukma ang mga detalye.',
+    'confirm' => 'Gitugotan ako ug tukma ang mga detalye. Ang bisan unsang pamatuod nga akong isumite kay permit o sulat sa pagtugot nga gitabonan ang dili kinahanglan nga personal ug pinansyal nga detalye.',
     'submit' => 'Ipasa aron susihon',
     'published' => 'Napublikar',
     'approved' => 'Giaprobahan',

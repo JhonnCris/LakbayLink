@@ -4,6 +4,7 @@
 !artisan
 !bootstrap/
 !bootstrap/*.php
+bootstrap/cache/
 !composer.json
 !composer.lock
 !config/
@@ -25,6 +26,10 @@ database/seeders/DemoCatalogSeeder.php
 !public/brand-assets/**
 !public/images/
 !public/images/**
+!public/fonts/
+!public/fonts/**
+!public/leaflet/
+!public/leaflet/**
 !public/favicon.*
 !public/manifest.webmanifest
 !public/notification-worker.js

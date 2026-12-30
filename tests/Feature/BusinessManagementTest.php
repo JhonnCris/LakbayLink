@@ -14,6 +14,7 @@ use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Database\QueryException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Notification;
@@ -82,7 +83,7 @@ class BusinessManagementTest extends TestCase
     public function test_enrollment_verification_and_existing_account(): void
     {
         Notification::fake();
-        $this->post('/register', ['name' => 'Sample owner', 'business_owner' => 1, 'email' => 'sample@example.org', 'password' => 'ExamplePassword123', 'password_confirmation' => 'ExamplePassword123', 'role' => 'admin'])->assertRedirect('/login');
+        $this->post('/register', ['name' => 'Sample owner', 'adult' => 1, 'business_owner' => 1, 'email' => 'sample@example.org', 'password' => 'ExamplePassword123', 'password_confirmation' => 'ExamplePassword123', 'role' => 'admin'])->assertRedirect('/login');
         $this->assertGuest();
         $this->post('/login', ['email' => 'sample@example.org', 'password' => 'ExamplePassword123'])->assertRedirect('/account');
         $user = User::where('email', 'sample@example.org')->firstOrFail();
@@ -160,6 +161,9 @@ class BusinessManagementTest extends TestCase
         $id = $this->submit($this->data() + ['photo' => $this->image(), 'rights' => 1, 'caption' => 'Our office', 'publication_status' => 'published', 'user_id' => $this->admin->id]);
         $this->assertDatabaseMissing('destinations', ['official_name' => 'Example tour desk']);
         $this->get('/listing-photos/'.$id)->assertNotFound();
+        $encrypted = DB::table('business_requests')->where('id', $id)->value('proof');
+        $this->assertNotSame(base64_encode($this->image()->get()), $encrypted);
+        $this->assertSame($this->image()->get(), base64_decode(Crypt::decryptString($encrypted)));
         $path = '/admin/business/requests/'.$id.'/proof';
         $this->get($path)->assertForbidden();
         $this->actingAs($this->user('verifier'))->get($path)->assertForbidden();
@@ -268,7 +272,7 @@ class BusinessManagementTest extends TestCase
         $id = $this->submit($this->data() + ['photo' => $this->image(), 'caption' => 'View fixture', 'rights' => 1]);
         $this->review($id)->assertRedirect();
         $d = Destination::where('official_name', 'Example tour desk')->firstOrFail();
-        $this->withHeader('User-Agent', 'Mozilla/5.0')->get('/destinations/'.$d->slug)->assertOk()->assertSee('09:00')->assertSee('office@example.org');
+        $this->withCookie('ll_analytics', 'accept')->withHeader('User-Agent', 'Mozilla/5.0')->get('/destinations/'.$d->slug)->assertOk()->assertSee('09:00')->assertSee('office@example.org');
         $this->assertDatabaseHas('analytics_events', ['destination_id' => $d->id, 'event_type' => 'destination_view']);
         $this->actingAs($this->owner)->get('/business')->assertSee('Recorded views in the last 30 days · 1');
         $data = ['kind' => 'revision', 'version' => ListingWorkflow::version($d, ListingWorkflow::ownership($d->id)), 'destination_id' => $d->id, 'remove_photo' => $id] + $this->data();
@@ -279,8 +283,20 @@ class BusinessManagementTest extends TestCase
         $this->get('/listing-photos/'.$id)->assertNotFound();
     }
 
+    public function test_photo_without_recorded_rights_cannot_be_published(): void
+    {
+        $id = $this->submit($this->data() + ['caption' => 'test', 'photo' => $this->image(), 'rights' => 1]);
+        $request = DB::table('business_requests')->where('id', $id);
+        $proposal = json_decode($request->value('proposal'), true, flags: JSON_THROW_ON_ERROR);
+        unset($proposal['photo_authorized']);
+        $request->update(['proposal' => json_encode($proposal, JSON_THROW_ON_ERROR)]);
+        $this->review($id)->assertConflict();
+        $this->get('/listing-photos/'.$id)->assertNotFound();
+    }
+
     public function test_expired_evidence_and_tampered_photos_cannot_be_approved(): void
     {
+        $this->actingAs($this->owner)->post('/business/submit', $this->data() + ['caption' => 'test', 'photo' => $this->image()])->assertSessionHasErrors('photo');
         $this->actingAs($this->owner)->post('/business/submit', $this->data() + ['rights' => 1, 'caption' => 'test', 'photo' => UploadedFile::fake()->createWithContent('upload.png', $this->image()->get().'modified')])->assertSessionHasErrors('photo');
         $id = $this->submit($this->data());
         $this->travel(31)->days();

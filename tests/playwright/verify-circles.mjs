@@ -37,6 +37,10 @@ try {
     const login = async ({email,password},width) => {
         const p = await browser.newPage({baseURL, viewport:{width,height:820}, permissions:['geolocation'],
             geolocation:{latitude:width===1280 ? 7.08345 : 7.07234,longitude:125.61234,accuracy:9}});
+        await p.route('**/*', route => new URL(route.request().url()).host === host ? route.continue() : route.abort());
+        await p.route('https://tile.openstreetmap.org/**', route => route.fulfill({
+            contentType: 'image/png', path: 'public/favicon.png',
+        }));
         p.on('pageerror',e=>{errors.push(e.message); console.error(e.message)});
         p.on('response',r=>{if (r.status()>=400 && r.url().startsWith(baseURL)) console.error(r.status(),r.url())});
         p.setDefaultTimeout(15000);
@@ -77,14 +81,10 @@ try {
     await click(guest,'Share my location');
     const body = guest.waitForRequest(r=>r.url().endsWith('/locations/start'));
     await guest.getByRole('checkbox',{name:/18 or older/}).check();
-    await guest.evaluate(() => {
-        navigator.geolocation.getCurrentPosition = (_,reject) => {
-            delete navigator.geolocation.getCurrentPosition;
-            reject({code:1});
-        };
-    });
+    await guest.context().grantPermissions([], { origin: baseURL });
     await click(guest,'Confirm and share');
     await guest.getByText(/Location permission denied/).waitFor();
+    await guest.context().grantPermissions(['geolocation'], { origin: baseURL });
     await click(guest,'Confirm and share');
     assert.equal((await body).postDataJSON().latitude,7.08);
     await guest.getByText(/min left/).first().waitFor();
@@ -119,10 +119,12 @@ try {
     await map.locator('.leaflet-container').waitFor();
     await map.locator('button[aria-describedby=location-privacy]').waitFor();
     await click(map,'Use my location');
-    await map.getByText(/Route generated at/).waitFor();
+    // Location acquisition can take 10 seconds before the 20-second route worker starts.
+    const waitForRoute = () => map.getByText(/Route generated at/).waitFor({ timeout: 32000 });
+    await waitForRoute();
     await map.getByLabel('Travel mode').selectOption('walking');
     await click(map,'Refresh route');
-    await map.getByText(/Route generated at/).waitFor();
+    await waitForRoute();
     assert.equal(await map.locator('a[href*="google"]').count(),0);
     console.log('Driving and walking passed');
     await owner.context().setOffline(true);
@@ -131,7 +133,7 @@ try {
     await map.locator('option').filter({hasText:'Alex'}).waitFor({state:'attached'});
     await map.locator('#place-panel').getByRole('button',{name:/Alex/}).click();
     await click(map,'Use my location');
-    await map.getByText(/Route generated at/).waitFor();
+    await waitForRoute();
     console.log('Offline clearing and recovery passed');
     await guest.route('**/circles/locations/stop', async route => {
         await route.abort();

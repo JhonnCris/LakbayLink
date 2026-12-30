@@ -9,6 +9,54 @@ Alpine.data('destinationMap', destinationMap);
 
 window.Alpine = Alpine;
 
+const analytics = document.getElementById('analytics-choice');
+analytics?.addEventListener('submit', async event => {
+    event.preventDefault();
+    const body = new FormData(analytics);
+    body.set('choice', event.submitter.value);
+    const status = analytics.querySelector('[role=status]');
+    const buttons = analytics.querySelectorAll('button');
+    buttons.forEach(button => button.disabled = true);
+    try {
+        const response = await fetch(analytics.action, { method: 'POST', body, headers: { Accept: 'application/json' } });
+        if (!response.ok) throw new Error();
+        const { choice } = await response.json();
+        status.textContent = choice === 'accept' ? analytics.dataset.on : analytics.dataset.off;
+    } catch {
+        status.textContent = analytics.dataset.error;
+    } finally {
+        buttons.forEach(button => button.disabled = false);
+    }
+});
+
+const guestKey = 'lakbay_guest_trips_v1';
+const expiryKey = guestKey + '_expires';
+const lifetime = 30 * 86400000;
+window.guestTrips = {
+    read() {
+        const raw = localStorage.getItem(guestKey);
+        if (raw === null) return null;
+        const expiry = localStorage.getItem(expiryKey);
+        if (expiry === null) {
+            localStorage.setItem(expiryKey, String(Date.now() + lifetime));
+        } else if (!Number.isFinite(Number(expiry)) || Number(expiry) <= Date.now()) {
+            this.save([]);
+            return null;
+        }
+        return raw;
+    },
+    save(drafts) {
+        if (!drafts.length) {
+            localStorage.removeItem(guestKey);
+            localStorage.removeItem(expiryKey);
+            return;
+        }
+        localStorage.setItem(expiryKey, String(Date.now() + lifetime));
+        localStorage.setItem(guestKey, JSON.stringify(drafts));
+    },
+};
+try { window.guestTrips.read(); } catch { /* Storage may be disabled. */ }
+
 document.addEventListener('submit', event => {
     const message = event.target.dataset.confirm;
     if (message && !window.confirm(message)) event.preventDefault();

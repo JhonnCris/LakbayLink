@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Create account — LakbayLink')
+@section('title', __('lakbay.auth.register_title') . ' — LakbayLink')
 
 @section('content')
 <div class="relative overflow-x-clip py-12">
@@ -23,6 +23,14 @@
 
         <form action="{{ route('register') }}" method="post" class="mt-5 space-y-4">
             @csrf
+            <p class="text-sm text-ink-muted">{{ __('privacy.eligibility') }}
+                <a class="underline" href="{{ route('info.privacy') }}">{{ __('lakbay.footer.privacy') }}</a>
+                · <a class="underline" href="{{ route('info.terms') }}">{{ __('lakbay.footer.terms') }}</a>
+            </p>
+            <label class="flex min-h-11 items-center gap-2 text-sm">
+                <input type="checkbox" name="adult" value="1" required>
+                {{ __('privacy.adult') }}
+            </label>
             <div>
                 <label for="name" class="mb-1 block text-xs font-semibold text-ink-muted">{{ __('lakbay.auth.name') }}</label>
                 <input id="name" type="text" name="name" value="{{ old('name') }}" required autocomplete="name" class="min-h-11 w-full rounded-md border border-border-strong bg-canvas px-3 text-sm">

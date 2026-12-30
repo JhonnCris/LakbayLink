@@ -25,7 +25,7 @@
             · <a class="underline" href="{{ $photo['license_url'] }}" rel="noreferrer">{{ $photo['license'] }}</a></p>
         <p>{{ $photo['notes'] ?? '' }}</p>
         @if ($last)
-            <p>{{ $last->action === 'photography.approve' ? 'Approved' : 'Rejected' }} on {{ $last->created_at }} — {{ json_decode($last->changes)->reason }}</p>
+            <p>{{ $last->action === 'photography.approve' ? 'Approved' : 'Rejected' }} on {{ $last->created_at }} — {{ $last->changes ? json_decode($last->changes)->reason : 'Review details expired' }}</p>
         @else
             <p>Awaiting review</p>
         @endif

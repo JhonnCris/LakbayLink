@@ -55,7 +55,7 @@ return [
     'remove' => 'Request photo removal',
     'proof' => 'Private proof of authority',
     'proof_help' => 'Upload a permit or authorization letter showing your name and the establishment. Cover unrelated IDs and financial details. Only administrators can review proof. It is deleted on final review or after 30 days.',
-    'confirm' => 'I am authorized to manage this establishment and the details are accurate.',
+    'confirm' => 'I am authorized to manage this establishment and the details are accurate. Any proof I submit is a permit or authorization letter with unrelated personal and financial details covered.',
     'submit' => 'Submit for review',
     'published' => 'Published',
     'approved' => 'Approved',

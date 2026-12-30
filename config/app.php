@@ -15,6 +15,8 @@ return [
     */
 
     'name' => env('APP_NAME', 'Laravel'),
+    'privacy_controller' => env('PRIVACY_CONTROLLER'),
+    'privacy_email' => env('PRIVACY_EMAIL'),
 
     /*
     |--------------------------------------------------------------------------

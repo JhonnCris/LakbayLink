@@ -34,7 +34,7 @@ class RunMaintenance extends Command
         try {
             $date = now('UTC');
             $failed = false;
-            $tasks = ['check-stale', 'prune-analytics', 'snapshot-resources', 'expire-business-evidence'];
+            $tasks = ['check-stale', 'prune-analytics', 'snapshot-resources', 'expire-business-evidence', 'expire-complaints', 'prune-audit'];
             if ($date->isSunday() && $this->option('include-collection')) {
                 $tasks[] = 'collect-sources';
             }

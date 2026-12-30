@@ -17,7 +17,7 @@ jobs:
       - run: composer install --no-interaction --prefer-dist
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
       - run: npm ci && npm run build
       - run: cp .env.example .env && php artisan key:generate
       - run: php vendor/bin/phpunit --colors=never

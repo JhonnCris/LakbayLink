@@ -26,6 +26,17 @@ class MailjetTest extends TestCase
         ]);
     }
 
+    public function test_registration_requires_adult_confirmation_before_collecting_account_details(): void
+    {
+        $input = ['name' => 'Traveler', 'email' => 'private@example.test', 'password' => 'Example123!', 'password_confirmation' => 'Example123!'];
+        foreach ([[], ['adult' => '0'], ['adult' => 'no', 'business_owner' => 1], ['adult' => ['1']]] as $choice) {
+            $this->post('/register', $choice + $input)->assertRedirect('/register')
+                ->assertSessionHasErrors('adult')->assertSessionMissing('_old_input');
+        }
+        $this->assertDatabaseMissing('users', ['email' => $input['email']]);
+        Http::assertNothingSent();
+    }
+
     public function test_verification_resend_and_password_recovery(): void
     {
         Http::fake(['https://api.mailjet.com/v3.1/send' => Http::response(['Messages' => [['Status' => 'success']]])]);
@@ -33,7 +44,7 @@ class MailjetTest extends TestCase
         $credentials = ['email' => $email, 'password' => 'Example123!', 'password_confirmation' => 'Example123!'];
         $this->get('/login?intended='.urlencode(url('/').'.example.test/'))->assertSessionMissing('url.intended');
         foreach ([false, true] as $owner) {
-            $this->post('/register', ['name' => 'Traveler', 'business_owner' => $owner] + $credentials)
+            $this->post('/register', ['name' => 'Traveler', 'adult' => 1, 'business_owner' => $owner] + $credentials)
                 ->assertRedirect(route('login'))->assertSessionHas('status', __('lakbay.auth.registration_received'));
             $this->assertGuest();
         }

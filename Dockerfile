@@ -1,4 +1,4 @@
-FROM node:22-alpine AS assets
+FROM node:24-alpine AS assets
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
@@ -101,6 +101,9 @@ RUN mkdir -p storage/framework/cache/data storage/framework/sessions storage/fra
     && composer check-platform-reqs --no-dev \
     && chown -R apache:apache storage bootstrap/cache research/exports \
     && test -s public/build/manifest.json && test -s public/.htaccess \
+    && test -s public/fonts/fonts.css && test -s public/fonts/Newsreader.ttf && test -s public/fonts/PlusJakartaSans.ttf \
+    && test -s public/fonts/newsreader-OFL.txt && test -s public/fonts/plusjakartasans-OFL.txt \
+    && test -s public/leaflet/leaflet.js && test -s public/leaflet/leaflet.css && test -s public/leaflet/LICENSE \
     && test -s public/notification-worker.js && test ! -e database/seeders/DemoCatalogSeeder.php
 
 ENV PORT=10000 PGSSLROOTCERT=/etc/ssl/certs/ca-certificates.crt
@@ -134,7 +137,7 @@ set -eu
 # libpq checks HOME for optional client certificates after Apache drops privileges.
 export HOME=/var/www
 # Compare package versions and the backported library across independent builds.
-printf 'Runtime packages %s, Expat %s\n' "$(apk info -v | LC_ALL=C sort | sha256sum | cut -d' ' -f1)" "$(sha256sum /usr/lib/libexpat.so.1 | cut -d' ' -f1)"
+printf 'Runtime packages %s, Expat %s\n' "$(apk --no-network --repositories-file /dev/null info -v | LC_ALL=C sort | sha256sum | cut -d' ' -f1)" "$(sha256sum /usr/lib/libexpat.so.1 | cut -d' ' -f1)"
 test "${APP_ENV:-}" = production
 test "${APP_DEBUG:-false}" = false
 test -n "${APP_KEY:-}"

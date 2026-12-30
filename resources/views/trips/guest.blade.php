@@ -22,6 +22,7 @@
                 </h1>
                 <p class="mt-3 max-w-md text-sm leading-relaxed text-ink-muted sm:text-base">
                     {{ __('lakbay.trips.guest_body') }}
+                    {{ __('lakbay.trips.expiry') }}
                 </p>
 
                 <div class="mt-6 flex flex-wrap items-center gap-3">
@@ -284,7 +285,6 @@
 <script>
 document.addEventListener('alpine:init', () => {
     Alpine.data('lakbayGuestTrips', (catalog) => ({
-        storageKey: 'lakbay_guest_trips_v1',
         catalog: catalog || [],
         drafts: [],
         activeIndex: 0,
@@ -300,7 +300,7 @@ document.addEventListener('alpine:init', () => {
 
         init() {
             try {
-                const raw = localStorage.getItem(this.storageKey);
+                const raw = window.guestTrips.read();
                 const parsed = raw ? JSON.parse(raw) : [];
                 if (Array.isArray(parsed) && parsed.length > 0) {
                     this.drafts = parsed.map((d) => ({
@@ -482,7 +482,7 @@ document.addEventListener('alpine:init', () => {
                             items: day.items,
                         })),
                     }));
-                localStorage.setItem(this.storageKey, JSON.stringify(clean));
+                window.guestTrips.save(clean);
                 this.statusMessage = clean.length ? '{{ __('lakbay.trips.saved_on_device') }}' : '';
             } catch (e) {
                 this.statusMessage = @js(__('lakbay.trips.storage_error'));

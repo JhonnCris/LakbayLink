@@ -62,11 +62,39 @@ class AnalyticsAndResourceMonitoringTest extends TestCase
         $this->assertStringContainsString('[redacted-number]', (string) $clean);
     }
 
+    public function test_private_contact_is_available_for_rights_requests(): void
+    {
+        config(['app.privacy_controller' => 'Example Controller', 'app.privacy_email' => 'rights@example.test']);
+        foreach (['/report-issue', '/privacy', '/terms'] as $path) {
+            $this->get($path)->assertOk()->assertSee('Example Controller')->assertSee('mailto:rights@example.test');
+        }
+    }
+
+    public function test_tracking_requires_consent_and_omits_private_data(): void
+    {
+        $this->withHeader('User-Agent', 'Mozilla/5.0')->get('/')->assertCookieMissing('ll_vid');
+        $this->post('/privacy/analytics', ['choice' => 'invalid'])->assertSessionHasErrors('choice');
+        $this->post('/privacy/analytics', ['choice' => 'reject'])->assertCookieExpired('ll_vid');
+        $this->withCookie('ll_analytics', 'reject')->get('/')->assertCookieMissing('ll_vid');
+        $this->assertDatabaseCount('analytics_events', 0);
+        $this->post('/privacy/analytics', ['choice' => 'accept'])->assertCookie('ll_analytics', 'accept');
+        $this->actingAs(User::factory()->create())->withCookie('ll_analytics', 'accept')
+            ->withHeader('Referer', 'https://private.example.test/token')->get('/explore?q=secret')->assertCookie('ll_vid');
+        $this->assertDatabaseHas('analytics_sessions', ['user_id' => null, 'referrer_host' => null]);
+        $this->assertDatabaseHas('analytics_events', ['path' => '/explore', 'user_id' => null, 'search_query' => null]);
+        $this->get('/my-trips');
+        $this->assertDatabaseCount('analytics_events', 1);
+    }
+
     public function test_records_anonymous_and_retention_prunes_expired_events(): void
     {
         $service = app(VisitorAnalyticsService::class);
         $req = Request::create('/', 'GET', [], [], [], ['HTTP_USER_AGENT' => 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0) Safari/604.1']);
 
+        $this->assertNull($service->recordPageView($req));
+        $this->assertDatabaseCount('analytics_sessions', 0);
+        $req->cookies->set('ll_analytics', 'accept');
+        $req->setRouteResolver(fn () => app('router')->getRoutes()->getByName('home'));
         $token = $service->recordPageView($req);
         $this->assertNotEmpty($token);
         $this->assertDatabaseHas('analytics_events', ['event_type' => 'page_view', 'path' => '/']);

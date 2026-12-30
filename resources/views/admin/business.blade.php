@@ -54,7 +54,7 @@
                     <form data-confirm="Record this decision and notify the applicant?" class="space-y-3" action="{{ route('admin.business.decide',$row->id) }}" method="post">
                         @csrf
                         <label class="block">Feedback for applicant<textarea name="feedback" class="block w-full rounded border p-2" required maxlength="800"></textarea></label>
-                        <label class="block"><input name="confirmed" value="1" type="checkbox"> I verified authority, eligibility, evidence and rights for this decision.</label>
+                        <label class="block"><input name="confirmed" value="1" type="checkbox"> I verified authority, eligibility and rights. Any proof is a permit or authorization letter with unrelated personal and financial details redacted.</label>
                         @if($row->kind==='claim' && $row->incumbent)
                             <label class="block"><input type="checkbox" name="transfer" value="1"> Resolve the dispute by transferring management from user #{{ $row->incumbent }} to #{{ $row->user_id }} and cancel outstanding edits.</label>
                         @endif

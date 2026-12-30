@@ -35,9 +35,7 @@
     @else
         <meta name="robots" content="noindex, nofollow">
     @endif
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('fonts/fonts.css') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body class="min-h-screen flex flex-col bg-canvas text-ink antialiased">
@@ -264,6 +262,13 @@
                 <p class="shrink-0 text-canvas/65">{{ __('lakbay.footer.langs', ['lang' => __('lakbay.prefs.languages.' . $activeLocale)]) }}</p>
             </div>
         </div>
+        <form id="analytics-choice" data-error="{{ __('privacy.error') }}" data-on="{{ __('privacy.on') }}" data-off="{{ __('privacy.off') }}" method="post" action="{{ route('info.analytics') }}" class="lakbay-container relative mt-4 flex flex-wrap items-center gap-3 text-sm">
+            @csrf
+            <p class="max-w-xl">{{ __('privacy.measurement') }} <a class="underline" href="{{ route('info.privacy') }}">{{ __('lakbay.footer.privacy') }}</a></p>
+            <button class="min-h-11 underline" name="choice" value="accept">{{ __('privacy.accept') }}</button>
+            <button class="min-h-11 underline" name="choice" value="reject">{{ __('privacy.reject') }}</button>
+            <span role="status">{{ request()->cookie('ll_analytics') === 'accept' ? __('privacy.on') : __('privacy.off') }}</span>
+        </form>
     </footer>
     @if (request()->routeIs('home', 'explore', 'compare', 'destinations.show', 'trips.guest', 'saved.index', 'circles.index'))
         <x-destination-map />

@@ -73,6 +73,10 @@ class AuthController extends Controller
 
     public function register(Request $request): RedirectResponse
     {
+        if (! $request->boolean('adult')) {
+            return redirect()->route('register')->withErrors(['adult' => __('privacy.adult_error')]);
+        }
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'email' => ['required', 'string', 'email', 'max:160'],

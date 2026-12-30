@@ -193,6 +193,7 @@ class ListingWorkflow
             abort_if(DB::table('business_requests')->where('destination_id', $place->id)->where('kind', 'claim')->where('id', '!=', $row->id)->whereIn('status', ['pending', 'disputed'])->exists(), 409, 'Resolve other claims first.');
         }
         $data = json_decode($row->proposal, true, 512, JSON_THROW_ON_ERROR);
+        abort_if($row->photo && ($data['photo_authorized'] ?? false) !== true, 409, __('business.rights'));
         if ($row->kind !== 'claim') {
             $place = $this->publisher->apply($data, $place, $reviewer);
             if (! empty($data['remove_photo'])) {

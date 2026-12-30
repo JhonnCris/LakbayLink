@@ -68,6 +68,7 @@
                     </div>
                     <button class="map-action" data-title="{{ $circle->name }}" data-roster="{{ json_encode($members[$cid]->map(fn ($member) => ['id' => $member->id, 'name' => $member->name])) }}" @click="$dispatch('open-map',{circle, circleName:$el.dataset.title, roster:JSON.parse($el.dataset.roster), viewer:me, companions:points(), sharing:row(circle), sessions:rows, fresh:ready})"><i class="ph ph-map-trifold" aria-hidden="true"></i> Open map</button>
                 </div>
+                <p class="text-xs text-ink-muted">Opening the map sends your IP address and the viewed area to OpenStreetMap. The area may reveal where members are.</p>
                 <p>{{ $circle->description }}</p>
                 <div class="space-y-3 rounded-lg bg-forest-soft p-3">
                     <p class="font-semibold" x-text="remaining(circle)"></p>
