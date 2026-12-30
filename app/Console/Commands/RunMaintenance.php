@@ -53,7 +53,14 @@ class RunMaintenance extends Command
                         'collect-sources' => ['--resume-today' => true, '--existing-only' => true],
                         default => [],
                     };
-                    if ($this->callSilent('lakbay:'.$task, $options) !== self::SUCCESS) {
+                    // The hosted scheduler cannot read complaints or change arbitrary audit rows.
+                    $restricted = config('database.connections.pgsql.username') === 'lakbay_maintenance'
+                        && DB::connection()->getDriverName() === 'pgsql';
+                    if ($restricted && $task === 'expire-complaints') {
+                        DB::select('SELECT lakbay_scheduler.expire_complaints()');
+                    } elseif ($restricted && $task === 'prune-audit') {
+                        DB::select('SELECT lakbay_scheduler.prune_audit()');
+                    } elseif ($this->callSilent('lakbay:'.$task, $options) !== self::SUCCESS) {
                         return false;
                     }
                     if (! $cache->put($key, true, 172800)) {
